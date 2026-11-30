@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "legacy",
+  "resources": [
+    "bread",
+    "flour",
+    "grain",
+    "seed",
+    "water",
+    "water-source",
+    "fuel",
+    "wood",
+    "trees",
+    "axe",
+    "sharpening",
+    "abrasive",
+    "iron",
+    "ore",
+    "mineral-deposit",
+    "mining-tools",
+    "furnace",
+    "forge",
+    "anvil",
+    "bellows",
+    "nails",
+    "pegs",
+    "stone",
+    "clay",
+    "mortar",
+    "sand",
+    "lime",
+    "limestone",
+    "housing",
+    "timber",
+    "saw",
+    "fasteners",
+    "roofing",
+    "thatch",
+    "container",
+    "mill",
+    "farm-tools",
+    "land",
+    "transport",
+    "route",
+    "leather",
+    "hide",
+    "tannins",
+    "livestock",
+    "fodder",
+    "wool",
+    "sheep",
+    "shears",
+    "yarn",
+    "flax",
+    "linen-yarn",
+    "cloth",
+    "linen",
+    "loom",
+    "clothing",
+    "thread",
+    "needle",
+    "boots",
+    "arrow",
+    "shaft",
+    "fletching",
+    "feathers",
+    "poultry",
+    "arrowhead",
+    "binding",
+    "meat",
+    "fish",
+    "fishing-tools",
+    "wages",
+    "health",
+    "food",
+    "rest",
+    "waste",
+    "sanitation",
+    "security",
+    "equipment"
+  ],
+  "relatedOccupations": [
+    "baker",
+    "beekeeper",
+    "bladesmith",
+    "bookbinder",
+    "brickmaker",
+    "butcher",
+    "carpenter",
+    "carrier",
+    "charcoal-burner",
+    "cobbler",
+    "cook",
+    "cooper",
+    "courier",
+    "farmer",
+    "farrier",
+    "ferryman",
+    "fisher",
+    "fishmonger",
+    "fletcher",
+    "founder",
+    "gardener",
+    "guard",
+    "herder",
+    "lapidary",
+    "launderer",
+    "magical-healer",
+    "mason",
+    "midwife",
+    "miller",
+    "millwright",
+    "miner",
+    "orchard-keeper",
+    "potter",
+    "poultry-keeper",
+    "quarry-worker",
+    "roofer",
+    "saddler",
+    "sailmaker",
+    "shepherd",
+    "smelter",
+    "smith",
+    "spinner",
+    "tailor",
+    "tanner",
+    "water-carrier",
+    "weaver",
+    "woodcutter"
+  ],
+  "variants": {
+    "food": [
+      "rice-staple",
+      "root-staple",
+      "fish-staple",
+      "maize-staple",
+      "magically-provisioned"
+    ],
+    "fuel": [
+      "charcoal",
+      "coal",
+      "dung"
+    ],
+    "water": [
+      "well",
+      "cistern",
+      "aqueduct",
+      "magical"
+    ],
+    "iron": [
+      "recycled"
+    ],
+    "fasteners": [
+      "wood-pegs",
+      "lashing",
+      "riveted"
+    ],
+    "roofing": [
+      "tile",
+      "shingle",
+      "canvas"
+    ],
+    "housing": [
+      "stone",
+      "timber",
+      "wattle",
+      "mud-brick",
+      "tent",
+      "magical"
+    ],
+    "yarn": [
+      "linen",
+      "cotton",
+      "silk"
+    ],
+    "cloth": [
+      "linen",
+      "cotton",
+      "silk",
+      "felt"
+    ],
+    "needle": [
+      "bone",
+      "wood"
+    ],
+    "hide": [
+      "hunted",
+      "exotic"
+    ],
+    "feathers": [
+      "wild"
+    ],
+    "arrowhead": [
+      "stone",
+      "bone",
+      "bronze"
+    ],
+    "transport": [
+      "caravan",
+      "river",
+      "sea",
+      "pack",
+      "magical"
+    ],
+    "mill": [
+      "hand",
+      "water",
+      "wind"
+    ],
+    "health": [
+      "medical",
+      "magical"
+    ],
+    "sanitation": [
+      "sewer",
+      "household",
+      "magical"
+    ],
+    "container": [
+      "wood",
+      "glass",
+      "leather"
+    ],
+    "security": [
+      "watch",
+      "ward"
+    ],
+    "clothing": [
+      "leather",
+      "enchanted"
+    ]
+  },
+  "authority": "../world-detail-catalog.json",
+  "note": "Index only. Runtime supplies actual dependencies; linked occupations may span multiple domains."
+}

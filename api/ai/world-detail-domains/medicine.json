@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "medicine",
+  "resources": [
+    "medicinal-herbs",
+    "apothecary-stock",
+    "scale",
+    "bandages",
+    "salve",
+    "splint",
+    "medicine",
+    "healer-kit",
+    "medical-care",
+    "midwifery",
+    "hospital",
+    "quarantine",
+    "burial",
+    "graveyard",
+    "mortuary",
+    "clean-water",
+    "filter",
+    "waste-collection",
+    "refuse-site",
+    "drainage-service",
+    "grooming",
+    "dentistry",
+    "medical-record"
+  ],
+  "relatedOccupations": [
+    "apothecary",
+    "barber",
+    "healer",
+    "herbalist",
+    "midwife",
+    "money-changer",
+    "undertaker",
+    "waste-worker"
+  ],
+  "variants": {},
+  "authority": "../world-detail-catalog.json",
+  "note": "Index only. Runtime supplies actual dependencies; linked occupations may span multiple domains."
+}

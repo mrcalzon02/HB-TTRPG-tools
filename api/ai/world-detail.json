@@ -95,6 +95,7 @@
     "occupations": 98,
     "domains": 11,
     "variantRoots": 22,
-    "variants": 65
+    "variants": 65,
+    "domainIndexPattern": "world-detail-domains/{domain}.json"
   }
 }

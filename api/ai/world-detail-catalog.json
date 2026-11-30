@@ -883,5 +883,18 @@
       "use": "Original hypothetical production chains, occupation routines, alternatives and GUARDS inference; not historical or rules citations"
     }
   ],
-  "notes": "Catalog index for discovery, not a second executable data authority. All recipes and routines are original default hypotheses. Explicit selection or campaign recipe overrides required; unknown providers stay unknown. No implicit availability of magical goods."
+  "notes": "Catalog index for discovery, not a second executable data authority. All recipes and routines are original default hypotheses. Explicit selection or campaign recipe overrides required; unknown providers stay unknown. No implicit availability of magical goods.",
+  "domainIndexes": {
+    "legacy": "world-detail-domains/legacy.json",
+    "agriculture": "world-detail-domains/agriculture.json",
+    "food": "world-detail-domains/food.json",
+    "textiles": "world-detail-domains/textiles.json",
+    "metallurgy": "world-detail-domains/metallurgy.json",
+    "buildings": "world-detail-domains/buildings.json",
+    "travel": "world-detail-domains/travel.json",
+    "equipment": "world-detail-domains/equipment.json",
+    "medicine": "world-detail-domains/medicine.json",
+    "commerce": "world-detail-domains/commerce.json",
+    "fantasy": "world-detail-domains/fantasy.json"
+  }
 }

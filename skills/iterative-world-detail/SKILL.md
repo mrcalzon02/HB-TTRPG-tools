@@ -18,6 +18,12 @@ Default to resident audience and level 1. Give only supplied relevant facts. Use
 
 Use format=compact and maxResponseChars for a serialized character budget; interview=true adds proposed resident voice and national GUARDS leads. Use bounded maxNodes/maxDepth/maxChars and retain returned frontier IDs. Character limits apply only to narration; enforce true token budget in host and project needed output fields. Cache verified runtime versions. Do not imply LCI transport, persistence, or runtime readiness without evidence.
 
+
+
+## Expanded fantasy dependency catalog
+
+Use `api/ai/world-detail-catalog.json` for resource IDs, occupation aliases, 11 domains and explicit production alternatives. For restricted context, load only the relevant domain index from `api/ai/world-detail-domains/<domain>.json`; then call the existing dependency or day-in-life operations. `context.productionVariants` maps a resource ID to an explicit option; `context.recipes` remains higher priority. No implicit magic supply. The source reference and rights notes are in `tools/world-detail/SOURCES.md`. The 3.5 SRD is a coverage reference, not a copied rules database.
+
 <!-- CALZON_FOUNDRY_PROVENANCE_NOTICE -->
 ## Provenance, Authorship & Usage Notice
 This Agent Skill originates in Calzon's TTRPG Foundry (mrcalzon02/HB-TTRPG-tools) under mrcalzon02, with AI-assisted development. Subject to the repository's TERMS-OF-SERVICE.md, including its noncommercial restrictions.
