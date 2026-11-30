@@ -69,7 +69,10 @@
     },
     "shortages": [
       "resource ID"
-    ]
+    ],
+    "productionVariants": {
+      "resource-id": "variant ID from catalog index; explicit selection; context recipes take precedence"
+    }
   },
   "limits": {
     "maxNodes": "1..100",
@@ -82,7 +85,16 @@
   "boundaries": [
     "Defaults are traditional preindustrial hypotheses, not universal history or settlement canon.",
     "Supplied recipes override defaults; supplied sources identify providers; unknown stays unknown.",
-    "No automatic persistence, remote execution, actual token counts, economy simulation, or private NPC beliefs."
+    "No automatic persistence, remote execution, actual token counts, economy simulation, or private NPC beliefs.",
+    "Default recipes are representative hypotheses, not rules-as-written or historical proof. Magic variants must be explicitly selected; magic roots require GM-established access."
   ],
-  "interview": "dayInLife({interview:true}) adds proposed first-person voice and national GUARDS leads, not actual beliefs."
+  "interview": "dayInLife({interview:true}) adds proposed first-person voice and national GUARDS leads, not actual beliefs.",
+  "catalog": {
+    "index": "world-detail-catalog.json",
+    "resources": 567,
+    "occupations": 98,
+    "domains": 11,
+    "variantRoots": 22,
+    "variants": 65
+  }
 }

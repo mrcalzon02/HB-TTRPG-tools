@@ -32,3 +32,11 @@ In a browser load world-detail-engine.js and use generator.world_detail. Operati
 
 ## Next integrations
 LCI tool registration/transport, source-backed recipe packs and alternatives, richer national GUARDS reasoning, canonical fact-store adapters, first-person narration with explicit belief access, browser workbench, persistent branch/hook state, actual token measurement and further contextual tests. None are claimed deployed here.
+
+## Generic fantasy expansion
+
+The machine-readable [catalog index](../../api/ai/world-detail-catalog.json) lists 567 resources, 98 occupation profiles, 11 domain groups and 65 explicitly selectable production variants. The canonical executable definitions remain in `world-detail-engine.js`; do not inject the entire catalog into inference context. Use the index to select stable root IDs, then trace only the relevant branches.
+
+Set `context.productionVariants` to explicitly select alternatives, e.g. `{food:"rice-staple", housing:"mud-brick", arrowhead:"stone"}`. Campaign-specific `context.recipes` override these variants. A variant is not proof of access. Magic is never selected automatically: magical provisioning, transport, healthcare and fabrication require separately established setting capacity and costs.
+
+The expansion references the revised 3.5 SRD (OGL 1.0a open content), SRD 5.1 (CC BY 4.0), and the CC0 Worlds Without Number SRD for coverage. See [source and licensing notes](SOURCES.md). It does not import their prose, tables, prices or mechanical formulas, and does not claim rules-as-written crafting compatibility. All supply models are original hypotheses. No changes to repository-wide terms.
