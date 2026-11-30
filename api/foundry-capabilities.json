@@ -517,6 +517,367 @@
       "status": "discoverable",
       "description": "Discover workspaces, generators, utilities, modules, campaigns, and indexed tools through search-index.json.",
       "resourceId": "foundry.search-index"
+    },
+    {
+      "id": "world.detail.describe",
+      "title": "Describe subject",
+      "workspace": "Generators",
+      "kind": "generate",
+      "mode": "browser-js",
+      "status": "runtime-required",
+      "deterministic": true,
+      "tags": [
+        "worldbuilding",
+        "GUARDS",
+        "npc",
+        "description",
+        "supply-chain"
+      ],
+      "description": "Select visible, relevant facts and stable hooks without filling irrelevant details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "object",
+            "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages."
+          },
+          "subject": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "resident",
+              "narrator"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "maxChars": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8000
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "runtime": {
+        "scripts": [
+          "world-detail-engine.js"
+        ]
+      },
+      "invocation": {
+        "type": "global-method",
+        "global": "generator.world_detail",
+        "method": "describe"
+      },
+      "source": [
+        "world-detail-engine.js",
+        "api/ai/world-detail.json"
+      ]
+    },
+    {
+      "id": "world.detail.expand",
+      "title": "Expand detail hook",
+      "workspace": "Generators",
+      "kind": "generate",
+      "mode": "browser-js",
+      "status": "runtime-required",
+      "deterministic": true,
+      "tags": [
+        "worldbuilding",
+        "GUARDS",
+        "npc",
+        "description",
+        "supply-chain"
+      ],
+      "description": "Expand a visible fact or dependency with an explicit bounded request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "object",
+            "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "dependency"
+            ]
+          },
+          "hook": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "resident",
+              "narrator"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "maxChars": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8000
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxDepth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "maxNodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "traceImports": {
+            "type": "boolean"
+          }
+        }
+      },
+      "runtime": {
+        "scripts": [
+          "world-detail-engine.js"
+        ]
+      },
+      "invocation": {
+        "type": "global-method",
+        "global": "generator.world_detail",
+        "method": "expand"
+      },
+      "source": [
+        "world-detail-engine.js",
+        "api/ai/world-detail.json"
+      ]
+    },
+    {
+      "id": "world.detail.dayInLife",
+      "title": "Day in the life",
+      "workspace": "Generators",
+      "kind": "generate",
+      "mode": "browser-js",
+      "status": "runtime-required",
+      "deterministic": true,
+      "tags": [
+        "worldbuilding",
+        "GUARDS",
+        "npc",
+        "description",
+        "supply-chain"
+      ],
+      "description": "Propose a resident routine, GUARDS needs, occupational dependencies, and pressures.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "object",
+            "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages."
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "resident",
+              "narrator"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "maxChars": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8000
+          },
+          "maxDepth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "maxNodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "traceImports": {
+            "type": "boolean"
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "runtime": {
+        "scripts": [
+          "world-detail-engine.js"
+        ]
+      },
+      "invocation": {
+        "type": "global-method",
+        "global": "generator.world_detail",
+        "method": "dayInLife"
+      },
+      "source": [
+        "world-detail-engine.js",
+        "api/ai/world-detail.json"
+      ]
+    },
+    {
+      "id": "world.detail.dependencies",
+      "title": "Trace supply dependencies",
+      "workspace": "Generators",
+      "kind": "generate",
+      "mode": "browser-js",
+      "status": "runtime-required",
+      "deterministic": true,
+      "tags": [
+        "worldbuilding",
+        "GUARDS",
+        "npc",
+        "description",
+        "supply-chain"
+      ],
+      "description": "Trace upstream material, labor, facilities and tool maintenance with cycle protection.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "object",
+            "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages."
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxDepth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "maxNodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "traceImports": {
+            "type": "boolean"
+          }
+        }
+      },
+      "runtime": {
+        "scripts": [
+          "world-detail-engine.js"
+        ]
+      },
+      "invocation": {
+        "type": "global-method",
+        "global": "generator.world_detail",
+        "method": "dependencies"
+      },
+      "source": [
+        "world-detail-engine.js",
+        "api/ai/world-detail.json"
+      ]
+    },
+    {
+      "id": "world.detail.consequences",
+      "title": "Assess supply disruption",
+      "workspace": "Generators",
+      "kind": "generate",
+      "mode": "browser-js",
+      "status": "runtime-required",
+      "deterministic": true,
+      "tags": [
+        "worldbuilding",
+        "GUARDS",
+        "npc",
+        "description",
+        "supply-chain"
+      ],
+      "description": "Propagate conditional exposure through a bounded dependency graph.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "object",
+            "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages."
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxDepth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "maxNodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "traceImports": {
+            "type": "boolean"
+          }
+        }
+      },
+      "runtime": {
+        "scripts": [
+          "world-detail-engine.js"
+        ]
+      },
+      "invocation": {
+        "type": "global-method",
+        "global": "generator.world_detail",
+        "method": "consequences"
+      },
+      "source": [
+        "world-detail-engine.js",
+        "api/ai/world-detail.json"
+      ]
     }
   ],
   "laboratories": [

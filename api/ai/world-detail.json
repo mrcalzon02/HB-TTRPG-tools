@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "world.detail",
+  "status": "runtime-required",
+  "runtime": "world-detail-engine.js",
+  "global": "generator.world_detail",
+  "selfTest": "generator.world_detail.selfTest()",
+  "capabilities": [
+    "world.detail.describe",
+    "world.detail.expand",
+    "world.detail.dayInLife",
+    "world.detail.dependencies",
+    "world.detail.consequences"
+  ],
+  "skill": "skills/iterative-world-detail/SKILL.md",
+  "context": {
+    "settlement": {
+      "name": "string",
+      "type": "homestead|hamlet|village|town|city",
+      "season": "string",
+      "weather": "string",
+      "technology": "string"
+    },
+    "person": {
+      "id": "stable ID",
+      "name": "string",
+      "occupation": "string",
+      "wealth": "string",
+      "needs": "resource ID[]"
+    },
+    "observer": {
+      "id": "stable ID"
+    },
+    "facts": [
+      {
+        "id": "stable ID",
+        "text": "string",
+        "status": "canon|observed|inferred|proposed|rumor",
+        "visibility": "public|observed|known|narrator",
+        "observedBy": [
+          "observer ID"
+        ],
+        "knownBy": [
+          "observer ID"
+        ],
+        "tags": [
+          "string"
+        ],
+        "salience": "0..4",
+        "ref": "source pointer"
+      }
+    ],
+    "recipes": {
+      "resource-id": {
+        "role": "string",
+        "needs": [
+          "resource ID"
+        ],
+        "label": "string"
+      }
+    },
+    "sources": {
+      "resource-id": {
+        "status": "local|imported|household|unavailable|unknown",
+        "provider": "optional supplied name",
+        "location": "optional supplied location",
+        "ref": "source pointer"
+      }
+    },
+    "shortages": [
+      "resource ID"
+    ]
+  },
+  "limits": {
+    "maxNodes": "1..100",
+    "maxDepth": "0..8",
+    "maxChars": "0..8000, applies to narration only, not JSON; host must tokenize output",
+    "frontier": "Unexpanded resource IDs; pass as roots or expand individual hook.",
+    "graph": "Edges consumer -> dependency. Imports stop unless traceImports=true."
+  },
+  "boundaries": [
+    "Defaults are traditional preindustrial hypotheses, not universal history or settlement canon.",
+    "Supplied recipes override defaults; supplied sources identify providers; unknown stays unknown.",
+    "No automatic persistence, remote execution, actual token counts, economy simulation, or private NPC beliefs."
+  ]
+}

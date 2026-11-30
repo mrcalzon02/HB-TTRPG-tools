@@ -28,7 +28,8 @@
     "browserFacade": "https://mrcalzon02.github.io/HB-TTRPG-tools/foundry-api.js",
     "humanAccessPage": "https://mrcalzon02.github.io/HB-TTRPG-tools/ai-access.html",
     "skillContextLoader": "https://mrcalzon02.github.io/HB-TTRPG-tools/ai-skill-context-loader.js",
-    "fmplLibrary": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/fmpl-library.json"
+    "fmplLibrary": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/fmpl-library.json",
+    "worldDetail": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/world-detail.json"
   },
   "executionModel": {
     "origin": "github-pages-static",

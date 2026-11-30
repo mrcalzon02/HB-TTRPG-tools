@@ -93,5 +93,11 @@
       "known_revision": "optional cached revision"
     },
     "returns": "revision, complete relevant modules or explicit budget/unavailable status; no arbitrary retrieval or state mutation"
+  },
+  "executableCompanion": {
+    "status": "runtime-required",
+    "manifest": "../../../api/ai/world-detail.json",
+    "skill": "../../../skills/iterative-world-detail/SKILL.md",
+    "scope": "Executable companion, not a remote RPC or replacement for advisory guidance."
   }
 }

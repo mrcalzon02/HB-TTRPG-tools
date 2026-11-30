@@ -1,0 +1,23 @@
+---
+name: iterative-world-detail
+description: Generate bounded context-aware descriptions, resident daily routines, artisan supply dependencies and conditional disruptions.
+compatibility: JavaScript runtime required; static GET does not execute tools.
+metadata:
+  required-personality-engram: blacklight.charles
+  required-skill-index: skills/index.json
+  author: mrcalzon02
+  version: "1.0.0"
+---
+# Iterative World Detail
+
+Inherit Charles under the current reciprocal registry rules. Load only this skill, the selected operation contract, the canonical runtime and required context. Read docs/storyteller-handbook/ai/guards-local.json, guards-national.json and detail.json selectively. The executable authority is world-detail-engine.js; do not replicate it in prompts.
+
+Run generator.world_detail.selfTest() in the actual host first. Use world.detail.describe, world.detail.expand, world.detail.dayInLife, world.detail.dependencies or world.detail.consequences; exact argument fields are in api/ai/world-detail.json and api/operation-contracts.json.
+
+Default to resident audience and level 1. Give only supplied relevant facts. Use narrator audience for GM-only knowledge and do not mix hidden facts into resident prompts. Ask for specific hook expansion when needed. Treat default traditional recipes, routine and potential disruptions as proposals, not canon. Source records are supplied by the caller. Preserve unknowns. Reuse state-of-mind and campaign continuity authorities for subjective knowledge and approved writes.
+
+Use bounded maxNodes/maxDepth/maxChars and retain returned frontier IDs. Character limits apply only to narration; enforce true token budget in host and project needed output fields. Cache verified runtime versions. Do not imply LCI transport, persistence, or runtime readiness without evidence.
+
+<!-- CALZON_FOUNDRY_PROVENANCE_NOTICE -->
+## Provenance, Authorship & Usage Notice
+This Agent Skill originates in Calzon's TTRPG Foundry (mrcalzon02/HB-TTRPG-tools) under mrcalzon02, with AI-assisted development. Subject to the repository's TERMS-OF-SERVICE.md, including its noncommercial restrictions.

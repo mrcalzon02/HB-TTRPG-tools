@@ -3180,6 +3180,347 @@
         "charles-resource-gateway.js",
         "charles-interactive-resource-gateway.html"
       ]
+    },
+    "world.detail.describe": {
+      "callStyle": "single-object",
+      "operation": "describe",
+      "arguments": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "description": "Bounded context-sensitive request.",
+          "fields": {
+            "context": {
+              "type": "object",
+              "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages.",
+              "required": false
+            },
+            "subject": {
+              "type": "string",
+              "required": false
+            },
+            "audience": {
+              "type": "string",
+              "enum": [
+                "resident",
+                "narrator"
+              ],
+              "required": false
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "required": false
+            },
+            "maxChars": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8000,
+              "required": false
+            },
+            "focus": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            }
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Select visible, relevant facts and stable hooks without filling irrelevant details. Outputs are read-only proposals and context-grounded facts, not automatic canon updates."
+      },
+      "example": {
+        "subject": "A door",
+        "level": 1
+      }
+    },
+    "world.detail.expand": {
+      "callStyle": "single-object",
+      "operation": "expand",
+      "arguments": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "description": "Bounded context-sensitive request.",
+          "fields": {
+            "context": {
+              "type": "object",
+              "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages.",
+              "required": false
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "fact",
+                "dependency"
+              ],
+              "required": false
+            },
+            "hook": {
+              "type": "string",
+              "required": false
+            },
+            "subject": {
+              "type": "string",
+              "required": false
+            },
+            "audience": {
+              "type": "string",
+              "enum": [
+                "resident",
+                "narrator"
+              ],
+              "required": false
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "required": false
+            },
+            "maxChars": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8000,
+              "required": false
+            },
+            "focus": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            },
+            "roots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            },
+            "maxDepth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "required": false
+            },
+            "maxNodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "required": false
+            },
+            "traceImports": {
+              "type": "boolean",
+              "required": false
+            }
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Expand a visible fact or dependency with an explicit bounded request. Outputs are read-only proposals and context-grounded facts, not automatic canon updates."
+      },
+      "example": {
+        "kind": "dependency",
+        "hook": "axe"
+      }
+    },
+    "world.detail.dayInLife": {
+      "callStyle": "single-object",
+      "operation": "dayInLife",
+      "arguments": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "description": "Bounded context-sensitive request.",
+          "fields": {
+            "context": {
+              "type": "object",
+              "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages.",
+              "required": false
+            },
+            "audience": {
+              "type": "string",
+              "enum": [
+                "resident",
+                "narrator"
+              ],
+              "required": false
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "required": false
+            },
+            "maxChars": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8000,
+              "required": false
+            },
+            "maxDepth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "required": false
+            },
+            "maxNodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "required": false
+            },
+            "traceImports": {
+              "type": "boolean",
+              "required": false
+            },
+            "focus": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            }
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Propose a resident routine, GUARDS needs, occupational dependencies, and pressures. Outputs are read-only proposals and context-grounded facts, not automatic canon updates."
+      },
+      "example": {
+        "context": {
+          "person": {
+            "occupation": "fletcher"
+          },
+          "settlement": {
+            "type": "hamlet"
+          }
+        },
+        "level": 1
+      }
+    },
+    "world.detail.dependencies": {
+      "callStyle": "single-object",
+      "operation": "dependencies",
+      "arguments": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "description": "Bounded context-sensitive request.",
+          "fields": {
+            "context": {
+              "type": "object",
+              "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages.",
+              "required": false
+            },
+            "roots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            },
+            "maxDepth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "required": false
+            },
+            "maxNodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "required": false
+            },
+            "traceImports": {
+              "type": "boolean",
+              "required": false
+            }
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Trace upstream material, labor, facilities and tool maintenance with cycle protection. Outputs are read-only proposals and context-grounded facts, not automatic canon updates."
+      },
+      "example": {
+        "roots": [
+          "axe"
+        ],
+        "maxDepth": 4
+      }
+    },
+    "world.detail.consequences": {
+      "callStyle": "single-object",
+      "operation": "consequences",
+      "arguments": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "description": "Bounded context-sensitive request.",
+          "fields": {
+            "context": {
+              "type": "object",
+              "description": "Supplied settlement, person, observer, facts, recipes, sources and shortages.",
+              "required": false
+            },
+            "roots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            },
+            "failed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            },
+            "maxDepth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "required": false
+            },
+            "maxNodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "required": false
+            },
+            "traceImports": {
+              "type": "boolean",
+              "required": false
+            }
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Propagate conditional exposure through a bounded dependency graph. Outputs are read-only proposals and context-grounded facts, not automatic canon updates."
+      },
+      "example": {
+        "roots": [
+          "arrow"
+        ],
+        "failed": [
+          "feathers"
+        ]
+      }
     }
   }
 }

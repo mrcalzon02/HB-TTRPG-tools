@@ -10,7 +10,8 @@
     "skills": "../../skills/index.json",
     "statusVocabulary": "status-vocabulary.json",
     "defaultPersonality": "../../docs/blacklight/charles-personality-engram.json",
-    "fmplLibrary": "fmpl-library.json"
+    "fmplLibrary": "fmpl-library.json",
+    "worldDetail": "world-detail.json"
   },
   "absoluteAuthorities": {
     "capabilities": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/foundry-capabilities.json",
@@ -19,7 +20,8 @@
     "skills": "https://mrcalzon02.github.io/HB-TTRPG-tools/skills/index.json",
     "statusVocabulary": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/status-vocabulary.json",
     "defaultPersonality": "https://mrcalzon02.github.io/HB-TTRPG-tools/docs/blacklight/charles-personality-engram.json",
-    "fmplLibrary": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/fmpl-library.json"
+    "fmplLibrary": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/fmpl-library.json",
+    "worldDetail": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/world-detail.json"
   },
   "discovery": {
     "wellKnown": "https://mrcalzon02.github.io/HB-TTRPG-tools/.well-known/ai-capabilities.json",

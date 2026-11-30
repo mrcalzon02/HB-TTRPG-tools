@@ -4,6 +4,10 @@ A lightweight, browser-based toolkit for homebrew tabletop RPG tools, utilities,
 
 The project is intentionally simple: plain HTML, CSS, JSON, and JavaScript. It can run directly from GitHub Pages without an application build step.
 
+## Iterative world detail
+
+[Executable world-detail engine](tools/world-detail/README.md) · [machine contract](api/ai/world-detail.json) · [Agent Skill](skills/iterative-world-detail/SKILL.md). Five bounded operations for contextual descriptions, daily routines, material dependencies and disruptions. JavaScript host required; no remote RPC.
+
 ## Homebrew Storyteller's Handbook
 
 [Read the handbook](storyteller-handbook.html) or its [Markdown source](docs/storyteller-handbook/README.md). The [static guidance index](docs/storyteller-handbook/ai/index.json) exposes compact per-topic advisory modules for token-efficient retrieval. This is not a registered executable AI capability.

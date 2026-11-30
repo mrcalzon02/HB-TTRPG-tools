@@ -1485,6 +1485,36 @@
       "personalityEngramIds": [
         "blacklight.charles"
       ]
+    },
+    {
+      "name": "iterative-world-detail",
+      "path": "skills/iterative-world-detail/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [
+        "world.detail.describe",
+        "world.detail.expand",
+        "world.detail.dayInLife",
+        "world.detail.dependencies",
+        "world.detail.consequences"
+      ],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "Iterative context-aware description",
+        "Day in the life of a resident",
+        "GUARDS needs and settlement inference",
+        "Artisan and supply dependency tracing",
+        "Conditional consequences"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "executionRequirements": [
+        "JavaScript host loading world-detail-engine.js",
+        "Run generator.world_detail.selfTest() before invoking",
+        "Host supplies authorized campaign context and token limits"
+      ]
     }
   ]
 }
