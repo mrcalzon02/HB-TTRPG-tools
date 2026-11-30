@@ -1,0 +1,118 @@
+{
+  "population": 300,
+  "workforceFraction": 0.5,
+  "days": 30,
+  "resources": [
+    {
+      "id": "food",
+      "unit": "ration",
+      "perPersonPerDay": 1,
+      "initialStock": 900,
+      "storageCapacity": 4000
+    },
+    {
+      "id": "water",
+      "unit": "liter",
+      "perPersonPerDay": 3,
+      "initialStock": 1800,
+      "storageCapacity": 5000
+    },
+    {
+      "id": "grain",
+      "unit": "kg",
+      "initialStock": 6000,
+      "storageCapacity": 8000
+    },
+    {
+      "id": "fuel",
+      "unit": "kg",
+      "fixedDemandPerDay": 30,
+      "initialStock": 500,
+      "storageCapacity": 2500
+    },
+    {
+      "id": "cloth",
+      "unit": "meter",
+      "fixedDemandPerDay": 3,
+      "initialStock": 45,
+      "storageCapacity": 500
+    },
+    {
+      "id": "yarn",
+      "unit": "kg",
+      "initialStock": 100,
+      "storageCapacity": 500
+    }
+  ],
+  "processes": [
+    {
+      "id": "water-service",
+      "occupation": "water-carrier",
+      "workersFTE": 8,
+      "laborHoursPerBatch": 1,
+      "maxBatchesPerDay": 60,
+      "outputs": {
+        "water": 20
+      }
+    },
+    {
+      "id": "bakery",
+      "occupation": "baker",
+      "workersFTE": 6,
+      "laborHoursPerBatch": 1,
+      "maxBatchesPerDay": 40,
+      "inputs": {
+        "grain": 3,
+        "fuel": 1
+      },
+      "outputs": {
+        "food": 6
+      }
+    },
+    {
+      "id": "woodlot",
+      "occupation": "woodcutter",
+      "workersFTE": 8,
+      "laborHoursPerBatch": 1,
+      "maxBatchesPerDay": 50,
+      "outputs": {
+        "fuel": 2
+      }
+    },
+    {
+      "id": "weaving",
+      "occupation": "weaver",
+      "workersFTE": 2,
+      "laborHoursPerBatch": 2,
+      "maxBatchesPerDay": 6,
+      "inputs": {
+        "yarn": 0.5
+      },
+      "outputs": {
+        "cloth": 1
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "grain-road",
+      "resource": "grain",
+      "direction": "import",
+      "unitsPerDay": 50
+    },
+    {
+      "id": "food-road",
+      "resource": "food",
+      "direction": "import",
+      "unitsPerDay": 80
+    },
+    {
+      "id": "cloth-road",
+      "resource": "cloth",
+      "direction": "export",
+      "unitsPerDay": 1,
+      "minimumReserve": 30
+    }
+  ],
+  "checkpointEvery": 5
+}

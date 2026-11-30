@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "capability": "world.economy.analyze",
+  "status": "runtime-required",
+  "runtime": "world-economy-engine.js",
+  "global": "generator.world_economy",
+  "method": "analyze",
+  "selfTest": "generator.world_economy.selfTest()",
+  "modes": {
+    "simulate": {
+      "required": [
+        "population",
+        "resources"
+      ],
+      "optional": [
+        "days",
+        "workforceFraction",
+        "hoursPerFTE",
+        "processes",
+        "routes",
+        "selectResources",
+        "checkpointEvery"
+      ],
+      "resources": {
+        "id": "stable resource ID",
+        "unit": "caller-defined consistent unit",
+        "perPersonPerDay": "quantity per resident per day",
+        "fixedDemandPerDay": "quantity per settlement per day",
+        "initialStock": "opening stock",
+        "storageCapacity": "maximum quantity",
+        "dailyLossFraction": "0..1"
+      },
+      "processes": {
+        "id": "unique process ID",
+        "occupation": "occupation ID or role",
+        "workersFTE": "fractional full-time equivalents",
+        "hoursPerFTE": "defaults to scenario hours",
+        "laborHoursPerBatch": "positive hours",
+        "maxBatchesPerDay": "facility capacity",
+        "inputs": "resource ID -> positive quantity per batch",
+        "outputs": "resource ID -> positive quantity per batch; one or more",
+        "priority": "lower first, default 100; ties by ID",
+        "windows": "[{startDay,endDay,multiplier:0..1}], inclusive; overlapping multipliers multiply"
+      },
+      "routes": {
+        "id": "unique route ID",
+        "resource": "resource ID",
+        "direction": "import|export",
+        "unitsPerDay": "nominal daily quantity",
+        "minimumReserve": "export stock floor",
+        "pricePerUnit": "optional price, otherwise null",
+        "windows": "same as process windows"
+      },
+      "defaults": {
+        "days": 30,
+        "workforceFraction": 0.5,
+        "hoursPerFTE": 8,
+        "initialStock": 0,
+        "storageCapacity": 1000000000,
+        "dailyLossFraction": 0
+      },
+      "limits": {
+        "days": 365,
+        "resources": 64,
+        "processes": 128,
+        "routes": 128
+      }
+    },
+    "workforce": {
+      "required": [
+        "population",
+        "resources",
+        "targets"
+      ],
+      "optional": [
+        "processes",
+        "workforceFraction",
+        "hoursPerFTE",
+        "days"
+      ],
+      "targets": "[{process: process ID,batchesPerDay: number}]"
+    },
+    "household": {
+      "required": [
+        "currency"
+      ],
+      "optional": [
+        "days",
+        "openingSavings",
+        "incomeTaxFraction",
+        "incomes",
+        "expenses"
+      ],
+      "incomes": "[{id,amountPerPaidDay,paidDays}]",
+      "expenses": "[{id,quantity,pricePerUnit}]"
+    },
+    "population": {
+      "required": [
+        "population",
+        "birthsPerThousand",
+        "deathsPerThousand"
+      ],
+      "optional": [
+        "years",
+        "netMigrationPerYear"
+      ]
+    }
+  },
+  "output": {
+    "format": "full|compact",
+    "maxResponseChars": "160..20000 for compact serialized UTF-16 characters, explicit budget failure"
+  },
+  "qualitativeCompanion": "world-detail.json",
+  "examples": [
+    "../../tools/world-detail/examples/village-300.json",
+    "../../tools/world-detail/examples/village-300-disrupted.json"
+  ],
+  "boundary": "No automatic calibration, prices, magical access, market clearing, campaign mutation or remote execution. Numerical inputs are scenario assumptions."
+}
