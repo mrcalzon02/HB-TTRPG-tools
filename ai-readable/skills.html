@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="description" content="All registered optional skills, engram binding and requirements">
-<meta name="hb-projection-sha256" content="9090a584378872a2bc5875347f75155879e69f6edb24e265e304dca70a9154ec">
+<meta name="hb-projection-sha256" content="2d118b3726c419c7479135fb95ab108f013d4b7f3445b97502aa1a1d6d586208">
 <meta name="hb-source-path" content="skills/index.json">
 <link rel="canonical" href="https://mrcalzon02.github.io/HB-TTRPG-tools/ai-readable/skills.html">
 <title>Registered Agent Skills index — Foundry AI-readable mirror</title>
@@ -29,7 +29,7 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
 <p class="meta"><strong>Displayed projection SHA-256:</strong> <code>be0e9b1d353d3ea2da19fd0199bc8d2444c744a6b8e3c27a1e712b1349641e4b</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
 <p><strong>Execution boundary:</strong> GitHub Pages serves static resources. This document does not grant a model tools, credentials, permission to run software, or remote MCP/REST execution. Tool calls require an explicitly connected compatible host.</p>
 <h2>Complete canonical source projection</h2>
-<pre id="canonical-source" data-projection-sha256="9090a584378872a2bc5875347f75155879e69f6edb24e265e304dca70a9154ec">{
+<pre id="canonical-source" data-projection-sha256="2d118b3726c419c7479135fb95ab108f013d4b7f3445b97502aa1a1d6d586208">{
   &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
   &quot;standard&quot;: &quot;Agent Skills&quot;,
   &quot;standardUrl&quot;: &quot;https://agentskills.io/specification&quot;,
@@ -124,7 +124,8 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
         &quot;environment-production&quot;,
         &quot;privacy-exposure-remediation&quot;,
         &quot;professional-presence-development&quot;,
-        &quot;visual-gallery-publication&quot;
+        &quot;visual-gallery-publication&quot;,
+        &quot;garrvel-resident-state-of-mind&quot;
       ],
       &quot;useFor&quot;: [
         &quot;Charles&quot;,
@@ -764,6 +765,16 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
       ],
       &quot;laboratoryIds&quot;: [],
       &quot;useFor&quot;: [
+        &quot;fiction dialogue memory import&quot;,
+        &quot;story witness knowledge propagation&quot;,
+        &quot;who heard what in a conversation&quot;,
+        &quot;speaker recipient witness ledger&quot;,
+        &quot;episodic character memory and recall&quot;,
+        &quot;fiction writing state of mind workbook&quot;,
+        &quot;Beneath Dappled Oaks continuity workbook&quot;,
+        &quot;Nowhere King theory of mind ledger&quot;,
+        &quot;character memory of other people&quot;,
+        &quot;narrative conversation knowledge transfer&quot;,
         &quot;interpersonal theory of mind&quot;,
         &quot;theory of mind modeling&quot;,
         &quot;relationship modeling&quot;,
@@ -1485,6 +1496,55 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
         &quot;Access to a consumer-pinned canonical FMPL checkout&quot;,
         &quot;Authorized local Python and Blender or existing self-hosted runner for execution&quot;,
         &quot;Actual source rights, measurements and validation evidence&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;garrvel-resident-state-of-mind&quot;,
+      &quot;path&quot;: &quot;skills/garrvel-resident-state-of-mind/SKILL.md&quot;,
+      &quot;status&quot;: &quot;onboardable&quot;,
+      &quot;capabilityIds&quot;: [],
+      &quot;resourceIds&quot;: [],
+      &quot;laboratoryIds&quot;: [],
+      &quot;useFor&quot;: [
+        &quot;Garrvel town resident roster&quot;,
+        &quot;State of Mind workbook&quot;,
+        &quot;resident psychology&quot;,
+        &quot;household relationships&quot;,
+        &quot;fictional town continuity&quot;
+      ],
+      &quot;personalityPolicy&quot;: &quot;inherit-default&quot;,
+      &quot;personalityEngramIds&quot;: [
+        &quot;blacklight.charles&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;iterative-world-detail&quot;,
+      &quot;path&quot;: &quot;skills/iterative-world-detail/SKILL.md&quot;,
+      &quot;status&quot;: &quot;onboardable&quot;,
+      &quot;capabilityIds&quot;: [
+        &quot;world.detail.describe&quot;,
+        &quot;world.detail.expand&quot;,
+        &quot;world.detail.day-in-life&quot;,
+        &quot;world.detail.dependencies&quot;,
+        &quot;world.detail.consequences&quot;
+      ],
+      &quot;resourceIds&quot;: [],
+      &quot;laboratoryIds&quot;: [],
+      &quot;useFor&quot;: [
+        &quot;Iterative context-aware description&quot;,
+        &quot;Day in the life of a resident&quot;,
+        &quot;GUARDS needs and settlement inference&quot;,
+        &quot;Artisan and supply dependency tracing&quot;,
+        &quot;Conditional consequences&quot;
+      ],
+      &quot;personalityPolicy&quot;: &quot;inherit-default&quot;,
+      &quot;personalityEngramIds&quot;: [
+        &quot;blacklight.charles&quot;
+      ],
+      &quot;executionRequirements&quot;: [
+        &quot;JavaScript host loading world-detail-engine.js&quot;,
+        &quot;Run generator.world_detail.selfTest() before invoking&quot;,
+        &quot;Host supplies authorized campaign context and token limits&quot;
       ]
     }
   ]
