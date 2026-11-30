@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="description" content="Exact allowed operation signatures and constraints">
-<meta name="hb-projection-sha256" content="4657ebe3eb32b6b7fdcd0977dc19ca44e0607e101f306ee130925803b5d6dbe1">
+<meta name="hb-projection-sha256" content="406b4b0e4f0cd3afa84cd1897bd65229972a54fecb9a12741d12c5357b219fc9">
 <meta name="hb-source-path" content="api/operation-contracts.json">
 <link rel="canonical" href="https://mrcalzon02.github.io/HB-TTRPG-tools/ai-readable/contracts.html">
 <title>Operation contracts — Foundry AI-readable mirror</title>
@@ -26,10 +26,10 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
 </header>
 <main>
 <p><strong>Static HTML compatibility mirror.</strong> Canonical source: <a href="https://mrcalzon02.github.io/HB-TTRPG-tools/api/operation-contracts.json"><code>api/operation-contracts.json</code></a>. The content below is generated directly from that source, not reconstructed by an AI and not executed by this page. When discrepancies occur, the canonical source wins.</p>
-<p class="meta"><strong>Displayed projection SHA-256:</strong> <code>4657ebe3eb32b6b7fdcd0977dc19ca44e0607e101f306ee130925803b5d6dbe1</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
+<p class="meta"><strong>Displayed projection SHA-256:</strong> <code>406b4b0e4f0cd3afa84cd1897bd65229972a54fecb9a12741d12c5357b219fc9</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
 <p><strong>Execution boundary:</strong> GitHub Pages serves static resources. This document does not grant a model tools, credentials, permission to run software, or remote MCP/REST execution. Tool calls require an explicitly connected compatible host.</p>
 <h2>Complete canonical source projection</h2>
-<pre id="canonical-source" data-projection-sha256="4657ebe3eb32b6b7fdcd0977dc19ca44e0607e101f306ee130925803b5d6dbe1">{
+<pre id="canonical-source" data-projection-sha256="406b4b0e4f0cd3afa84cd1897bd65229972a54fecb9a12741d12c5357b219fc9">{
   &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
   &quot;generatedAgainst&quot;: &quot;2026-08-21&quot;,
   &quot;purpose&quot;: &quot;Machine-readable operational argument documentation for HB Foundry capabilities. These contracts describe the canonical existing functions; they do not reimplement them.&quot;,
@@ -3211,6 +3211,427 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
         &quot;charles-resource-gateway.js&quot;,
         &quot;charles-interactive-resource-gateway.html&quot;
       ]
+    },
+    &quot;world.detail.describe&quot;: {
+      &quot;callStyle&quot;: &quot;single-object&quot;,
+      &quot;operation&quot;: &quot;describe&quot;,
+      &quot;arguments&quot;: [
+        {
+          &quot;name&quot;: &quot;input&quot;,
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;required&quot;: false,
+          &quot;description&quot;: &quot;Bounded context-sensitive request.&quot;,
+          &quot;fields&quot;: {
+            &quot;context&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;description&quot;: &quot;Supplied settlement, person, observer, facts, recipes, sources and shortages.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;subject&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;audience&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;resident&quot;,
+                &quot;narrator&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;level&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 4,
+              &quot;required&quot;: false
+            },
+            &quot;maxChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 8000,
+              &quot;required&quot;: false
+            },
+            &quot;focus&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;format&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;full&quot;,
+                &quot;compact&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;maxResponseChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 160,
+              &quot;maximum&quot;: 20000,
+              &quot;description&quot;: &quot;Serialized compact JSON character cap, not token count.&quot;,
+              &quot;required&quot;: false
+            }
+          }
+        }
+      ],
+      &quot;returns&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;description&quot;: &quot;Select visible, relevant facts and stable hooks without filling irrelevant details. Outputs are read-only proposals and context-grounded facts, not automatic canon updates.&quot;
+      },
+      &quot;example&quot;: {
+        &quot;subject&quot;: &quot;A door&quot;,
+        &quot;level&quot;: 1
+      }
+    },
+    &quot;world.detail.expand&quot;: {
+      &quot;callStyle&quot;: &quot;single-object&quot;,
+      &quot;operation&quot;: &quot;expand&quot;,
+      &quot;arguments&quot;: [
+        {
+          &quot;name&quot;: &quot;input&quot;,
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;required&quot;: false,
+          &quot;description&quot;: &quot;Bounded context-sensitive request.&quot;,
+          &quot;fields&quot;: {
+            &quot;context&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;description&quot;: &quot;Supplied settlement, person, observer, facts, recipes, sources and shortages.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;kind&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;fact&quot;,
+                &quot;dependency&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;hook&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;subject&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;audience&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;resident&quot;,
+                &quot;narrator&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;level&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 4,
+              &quot;required&quot;: false
+            },
+            &quot;maxChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 8000,
+              &quot;required&quot;: false
+            },
+            &quot;focus&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;roots&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;maxDepth&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 8,
+              &quot;required&quot;: false
+            },
+            &quot;maxNodes&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;maximum&quot;: 100,
+              &quot;required&quot;: false
+            },
+            &quot;traceImports&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;format&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;full&quot;,
+                &quot;compact&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;maxResponseChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 160,
+              &quot;maximum&quot;: 20000,
+              &quot;description&quot;: &quot;Serialized compact JSON character cap, not token count.&quot;,
+              &quot;required&quot;: false
+            }
+          }
+        }
+      ],
+      &quot;returns&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;description&quot;: &quot;Expand a visible fact or dependency with an explicit bounded request. Outputs are read-only proposals and context-grounded facts, not automatic canon updates.&quot;
+      },
+      &quot;example&quot;: {
+        &quot;kind&quot;: &quot;dependency&quot;,
+        &quot;hook&quot;: &quot;axe&quot;
+      }
+    },
+    &quot;world.detail.day-in-life&quot;: {
+      &quot;callStyle&quot;: &quot;single-object&quot;,
+      &quot;operation&quot;: &quot;dayInLife&quot;,
+      &quot;arguments&quot;: [
+        {
+          &quot;name&quot;: &quot;input&quot;,
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;required&quot;: false,
+          &quot;description&quot;: &quot;Bounded context-sensitive request.&quot;,
+          &quot;fields&quot;: {
+            &quot;context&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;description&quot;: &quot;Supplied settlement, person, observer, facts, recipes, sources and shortages.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;audience&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;resident&quot;,
+                &quot;narrator&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;level&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 4,
+              &quot;required&quot;: false
+            },
+            &quot;maxChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 8000,
+              &quot;required&quot;: false
+            },
+            &quot;maxDepth&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 8,
+              &quot;required&quot;: false
+            },
+            &quot;maxNodes&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;maximum&quot;: 100,
+              &quot;required&quot;: false
+            },
+            &quot;traceImports&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;focus&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;format&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;full&quot;,
+                &quot;compact&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;maxResponseChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 160,
+              &quot;maximum&quot;: 20000,
+              &quot;description&quot;: &quot;Serialized compact JSON character cap, not token count.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;interview&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;description&quot;: &quot;Proposed resident voice and national GUARDS leads.&quot;,
+              &quot;required&quot;: false
+            }
+          }
+        }
+      ],
+      &quot;returns&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;description&quot;: &quot;Propose a resident routine, GUARDS needs, occupational dependencies, and pressures. Outputs are read-only proposals and context-grounded facts, not automatic canon updates.&quot;
+      },
+      &quot;example&quot;: {
+        &quot;context&quot;: {
+          &quot;person&quot;: {
+            &quot;occupation&quot;: &quot;fletcher&quot;
+          },
+          &quot;settlement&quot;: {
+            &quot;type&quot;: &quot;hamlet&quot;
+          }
+        },
+        &quot;level&quot;: 1
+      }
+    },
+    &quot;world.detail.dependencies&quot;: {
+      &quot;callStyle&quot;: &quot;single-object&quot;,
+      &quot;operation&quot;: &quot;dependencies&quot;,
+      &quot;arguments&quot;: [
+        {
+          &quot;name&quot;: &quot;input&quot;,
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;required&quot;: false,
+          &quot;description&quot;: &quot;Bounded context-sensitive request.&quot;,
+          &quot;fields&quot;: {
+            &quot;context&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;description&quot;: &quot;Supplied settlement, person, observer, facts, recipes, sources and shortages.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;roots&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;maxDepth&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 8,
+              &quot;required&quot;: false
+            },
+            &quot;maxNodes&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;maximum&quot;: 100,
+              &quot;required&quot;: false
+            },
+            &quot;traceImports&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;format&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;full&quot;,
+                &quot;compact&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;maxResponseChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 160,
+              &quot;maximum&quot;: 20000,
+              &quot;description&quot;: &quot;Serialized compact JSON character cap, not token count.&quot;,
+              &quot;required&quot;: false
+            }
+          }
+        }
+      ],
+      &quot;returns&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;description&quot;: &quot;Trace upstream material, labor, facilities and tool maintenance with cycle protection. Outputs are read-only proposals and context-grounded facts, not automatic canon updates.&quot;
+      },
+      &quot;example&quot;: {
+        &quot;roots&quot;: [
+          &quot;axe&quot;
+        ],
+        &quot;maxDepth&quot;: 4
+      }
+    },
+    &quot;world.detail.consequences&quot;: {
+      &quot;callStyle&quot;: &quot;single-object&quot;,
+      &quot;operation&quot;: &quot;consequences&quot;,
+      &quot;arguments&quot;: [
+        {
+          &quot;name&quot;: &quot;input&quot;,
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;required&quot;: false,
+          &quot;description&quot;: &quot;Bounded context-sensitive request.&quot;,
+          &quot;fields&quot;: {
+            &quot;context&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;description&quot;: &quot;Supplied settlement, person, observer, facts, recipes, sources and shortages.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;roots&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;failed&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;maxDepth&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 8,
+              &quot;required&quot;: false
+            },
+            &quot;maxNodes&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;maximum&quot;: 100,
+              &quot;required&quot;: false
+            },
+            &quot;traceImports&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;format&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;full&quot;,
+                &quot;compact&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;maxResponseChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 160,
+              &quot;maximum&quot;: 20000,
+              &quot;description&quot;: &quot;Serialized compact JSON character cap, not token count.&quot;,
+              &quot;required&quot;: false
+            }
+          }
+        }
+      ],
+      &quot;returns&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;description&quot;: &quot;Propagate conditional exposure through a bounded dependency graph. Outputs are read-only proposals and context-grounded facts, not automatic canon updates.&quot;
+      },
+      &quot;example&quot;: {
+        &quot;roots&quot;: [
+          &quot;arrow&quot;
+        ],
+        &quot;failed&quot;: [
+          &quot;feathers&quot;
+        ]
+      }
     }
   }
 }

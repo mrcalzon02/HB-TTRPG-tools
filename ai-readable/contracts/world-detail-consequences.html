@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Canonical contract slice for world.detail.consequences">
+<meta name="hb-projection-sha256" content="e2a4bc9851cca9cca0d77172094dda21d89010d6eddef239cdfd2e91371b6fd0">
+<meta name="hb-source-path" content="api/operation-contracts.json">
+<link rel="canonical" href="https://mrcalzon02.github.io/HB-TTRPG-tools/ai-readable/contracts/world-detail-consequences.html">
+<title>Operation contract: world.detail.consequences — Foundry AI-readable mirror</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;
+background:#11141a;color:#edf0f4;margin:0}main,header,footer{max-width:1120px;
+margin:auto;padding:1rem 1.25rem}a{color:#9ac7ff}a:focus-visible{outline:2px solid #fff}
+a:hover{text-decoration-thickness:2px}h1{font-size:1.55rem}h2{font-size:1.2rem}
+p{max-width:82ch}.meta{color:#c9cdd5}pre{white-space:pre-wrap;overflow-wrap:anywhere;
+background:#1c222c;color:#eef2f8;border:1px solid #4f6072;padding:1rem;
+border-radius:.4rem;line-height:1.55;font-size:.86rem}
+li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header>
+<nav aria-label="AI documentation"><a href="../index.html">AI-readable directory</a><a href="../../ai-access.html">AI Access</a><a href="../../agent-skills.html">Agent Skills</a></nav>
+<h1>Operation contract: world.detail.consequences</h1>
+<p>Canonical contract slice for world.detail.consequences</p>
+</header>
+<main>
+<p><strong>Static HTML compatibility mirror.</strong> Canonical source: <a href="https://mrcalzon02.github.io/HB-TTRPG-tools/api/operation-contracts.json"><code>api/operation-contracts.json</code></a>. The content below is generated directly from that source, not reconstructed by an AI and not executed by this page. When discrepancies occur, the canonical source wins.</p>
+<p class="meta"><strong>Displayed projection SHA-256:</strong> <code>e2a4bc9851cca9cca0d77172094dda21d89010d6eddef239cdfd2e91371b6fd0</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
+<p><strong>Execution boundary:</strong> GitHub Pages serves static resources. This document does not grant a model tools, credentials, permission to run software, or remote MCP/REST execution. Tool calls require an explicitly connected compatible host.</p>
+<h2>Canonical capability contract slice</h2>
+<pre id="canonical-source" data-projection-sha256="e2a4bc9851cca9cca0d77172094dda21d89010d6eddef239cdfd2e91371b6fd0">{
+  &quot;source&quot;: &quot;api/operation-contracts.json&quot;,
+  &quot;capabilityId&quot;: &quot;world.detail.consequences&quot;,
+  &quot;contract&quot;: {
+    &quot;callStyle&quot;: &quot;single-object&quot;,
+    &quot;operation&quot;: &quot;consequences&quot;,
+    &quot;arguments&quot;: [
+      {
+        &quot;name&quot;: &quot;input&quot;,
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: false,
+        &quot;description&quot;: &quot;Bounded context-sensitive request.&quot;,
+        &quot;fields&quot;: {
+          &quot;context&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;description&quot;: &quot;Supplied settlement, person, observer, facts, recipes, sources and shortages.&quot;,
+            &quot;required&quot;: false
+          },
+          &quot;roots&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;required&quot;: false
+          },
+          &quot;failed&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;required&quot;: false
+          },
+          &quot;maxDepth&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;maximum&quot;: 8,
+            &quot;required&quot;: false
+          },
+          &quot;maxNodes&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 1,
+            &quot;maximum&quot;: 100,
+            &quot;required&quot;: false
+          },
+          &quot;traceImports&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;,
+            &quot;required&quot;: false
+          },
+          &quot;format&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;full&quot;,
+              &quot;compact&quot;
+            ],
+            &quot;required&quot;: false
+          },
+          &quot;maxResponseChars&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 160,
+            &quot;maximum&quot;: 20000,
+            &quot;description&quot;: &quot;Serialized compact JSON character cap, not token count.&quot;,
+            &quot;required&quot;: false
+          }
+        }
+      }
+    ],
+    &quot;returns&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;Propagate conditional exposure through a bounded dependency graph. Outputs are read-only proposals and context-grounded facts, not automatic canon updates.&quot;
+    },
+    &quot;example&quot;: {
+      &quot;roots&quot;: [
+        &quot;arrow&quot;
+      ],
+      &quot;failed&quot;: [
+        &quot;feathers&quot;
+      ]
+    }
+  }
+}
+</pre>
+</main>
+<footer><p>Mirrored data only · <a href="../index.html">Browse additional AI authorities</a> · <a href="../../docs/engram-skill-bidirectional-binding.md">Engram/skill binding</a></p></footer>
+</body>
+</html>
