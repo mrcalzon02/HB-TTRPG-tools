@@ -3601,6 +3601,165 @@
           "feathers"
         ]
       }
+    },
+    "world.economy.analyze": {
+      "callStyle": "single-object",
+      "operation": "analyze",
+      "arguments": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": true,
+          "description": "Explicit scenario. Mode-specific requirements and nested resource, process and route fields: api/ai/world-economy.json.",
+          "fields": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "simulate",
+                "workforce",
+                "household",
+                "population"
+              ],
+              "default": "simulate",
+              "required": false
+            },
+            "population": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000,
+              "required": false
+            },
+            "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365,
+              "required": false
+            },
+            "workforceFraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "required": false
+            },
+            "hoursPerFTE": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 24,
+              "required": false
+            },
+            "resources": {
+              "type": "array",
+              "description": "Resource specs with explicit units, demand and stock; see api/ai/world-economy.json.",
+              "required": false
+            },
+            "processes": {
+              "type": "array",
+              "description": "Explicit workers, batch coefficients and production capacity.",
+              "required": false
+            },
+            "routes": {
+              "type": "array",
+              "description": "Import/export deliveries, reserves, prices and disruption windows.",
+              "required": false
+            },
+            "selectResources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "required": false
+            },
+            "checkpointEvery": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365,
+              "required": false
+            },
+            "targets": {
+              "type": "array",
+              "description": "Workforce mode: process and batchesPerDay.",
+              "required": false
+            },
+            "currency": {
+              "type": "string",
+              "required": false
+            },
+            "incomes": {
+              "type": "array",
+              "required": false
+            },
+            "expenses": {
+              "type": "array",
+              "required": false
+            },
+            "openingSavings": {
+              "type": "number",
+              "minimum": 0,
+              "required": false
+            },
+            "incomeTaxFraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "required": false
+            },
+            "years": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "required": false
+            },
+            "birthsPerThousand": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000,
+              "required": false
+            },
+            "deathsPerThousand": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000,
+              "required": false
+            },
+            "netMigrationPerYear": {
+              "type": "number",
+              "required": false
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ],
+              "required": false
+            },
+            "maxResponseChars": {
+              "type": "integer",
+              "minimum": 160,
+              "maximum": 20000,
+              "required": false
+            }
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "description": "Scenario output with resource balances and shortage dates, workforce sizing, household budget or annual population projections. Compact mode has explicit budget failure; no persistence or automatic calibration."
+      },
+      "example": {
+        "mode": "simulate",
+        "population": 10,
+        "days": 5,
+        "resources": [
+          {
+            "id": "food",
+            "unit": "ration",
+            "initialStock": 40,
+            "perPersonPerDay": 1
+          }
+        ],
+        "format": "compact"
+      }
     }
   }
 }

@@ -947,6 +947,149 @@
         "world-detail-engine.js",
         "api/ai/world-detail.json"
       ]
+    },
+    {
+      "id": "world.economy.analyze",
+      "title": "Quantitative Civilization Modeling",
+      "workspace": "Generators",
+      "kind": "analyze",
+      "mode": "browser-js",
+      "status": "runtime-required",
+      "deterministic": true,
+      "tags": [
+        "settlement",
+        "economy",
+        "worldbuilding",
+        "population",
+        "GUARDS",
+        "trade",
+        "workforce"
+      ],
+      "description": "Analyze explicit quantitative civilization scenarios: resources, supply chains, labor, trade, household economics and demographics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "simulate",
+              "workforce",
+              "household",
+              "population"
+            ],
+            "default": "simulate"
+          },
+          "population": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "workforceFraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "hoursPerFTE": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 24
+          },
+          "resources": {
+            "type": "array",
+            "description": "Resource specs with explicit units, demand and stock; see api/ai/world-economy.json."
+          },
+          "processes": {
+            "type": "array",
+            "description": "Explicit workers, batch coefficients and production capacity."
+          },
+          "routes": {
+            "type": "array",
+            "description": "Import/export deliveries, reserves, prices and disruption windows."
+          },
+          "selectResources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "checkpointEvery": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "targets": {
+            "type": "array",
+            "description": "Workforce mode: process and batchesPerDay."
+          },
+          "currency": {
+            "type": "string"
+          },
+          "incomes": {
+            "type": "array"
+          },
+          "expenses": {
+            "type": "array"
+          },
+          "openingSavings": {
+            "type": "number",
+            "minimum": 0
+          },
+          "incomeTaxFraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "birthsPerThousand": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "deathsPerThousand": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "netMigrationPerYear": {
+            "type": "number"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "maxResponseChars": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 20000
+          }
+        }
+      },
+      "runtime": {
+        "scripts": [
+          "world-economy-engine.js"
+        ]
+      },
+      "invocation": {
+        "type": "global-method",
+        "global": "generator.world_economy",
+        "method": "analyze"
+      },
+      "source": [
+        "world-economy-engine.js",
+        "api/ai/world-economy.json"
+      ]
     }
   ],
   "laboratories": [

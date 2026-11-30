@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="description" content="Canonical capability identifiers and runtime details">
-<meta name="hb-projection-sha256" content="62a62453ddaae4045ca2ba3380b001a034bb42cef035d855a97e7718f6125d35">
+<meta name="hb-projection-sha256" content="45fe3055c97006c497172f927d876d8b6ece1282016b9d0c392fa3499a94e0e8">
 <meta name="hb-source-path" content="api/foundry-capabilities.json">
 <link rel="canonical" href="https://mrcalzon02.github.io/HB-TTRPG-tools/ai-readable/capabilities.html">
 <title>Foundry capability registry — Foundry AI-readable mirror</title>
@@ -26,10 +26,10 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
 </header>
 <main>
 <p><strong>Static HTML compatibility mirror.</strong> Canonical source: <a href="https://mrcalzon02.github.io/HB-TTRPG-tools/api/foundry-capabilities.json"><code>api/foundry-capabilities.json</code></a>. The content below is generated directly from that source, not reconstructed by an AI and not executed by this page. When discrepancies occur, the canonical source wins.</p>
-<p class="meta"><strong>Displayed projection SHA-256:</strong> <code>62a62453ddaae4045ca2ba3380b001a034bb42cef035d855a97e7718f6125d35</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
+<p class="meta"><strong>Displayed projection SHA-256:</strong> <code>45fe3055c97006c497172f927d876d8b6ece1282016b9d0c392fa3499a94e0e8</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
 <p><strong>Execution boundary:</strong> GitHub Pages serves static resources. This document does not grant a model tools, credentials, permission to run software, or remote MCP/REST execution. Tool calls require an explicitly connected compatible host.</p>
 <h2>Complete canonical source projection</h2>
-<pre id="canonical-source" data-projection-sha256="62a62453ddaae4045ca2ba3380b001a034bb42cef035d855a97e7718f6125d35">{
+<pre id="canonical-source" data-projection-sha256="45fe3055c97006c497172f927d876d8b6ece1282016b9d0c392fa3499a94e0e8">{
   &quot;schemaVersion&quot;: &quot;1.2.1&quot;,
   &quot;apiVersion&quot;: &quot;2026-09-17&quot;,
   &quot;name&quot;: &quot;Calzon&#x27;s TTRPG Foundry AI Capability Manifest&quot;,
@@ -977,6 +977,149 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
       &quot;source&quot;: [
         &quot;world-detail-engine.js&quot;,
         &quot;api/ai/world-detail.json&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;world.economy.analyze&quot;,
+      &quot;title&quot;: &quot;Quantitative Civilization Modeling&quot;,
+      &quot;workspace&quot;: &quot;Generators&quot;,
+      &quot;kind&quot;: &quot;analyze&quot;,
+      &quot;mode&quot;: &quot;browser-js&quot;,
+      &quot;status&quot;: &quot;runtime-required&quot;,
+      &quot;deterministic&quot;: true,
+      &quot;tags&quot;: [
+        &quot;settlement&quot;,
+        &quot;economy&quot;,
+        &quot;worldbuilding&quot;,
+        &quot;population&quot;,
+        &quot;GUARDS&quot;,
+        &quot;trade&quot;,
+        &quot;workforce&quot;
+      ],
+      &quot;description&quot;: &quot;Analyze explicit quantitative civilization scenarios: resources, supply chains, labor, trade, household economics and demographics.&quot;,
+      &quot;inputSchema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;mode&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;simulate&quot;,
+              &quot;workforce&quot;,
+              &quot;household&quot;,
+              &quot;population&quot;
+            ],
+            &quot;default&quot;: &quot;simulate&quot;
+          },
+          &quot;population&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;maximum&quot;: 10000000
+          },
+          &quot;days&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 1,
+            &quot;maximum&quot;: 365
+          },
+          &quot;workforceFraction&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;maximum&quot;: 1
+          },
+          &quot;hoursPerFTE&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0.01,
+            &quot;maximum&quot;: 24
+          },
+          &quot;resources&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;description&quot;: &quot;Resource specs with explicit units, demand and stock; see api/ai/world-economy.json.&quot;
+          },
+          &quot;processes&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;description&quot;: &quot;Explicit workers, batch coefficients and production capacity.&quot;
+          },
+          &quot;routes&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;description&quot;: &quot;Import/export deliveries, reserves, prices and disruption windows.&quot;
+          },
+          &quot;selectResources&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;checkpointEvery&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 1,
+            &quot;maximum&quot;: 365
+          },
+          &quot;targets&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;description&quot;: &quot;Workforce mode: process and batchesPerDay.&quot;
+          },
+          &quot;currency&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;incomes&quot;: {
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;expenses&quot;: {
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;openingSavings&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0
+          },
+          &quot;incomeTaxFraction&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;maximum&quot;: 1
+          },
+          &quot;years&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 1,
+            &quot;maximum&quot;: 100
+          },
+          &quot;birthsPerThousand&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;maximum&quot;: 1000
+          },
+          &quot;deathsPerThousand&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;maximum&quot;: 1000
+          },
+          &quot;netMigrationPerYear&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;format&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;full&quot;,
+              &quot;compact&quot;
+            ]
+          },
+          &quot;maxResponseChars&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 160,
+            &quot;maximum&quot;: 20000
+          }
+        }
+      },
+      &quot;runtime&quot;: {
+        &quot;scripts&quot;: [
+          &quot;world-economy-engine.js&quot;
+        ]
+      },
+      &quot;invocation&quot;: {
+        &quot;type&quot;: &quot;global-method&quot;,
+        &quot;global&quot;: &quot;generator.world_economy&quot;,
+        &quot;method&quot;: &quot;analyze&quot;
+      },
+      &quot;source&quot;: [
+        &quot;world-economy-engine.js&quot;,
+        &quot;api/ai/world-economy.json&quot;
       ]
     }
   ],

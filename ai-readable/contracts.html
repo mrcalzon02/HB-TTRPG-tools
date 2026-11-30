@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="description" content="Exact allowed operation signatures and constraints">
-<meta name="hb-projection-sha256" content="406b4b0e4f0cd3afa84cd1897bd65229972a54fecb9a12741d12c5357b219fc9">
+<meta name="hb-projection-sha256" content="f4af1dd6857722d962121aac6cfba264392d07ffafcff8fb398b90e0d1adadbb">
 <meta name="hb-source-path" content="api/operation-contracts.json">
 <link rel="canonical" href="https://mrcalzon02.github.io/HB-TTRPG-tools/ai-readable/contracts.html">
 <title>Operation contracts — Foundry AI-readable mirror</title>
@@ -26,10 +26,10 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
 </header>
 <main>
 <p><strong>Static HTML compatibility mirror.</strong> Canonical source: <a href="https://mrcalzon02.github.io/HB-TTRPG-tools/api/operation-contracts.json"><code>api/operation-contracts.json</code></a>. The content below is generated directly from that source, not reconstructed by an AI and not executed by this page. When discrepancies occur, the canonical source wins.</p>
-<p class="meta"><strong>Displayed projection SHA-256:</strong> <code>406b4b0e4f0cd3afa84cd1897bd65229972a54fecb9a12741d12c5357b219fc9</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
+<p class="meta"><strong>Displayed projection SHA-256:</strong> <code>f4af1dd6857722d962121aac6cfba264392d07ffafcff8fb398b90e0d1adadbb</code>. The checksum detects projection drift; it is not independent publisher authentication.</p>
 <p><strong>Execution boundary:</strong> GitHub Pages serves static resources. This document does not grant a model tools, credentials, permission to run software, or remote MCP/REST execution. Tool calls require an explicitly connected compatible host.</p>
 <h2>Complete canonical source projection</h2>
-<pre id="canonical-source" data-projection-sha256="406b4b0e4f0cd3afa84cd1897bd65229972a54fecb9a12741d12c5357b219fc9">{
+<pre id="canonical-source" data-projection-sha256="f4af1dd6857722d962121aac6cfba264392d07ffafcff8fb398b90e0d1adadbb">{
   &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
   &quot;generatedAgainst&quot;: &quot;2026-08-21&quot;,
   &quot;purpose&quot;: &quot;Machine-readable operational argument documentation for HB Foundry capabilities. These contracts describe the canonical existing functions; they do not reimplement them.&quot;,
@@ -3631,6 +3631,165 @@ li{margin:.5rem 0}nav{display:flex;flex-wrap:wrap;gap:1rem}code{overflow-wrap:an
         &quot;failed&quot;: [
           &quot;feathers&quot;
         ]
+      }
+    },
+    &quot;world.economy.analyze&quot;: {
+      &quot;callStyle&quot;: &quot;single-object&quot;,
+      &quot;operation&quot;: &quot;analyze&quot;,
+      &quot;arguments&quot;: [
+        {
+          &quot;name&quot;: &quot;input&quot;,
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;required&quot;: true,
+          &quot;description&quot;: &quot;Explicit scenario. Mode-specific requirements and nested resource, process and route fields: api/ai/world-economy.json.&quot;,
+          &quot;fields&quot;: {
+            &quot;mode&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;simulate&quot;,
+                &quot;workforce&quot;,
+                &quot;household&quot;,
+                &quot;population&quot;
+              ],
+              &quot;default&quot;: &quot;simulate&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;population&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 10000000,
+              &quot;required&quot;: false
+            },
+            &quot;days&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;maximum&quot;: 365,
+              &quot;required&quot;: false
+            },
+            &quot;workforceFraction&quot;: {
+              &quot;type&quot;: &quot;number&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 1,
+              &quot;required&quot;: false
+            },
+            &quot;hoursPerFTE&quot;: {
+              &quot;type&quot;: &quot;number&quot;,
+              &quot;minimum&quot;: 0.01,
+              &quot;maximum&quot;: 24,
+              &quot;required&quot;: false
+            },
+            &quot;resources&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;description&quot;: &quot;Resource specs with explicit units, demand and stock; see api/ai/world-economy.json.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;processes&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;description&quot;: &quot;Explicit workers, batch coefficients and production capacity.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;routes&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;description&quot;: &quot;Import/export deliveries, reserves, prices and disruption windows.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;selectResources&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;required&quot;: false
+            },
+            &quot;checkpointEvery&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;maximum&quot;: 365,
+              &quot;required&quot;: false
+            },
+            &quot;targets&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;description&quot;: &quot;Workforce mode: process and batchesPerDay.&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;currency&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;incomes&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;expenses&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;openingSavings&quot;: {
+              &quot;type&quot;: &quot;number&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;required&quot;: false
+            },
+            &quot;incomeTaxFraction&quot;: {
+              &quot;type&quot;: &quot;number&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 1,
+              &quot;required&quot;: false
+            },
+            &quot;years&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;maximum&quot;: 100,
+              &quot;required&quot;: false
+            },
+            &quot;birthsPerThousand&quot;: {
+              &quot;type&quot;: &quot;number&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 1000,
+              &quot;required&quot;: false
+            },
+            &quot;deathsPerThousand&quot;: {
+              &quot;type&quot;: &quot;number&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;maximum&quot;: 1000,
+              &quot;required&quot;: false
+            },
+            &quot;netMigrationPerYear&quot;: {
+              &quot;type&quot;: &quot;number&quot;,
+              &quot;required&quot;: false
+            },
+            &quot;format&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;enum&quot;: [
+                &quot;full&quot;,
+                &quot;compact&quot;
+              ],
+              &quot;required&quot;: false
+            },
+            &quot;maxResponseChars&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 160,
+              &quot;maximum&quot;: 20000,
+              &quot;required&quot;: false
+            }
+          }
+        }
+      ],
+      &quot;returns&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;description&quot;: &quot;Scenario output with resource balances and shortage dates, workforce sizing, household budget or annual population projections. Compact mode has explicit budget failure; no persistence or automatic calibration.&quot;
+      },
+      &quot;example&quot;: {
+        &quot;mode&quot;: &quot;simulate&quot;,
+        &quot;population&quot;: 10,
+        &quot;days&quot;: 5,
+        &quot;resources&quot;: [
+          {
+            &quot;id&quot;: &quot;food&quot;,
+            &quot;unit&quot;: &quot;ration&quot;,
+            &quot;initialStock&quot;: 40,
+            &quot;perPersonPerDay&quot;: 1
+          }
+        ],
+        &quot;format&quot;: &quot;compact&quot;
       }
     }
   }
