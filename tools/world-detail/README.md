@@ -40,3 +40,7 @@ The machine-readable [catalog index](../../api/ai/world-detail-catalog.json) lis
 Set `context.productionVariants` to explicitly select alternatives, e.g. `{food:"rice-staple", housing:"mud-brick", arrowhead:"stone"}`. Campaign-specific `context.recipes` override these variants. A variant is not proof of access. Magic is never selected automatically: magical provisioning, transport, healthcare and fabrication require separately established setting capacity and costs.
 
 The expansion references the revised 3.5 SRD (OGL 1.0a open content), SRD 5.1 (CC BY 4.0), and the CC0 Worlds Without Number SRD for coverage. See [source and licensing notes](SOURCES.md). It does not import their prose, tables, prices or mechanical formulas, and does not claim rules-as-written crafting compatibility. All supply models are original hypotheses. No changes to repository-wide terms.
+
+## Quantitative companion
+
+[Quantitative civilization modeling](ECONOMY.md) provides the separately registered `world.economy.analyze` operation: settlement stocks and flows, labor, trade, household economics and demographic projections. Link shortages to existing dependency IDs. No automatic calibration or state mutation.

@@ -97,5 +97,16 @@
     "variantRoots": 22,
     "variants": 65,
     "domainIndexPattern": "world-detail-domains/{domain}.json"
+  },
+  "quantitativeCompanion": {
+    "capability": "world.economy.analyze",
+    "contract": "world-economy.json",
+    "runtime": "../../world-economy-engine.js",
+    "modes": [
+      "simulate",
+      "workforce",
+      "household",
+      "population"
+    ]
   }
 }

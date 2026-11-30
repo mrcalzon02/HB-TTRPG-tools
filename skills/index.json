@@ -1495,7 +1495,8 @@
         "world.detail.expand",
         "world.detail.day-in-life",
         "world.detail.dependencies",
-        "world.detail.consequences"
+        "world.detail.consequences",
+        "world.economy.analyze"
       ],
       "resourceIds": [],
       "laboratoryIds": [],
@@ -1504,7 +1505,9 @@
         "Day in the life of a resident",
         "GUARDS needs and settlement inference",
         "Artisan and supply dependency tracing",
-        "Conditional consequences"
+        "Conditional consequences",
+        "Quantitative settlement production and trade scenarios",
+        "Workforce planning, household budgets and population projections"
       ],
       "personalityPolicy": "inherit-default",
       "personalityEngramIds": [
