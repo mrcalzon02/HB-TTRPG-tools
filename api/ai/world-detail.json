@@ -8,7 +8,7 @@
   "capabilities": [
     "world.detail.describe",
     "world.detail.expand",
-    "world.detail.dayInLife",
+    "world.detail.day-in-life",
     "world.detail.dependencies",
     "world.detail.consequences"
   ],
@@ -76,11 +76,13 @@
     "maxDepth": "0..8",
     "maxChars": "0..8000, applies to narration only, not JSON; host must tokenize output",
     "frontier": "Unexpanded resource IDs; pass as roots or expand individual hook.",
-    "graph": "Edges consumer -> dependency. Imports stop unless traceImports=true."
+    "graph": "Edges consumer -> dependency. Imports stop unless traceImports=true.",
+    "maxResponseChars": "160..20000 for format=compact; serialized JSON UTF-16 units, not model tokens. Omissions explicit."
   },
   "boundaries": [
     "Defaults are traditional preindustrial hypotheses, not universal history or settlement canon.",
     "Supplied recipes override defaults; supplied sources identify providers; unknown stays unknown.",
     "No automatic persistence, remote execution, actual token counts, economy simulation, or private NPC beliefs."
-  ]
+  ],
+  "interview": "dayInLife({interview:true}) adds proposed first-person voice and national GUARDS leads, not actual beliefs."
 }

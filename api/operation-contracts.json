@@ -3226,6 +3226,21 @@
                 "type": "string"
               },
               "required": false
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ],
+              "required": false
+            },
+            "maxResponseChars": {
+              "type": "integer",
+              "minimum": 160,
+              "maximum": 20000,
+              "description": "Serialized compact JSON character cap, not token count.",
+              "required": false
             }
           }
         }
@@ -3319,6 +3334,21 @@
             "traceImports": {
               "type": "boolean",
               "required": false
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ],
+              "required": false
+            },
+            "maxResponseChars": {
+              "type": "integer",
+              "minimum": 160,
+              "maximum": 20000,
+              "description": "Serialized compact JSON character cap, not token count.",
+              "required": false
             }
           }
         }
@@ -3332,7 +3362,7 @@
         "hook": "axe"
       }
     },
-    "world.detail.dayInLife": {
+    "world.detail.day-in-life": {
       "callStyle": "single-object",
       "operation": "dayInLife",
       "arguments": [
@@ -3388,6 +3418,26 @@
               "items": {
                 "type": "string"
               },
+              "required": false
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ],
+              "required": false
+            },
+            "maxResponseChars": {
+              "type": "integer",
+              "minimum": 160,
+              "maximum": 20000,
+              "description": "Serialized compact JSON character cap, not token count.",
+              "required": false
+            },
+            "interview": {
+              "type": "boolean",
+              "description": "Proposed resident voice and national GUARDS leads.",
               "required": false
             }
           }
@@ -3445,6 +3495,21 @@
             },
             "traceImports": {
               "type": "boolean",
+              "required": false
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ],
+              "required": false
+            },
+            "maxResponseChars": {
+              "type": "integer",
+              "minimum": 160,
+              "maximum": 20000,
+              "description": "Serialized compact JSON character cap, not token count.",
               "required": false
             }
           }
@@ -3504,6 +3569,21 @@
             },
             "traceImports": {
               "type": "boolean",
+              "required": false
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ],
+              "required": false
+            },
+            "maxResponseChars": {
+              "type": "integer",
+              "minimum": 160,
+              "maximum": 20000,
+              "description": "Serialized compact JSON character cap, not token count.",
               "required": false
             }
           }

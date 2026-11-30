@@ -1493,7 +1493,7 @@
       "capabilityIds": [
         "world.detail.describe",
         "world.detail.expand",
-        "world.detail.dayInLife",
+        "world.detail.day-in-life",
         "world.detail.dependencies",
         "world.detail.consequences"
       ],

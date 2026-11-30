@@ -566,6 +566,19 @@
             "items": {
               "type": "string"
             }
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "maxResponseChars": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 20000,
+            "description": "Serialized compact JSON character cap, not token count."
           }
         }
       },
@@ -661,6 +674,19 @@
           },
           "traceImports": {
             "type": "boolean"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "maxResponseChars": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 20000,
+            "description": "Serialized compact JSON character cap, not token count."
           }
         }
       },
@@ -680,7 +706,7 @@
       ]
     },
     {
-      "id": "world.detail.dayInLife",
+      "id": "world.detail.day-in-life",
       "title": "Day in the life",
       "workspace": "Generators",
       "kind": "generate",
@@ -737,6 +763,23 @@
             "items": {
               "type": "string"
             }
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "maxResponseChars": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 20000,
+            "description": "Serialized compact JSON character cap, not token count."
+          },
+          "interview": {
+            "type": "boolean",
+            "description": "Proposed resident voice and national GUARDS leads."
           }
         }
       },
@@ -796,6 +839,19 @@
           },
           "traceImports": {
             "type": "boolean"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "maxResponseChars": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 20000,
+            "description": "Serialized compact JSON character cap, not token count."
           }
         }
       },
@@ -861,6 +917,19 @@
           },
           "traceImports": {
             "type": "boolean"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "maxResponseChars": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 20000,
+            "description": "Serialized compact JSON character cap, not token count."
           }
         }
       },

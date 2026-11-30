@@ -764,7 +764,7 @@ const occupations={
     "strain": "Work, care and access to necessities can compete for time."
   }
 };
-const api=(function engine(C,O){
+const core=(function engine(C,O){
  "use strict";
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
@@ -886,6 +886,38 @@ const api=(function engine(C,O){
  }
  return Object.freeze({describe,expand,dayInLife,dependencies:dependency,consequences,selfTest});
 })(catalog,occupations);
+const api=(function wrap(core){
+ const ops=["describe","expand","dayInLife","dependencies","consequences"];
+ function run(name,i){
+   i=i&&typeof i==="object"?i:{};
+   const r=core[name](i);
+   if(name==="dayInLife"&&i.interview===true){
+     const job=r.profile.occupation,work=r.schedule.find(x=>x[0]==="work")[1];
+     r.testimony="Proposed resident voice: I begin by seeing to food and water. My work is to "+work+" I maintain my equipment and try to leave time to rest.";
+     r.nationalGuards={geography:[r.profile.type,r.profile.weather],utility:[job,...r.dependencyRoots],authority:["Verify who controls pay, access, land and trade."],resources:r.dependencyRoots,danger:r.pressures,society:r.contacts};
+   }
+   if(i.format!=="compact")return r;
+   const g=r.dependencies||(r.nodes&&r.edges?r:null),o={v:r.version,op:name};
+   if(r.status)o.status=r.status;if(r.text)o.text=r.text;if(r.testimony)o.testimony=r.testimony;
+   if(r.facts||r.knownFacts)o.facts=(r.facts||r.knownFacts).map(x=>[x.id,x.status,x.text]);
+   if(r.hooks)o.hooks=r.hooks.map(h=>[h.kind||"fact",h.id]);
+   if(g){o.roots=g.roots;o.nodes=g.nodes.map(n=>[n.id,n.role,n.source.status,n.unavailable?1:0]);o.edges=g.edges;o.frontier=g.frontier;}
+   if(r.potentiallyAffected)o.affected=r.potentiallyAffected;if(r.propagated)o.propagated=r.propagated;
+   if(r.pressures)o.pressures=r.pressures;if(r.nationalGuards)o.nationalGuards=r.nationalGuards;
+   const budget=Number.isInteger(i.maxResponseChars)?Math.min(20000,Math.max(160,i.maxResponseChars)):1800;
+   if(JSON.stringify(o).length<=budget)return o;
+   const omitted=[];
+   for(const k of ["pressures","nationalGuards","text","testimony","facts","edges","nodes","propagated","affected","hooks","frontier","roots"]){
+     if(!Object.prototype.hasOwnProperty.call(o,k))continue;
+     delete o[k];omitted.push(k);o.omitted=omitted;o.retry="Narrow roots/focus or increase maxResponseChars.";
+     if(JSON.stringify(o).length<=budget)return o;
+   }
+   return {v:r.version,op:name,status:"budget-too-small",retry:"Narrow request."};
+ }
+ const a=Object.fromEntries(ops.map(name=>[name,i=>run(name,i)]));
+ a.selfTest=()=>{const r=core.selfTest();const x=a.dependencies({roots:["arrow"],format:"compact",maxResponseChars:240,maxDepth:8});if(JSON.stringify(x).length>240)throw Error("compact budget");r.checks.push("serialized compact budget");const y=a.dayInLife({interview:true,context:{person:{occupation:"fletcher"}}});if(!y.testimony.startsWith("Proposed resident voice:")||!y.nationalGuards.geography)throw Error("interview framing");r.checks.push("resident interview and national GUARDS");return {passed:r.checks.length,checks:r.checks};};
+ return Object.freeze(a);
+})(core);
 root.generator=root.generator||{};
 root.generator.world_detail=api;
 if(typeof module==='object'&&module.exports)module.exports=api;

@@ -10,13 +10,13 @@ metadata:
 ---
 # Iterative World Detail
 
-Inherit Charles under the current reciprocal registry rules. Load only this skill, the selected operation contract, the canonical runtime and required context. Read docs/storyteller-handbook/ai/guards-local.json, guards-national.json and detail.json selectively. The executable authority is world-detail-engine.js; do not replicate it in prompts.
+**Mandatory reciprocal binding:** Verify the authoritative Charles engram and skills/index.json together using the registry-pinned digest. Fail closed if either is missing, invalid or inconsistent. Inherit Charles under the current reciprocal registry rules. Load only this skill, the selected operation contract, the canonical runtime and required context. Read docs/storyteller-handbook/ai/guards-local.json, guards-national.json and detail.json selectively. The executable authority is world-detail-engine.js; do not replicate it in prompts.
 
-Run generator.world_detail.selfTest() in the actual host first. Use world.detail.describe, world.detail.expand, world.detail.dayInLife, world.detail.dependencies or world.detail.consequences; exact argument fields are in api/ai/world-detail.json and api/operation-contracts.json.
+Run generator.world_detail.selfTest() in the actual host first. Use world.detail.describe, world.detail.expand, world.detail.day-in-life, world.detail.dependencies or world.detail.consequences; exact argument fields are in api/ai/world-detail.json and api/operation-contracts.json.
 
 Default to resident audience and level 1. Give only supplied relevant facts. Use narrator audience for GM-only knowledge and do not mix hidden facts into resident prompts. Ask for specific hook expansion when needed. Treat default traditional recipes, routine and potential disruptions as proposals, not canon. Source records are supplied by the caller. Preserve unknowns. Reuse state-of-mind and campaign continuity authorities for subjective knowledge and approved writes.
 
-Use bounded maxNodes/maxDepth/maxChars and retain returned frontier IDs. Character limits apply only to narration; enforce true token budget in host and project needed output fields. Cache verified runtime versions. Do not imply LCI transport, persistence, or runtime readiness without evidence.
+Use format=compact and maxResponseChars for a serialized character budget; interview=true adds proposed resident voice and national GUARDS leads. Use bounded maxNodes/maxDepth/maxChars and retain returned frontier IDs. Character limits apply only to narration; enforce true token budget in host and project needed output fields. Cache verified runtime versions. Do not imply LCI transport, persistence, or runtime readiness without evidence.
 
 <!-- CALZON_FOUNDRY_PROVENANCE_NOTICE -->
 ## Provenance, Authorship & Usage Notice
