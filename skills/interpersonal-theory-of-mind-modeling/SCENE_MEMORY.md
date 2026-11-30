@@ -26,3 +26,23 @@ The synthetic autumn scene includes A, B and C conversing and D absent. A likes 
 | record lineage and changes | `Chapter_Touch_Log` (old/new, why it matters) | active state + rolling horizon |
 
 The original `Beneath_Dappled_Oaks_Character_Continuity_Catalog.xlsx` and its formulas/validation are left untouched. Its available coverage may lag the canon. Do not overwrite it or claim a successful round-trip without an authorized adapter and an actual verification. Likewise the Nowhere King continuity ledgers remain authoritative. This is a reusable **normalized scene-event reducer**, not yet a qualified LCI/Windows native tool or an automatic natural-language prose extractor. A model should build annotations, a continuity reviewer should approve them, and only then should the reducer produce a candidate long-memory delta. The parent skill's provenance and terms apply.
+
+## Review the harbor clerk's viewpoint
+
+At the harbor office, the captain tells the clerk to record a dawn sailing. Later the mate privately explains where the cargo went. The author has recorded both conversations. An actor writing from the clerk's seat gets the statement about departure and the clerk's own doubt. The pier and cargo details are available to the mate. The source scene is a fictional draft.
+
+From the repository root, run these commands with a new output path.
+
+```bash
+skill=skills/interpersonal-theory-of-mind-modeling
+python3 "$skill/scene_memory.py" apply --scene "$skill/harbor-clerk-scene.json" --output harbor-ledger.json
+python3 "$skill/scene_recall.py" --ledger harbor-ledger.json --actor clerk --as-of harbor.arrival
+python3 "$skill/scene_recall.py" --ledger harbor-ledger.json --actor mate --as-of harbor.arrival
+python3 "$skill/scene_recall.py" --ledger harbor-ledger.json --actor clerk --before harbor.arrival
+```
+
+`--as-of` includes the selected scene. `--before` excludes it. The example's exclusive cutoff returns three empty sections. Each section shows the most recent matching entries, up to the requested limit, with full eligible counts. Observations list explicitly recognized faces. Statements quote only heard speech and withhold a speaker's identity when recognition is missing. Beliefs contain only the holder's recorded assessment of a claim they heard. An author's unpublished explanations and other characters' recollections stay out of the response.
+
+The v1 ledger stores scenes in a JSON object. Serializers can reorder that object, so a multi-scene cutoff requires `--scene-order first-id second-id ...` with every scene in its reviewed order. The tool checks that each scene is present exactly once. The writer supplies the chronology, including the intended order for flashbacks. A single scene has an unambiguous boundary.
+
+The module also exposes `actor_recall(ledger, actor_id, *, as_of=None, before=None, limit=8, scene_order=None)` and returns a compact `fiction.actor-recall.v1` packet without changing the source ledger.

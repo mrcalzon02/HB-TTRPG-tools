@@ -2,6 +2,13 @@
 
 A lightweight, browser-based toolkit for homebrew tabletop RPG tools, utilities, generators, and campaign-setting support.
 
+## GM quick start
+
+- [Generate a campaign premise in your browser](https://mrcalzon02.github.io/HB-TTRPG-tools/index.html?view=generators&generator=world-hooks). Try the seed `gm-audit-20261130` with the default focus and tone for *Night Has Always Been*, where a sundial challenges a world’s belief in eternal darkness.
+- [Review the harbor clerk’s viewpoint](skills/interpersonal-theory-of-mind-modeling/SCENE_MEMORY.md#review-the-harbor-clerks-viewpoint). Follow what one witness heard and believed at the moment of the ferry announcement.
+- [Download the GM tools ZIP](https://raw.githubusercontent.com/mrcalzon02/HB-TTRPG-tools/main/downloads/foundry-gm-tools.zip) or [inspect the local connector and setup instructions](https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/tools/foundry-mcp/README.md). Open `tools/initiative-tracker.html` from the ZIP to run an encounter offline. A local MCP client can roll dice, look up storyteller guidance, and return an actor’s memories.
+- [See which tools work in a browser, terminal, or AI client and what is planned next](docs/ai-access/GM_CAPABILITY_MATRIX.md).
+
 The project is intentionally simple: plain HTML, CSS, JSON, and JavaScript. It can run directly from GitHub Pages without an application build step.
 
 ## Iterative world detail
@@ -10,7 +17,7 @@ The project is intentionally simple: plain HTML, CSS, JSON, and JavaScript. It c
 
 ## Homebrew Storyteller's Handbook
 
-[Read the handbook](storyteller-handbook.html) or its [Markdown source](docs/storyteller-handbook/README.md). The [static guidance index](docs/storyteller-handbook/ai/index.json) exposes compact per-topic advisory modules for token-efficient retrieval. This is not a registered executable AI capability.
+[Read the handbook](storyteller-handbook.html) or its [Markdown source](docs/storyteller-handbook/README.md). The [static guidance index](docs/storyteller-handbook/ai/index.json) exposes compact per-topic advisory modules for token-efficient retrieval. The portable kit includes a [local command](tools/storyteller_guidance.py) and a [local MCP adapter](tools/foundry-mcp/README.md) for querying these modules.
 
 ## Generated visual development galleries
 

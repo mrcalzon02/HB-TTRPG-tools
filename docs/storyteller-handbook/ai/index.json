@@ -99,5 +99,17 @@
     "manifest": "../../../api/ai/world-detail.json",
     "skill": "../../../skills/iterative-world-detail/SKILL.md",
     "scope": "Executable companion, not a remote RPC or replacement for advisory guidance."
+  },
+  "localOperation": {
+    "name": "storyteller_guidance",
+    "status": "local-cli",
+    "entrypoint": "tools/storyteller_guidance.py",
+    "discovery": "python3 tools/storyteller_guidance.py",
+    "args": {
+      "topic_ids": "0..4 distinct module IDs",
+      "known_revision": "optional cached core revision",
+      "max_bytes": "1..1250 bytes of complete compact UTF-8 JSON"
+    },
+    "returns": "revision, complete selected modules, and available topic IDs on discovery; an invalid request or insufficient budget returns an error"
   }
 }

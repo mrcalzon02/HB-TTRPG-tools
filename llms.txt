@@ -20,6 +20,12 @@ Full HTML machine documentation fallback: https://mrcalzon02.github.io/HB-TTRPG-
 Human AI access: https://mrcalzon02.github.io/HB-TTRPG-tools/ai-access.html
 Human tool directory: https://mrcalzon02.github.io/HB-TTRPG-tools/site-map.html
 
+## Run the public GM tools locally
+
+Caller-local stdio connector setup and first tool call: https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/tools/foundry-mcp/README.md
+Download for offline GM commands and optional MCP setup: https://raw.githubusercontent.com/mrcalzon02/HB-TTRPG-tools/main/downloads/foundry-gm-tools.zip
+The local client starts its own process. The public website serves static discovery documents.
+
 ## Restricted browser HTML fallback
 
 If a model/browser cannot retrieve raw JSON, TXT or Markdown, read https://mrcalzon02.github.io/HB-TTRPG-tools/ai-readable/index.html first. Each linked page embeds canonical machine source as static initial HTML text and its source SHA-256. For large operation contracts, use per-capability pages linked from the directory. The original source wins if a mirror is stale. HTML text enables discovery only; it does not prove installed tools, authenticated MCP/REST transport or execution.

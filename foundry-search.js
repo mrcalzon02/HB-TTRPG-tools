@@ -58,7 +58,7 @@
     const workspace = normalize(entry.workspace);
     const keywords = normalize((entry.keywords || []).join(' '));
     const all = searchableText(entry);
-    let score = 0;
+    let score = terms.length > 1 && title.includes(terms.join(' ')) ? 3 : 0;
     for (const term of terms) {
       if (!all.includes(term)) return -1;
       if (title.includes(term)) score += 8;

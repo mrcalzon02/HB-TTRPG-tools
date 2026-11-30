@@ -1,0 +1,87 @@
+{
+  "schema": "fiction.scene-memory-scene.v1",
+  "id": "harbor.arrival",
+  "series": "Soundings at North Harbor",
+  "segment": "Morning tide",
+  "source_ref": "Harbor clerk exercise, passage 1",
+  "canon_status": "draft",
+  "characters": [
+    "clerk",
+    "captain",
+    "mate"
+  ],
+  "presence_observations": [
+    {
+      "observer": "clerk",
+      "recognized": [
+        "captain"
+      ]
+    },
+    {
+      "observer": "captain",
+      "recognized": [
+        "clerk",
+        "mate"
+      ]
+    },
+    {
+      "observer": "mate",
+      "recognized": [
+        "captain"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "id": "t1",
+      "speaker": "captain",
+      "addressed_to": [
+        "clerk"
+      ],
+      "heard_by": [
+        "captain",
+        "clerk"
+      ],
+      "text": "The sealed ferry will sail at dawn. Put that in your book.",
+      "claims": [
+        {
+          "id": "c1",
+          "about": "ferry",
+          "proposition": "The sealed ferry will sail at dawn.",
+          "stance": "asserted"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "speaker": "mate",
+      "addressed_to": [
+        "captain"
+      ],
+      "heard_by": [
+        "captain",
+        "mate"
+      ],
+      "text": "Berth seven is empty. The night crew moved the cargo inland.",
+      "claims": [
+        {
+          "id": "c2",
+          "about": "cargo",
+          "proposition": "The night crew moved the cargo inland.",
+          "stance": "asserted"
+        }
+      ]
+    }
+  ],
+  "belief_updates": [
+    {
+      "id": "b1",
+      "holder": "clerk",
+      "about": "ferry",
+      "claim_ref": "harbor.arrival/t1/c1",
+      "belief": "doubts",
+      "confidence": "medium",
+      "reason": "The captain promised a departure at the last tide too."
+    }
+  ]
+}

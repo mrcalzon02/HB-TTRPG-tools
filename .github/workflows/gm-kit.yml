@@ -1,0 +1,83 @@
+name: GM kit smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gm-kit.yml'
+      - 'downloads/GM_TOOLS.md'
+      - 'downloads/foundry-gm-tools.zip'
+      - 'scripts/build-gm-kit.py'
+      - 'docs/blacklight/charles-personality-engram*.json'
+      - 'docs/storyteller-handbook/**'
+      - 'skills/index.json'
+      - 'skills/interpersonal-theory-of-mind-modeling/**'
+      - 'skills/tabletop-dice-rolling/**'
+      - 'skills/tabletop-sandbox-data-management/**'
+      - 'tools/foundry-mcp/**'
+      - 'api/ai/world-detail.json'
+      - 'world-detail-engine.js'
+      - 'skills/iterative-world-detail/SKILL.md'
+      - 'tools/world-detail/**'
+      - 'tools/gm-quickstart.py'
+      - 'tools/initiative-tracker.html'
+      - 'tools/storyteller_guidance.py'
+      - 'tests/test-initiative-tracker.mjs'
+      - 'tests/test_storyteller_guidance.py'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /downloads/
+            /scripts/build-gm-kit.py
+            /docs/blacklight/charles-personality-engram*.json
+            /docs/storyteller-handbook/
+            /skills/index.json
+            /skills/interpersonal-theory-of-mind-modeling/
+            /skills/tabletop-dice-rolling/
+            /skills/tabletop-sandbox-data-management/
+            /tools/foundry-mcp/
+            /world-detail-engine.js
+            /api/ai/world-detail.json
+            /skills/iterative-world-detail/SKILL.md
+            /tools/world-detail/
+            /tools/gm-quickstart.py
+            /tools/initiative-tracker.html
+            /tools/storyteller_guidance.py
+            /tests/test-initiative-tracker.mjs
+            /tests/test_storyteller_guidance.py
+
+      - name: Check the download against source
+        run: python3 scripts/build-gm-kit.py --check
+
+      - name: Exercise actor recall, storyteller guidance and initiative
+        run: |
+          python3 -m unittest discover -s skills/interpersonal-theory-of-mind-modeling -p 'test_scene*.py' -v
+          python3 -m unittest discover -s tests -p test_storyteller_guidance.py -v
+          node --test tests/test-initiative-tracker.mjs
+
+      - name: Call the downloaded kit through a real MCP client
+        run: |
+          kit="$RUNNER_TEMP/gm-kit"
+          python3 -m zipfile -e downloads/foundry-gm-tools.zip "$kit"
+          cd "$kit"
+          test -s tools/initiative-tracker.html
+          node tools/world-detail/test-cli.mjs
+          python3 tools/gm-quickstart.py demo
+          python3 -m venv "$RUNNER_TEMP/gm-kit-venv"
+          py="$RUNNER_TEMP/gm-kit-venv/bin/python"
+          "$py" -m pip install --disable-pip-version-check -r tools/foundry-mcp/requirements.txt
+          "$py" -I -B tools/foundry-mcp/smoke.py

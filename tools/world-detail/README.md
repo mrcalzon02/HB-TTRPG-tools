@@ -11,6 +11,15 @@ console.log(tool.dependencies({roots:["axe"],maxDepth:5,maxNodes:30}));
 console.log(tool.expand({kind:"dependency",hook:"ore",maxDepth:2}));
 ```
 
+
+The offline Node CLI accepts one request object on standard input and writes the complete JSON result. To inspect a mill dependency from the repository root:
+
+```sh
+printf '%s' '{"roots":["flour"],"maxDepth":1,"maxNodes":3}' | node tools/world-detail/cli.mjs dependencies --max-bytes 2048
+```
+
+Use any of the five operation names below. The CLI enforces a 64 KiB input ceiling and a 4 KiB default result budget. Set `--max-bytes` between 1 and 65536 to change the result budget. If the complete result exceeds it, the CLI reports the size on standard error and exits with code 2.
+
 In a browser load world-detail-engine.js and use generator.world_detail. Operations: describe, expand, dayInLife, dependencies, consequences. See api/ai/world-detail.json for exact context shape and the standard Foundry operation registry for calls.
 
 ## Design

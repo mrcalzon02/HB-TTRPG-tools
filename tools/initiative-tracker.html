@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initiative tracker · Calzon's TTRPG Foundry</title>
+<style>
+:root{color-scheme:light;--ink:#20383e;--muted:#586867;--line:#c8c8bb;--paper:#fffdf7;--accent:#8e3827;font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f0eee5;color:var(--ink)}
+main{max-width:64rem;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+header{display:flex;align-items:end;justify-content:space-between;gap:1rem;border-bottom:3px solid var(--ink);padding-bottom:1rem}
+h1,h2{font-family:Georgia,serif;margin:0;font-weight:normal}
+h1{font-size:clamp(2.35rem,6vw,4rem);line-height:1.05}
+h2{font-size:1.5rem}
+button,input,select,.file{font:inherit;border:1px solid #8a9690;border-radius:.3rem;min-height:2.65rem}
+button,.file{padding:.45rem .8rem;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover,.file:hover{border-color:var(--ink);background:#e8ece4}
+.primary{background:var(--ink);color:white;border-color:var(--ink);font-weight:650}
+.primary:hover{background:#314c51;color:white}
+button:disabled,select:disabled{cursor:default;opacity:.5}
+:focus-visible,.file:focus-within{outline:3px solid #27717c;outline-offset:2px}
+input,select{background:var(--paper);padding:.4rem .55rem;color:var(--ink);width:100%}
+label.field{display:grid;gap:.24rem;font-size:.85rem;font-weight:650}
+.tools,.actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.file{position:relative;display:inline-flex;align-items:center}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(15rem,1fr);gap:1.3rem;margin-top:1.4rem;align-items:start}
+.panel{background:var(--paper);padding:1.05rem;border:1px solid var(--line);border-radius:.35rem}
+.panel+.panel,form{margin-top:1rem}
+.side{display:grid;gap:.95rem}
+.columns{display:grid;grid-template-columns:minmax(0,2fr) minmax(4.8rem,1fr);gap:.55rem;margin-bottom:.65rem}
+.now{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.now small{display:block;color:var(--accent);font-weight:700}
+ol{padding:0;list-style:none;margin:0}
+li{display:flex;gap:.65rem;align-items:center;border-bottom:1px solid var(--line);padding:.58rem 0}
+li:last-child{border-bottom:0}
+.score{font-variant-numeric:tabular-nums;min-width:2.65rem;text-align:center;font-weight:750;line-height:2.2;border-radius:.2rem;background:#f0eee5;color:var(--ink)}
+.who{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.current .score{background:var(--accent);color:white}
+.current .who{color:var(--accent)}
+li small{color:var(--muted);display:block;font-size:.8rem;font-weight:400}
+li button{font-size:.78rem;min-height:2.3rem;padding:.3rem .5rem}
+.help,#empty,#retired{color:var(--muted);font-size:.88rem}
+.tie{border-left:3px solid var(--accent);padding:.6rem .75rem;margin:.8rem 0;background:#faf2e8}
+.tie p{margin:.1rem 0 .4rem}
+#message{min-height:1.4rem;margin:.75rem 0 0;color:var(--accent);font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:660px){main{padding:1rem .75rem 2rem}header{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr;gap:.8rem;margin-top:.8rem}.panel{padding:.8rem}li button{min-height:2.55rem}.now{flex-wrap:wrap}.now h2{overflow-wrap:anywhere;min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Initiative tracker</h1><div class="tools"><button id="export" type="button">Export JSON</button><label class="file">Import JSON<input id="import" type="file" accept=".json,application/json" aria-label="Import encounter JSON"></label></div></header>
+<div class="layout">
+<section class="panel" aria-label="Turn order"><div class="now"><div><small id="phase"></small><h2 id="current"></h2></div><button id="advance" class="primary"></button></div>
+<div id="ties"></div><ol id="roster"></ol><p id="empty">Add the participants and their supplied initiative.</p><p id="retired" hidden></p></section>
+<section class="panel"><h2 id="detail">Encounter setup</h2>
+<div class="side"><label class="field">Encounter name<input id="name" maxlength="100" value="Untitled encounter"></label>
+<label class="field">Turn order<select id="direction"><option value="">Choose a direction</option><option value="high">Highest initiative first</option><option value="low">Lowest initiative first</option></select></label></div>
+<form id="add"><div class="columns"><label class="field">Name or stable ID<input id="actor" required maxlength="80" autocomplete="off" placeholder="Harbor clerk"></label>
+<label class="field">Initiative<input id="score" type="number" step="any" required placeholder="12"></label></div><button>Add participant</button></form>
+<p class="help">Export a copy to keep this encounter between sessions.</p>
+<div class="actions"><button id="close" hidden>Close encounter</button><button id="new" hidden>New encounter</button></div></section>
+</div><p id="message" role="status" aria-live="polite"></p>
+</main>
+<script id="initiative-core">
+"use strict";
+const Initiative = (() => {
+  const schema = "foundry.initiative-encounter.v1";
+  function fresh() {
+    return {schema, encounterId:crypto.randomUUID(), name:"Untitled encounter", direction:"",
+            phase:"setup", round:0, current:null, actors:[], approvedTies:[]};
+  }
+  function active(s) {
+    const members=s.actors.filter(a=>a.active);
+    if (!s.direction) return members;
+    return members.sort((a,b)=>s.direction==="high"?b.score-a.score:a.score-b.score);
+  }
+  function groups(s) {
+    const buckets=new Map();
+    for (const a of active(s)) {
+      if (!buckets.has(a.score)) buckets.set(a.score,[]);
+      buckets.get(a.score).push(a.id);
+    }
+    return [...buckets].filter(([,ids])=>ids.length>1);
+  }
+  function unresolved(s) {return groups(s).filter(([score])=>!s.approvedTies.includes(score));}
+  function add(s,id,score) {
+    if(s.phase!=="setup") throw Error("Add participants during setup.");
+    if(typeof id!=="string" || !id.trim() || id.trim().length>80 || !Number.isFinite(score))
+      throw Error("Enter a name or ID and a numeric initiative.");
+    id=id.trim();
+    if(s.actors.some(a=>a.id===id)) throw Error("Give each participant a unique name or stable ID.");
+    if(s.actors.length>=200) throw Error("This encounter already has 200 participants.");
+    s.actors.push({id,score,active:true});
+    s.approvedTies=s.approvedTies.filter(value=>value!==score);
+  }
+  function move(s,id,offset) {
+    if(s.phase!=="setup" || ![-1,1].includes(offset)) throw Error("Order ties during setup.");
+    const members=s.actors.filter(a=>a.active && a.score===s.actors.find(item=>item.id===id)?.score);
+    const index=members.findIndex(a=>a.id===id);
+    if(index<0 || !members[index+offset]) throw Error("Choose a neighbor at the same initiative.");
+    const original=s.actors.indexOf(members[index]), neighbor=s.actors.indexOf(members[index+offset]);
+    [s.actors[original],s.actors[neighbor]]=[s.actors[neighbor],s.actors[original]];
+    s.approvedTies=s.approvedTies.filter(value=>value!==members[index].score);
+  }
+  function confirm(s,score) {
+    if(s.phase!=="setup" || !unresolved(s).some(([v])=>v===score)) throw Error("Select an unresolved tie.");
+    s.approvedTies.push(score);
+  }
+  function step(s) {
+    const actors=active(s);
+    if(s.phase==="closed" || !actors.length || !s.direction || unresolved(s).length)
+      throw Error("Choose a direction, add participants and confirm every tie before advancing.");
+    if(s.phase==="setup") {s.phase="running";s.round=1;s.current=actors[0].id;return;}
+    const index=actors.findIndex(a=>a.id===s.current);
+    const next=(index+1)%actors.length;
+    if(next===0) s.round++;
+    s.current=actors[next].id;
+  }
+  function deactivate(s,id) {
+    const actors=active(s), index=actors.findIndex(a=>a.id===id);
+    if(index<0 || s.phase==="closed") throw Error("Choose an active participant.");
+    if(s.current===id) {
+      if(actors.length===1) {s.phase="closed";s.current=null;}
+      else step(s);
+    }
+    actors[index].active=false;
+    s.approvedTies=s.approvedTies.filter(score=>groups(s).some(([v])=>v===score));
+  }
+  function valid(input) {
+    const text=(v,max)=>typeof v==="string" && v===v.trim() && v.length>0 && v.length<=max;
+    if(!input || input.schema!==schema || !text(input.encounterId,100) || !text(input.name,100)
+        || !["","high","low"].includes(input.direction) || !["setup","running","closed"].includes(input.phase)
+        || !Number.isSafeInteger(input.round) || input.round<0 || !Array.isArray(input.actors)
+        || input.actors.length>200 || !Array.isArray(input.approvedTies)) throw Error("Invalid encounter document.");
+    if(input.actors.some(a=>!a || !text(a.id,80) || !Number.isFinite(a.score) || typeof a.active!=="boolean")
+        || new Set(input.actors.map(a=>a.id)).size!==input.actors.length) throw Error("Invalid or duplicate participant.");
+    const ties=groups(input).map(([score])=>score);
+    if(input.approvedTies.some(v=>!ties.includes(v)) || new Set(input.approvedTies).size!==input.approvedTies.length)
+      throw Error("Invalid tie order record.");
+    if(input.phase==="running") {
+      if(!input.direction || input.round<1 || !active(input).some(a=>a.id===input.current) || unresolved(input).length)
+        throw Error("The active turn or tie order is inconsistent.");
+    } else if(input.current!==null || (input.phase==="setup" && input.round!==0)
+        || (input.phase==="closed" && (input.round<1 || !input.direction))) throw Error("Invalid encounter phase.");
+    return {schema,encounterId:input.encounterId,name:input.name,direction:input.direction,
+            phase:input.phase,round:input.round,current:input.current,
+            actors:input.actors.map(({id,score,active})=>({id,score,active})),approvedTies:[...input.approvedTies]};
+  }
+  return {fresh,active,groups,unresolved,add,move,confirm,step,deactivate,valid};
+})();
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+let state=Initiative.fresh();
+function update(fn,notice="") {
+  try {fn();render();el("message").textContent=notice;}
+  catch(error){el("message").textContent=error.message;}
+}
+function button(text,handler,label) {
+  const b=node("button",text);
+  b.type="button";b.addEventListener("click",()=>update(handler));
+  if(label)b.setAttribute("aria-label",label);
+  return b;
+}
+function render() {
+  const setup=state.phase==="setup", running=state.phase==="running", people=Initiative.active(state);
+  const ties=Initiative.groups(state), open=Initiative.unresolved(state);
+  el("phase").textContent=setup?"SETUP":(running?"ROUND ":"CLOSED · ROUND ")+state.round;
+  el("current").textContent=setup?"Turn order":running?state.current:state.name;
+  el("advance").textContent=setup?"Start encounter":"Next turn";
+  el("advance").hidden=!setup&&!running;
+  el("advance").disabled=!state.direction || !people.length || open.length>0;
+  el("name").value=state.name;el("name").disabled=!setup;
+  el("direction").value=state.direction;el("direction").disabled=!setup;
+  el("add").hidden=!setup;el("close").hidden=!running;el("new").hidden=state.phase!=="closed";
+  el("detail").textContent=setup?"Encounter setup":"Encounter details";
+  el("empty").hidden=!!people.length || state.phase==="closed";
+  const retired=state.actors.filter(a=>!a.active);
+  el("retired").hidden=!retired.length;
+  el("retired").textContent="Inactive: "+retired.map(a=>a.id).join(", ");
+  el("ties").replaceChildren();el("roster").replaceChildren();
+  for(const [score,ids] of open) {
+    const box=node("div");box.className="tie";
+    box.append(node("p","Tie at "+score+" · "+ids.join(" → ")),
+               button("Confirm this order",()=>Initiative.confirm(state,score),"Confirm tie at "+score));
+    el("ties").append(box);
+  }
+  for(const a of people) {
+    const row=node("li"), score=node("span",String(a.score)), who=node("span",a.id);
+    score.className="score";who.className="who";row.append(score,who);
+    if(a.id===state.current){row.className="current";row.setAttribute("aria-current","step");who.append(node("small","Current turn"));}
+    const tie=setup&&ties.find(([v])=>v===a.score);
+    if(tie) {
+      const index=tie[1].indexOf(a.id);
+      if(index>0)row.append(button("↑",()=>Initiative.move(state,a.id,-1),"Move "+a.id+" earlier"));
+      if(index<tie[1].length-1)row.append(button("↓",()=>Initiative.move(state,a.id,1),"Move "+a.id+" later"));
+    }
+    if(setup||running)row.append(button("Deactivate",()=>Initiative.deactivate(state,a.id),"Deactivate "+a.id));
+    el("roster").append(row);
+  }
+}
+el("add").onsubmit=e=>{e.preventDefault();update(()=>{
+  Initiative.add(state,el("actor").value,el("score").valueAsNumber);
+  el("actor").value="";el("score").value="";el("actor").focus();
+});};
+el("advance").onclick=()=>update(()=>Initiative.step(state));
+el("direction").onchange=e=>update(()=>{state.direction=e.target.value;});
+el("name").oninput=e=>{state.name=e.target.value.trim()||"Untitled encounter";};
+el("name").onchange=()=>{el("name").value=state.name;};
+el("close").onclick=()=>update(()=>{state.phase="closed";state.current=null;});
+el("new").onclick=()=>update(()=>{state=Initiative.fresh();});
+el("export").onclick=()=>update(()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)+"\n"],{type:"application/json"});
+  const a=node("a");a.href=URL.createObjectURL(blob);a.download="initiative-"+state.encounterId.replace(/[^a-zA-Z0-9_-]/g,"_")+".json";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+},"Encounter exported.");
+el("import").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";if(!file)return;
+  try {
+    if(file.size>262144)throw Error("Choose an encounter JSON file under 256 KiB.");
+    const candidate=Initiative.valid(JSON.parse(await file.text()));
+    update(()=>{state=candidate;},"Encounter restored.");
+  } catch(error){el("message").textContent=error.message;}
+};
+render();
+</script>
+</body>
+</html>

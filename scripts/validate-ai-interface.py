@@ -316,8 +316,18 @@ def main() -> int:
         if isinstance(item, dict) and isinstance(item.get("id"), str)
     }
 
-    resources = resources_doc.get("resources") or []
-    resource_ids = unique_ids(resources, "id", "resource")
+    # HBFoundryAPI merges collection fields over the base descriptor by ID.
+    resources = {}
+    for label, document in (("capability resource", caps_doc), ("collection resource", resources_doc)):
+        entries = document.get("resources")
+        if not isinstance(entries, list):
+            error(f"{label} registry must contain a list")
+            continue
+        unique_ids(entries, "id", label)
+        for entry in entries:
+            if isinstance(entry, dict) and isinstance(entry.get("id"), str) and entry["id"]:
+                resources.setdefault(entry["id"], {}).update(entry)
+    resource_ids = set(resources)
 
     contract_caps = contracts_doc.get("capabilities") or {}
     if not isinstance(contract_caps, dict):
@@ -362,12 +372,12 @@ def main() -> int:
                 cid = browser_caps[0].get("id")
                 validate_portable_package(skill, browser_caps[0], contract_caps.get(cid) or {})
 
-    for resource in resources:
-        if not isinstance(resource, dict):
-            continue
+    for resource in resources.values():
         path = resource.get("path")
-        if isinstance(path, str) and path and not path.startswith(("http://", "https://")):
-            require_file(path, f"resource {resource.get('id', '<unnamed-resource>')}")
+        if not isinstance(path, str) or not path:
+            error(f"resource {resource['id']} has no target path")
+        else:
+            require_file(path, f"resource {resource['id']}")
 
     for capability in capabilities:
         if not isinstance(capability, dict):
@@ -422,9 +432,21 @@ def main() -> int:
             error(f"AI index {remote_key} must remain not-deployed with null endpoint until verified")
 
     quick_start = ai_index.get("quickStart") or []
-    steps = [item.get("step") for item in quick_start if isinstance(item, dict)]
-    if steps != list(range(1, 12)):
-        error(f"AI index quickStart must contain canonical steps 1..11; found {steps}")
+    expected_route = [
+        (1, "GET", PUBLIC_BASE + ".well-known/ai-capabilities.json"),
+        (2, "GET", PUBLIC_BASE + "api/ai/bootstrap.txt"),
+        (3, "GET", PUBLIC_BASE + "skills/index.json"),
+        (4, "GET", PUBLIC_BASE + "docs/blacklight/charles-personality-engram.json"),
+        (5, "GET", "skills/{selected-skill}/SKILL.md"),
+        (6, "FOLLOW_BOOTSTRAP_ON_DEMAND", "selected skill references"),
+    ]
+    route = [
+        (item.get("step"), item.get("action"), item.get("target")) if isinstance(item, dict) else None
+        for item in quick_start
+    ]
+    if route != expected_route:
+        error("AI index quickStart must follow manifest, bootstrap, skill index, Charles engram, "
+              "selected skill, then its references on demand")
 
     bootstrap_path = ROOT / "api/ai/bootstrap.txt"
     if not bootstrap_path.is_file():
@@ -433,9 +455,11 @@ def main() -> int:
         bootstrap = bootstrap_path.read_text(encoding="utf-8")
         required_phrases = (
             "Mirrored calls, not mirrored logic.",
-            "referenced current machine authority governs",
-            "Do not translate or independently recreate its algorithm in Python",
-            "OpenAPI is a discovery interface",
+            "referenced current machine authorities govern on conflict",
+            "Follow exact selected-skill references",
+            "Do not translate or recreate its algorithm.",
+            "OpenAPI is discovery, not proof of executable RPC.",
+            "Never promote state without evidence.",
         )
         for phrase in required_phrases:
             if phrase not in bootstrap:

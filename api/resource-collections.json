@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.6.0",
-  "description": "Expandable authoritative indexes and broader campaign/lore/operation-contract/Agent-Skills/personality/Charles gateway resources for HBFoundryAPI.",
+  "description": "Additional resource descriptors and index expansion rules for HBFoundryAPI. Resolve resource IDs against the resources in api/foundry-capabilities.json plus this collection. For a shared ID, fields declared here supplement or override the base descriptor.",
   "operationContracts": {
     "getResource": {
       "call": "HBFoundryAPI.getResource(resourceId, options)",

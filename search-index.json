@@ -15,6 +15,103 @@
     "url": "index.html"
   },
   {
+    "id": "storyteller-handbook",
+    "title": "Homebrew Storyteller’s Handbook",
+    "workspace": "GM Guidance",
+    "description": "Use the local G.U.A.R.D.S. questions to build a town guard with shifts, pay, dependants, and limited knowledge. The handbook also covers player agency, rulings and consequences.",
+    "keywords": [
+      "storyteller handbook",
+      "town guard",
+      "worldbuilding",
+      "improvisation",
+      "game master advice"
+    ],
+    "url": "storyteller-handbook.html#world"
+  },
+  {
+    "id": "iterative-world-detail",
+    "title": "Iterative World Detail",
+    "workspace": "Worldbuilding",
+    "description": "Describe a settlement for one observer, expand a selected detail, sketch a resident’s daily routine or trace how an interrupted supply changes a trade.",
+    "keywords": [
+      "day in the life",
+      "resident routine",
+      "artisan supply chain",
+      "supply dependencies",
+      "conditional consequences",
+      "GUARDS world detail"
+    ],
+    "url": "agent-skills.html#world-detail"
+  },
+  {
+    "id": "actor-viewpoint-review",
+    "title": "Actor Viewpoint and Scene Memory",
+    "workspace": "Fiction and Campaign Continuity",
+    "description": "Review what the harbor clerk saw, heard and believed at a chosen scene. Keep witness reports separate from the facts of the world.",
+    "keywords": [
+      "state of mind",
+      "theory of mind",
+      "who knows what",
+      "actor review",
+      "witness memory",
+      "scene recall"
+    ],
+    "url": "ai-access.html#actor-review"
+  },
+  {
+    "id": "foundry-local-connector",
+    "title": "Local GM Tools and MCP Connector",
+    "workspace": "AI Quick Start",
+    "description": "Download the GM tools and use a local MCP client to roll dice or retrieve memories from an annotated scene.",
+    "keywords": [
+      "MCP tools",
+      "local connector",
+      "GM tools download",
+      "roll dice",
+      "offline kit"
+    ],
+    "url": "ai-access.html#local-connector"
+  },
+  {
+    "id": "offline-initiative-tracker",
+    "title": "Offline Initiative Tracker",
+    "workspace": "Game Master Tools",
+    "description": "Track an encounter, settle initiative ties, advance rounds, and save turn order to a local file.",
+    "keywords": [
+      "initiative tracker",
+      "turn order",
+      "combat rounds",
+      "offline initiative",
+      "encounter tracker"
+    ],
+    "url": "tools/initiative-tracker.html"
+  },
+  {
+    "id": "barotrauma-encounter-planner",
+    "title": "Barotrauma Encounter Planner",
+    "workspace": "Barotrauma",
+    "description": "Prepare a standalone Barotrauma encounter in the campaign workspace.",
+    "keywords": [
+      "encounter planner",
+      "underwater encounter",
+      "submarine encounter"
+    ],
+    "url": "barotrauma-rpg-tools.html#encounters"
+  },
+  {
+    "id": "spatial-module-generator",
+    "title": "Dungeon Map and Alien Vessel Generators",
+    "workspace": "Spatial Generators",
+    "description": "Generate a seeded dungeon map or alien vessel with connected rooms, doors, corridors and multiple decks.",
+    "keywords": [
+      "dungeon map",
+      "module map",
+      "spaceship layout",
+      "random dungeon"
+    ],
+    "url": "spatial-generators.html"
+  },
+  {
     "id": "home-recipes",
     "title": "Home Recipes — Personal Kitchen Recipe Cards",
     "workspace": "Home Recipes",
@@ -234,9 +331,10 @@
     "id": "npc-profile-generator",
     "title": "NPC Profile Generator",
     "workspace": "Generators",
-    "description": "Generate tabletop non-player character profiles, identities, traits, roles, and campaign-ready details.",
+    "description": "Choose Open NPC Generator on the Generator Bench to create a character’s identity, social role, relationships and motivations.",
     "keywords": [
       "npc generator",
+      "create an NPC for tonight",
       "character generator",
       "random npc",
       "game master npc"
@@ -245,11 +343,23 @@
   },
   {
     "id": "spell-creator",
-    "title": "Spell Creator and Academic Magic Generators",
+    "title": "Spell Creator",
     "workspace": "Generators",
-    "description": "Create spells, eccentric magical effects, arcane academics, malefic academics, magical libraries, and elemental realms.",
+    "description": "Create a spell and inspect its generated effects and mechanics.",
     "keywords": [
+      "spell creator",
       "spell generator",
+      "magic generator",
+      "homebrew spell"
+    ],
+    "url": "spell-creator.html"
+  },
+  {
+    "id": "academic-magic-generators",
+    "title": "Academic Magic Generators",
+    "workspace": "Generators",
+    "description": "Explore arcane and malefic academics, magical libraries and elemental realms on the Generator Bench.",
+    "keywords": [
       "magic generator",
       "arcane generator",
       "magical library",

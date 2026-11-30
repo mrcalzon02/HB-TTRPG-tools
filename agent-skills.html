@@ -17,23 +17,29 @@
 <section class="hero-card"><p class="eyebrow">Agent Skills standard · current schema in authoritative registry</p><h2>Registered Agent Skills</h2><p><strong>Authority rule:</strong> <code>skills/index.json</code>, each registered <code>SKILL.md</code>, and the canonical Charles engram remain authoritative. HTML pages are compatibility projections only; use the JSON registry for the current skill count and schema version.</p><p><strong>Shared personality:</strong> every registered skill inherits <code>blacklight.charles</code> CE1.1.</p><p><strong>Restricted-reader fallback:</strong> <a href="ai-readable/index.html">AI-readable documentation</a> mirrors the machine JSON/TXT authorities as static HTML, including the full skill registry and per-capability operation contracts. Reading a document does not authorize remote execution.</p><p><strong>Public/private firewall:</strong> these public skill files do not provide shell access, runner dispatch, MCP access to home machines, or credentials. Privileged runner control is intentionally separate and cannot be invoked by loading a skill. <a href="docs/ai-access/html-compatibility-and-remote-execution.md">Read the public/private execution boundary.</a></p><p><strong>Mandatory two-way companion:</strong> the <a href="docs/blacklight/charles-personality-engram.json">Charles engram</a> and <a href="skills/index.json">skill registry</a> are both required for compliant loading. Their reciprocal references and the registry-pinned engram SHA-256 must verify before selecting any skill. Skills remain optional on-demand; personality never grants tools or permissions.</p><p><strong>Findability:</strong> skills are grouped below by the workflow they primarily support. These groupings are navigation aids only and do not change registry authority or skill routing.</p></section>
 <section class="registry-section"><h2>Core routing and discovery</h2><div class="module-grid">
 <article class="module-card"><h3><a href="agent-skills/charles-foundry-interface.html"><code>charles-foundry-interface</code></a></h3></article>
-<article class="module-card"><h3><a href="agent-skills/foundry-discovery.html"><code>foundry-discovery</code></a></h3></article><article class="module-card"><h3><a href="skills/fmpl-asset-production/SKILL.md"><code>fmpl-asset-production</code></a></h3><p>Cross-project Blender assets, PBR materials and production procedures.</p></article>
+<article class="module-card"><h3><a href="agent-skills/foundry-discovery.html"><code>foundry-discovery</code></a></h3></article><article class="module-card"><h3><a href="agent-skills/fmpl-asset-production.html"><code>fmpl-asset-production</code></a></h3><p>Cross-project Blender assets, PBR materials and production procedures.</p></article>
 <article class="module-card"><h3><a href="agent-skills/campaign-lore-retrieval.html"><code>campaign-lore-retrieval</code></a></h3></article>
 </div></section>
 <section class="registry-section"><h2>Multimodal production tools and skill routing</h2><div class="module-grid">
 <article class="module-card"><h3><a href="agent-skills/multimodal-production-routing.html"><code>multimodal-production-routing</code></a></h3><p>Image generation and editing, native 3D assets, materials, animations, audio/video and game smoke tests. Offline readiness diagnostics, local image/audio and native 3D source inspectors; no runner dispatch.</p></article>
+<article class="module-card"><h3><a href="agent-skills/visual-gallery-publication.html"><code>visual-gallery-publication</code></a></h3><p>Publish project galleries with the original sources and verified renders.</p></article>
 </div></section>
 <section class="registry-section"><h2>Context, continuity and agent task focus</h2><div class="module-grid">
 <article class="module-card"><h3><a href="agent-skills/model-context-and-budget-manager.html"><code>model-context-and-budget-manager</code></a></h3><p>Conserve context budget without dropping the engram, skill index, host authority, task state or evidence. Optional read-only offline validator.</p></article>
 <article class="module-card"><h3><a href="agent-skills/task-focus-orchestration.html"><code>task-focus-orchestration</code></a></h3><p>Bounded authorized work, interruptions, checkpoint status, blockers and evidence-linked claims; never auto-dispatches jobs.</p></article>
 </div></section>
 <section class="registry-section"><h2>Adventure, worldbuilding, and preparation</h2><div class="module-grid">
-<article class="module-card"><h3><a href="agent-skills/iterative-world-detail.html"><code>iterative-world-detail</code></a></h3><p>Executable contextual detail, resident routines, GUARDS supply chains and conditional consequences; local JavaScript required.</p></article>
 <article class="module-card"><h3><a href="agent-skills/adventure-module-operations.html"><code>adventure-module-operations</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/environment-production.html"><code>environment-production</code></a></h3><p>Terrain-first map and model refinement, repeated visual review, quality gates, portable evidence tools and CI.</p></article>
 <article class="module-card"><h3><a href="agent-skills/module-map-generation.html"><code>module-map-generation</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/npc-and-faction-development.html"><code>npc-and-faction-development</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/interpersonal-theory-of-mind-modeling.html"><code>interpersonal-theory-of-mind-modeling</code></a></h3><p>Directional beliefs, trust, competing hypotheses, and decision reconstruction bound to the Character Information System.</p></article>
+<article class="module-card"><h3><a href="agent-skills/garrvel-resident-state-of-mind.html"><code>garrvel-resident-state-of-mind</code></a></h3><p>Track resident histories, households and individual changes of mind.</p></article>
+<article class="module-card" id="world-detail">
+  <h3><a href="agent-skills/iterative-world-detail.html">Iterative World Detail</a></h3>
+  <p>Describe a settlement through a resident’s eyes, sketch an artisan’s working day, or trace which supplies might run short if a ferry stops. Run the tool with Node.js or a compatible JavaScript host.</p>
+  <p><a href="https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/tools/world-detail/README.md">Run a world-detail example</a> · <a href="api/ai/world-detail.json">Operation inputs and limits</a></p>
+</article>
 <article class="module-card"><h3><a href="agent-skills/encounter-design.html"><code>encounter-design</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/creature-and-monster-design.html"><code>creature-and-monster-design</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/item-and-loot-design.html"><code>item-and-loot-design</code></a></h3></article>
@@ -41,6 +47,7 @@
 <article class="module-card"><h3><a href="agent-skills/quest-and-adventure-development.html"><code>quest-and-adventure-development</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/rules-and-balance-review.html"><code>rules-and-balance-review</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/campaign-continuity.html"><code>campaign-continuity</code></a></h3></article>
+<article class="module-card"><h3><a href="agent-skills/procedural-story-directive-computation.html"><code>procedural-story-directive-computation</code></a></h3><p>Plan the next scene from known facts, character knowledge and outstanding obligations.</p></article>
 <article class="module-card"><h3><a href="agent-skills/session-preparation.html"><code>session-preparation</code></a></h3></article>
 <article class="module-card"><h3><a href="agent-skills/spell-creation.html"><code>spell-creation</code></a></h3></article>
 </div></section>

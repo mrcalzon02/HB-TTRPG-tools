@@ -198,6 +198,15 @@
     "battlespaceRenderScaling": "nearest-neighbor",
     "battlespaceAuthority": "CSV coordinates are authoritative; PNG previews are diagnostic projections."
   },
+  "localGmKit": {
+    "setup": "https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/tools/foundry-mcp/README.md",
+    "download": "https://raw.githubusercontent.com/mrcalzon02/HB-TTRPG-tools/main/downloads/foundry-gm-tools.zip",
+    "runtime": "caller-local Python for GM commands and MCP, Node for world detail, browser for initiative",
+    "assistantTransport": "stdio",
+    "browserEntryInDownload": "tools/initiative-tracker.html",
+    "capabilityMatrix": "https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/docs/ai-access/GM_CAPABILITY_MATRIX.md",
+    "firstCommand": "python tools/gm-quickstart.py demo"
+  },
   "externalModelAcceptance": {
     "resource": "external-model-acceptance-tests.json",
     "absoluteResource": "https://mrcalzon02.github.io/HB-TTRPG-tools/api/ai/external-model-acceptance-tests.json",

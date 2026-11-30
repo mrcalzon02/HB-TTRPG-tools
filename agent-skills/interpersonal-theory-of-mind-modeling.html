@@ -4,30 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interpersonal Theory of Mind Modeling Agent Skill | Calzon’s TTRPG Foundry</title>
-<meta name="description" content="Dynamic interpersonal, self, normative, relational, and institutional theory-of-mind modeling with longitudinal calibration and epistemic tracking.">
+<meta name="description" content="Model how one actor understands another actor over time using evidence-bounded beliefs, trust, goals, constraints, competing hypotheses, and update history without collapsing inference into fact.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://mrcalzon02.github.io/HB-TTRPG-tools/agent-skills/interpersonal-theory-of-mind-modeling.html">
 <link rel="alternate" type="text/markdown" href="../skills/interpersonal-theory-of-mind-modeling/SKILL.md" title="Authoritative SKILL.md">
 <link rel="alternate" type="application/json" href="../skills/index.json" title="Authoritative Agent Skills Registry">
+<link rel="alternate" type="application/json" href="../docs/blacklight/charles-personality-engram.json" title="Mandatory Charles personality companion">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../workspace-landing.css">
 <style>pre{white-space:pre-wrap;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:1rem}</style>
-<link rel="alternate" type="application/json" href="../docs/blacklight/charles-personality-engram.json" title="Mandatory Charles personality companion">
 </head>
 <body>
-<header class="site-header"><div><p class="eyebrow">Machine / AI Access · Agent Skill</p><h1>Interpersonal Theory of Mind Modeling</h1><p class="subtitle">Continuous actor-state, observer-model, self-model, normative-guidance, signaling, shared-knowledge, and institutional-model tracking.</p></div>
+<header class="site-header"><div><p class="eyebrow">Machine / AI Access · Agent Skill</p><h1>Interpersonal Theory of Mind Modeling</h1><p class="subtitle">Model how one actor understands another actor over time using evidence-bounded beliefs, trust, goals, constraints, competing hypotheses, and update history without collapsing inference into fact.</p></div>
 <nav class="top-nav"><a class="nav-button" href="../agent-skills.html">All Agent Skills</a><a class="nav-button" href="../ai-access.html">AI Access</a><a class="nav-button" href="../index.html">Foundry Home</a></nav></header>
 <main>
 <section class="hero-card">
-<p><strong>HTML compatibility projection.</strong> Authority remains <code>skills/interpersonal-theory-of-mind-modeling/SKILL.md</code> and <code>skills/index.json</code>.</p>
-<p><a class="link-button primary-action" href="../skills/interpersonal-theory-of-mind-modeling/SKILL.md">Authoritative SKILL.md</a> <a class="link-button" href="../skills/interpersonal-theory-of-mind-modeling/record-schema.json">Record schema</a> <a class="link-button" href="../skills/interpersonal-theory-of-mind-modeling/pipeline-spec.json">Pipeline spec</a></p>
+<p><strong>HTML compatibility projection.</strong> Authority remains <code>skills/interpersonal-theory-of-mind-modeling/SKILL.md</code> and <code>skills/index.json</code>. This page mirrors instructions and discovery metadata only; it does not duplicate runtime logic or create an execution transport.</p>
 <p><strong>MANDATORY COMPANION:</strong> A selected skill requires the canonical <a href="../docs/blacklight/charles-personality-engram.json">Charles engram</a> and the <a href="../skills/index.json">skill registry</a> together. Verify both and the registry-pinned engram digest before activation. The engram exposes the registry for optional skill lookup; missing or altered companions mean no supported activation. This is not a grant of tool permissions.</p>
+<p><a class="link-button primary-action" href="../skills/interpersonal-theory-of-mind-modeling/SKILL.md">Authoritative SKILL.md</a> <a class="link-button" href="https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/skills/interpersonal-theory-of-mind-modeling/SKILL.md">GitHub HTML source</a></p>
 </section>
 <section class="registry-section"><h2>Registered integration metadata</h2>
-<p><strong>Name:</strong> <code>interpersonal-theory-of-mind-modeling</code> · <strong>Status:</strong> <code>onboardable</code> · <strong>Version:</strong> <code>1.8.0</code></p>
-<p><strong>Machine contracts:</strong> <code>record-schema.json</code>, <code>pipeline-spec.json</code></p>
+<p><strong>Name:</strong> <code>interpersonal-theory-of-mind-modeling</code> · <strong>Status:</strong> <code>onboardable</code> · <strong>Version:</strong> <code>1.9.0</code></p>
+<p><strong>Capability IDs:</strong> <code>foundry.site-index</code></p>
+<p><strong>Resource IDs:</strong> <code>foundry.campaign-lore-index</code></p>
+<p><strong>Laboratory IDs:</strong> <span class="helper-note">None registered</span></p>
+<p><strong>Compatibility:</strong> System-neutral reasoning and continuity skill. For current real-world political or public figures, the host must retrieve current reliable public sources before making substantive factual claims.</p>
+<p>Exact operation signatures remain authoritative in <a href="../api/operation-contracts.json">operation-contracts.json</a> and runtime/status declarations in <a href="../api/foundry-capabilities.json">foundry-capabilities.json</a>.</p>
 </section>
 <section class="registry-section"><h2>Complete SKILL.md projection</h2>
+<p>The following is the complete current skill document escaped into ordinary HTML for restricted model browsers.</p>
 <pre class="module-card">---
 name: interpersonal-theory-of-mind-modeling
 description: Model how one actor understands another actor over time using evidence-bounded beliefs, trust, goals, constraints, competing hypotheses, and update history without collapsing inference into fact.
@@ -36,7 +41,7 @@ metadata:
   required-personality-engram: blacklight.charles
   required-skill-index: skills/index.json
   author: mrcalzon02
-  version: &quot;1.8.0&quot;
+  version: &quot;1.9.0&quot;
   foundry-capability: foundry.site-index
   personality-engram: blacklight.charles
 ---
@@ -107,6 +112,12 @@ Each durable record should identify:
 15. **Last update / trigger** — what new evidence caused the model to change.
 
 The portable machine projection is defined by record-schema.json. It does not replace the authoritative Character Information System.
+
+## Fiction dialogue → persistent witnessed memory
+
+For fiction writing, consult `SCENE_MEMORY.md` and the approved `scene-memory-schema.json` annotations, and use `scene_memory.py` as the deterministic **offline scene reducer** after source review. For each speech turn, preserve what was said, who said it, to whom, **who actually heard**, which attendees each observer recognized, and the scene/chapter/source. An observer may remember B correcting A without adopting B&#x27;s explanation; hearing a claim is not knowing the objective truth. Maintain actor-specific `belief_updates` and earlier mistaken beliefs separately, with provenance. An absent actor receives no knowledge, and presence without audibility grants none. Memory salience and recall cues are authored evidence, not a perfect-memory or automatic-forgetting promise.
+
+The synthetic A/B/C/D autumn example and unit tests show intentional versus naturally curly winter hair, cold-weather preferences, a correction witnessed by C, and D&#x27;s lack of information. BDO&#x27;s original workbook and Nowhere King&#x27;s canonical episode ledgers stay authoritative and unchanged. The source-annotation step is not yet fully automatic, and this module has not been qualified as an LCI native execution adapter. Pair with `procedural-story-directive-computation` for post-scene continuity checks.
 
 ## Agentic workflow
 
