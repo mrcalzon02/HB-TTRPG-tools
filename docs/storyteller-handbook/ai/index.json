@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "revision": "2026-11-30.1",
+  "kind": "advisory-static-guidance",
+  "core": "core",
+  "handbook": "../README.md",
+  "scope": "Tabletop storyteller guidance; not setting canon, mandatory mechanics, or execution authority.",
+  "loadPolicy": "Cache core by verified revision; retrieve only the needed topic module. Do not inject the entire handbook. Host enforces actual token budget.",
+  "modules": [
+    {
+      "id": "core",
+      "path": "core.json",
+      "triggers": [
+        "campaign start",
+        "storytelling"
+      ]
+    },
+    {
+      "id": "agency",
+      "path": "agency.json",
+      "triggers": [
+        "unusual action",
+        "improvisation",
+        "failure"
+      ]
+    },
+    {
+      "id": "rules",
+      "path": "rules.json",
+      "triggers": [
+        "ruling",
+        "house rule",
+        "class balance"
+      ]
+    },
+    {
+      "id": "guards-national",
+      "path": "guards-national.json",
+      "triggers": [
+        "settlement",
+        "civilization",
+        "economy",
+        "institution",
+        "magic"
+      ]
+    },
+    {
+      "id": "guards-local",
+      "path": "guards-local.json",
+      "triggers": [
+        "guard",
+        "npc",
+        "occupation",
+        "uniform"
+      ]
+    },
+    {
+      "id": "causality",
+      "path": "causality.json",
+      "triggers": [
+        "why",
+        "consequences",
+        "intervention",
+        "world changes"
+      ]
+    },
+    {
+      "id": "detail",
+      "path": "detail.json",
+      "triggers": [
+        "description",
+        "minor detail",
+        "clue",
+        "token budget"
+      ]
+    },
+    {
+      "id": "context",
+      "path": "context.json",
+      "triggers": [
+        "context refresh",
+        "model handoff",
+        "memory"
+      ]
+    }
+  ],
+  "proposedHostOperation": {
+    "name": "storyteller_guidance",
+    "status": "design-only-not-registered",
+    "args": {
+      "topic_ids": "array of allowlisted module IDs",
+      "max_tokens": "host-tokenized positive integer budget",
+      "known_revision": "optional cached revision"
+    },
+    "returns": "revision, complete relevant modules or explicit budget/unavailable status; no arbitrary retrieval or state mutation"
+  }
+}

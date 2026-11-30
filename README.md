@@ -4,6 +4,10 @@ A lightweight, browser-based toolkit for homebrew tabletop RPG tools, utilities,
 
 The project is intentionally simple: plain HTML, CSS, JSON, and JavaScript. It can run directly from GitHub Pages without an application build step.
 
+## Homebrew Storyteller's Handbook
+
+[Read the handbook](storyteller-handbook.html) or its [Markdown source](docs/storyteller-handbook/README.md). The [static guidance index](docs/storyteller-handbook/ai/index.json) exposes compact per-topic advisory modules for token-efficient retrieval. This is not a registered executable AI capability.
+
 ## Generated visual development galleries
 
 The [portable visual-gallery-publication Agent Skill](skills/visual-gallery-publication/SKILL.md) establishes the cross-project standard: when producing project art, publish the actual image/GIF files to the project's GitHub gallery with source, hash, visible links, tests and verified commit, and archive large master files separately. The [ReverieVR Sitka vessel-turntable gallery](https://github.com/mrcalzon02/ReverieVR/tree/main/docs/gallery/sitka/boats/2026-11-05) is the first demonstrated implementation.
