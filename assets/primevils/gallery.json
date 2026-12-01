@@ -1,0 +1,28 @@
+{
+  "collection": "The Primevils",
+  "sourceCommit": "d6278fa1108eeb0eace513327567b018f261298f",
+  "provenance": "Original AI-generated fantasy character dossiers created for the user's project. No third-party reference image redistributed.",
+  "assets": [
+    {
+      "name": "Pestemutagus",
+      "file": "pestemutagus.jpg",
+      "gitBlob": "450d2a553d2b53f5560287f947d81035d35ac494",
+      "sha256": "76f688e92f847438513599bc04f9c89666e657d0e13aa351d8d909b8c45ec0c0",
+      "bytes": 1125460,
+      "width": 1199,
+      "height": 1312,
+      "source": "Generated dossier artwork, high-quality JPEG preview"
+    },
+    {
+      "name": "Voragor",
+      "file": "voragor.png",
+      "gitBlob": "a7b10c48dbd954ad851b8131b2bef3a04d9bd54f",
+      "sha256": "637397ec8a1979bb63f1a990f46c87c33d5341cf9baa9c6ea769e4e879cf7535",
+      "bytes": 3092167,
+      "width": 1122,
+      "height": 1402,
+      "source": "Generated full-resolution individual dossier artwork"
+    }
+  ],
+  "status": "2 of 16 individual dossiers published; remaining artwork pending."
+}
