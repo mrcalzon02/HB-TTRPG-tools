@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "collection": "The Primevils",
-  "sourceCommit": "df47d8a59bc7011e59e66db39cfc86cbd23a52d8",
+  "sourceCommit": "84549902e81d5d4988203e71ba93ae036a890045",
   "rights": "Original AI-generated fantasy artwork authorized for project publication by the repository owner.",
   "files": [
     {
@@ -23,6 +23,146 @@
       "height": 1448,
       "source": "Original refined Voragor image",
       "status": "illustrated dossier"
+    },
+    {
+      "id": "virelthys",
+      "path": "virelthys-dossier.webp",
+      "bytes": 517488,
+      "sha256": "f9a997a0270a462c828f3c9e0d89d0e16dcee450b1ecff3c16500ac9a138af78",
+      "width": 1199,
+      "height": 1312,
+      "status": "illustrated dossier",
+      "source": "Original individually generated Virelthys dossier"
+    },
+    {
+      "id": "satherivel",
+      "path": "satherivel-concept.webp",
+      "bytes": 45716,
+      "sha256": "54b85304acf3083f33384386516ec71f126c79218f9bb02d9d709e29192cb27d",
+      "width": 376,
+      "height": 262,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "amarovex",
+      "path": "amarovex-concept.webp",
+      "bytes": 44884,
+      "sha256": "59ecb52044758426153437e7a847a9777819f3a4906831bdc0043c802dfbc7f0",
+      "width": 379,
+      "height": 241,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "vraukhor",
+      "path": "vraukhor-concept.webp",
+      "bytes": 46486,
+      "sha256": "ddb477ec8dab143dea111fcdb42a3824bd789e89cc136c663aaf25e291544731",
+      "width": 380,
+      "height": 241,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "nethravil",
+      "path": "nethravil-concept.webp",
+      "bytes": 45390,
+      "sha256": "c2db8d6ac03a4c6a51b74b2b113bf7e8e36263ce8fb6eabc7db465becea0c56a",
+      "width": 380,
+      "height": 241,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "mournaveth",
+      "path": "mournaveth-concept.webp",
+      "bytes": 43670,
+      "sha256": "4cc1a02470cbf9ad66f68c2fef3349b965ee81aafde9efe06eeb2e36f86d0bbc",
+      "width": 376,
+      "height": 241,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "noethemar",
+      "path": "noethemar-concept.webp",
+      "bytes": 44008,
+      "sha256": "8583c53ee1c206b20d2d12f6d27afc9bc6cd5125a9723561f343c0de47e72854",
+      "width": 379,
+      "height": 229,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "mnemoskar",
+      "path": "mnemoskar-concept.webp",
+      "bytes": 43126,
+      "sha256": "4e10baad3f30e11e03c4eb81b605a87976316a2cca33c14e8246f91bfebd8c4b",
+      "width": 380,
+      "height": 229,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "aureloth",
+      "path": "aureloth-concept.webp",
+      "bytes": 43624,
+      "sha256": "d35077062d9cc4dc0fedd17865c08bd650844c9cd19ab886af9b2cc5d8640e93",
+      "width": 380,
+      "height": 229,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "ascendravar",
+      "path": "ascendravar-concept.webp",
+      "bytes": 44114,
+      "sha256": "398d3235bb887ee120d42af6f569b73858a462e954b6be66c9067393c0e8b6bf",
+      "width": 376,
+      "height": 229,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "ordinath",
+      "path": "ordinath-concept.webp",
+      "bytes": 46150,
+      "sha256": "908f318ffc1098af3b9c2976d4f47c34de556cbc37c9c17cad48b7d2bb2f3d2f",
+      "width": 379,
+      "height": 238,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "dissolvar",
+      "path": "dissolvar-concept.webp",
+      "bytes": 46290,
+      "sha256": "7770a88f44bb122b20969237ae5c27bb9f9cc715b7876f512e83da734c85f11a",
+      "width": 380,
+      "height": 238,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "judicrath",
+      "path": "judicrath-concept.webp",
+      "bytes": 45138,
+      "sha256": "e7c4ddbf00c142862c5f96aa0c5eb94690ad7946bb9d20f6c631c2905c1569a7",
+      "width": 380,
+      "height": 238,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
+    },
+    {
+      "id": "liberath",
+      "path": "liberath-concept.webp",
+      "bytes": 45006,
+      "sha256": "85238112ce1ea2a229e8e4e3fee4526a51e26bc81aa54f6b8297911cfea00d1a",
+      "width": 376,
+      "height": 238,
+      "status": "provisional concept crop",
+      "source": "Generated war host overview; individual panel crop, not a full-resolution dossier"
     }
   ],
   "roster": [
@@ -32,7 +172,8 @@
       "title": "Father of Putrefaction",
       "domain": "Decay",
       "extreme": "All life must decompose.",
-      "art": "pestemutagus-dossier.webp"
+      "art": "pestemutagus-dossier.webp",
+      "artStatus": "illustrated dossier"
     },
     {
       "id": "voragor",
@@ -40,7 +181,8 @@
       "title": "The Insatiable Maw",
       "domain": "Hunger",
       "extreme": "All existence must be consumed.",
-      "art": "voragor-dossier.webp"
+      "art": "voragor-dossier.webp",
+      "artStatus": "illustrated dossier"
     },
     {
       "id": "virelthys",
@@ -48,7 +190,8 @@
       "title": "Mother of the Unending Bloom",
       "domain": "Growth",
       "extreme": "Life must multiply until it suffocates itself.",
-      "art": null
+      "art": "virelthys-dossier.webp",
+      "artStatus": "illustrated dossier"
     },
     {
       "id": "satherivel",
@@ -56,7 +199,8 @@
       "title": "The Ever-Thirsting",
       "domain": "Desire",
       "extreme": "Satisfaction must remain forever beyond reach.",
-      "art": null
+      "art": "satherivel-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "amarovex",
@@ -64,7 +208,8 @@
       "title": "The Loving Tyrant",
       "domain": "Love",
       "extreme": "Nothing loved may remain free.",
-      "art": null
+      "art": "amarovex-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "vraukhor",
@@ -72,7 +217,8 @@
       "title": "The Unquenched",
       "domain": "Rage",
       "extreme": "Every offense must be answered with destruction.",
-      "art": null
+      "art": "vraukhor-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "nethravil",
@@ -80,7 +226,8 @@
       "title": "The Shelterer",
       "domain": "Fear",
       "extreme": "Nothing may live beyond absolute protection and confinement.",
-      "art": null
+      "art": "nethravil-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "mournaveth",
@@ -88,7 +235,8 @@
       "title": "Keeper of the Last Goodbye",
       "domain": "Grief",
       "extreme": "No loss may ever be accepted.",
-      "art": null
+      "art": "mournaveth-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "noethemar",
@@ -96,7 +244,8 @@
       "title": "The Final Equation",
       "domain": "Thought",
       "extreme": "All consciousness must submit to reason and calculation.",
-      "art": null
+      "art": "noethemar-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "mnemoskar",
@@ -104,7 +253,8 @@
       "title": "The Unforgetting",
       "domain": "Memory",
       "extreme": "Nothing may escape its own past.",
-      "art": null
+      "art": "mnemoskar-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "aureloth",
@@ -112,7 +262,8 @@
       "title": "The Gilded Promise",
       "domain": "Hope",
       "extreme": "Every sacrifice is justified by a promised future that never arrives.",
-      "art": null
+      "art": "aureloth-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "ascendravar",
@@ -120,7 +271,8 @@
       "title": "The Endless Ascension",
       "domain": "Ambition",
       "extreme": "Every living thing exists to be surpassed.",
-      "art": null
+      "art": "ascendravar-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "ordinath",
@@ -128,7 +280,8 @@
       "title": "The Immutable",
       "domain": "Order",
       "extreme": "Every particle of existence must obey.",
-      "art": null
+      "art": "ordinath-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "dissolvar",
@@ -136,7 +289,8 @@
       "title": "The Shattered Crown",
       "domain": "Chaos",
       "extreme": "Nothing may possess permanence or consistency.",
-      "art": null
+      "art": "dissolvar-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "judicrath",
@@ -144,7 +298,8 @@
       "title": "The Merciless Tribunal",
       "domain": "Justice",
       "extreme": "Every transgression must be punished without mercy.",
-      "art": null
+      "art": "judicrath-concept.webp",
+      "artStatus": "provisional concept crop"
     },
     {
       "id": "liberath",
@@ -152,7 +307,8 @@
       "title": "The Unbound",
       "domain": "Freedom",
       "extreme": "No oath, obligation, consequence or responsibility may bind anyone.",
-      "art": null
+      "art": "liberath-concept.webp",
+      "artStatus": "provisional concept crop"
     }
   ]
 }
