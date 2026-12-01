@@ -933,5 +933,230 @@
       "5e"
     ],
     "url": "primevils.html#pestemutagus"
+  },
+  {
+    "id": "primevils-voragor",
+    "title": "Voragor — The Insatiable Maw",
+    "workspace": "Primevils",
+    "description": "Hunger: All existence must be consumed.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Hunger",
+      "Voragor",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#voragor"
+  },
+  {
+    "id": "primevils-virelthys",
+    "title": "Virelthys — Mother of the Unending Bloom",
+    "workspace": "Primevils",
+    "description": "Growth: Life must multiply until it suffocates itself.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Growth",
+      "Virelthys",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#virelthys"
+  },
+  {
+    "id": "primevils-satherivel",
+    "title": "Satherivel — The Ever-Thirsting",
+    "workspace": "Primevils",
+    "description": "Desire: Satisfaction must remain forever beyond reach.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Desire",
+      "Satherivel",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#satherivel"
+  },
+  {
+    "id": "primevils-amarovex",
+    "title": "Amarovex — The Loving Tyrant",
+    "workspace": "Primevils",
+    "description": "Love: Nothing loved may remain free.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Love",
+      "Amarovex",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#amarovex"
+  },
+  {
+    "id": "primevils-vraukhor",
+    "title": "Vraukhor — The Unquenched",
+    "workspace": "Primevils",
+    "description": "Rage: Every offense must be answered with destruction.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Rage",
+      "Vraukhor",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#vraukhor"
+  },
+  {
+    "id": "primevils-nethravil",
+    "title": "Nethravil — The Shelterer",
+    "workspace": "Primevils",
+    "description": "Fear: Nothing may live beyond absolute protection and confinement.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Fear",
+      "Nethravil",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#nethravil"
+  },
+  {
+    "id": "primevils-mournaveth",
+    "title": "Mournaveth — Keeper of the Last Goodbye",
+    "workspace": "Primevils",
+    "description": "Grief: No loss may ever be accepted.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Grief",
+      "Mournaveth",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#mournaveth"
+  },
+  {
+    "id": "primevils-noethemar",
+    "title": "Noethemar — The Final Equation",
+    "workspace": "Primevils",
+    "description": "Thought: All consciousness must submit to reason and calculation.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Thought",
+      "Noethemar",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#noethemar"
+  },
+  {
+    "id": "primevils-mnemoskar",
+    "title": "Mnemoskar — The Unforgetting",
+    "workspace": "Primevils",
+    "description": "Memory: Nothing may escape its own past.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Memory",
+      "Mnemoskar",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#mnemoskar"
+  },
+  {
+    "id": "primevils-aureloth",
+    "title": "Aureloth — The Gilded Promise",
+    "workspace": "Primevils",
+    "description": "Hope: Every sacrifice is justified by a promised future that never arrives.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Hope",
+      "Aureloth",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#aureloth"
+  },
+  {
+    "id": "primevils-ascendravar",
+    "title": "Ascendravar — The Endless Ascension",
+    "workspace": "Primevils",
+    "description": "Ambition: Every living thing exists to be surpassed.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Ambition",
+      "Ascendravar",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#ascendravar"
+  },
+  {
+    "id": "primevils-ordinath",
+    "title": "Ordinath — The Immutable",
+    "workspace": "Primevils",
+    "description": "Order: Every particle of existence must obey.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Order",
+      "Ordinath",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#ordinath"
+  },
+  {
+    "id": "primevils-dissolvar",
+    "title": "Dissolvar — The Shattered Crown",
+    "workspace": "Primevils",
+    "description": "Chaos: Nothing may possess permanence or consistency.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Chaos",
+      "Dissolvar",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#dissolvar"
+  },
+  {
+    "id": "primevils-judicrath",
+    "title": "Judicrath — The Merciless Tribunal",
+    "workspace": "Primevils",
+    "description": "Justice: Every transgression must be punished without mercy.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Justice",
+      "Judicrath",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#judicrath"
+  },
+  {
+    "id": "primevils-liberath",
+    "title": "Liberath — The Unbound",
+    "workspace": "Primevils",
+    "description": "Freedom: No oath, obligation, consequence or responsibility may bind anyone.",
+    "keywords": [
+      "primevils",
+      "primeval demon",
+      "Freedom",
+      "Liberath",
+      "dnd",
+      "bestiary"
+    ],
+    "url": "primevils.html#liberath"
   }
 ]

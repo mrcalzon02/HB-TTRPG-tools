@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "collection": "The Primevils",
+  "sourceCommit": "df47d8a59bc7011e59e66db39cfc86cbd23a52d8",
+  "rights": "Original AI-generated fantasy artwork authorized for project publication by the repository owner.",
+  "files": [
+    {
+      "id": "pestemutagus",
+      "path": "pestemutagus-dossier.webp",
+      "bytes": 416822,
+      "sha256": "22be13f2cada864679804a9f3be4da58eb1318376db0e2915ee5199a5c76beb0",
+      "width": 1199,
+      "height": 1312,
+      "source": "Original Pestemutagus image",
+      "status": "illustrated dossier"
+    },
+    {
+      "id": "voragor",
+      "path": "voragor-dossier.webp",
+      "bytes": 444490,
+      "sha256": "dcfeba77e2361275930bfb5d0da6ac06dbb5b77119022372d3160bc47d8f5b7a",
+      "width": 1086,
+      "height": 1448,
+      "source": "Original refined Voragor image",
+      "status": "illustrated dossier"
+    }
+  ],
+  "roster": [
+    {
+      "id": "pestemutagus",
+      "name": "Pestemutagus",
+      "title": "Father of Putrefaction",
+      "domain": "Decay",
+      "extreme": "All life must decompose.",
+      "art": "pestemutagus-dossier.webp"
+    },
+    {
+      "id": "voragor",
+      "name": "Voragor",
+      "title": "The Insatiable Maw",
+      "domain": "Hunger",
+      "extreme": "All existence must be consumed.",
+      "art": "voragor-dossier.webp"
+    },
+    {
+      "id": "virelthys",
+      "name": "Virelthys",
+      "title": "Mother of the Unending Bloom",
+      "domain": "Growth",
+      "extreme": "Life must multiply until it suffocates itself.",
+      "art": null
+    },
+    {
+      "id": "satherivel",
+      "name": "Satherivel",
+      "title": "The Ever-Thirsting",
+      "domain": "Desire",
+      "extreme": "Satisfaction must remain forever beyond reach.",
+      "art": null
+    },
+    {
+      "id": "amarovex",
+      "name": "Amarovex",
+      "title": "The Loving Tyrant",
+      "domain": "Love",
+      "extreme": "Nothing loved may remain free.",
+      "art": null
+    },
+    {
+      "id": "vraukhor",
+      "name": "Vraukhor",
+      "title": "The Unquenched",
+      "domain": "Rage",
+      "extreme": "Every offense must be answered with destruction.",
+      "art": null
+    },
+    {
+      "id": "nethravil",
+      "name": "Nethravil",
+      "title": "The Shelterer",
+      "domain": "Fear",
+      "extreme": "Nothing may live beyond absolute protection and confinement.",
+      "art": null
+    },
+    {
+      "id": "mournaveth",
+      "name": "Mournaveth",
+      "title": "Keeper of the Last Goodbye",
+      "domain": "Grief",
+      "extreme": "No loss may ever be accepted.",
+      "art": null
+    },
+    {
+      "id": "noethemar",
+      "name": "Noethemar",
+      "title": "The Final Equation",
+      "domain": "Thought",
+      "extreme": "All consciousness must submit to reason and calculation.",
+      "art": null
+    },
+    {
+      "id": "mnemoskar",
+      "name": "Mnemoskar",
+      "title": "The Unforgetting",
+      "domain": "Memory",
+      "extreme": "Nothing may escape its own past.",
+      "art": null
+    },
+    {
+      "id": "aureloth",
+      "name": "Aureloth",
+      "title": "The Gilded Promise",
+      "domain": "Hope",
+      "extreme": "Every sacrifice is justified by a promised future that never arrives.",
+      "art": null
+    },
+    {
+      "id": "ascendravar",
+      "name": "Ascendravar",
+      "title": "The Endless Ascension",
+      "domain": "Ambition",
+      "extreme": "Every living thing exists to be surpassed.",
+      "art": null
+    },
+    {
+      "id": "ordinath",
+      "name": "Ordinath",
+      "title": "The Immutable",
+      "domain": "Order",
+      "extreme": "Every particle of existence must obey.",
+      "art": null
+    },
+    {
+      "id": "dissolvar",
+      "name": "Dissolvar",
+      "title": "The Shattered Crown",
+      "domain": "Chaos",
+      "extreme": "Nothing may possess permanence or consistency.",
+      "art": null
+    },
+    {
+      "id": "judicrath",
+      "name": "Judicrath",
+      "title": "The Merciless Tribunal",
+      "domain": "Justice",
+      "extreme": "Every transgression must be punished without mercy.",
+      "art": null
+    },
+    {
+      "id": "liberath",
+      "name": "Liberath",
+      "title": "The Unbound",
+      "domain": "Freedom",
+      "extreme": "No oath, obligation, consequence or responsibility may bind anyone.",
+      "art": null
+    }
+  ]
+}
