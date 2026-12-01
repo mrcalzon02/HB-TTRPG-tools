@@ -897,5 +897,41 @@
       "Android"
     ],
     "url": "https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/docs/cubechat-release-candidate.md"
+  },
+  {
+    "id": "primevils",
+    "title": "The Primevils",
+    "workspace": "Primevils",
+    "description": "Original primeval demon dossiers and playable fifth-edition homebrew encounters.",
+    "keywords": [
+      "primevils",
+      "primevals",
+      "primeval demons",
+      "bestiary",
+      "dnd",
+      "5e",
+      "monster",
+      "NPC",
+      "boss encounters"
+    ],
+    "url": "primevils.html"
+  },
+  {
+    "id": "primevils-pestemutagus",
+    "title": "Pestemutagus — The Father of Putrefaction",
+    "workspace": "Primevils",
+    "description": "CR 6 manifestation of decay, pestilence and decomposition, with a complete monster stat block and level-five party encounter guidance.",
+    "keywords": [
+      "pestemutagus",
+      "plague demon",
+      "pestilence",
+      "putrefaction",
+      "decay",
+      "CR 6",
+      "level 5",
+      "dnd",
+      "5e"
+    ],
+    "url": "primevils.html#pestemutagus"
   }
 ]
