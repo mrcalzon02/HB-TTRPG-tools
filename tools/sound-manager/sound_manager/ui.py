@@ -325,6 +325,11 @@ class Window(QMainWindow):
         if self.backend.windows:
             maintenance.addSeparator()
             maintenance.addAction('Windows audio setup',self.driver_setup)
+            native_master = maintenance.addAction('VB-CABLE already applies master volume')
+            native_master.setCheckable(True)
+            native_master.setChecked(self.settings.data.get('native_master_volume', False) is True)
+            native_master.setToolTip('Only enable if the cable driver itself applies the Windows slider to loopback audio. Applies next routing start.')
+            native_master.toggled.connect(self.set_native_master_volume)
         manage_button=QPushButton('Manage')
         manage_button.setMenu(self.manage_menu)
         heading.addWidget(manage_button)
@@ -978,6 +983,11 @@ class Window(QMainWindow):
         finally:
             self.transition = False
 
+    def set_native_master_volume(self, enabled):
+        self.settings.data['native_master_volume'] = bool(enabled)
+        self.settings.save()
+        self.status.setText('Master volume mode saved. Stop and start routing to apply.' if self.running else 'Master volume mode saved.')
+
     def start_routing(self):
         if self.settings.data.get("restore"):
             self.recover()
@@ -1002,7 +1012,9 @@ class Window(QMainWindow):
                 if config['selected']:
                     self.returns.note_attempt(identifier)
             backup = self.settings.data.get('fallback_id')
-            self.engine.start(source, configs, LAYOUTS[capture_layout], self.backend.capture_roles, fallback_id=backup)
+            master_endpoint = (lambda: self.backend.endpoint(bus)) if self.backend.windows else None
+            self.engine.start(source, configs, LAYOUTS[capture_layout], self.backend.capture_roles, fallback_id=backup,
+                              master_endpoint=master_endpoint, native_master_volume=self.settings.data.get('native_master_volume', False) is True)
             if self.engine.fallback_active:
                 self.fallback_active = self.engine.fallback_active
                 self.fallback_attempted.add(self.fallback_active)
@@ -1105,7 +1117,11 @@ class Window(QMainWindow):
                 self.retry_budget.reset()
             active = [w for w in self.engine.workers.values() if w.is_alive() and not w.error and w.config["selected"]]
             signal = "Receiving system sound" if self.engine.peak > .0001 else "Waiting for system sound — restart playback if the app stayed on its old output"
-            self.signal_status.setText(f"{signal} · "+('all outputs muted' if self.mutes.active('output') else f'{len(active)} outputs active'))
+            master = ''
+            if self.backend.windows:
+                level, muted = self.engine.master_state
+                master = ' · Windows master '+('muted' if muted else f'{round(level*100)}%')
+            self.signal_status.setText(f"{signal} · "+('all outputs muted' if self.mutes.active('output') else f'{len(active)} outputs active')+master)
             desired = any(c.get('selected', False) for c in self.settings.data['outputs'].values())
             if desired and not active and all(w.ready.is_set() for w in self.engine.workers.values()):
                 if not self.start_fallback():

@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 from scipy.signal import sosfreqz
 from sound_manager.dsp import Equalizer, coefficients
-from sound_manager.engine import Engine, OutputWorker, InputWorker
+from sound_manager.engine import Engine, OutputWorker, InputWorker, read_master_state
 from sound_manager.settings import Settings
 from sound_manager.backend import Backend, BUS
 from sound_manager.playback import WasapiPlayer
@@ -95,7 +95,67 @@ class FakeCard:
 def config(selected=True):
     return {'selected': selected, 'gains': [0]*10, 'eq': True}
 
+class FakeMaster:
+    def __init__(self, level=1.0, muted=False):
+        self.state = (level, muted)
+    def GetMasterVolumeLevelScalar(self):
+        return self.state[0]
+    def GetMute(self):
+        return self.state[1]
+
 class RoutingTests(unittest.TestCase):
+    def test_windows_master_tracks_all_outputs_without_reopening(self):
+        card = FakeCard()
+        engine = Engine(card)
+        master = FakeMaster(.5)
+        def wait_level(expected, previous):
+            deadline = time.monotonic()+2
+            while time.monotonic() < deadline:
+                if all(len(card.played.get(key, [])) > previous[key] and
+                       abs(float(card.played[key][-1][-1, 0])-expected[key]) < .0001
+                       for key in expected):
+                    return
+                time.sleep(.01)
+            self.fail(f'Master gain did not reach {expected}; state={engine.master_state}')
+        def verify(level, muted, expected):
+            previous = {key: len(card.played.get(key, [])) for key in expected}
+            master.state = (level, muted)
+            wait_level(expected, previous)
+        configs = {'a': config(), 'b': dict(config(), preamp=-6, protect=False)}
+        engine.start('bus', configs, master_endpoint=lambda: master)
+        try:
+            half = {'a': .005, 'b': .005 * 10**(-6/20)}
+            full = {'a': .01, 'b': .01 * 10**(-6/20)}
+            wait_level(half, {'a': 0, 'b': 0})
+            verify(1.0, False, full)
+            verify(.6, True, {'a': 0.0, 'b': 0.0})
+            verify(.6, False, {'a': .006, 'b': .006 * 10**(-6/20)})
+            verify(0.0, False, {'a': 0.0, 'b': 0.0})
+            verify(.5, False, half)
+            self.assertEqual(card.opens, {'a': 1, 'b': 1})
+            self.assertEqual(engine.workers['b'].config['preamp'], -6)
+        finally:
+            engine.stop()
+
+    def test_native_master_mode_does_not_double_attenuate_and_mute_still_wins(self):
+        engine = Engine(FakeCard())
+        engine.native_master_volume = True
+        engine.master_state = (.4, False)
+        self.assertEqual(engine.master_output_gain(), 1.0)
+        engine.master_state = (.4, True)
+        self.assertEqual(engine.master_output_gain(), 0.0)
+        engine.master_state = (0.0, False)
+        self.assertEqual(engine.master_output_gain(), 0.0)
+
+    def test_master_endpoint_failure_is_not_treated_as_full_volume(self):
+        master = FakeMaster(float('nan'))
+        with self.assertRaisesRegex(RuntimeError, 'invalid master volume'):
+            read_master_state(master)
+        engine = Engine(FakeCard())
+        with self.assertRaisesRegex(RuntimeError, 'invalid master volume'):
+            engine.start('bus', {'a': config()}, master_endpoint=lambda: master)
+        self.assertFalse(engine.workers)
+
     def test_solo_silences_only_other_managed_stream_and_can_be_released(self):
         card=FakeCard()
         engine=Engine(card)
@@ -326,6 +386,15 @@ class PersistenceTests(unittest.TestCase):
         with patch.object(backend, 'defaults', return_value={'output:0': 'bus', 'output:1': 'user-choice'}), patch.object(backend, 'set_default') as change:
             backend.restore_defaults({'output:0': 'old', 'output:1': 'old'}, 'bus')
             change.assert_called_once_with('old', 'output', '0')
+
+    def test_windows_bus_preparation_never_overwrites_master_volume_or_mute(self):
+        backend = Backend.__new__(Backend)
+        backend.windows = True
+        speaker = type('Speaker', (), {'id': 'cable', 'name': 'CABLE Input (VB-Audio Virtual Cable)', 'channels': 2})()
+        backend.sc = type('SC', (), {'all_speakers': lambda self: [speaker]})()
+        with patch('sound_manager.backend.device_roles', return_value=('FL', 'FR')), patch.object(backend, 'endpoint') as endpoint:
+            self.assertEqual(backend.prepare_bus(), ('cable', 'cable'))
+            endpoint.assert_not_called()
 
     def test_linux_null_sink_setup_and_stable_ids(self):
         backend = Backend.__new__(Backend)

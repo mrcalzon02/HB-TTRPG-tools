@@ -99,6 +99,8 @@ Each device card displays a rolling three-second waveform of its processed strea
 * A failed output stays paused until you turn Play here off and on. Device polling does not repeatedly reopen failed Bluetooth streams. Healthy outputs keep playing.
 * The signal status distinguishes received system sound from a silent capture bus.
 
+During Windows routing, the ordinary Windows master slider and mute are read from the capture cable and applied to managed playback independently of physical endpoint trims. Starting or retrying does not reset the cable volume or mute. A saved compatibility mode for cables that already apply native volume is documented in [Help](HELP.md); live hardware validation remains pending.
+
 **Play here** controls routed audio. **Mute** and volume control the real system endpoint, even when routing is stopped. Equalization affects audio passing through this app; it does not install system effects on every hardware endpoint. Input controls cover volume, mute, default microphone, optional **Listen** monitoring, and monitoring delay. Monitoring is off by default. Use headphones when monitoring microphones to avoid acoustic feedback. The input delay applies to monitoring inside this app; recording/voice apps still use their own input paths. A processed virtual microphone and microphone EQ are not implemented.
 
 ## Windows installation

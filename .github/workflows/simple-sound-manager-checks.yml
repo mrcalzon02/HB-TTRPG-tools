@@ -1,0 +1,28 @@
+name: Simple Sound Manager source checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sound-manager/sound_manager/**'
+      - 'tools/sound-manager/tests/**'
+      - 'tools/sound-manager/requirements.txt'
+      - '.github/workflows/simple-sound-manager-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio-regressions:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/sound-manager
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/sound-manager
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v

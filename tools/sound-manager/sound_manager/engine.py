@@ -4,6 +4,7 @@ import threading
 import time
 import sys
 import copy
+import math
 from contextlib import contextmanager
 import numpy as np
 from .dsp import Equalizer
@@ -13,6 +14,14 @@ from .timing import DelayLine, click_train
 from .waveform import WaveHistory
 
 RATE, BLOCK = 48000, 480
+MASTER_POLL_SECONDS = .05
+
+def read_master_state(endpoint):
+    """Read Windows' audio-tapered slider without writing to the endpoint."""
+    level = float(endpoint.GetMasterVolumeLevelScalar())
+    if not math.isfinite(level):
+        raise RuntimeError('Windows returned an invalid master volume')
+    return max(0.0, min(1.0, level)), bool(endpoint.GetMute())
 
 @contextmanager
 def audio_thread():
@@ -28,8 +37,9 @@ def audio_thread():
             ctypes.windll.ole32.CoUninitialize()
 
 class OutputWorker(threading.Thread):
-    def __init__(self, sc, identifier, config, report):
+    def __init__(self, sc, identifier, config, report, master_gain=None):
         super().__init__(daemon=True, name="output:"+identifier)
+        self.master_gain = master_gain or (lambda: 1.0)
         self.sc, self.identifier, self.config, self.report = sc, identifier, config, report
         self.queue = queue.Queue(maxsize=8)
         self.stop_event = threading.Event()
@@ -107,6 +117,9 @@ class OutputWorker(threading.Thread):
                                            classic_gains=config.get('classic_gains'), tones=config.get('tones'))
                     if config.get('_solo_silenced',False):
                         processed *= 0
+                    # Last-stage master gain covers queued audio, EQ, monitored
+                    # microphones and test clicks without changing device trims.
+                    processed *= self.master_gain()
                     self.process_ms = (time.perf_counter()-processing_started)*1000
                     player.play(processed)
                     with self.lock:
@@ -141,6 +154,16 @@ class Engine:
         self.fallback_active = None
         self.test_click_end = 0
         self.test_click_cursor = 0
+        self.master_endpoint = None
+        self.master_state = (1.0, False)
+        self.native_master_volume = False
+
+    def master_output_gain(self):
+        level, muted = self.master_state
+        if muted or level <= 0:
+            return 0.0
+        # Optional native mode: the driver already attenuates the loopback.
+        return 1.0 if self.native_master_volume else level
 
     def configure(self, configs):
         with self.lock:
@@ -155,7 +178,7 @@ class Engine:
                 if worker:
                     worker.configure(config)
                 elif config["selected"]:
-                    worker = OutputWorker(self.sc, identifier, config, self.messages.put)
+                    worker = OutputWorker(self.sc, identifier, config, self.messages.put, self.master_output_gain)
                     self.workers[identifier] = worker
                     worker.start()
             for identifier in list(self.workers):
@@ -165,7 +188,8 @@ class Engine:
                     # Retain a tombstone, so device flapping cannot trigger an
                     # automatic reopen when the same endpoint reappears.
 
-    def start(self, source, configs, source_roles=None, capture_roles=None, fallback_id=None):
+    def start(self, source, configs, source_roles=None, capture_roles=None, fallback_id=None, *,
+              master_endpoint=None, native_master_volume=False):
         if source in configs:
             raise ValueError("The capture bus cannot also be an output (feedback loop)")
         if self.capture is not None or self.workers:
@@ -176,6 +200,10 @@ class Engine:
         self.ready.clear()
         self.error = None
         self.fallback_active = None
+        self.master_endpoint = master_endpoint
+        self.native_master_volume = bool(master_endpoint and native_master_volume)
+        # Fail silent until the first real OS read; Linux keeps its existing path.
+        self.master_state = (0.0, True) if master_endpoint else (1.0, False)
         self.configure(configs)
         opened = []
         for worker in list(self.workers.values()):
@@ -187,7 +215,7 @@ class Engine:
             config = dict(configs[fallback_id], selected=True, _source_roles=self.source_roles)
             previous = self.workers.get(fallback_id)
             if previous is None or not previous.is_alive():
-                worker = OutputWorker(self.sc, fallback_id, config, self.messages.put)
+                worker = OutputWorker(self.sc, fallback_id, config, self.messages.put, self.master_output_gain)
                 self.workers[fallback_id] = worker
                 worker.start()
                 if worker.ready.wait(5) and not worker.error:
@@ -274,6 +302,8 @@ class Engine:
             with audio_thread():
                 self._capture_audio(source)
         except Exception as exc:
+            if self.master_endpoint:
+                self.master_state = (0.0, True)
             self.error = str(exc)
             self.messages.put(f"System capture stopped: {exc}")
             self.stop_event.set()
@@ -289,8 +319,17 @@ class Engine:
                     self.capture_latency_ms = capture_latency(recorder)*1000
                 except (AttributeError, RuntimeError):
                     pass
+                # Resolve the endpoint in this COM-initialized capture thread.
+                # Cache the interface; do not enumerate devices per audio block.
+                master = self.master_endpoint() if self.master_endpoint else None
+                if master is not None:
+                    self.master_state = read_master_state(master)
+                next_master_read = time.monotonic() + MASTER_POLL_SECONDS
                 self.ready.set()
                 while not self.stop_event.is_set():
+                    if master is not None and time.monotonic() >= next_master_read:
+                        self.master_state = read_master_state(master)
+                        next_master_read = time.monotonic() + MASTER_POLL_SECONDS
                     data = recorder.record(numframes=None)
                     if len(data) == 0:
                         self.stop_event.wait(.002)
@@ -303,11 +342,15 @@ class Engine:
                         with self.lock:
                             workers = list(self.workers.values())
                             inputs = list(self.inputs.values())
+                        # Native mode has already scaled the captured source,
+                        # but locally generated sounds still need master gain.
+                        level, muted = self.master_state
+                        local_gain = (0.0 if muted else level) if self.native_master_volume else 1.0
                         for microphone in inputs:
                             if microphone.config['monitor'] and not microphone.stop_event.is_set():
-                                block += convert(microphone.take(len(block)), LAYOUTS['Stereo'], self.source_roles)
+                                block += local_gain * convert(microphone.take(len(block)), LAYOUTS['Stereo'], self.source_roles)
                         if time.monotonic() < self.test_click_end:
-                            pulse=click_train(len(block), self.test_click_cursor)
+                            pulse=local_gain * click_train(len(block), self.test_click_cursor)
                             self.test_click_cursor += len(block)
                             block[:,0] += pulse
                             if block.shape[1]>1:
@@ -320,6 +363,8 @@ class Engine:
             self.messages.put(f"System capture stopped: {exc}")
             self.stop_event.set()
         finally:
+            if self.master_endpoint:
+                self.master_state = (0.0, True)
             self.ready.set()
 
     def stop(self):
@@ -338,6 +383,9 @@ class Engine:
         self.workers.clear()
         self.inputs.clear()
         self.capture = None
+        self.master_endpoint = None
+        self.master_state = (1.0, False)
+        self.native_master_volume = False
 
 class InputWorker(threading.Thread):
     def __init__(self, sc, identifier, config, report):

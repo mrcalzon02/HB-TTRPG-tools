@@ -299,3 +299,7 @@ A processed virtual microphone is a delivery feature, not just another EQ slider
 Acoustic synchronization requires a physical reference that can hear each output. Bluetooth loopback validates samples arriving at Windows, but not their eventual sound arrival at the ear. If measurement is not possible or confidence is low, Auto sync must say so and preserve the user's manual calibration.
 
 Existing settings must survive updates. Keep advanced features optional, keep basic volume/routing/EQ available without an account or subscription, and keep captured audio local unless the user explicitly chooses a recording/export/network function.
+
+### Windows master volume compatibility
+
+Source implementation: read the active Windows capture cable's master level/mute and apply a final software master gain to routed playback by default. Compatibility mode avoids double attenuation when the cable driver already applies volume. Automated fake-device coverage added; actual VB-CABLE Windows hardware verification remains open (see VALIDATION.md).

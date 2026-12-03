@@ -138,8 +138,8 @@ class Backend:
                 from .windows_format import configure_cable
                 self.format_restore = configure_cable(bus.id, roles)
                 time.sleep(.3)
-            self.endpoint(bus.id).SetMute(False, None)
-            self.endpoint(bus.id).SetMasterVolumeLevelScalar(1, None)
+            # Windows owns the virtual endpoint's master volume and mute.
+            # Never overwrite either on start, retry or a capture-layout change.
             return bus.id, bus.id
         sinks = json.loads(command("pactl", "--format=json", "list", "sinks"))
         if not any(d["name"] == BUS for d in sinks):
