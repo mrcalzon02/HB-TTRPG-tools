@@ -6,6 +6,10 @@ A local desktop app for Windows 10/11 and Linux. No subscription, account, brows
 
 **Waveform capture is off by default on every input and output.** Enable an individual **Waveform** checkbox to calculate/display its three-second trace; disable it to discard history and stop its processing/rendering overhead. Audio routing, EQ and microphone Listen/Meter remain independent. An upgrade resets previously auto-enabled Waveform preferences once; subsequent manual opt-ins persist. Microphone waveforms additionally require enabling Meter or Listen. See [HELP.md](HELP.md).
 
+## Development toward 0.11 — everyday controls
+
+The development source adds a compact tray quick mixer for native master, output and active-app levels, output/microphone group mute, scene recall and linked ±5 percentage-point adjustment of visible selected or pinned outputs. Linked moves preserve scalar offsets and stop together at a boundary. No new audio streams are opened by the popup. See [Help](HELP.md) for limits and operation. This is not part of the published 0.10.2 installer; hardware/taskbar qualification remains pending.
+
 ## Version 0.10.2 — Windows master volume correction
 
 The normal Windows master volume and mute now control manager-routed playback without replacing independent output trims, EQ or delays. Routing startup no longer forces the Windows virtual cable to full volume or unmutes it. See [release notes](RELEASE_NOTES.md) and [Help](HELP.md) for the optional native-volume compatibility mode. Automated source checks passed on the hosted Windows runner; live VB-CABLE hardware behavior remains unverified.

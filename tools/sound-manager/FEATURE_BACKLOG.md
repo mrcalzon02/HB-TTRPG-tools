@@ -303,3 +303,20 @@ Existing settings must survive updates. Keep advanced features optional, keep ba
 ### Windows master volume compatibility
 
 Source implementation: read the active Windows capture cable's master level/mute and apply a final software master gain to routed playback by default. Compatibility mode avoids double attenuation when the cable driver already applies volume. Automated fake-device coverage added; actual VB-CABLE Windows hardware verification remains open (see VALIDATION.md).
+
+### Journey to 1.0 — development sequence
+
+| Milestone | Scope | Gate |
+|---|---|---|
+| 0.10.x | Native Windows master integration and reliability fixes | Verified build; physical Windows volume/mute regression |
+| 0.11 | Tray quick mixer, linked levels, volume ceiling | Native control readback, no stream restarts, muted-state preservation, compact accessible UI |
+| 0.12 | Device switching and scene triggers | Deterministic connect/disconnect, reversible automation, manual override |
+| 0.13 | App categories, game/chat mix and ducking | Per-session isolation and bounded activity detection |
+| 0.14 | App/output matrix | Independent source routing and no feedback/duplicate playback |
+| 0.15 | Processed virtual microphone and voice cleanup | Explicit mic consent, usable capture endpoint, no unintended monitoring |
+| 0.16 | Clock drift correction and acoustic calibration | Long-duration multi-device synchronization and rollback |
+| 0.17 | Crash restoration, direct bypass, diagnostics and updater rollback | Independent crash recovery, service restart and failed-update exercises |
+| 0.18–0.19 | Performance, hardware coverage and polish | Headed Windows and Linux hardware qualification |
+| 1.0 | Qualified release | Build, launch, core routing, updater, help and verified release artifacts |
+
+0.11 increment 1 (development source): tray popup and linked selected/pinned output level adjustments. C06 partially implemented; custom named groups/independent gain buses remain open. C10 volume ceiling is next. The popup uses native master/output/app controls and existing scene/mute actions; no new audio streams. Hosted tests use fake endpoints; live tray and hardware qualification remain open.

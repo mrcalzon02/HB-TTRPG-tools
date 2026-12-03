@@ -10,6 +10,14 @@ Daily controls stay visible: Start/Stop, Auto sync, test clicks, EQ bypass, mute
 
 **Help** opens this file locally. Type a control/function/topic and press Enter or **Find next** to select the next text match. Search wraps to the beginning and shows a clear no-match message. Select text to copy it. The viewer reads the source directory or installed version folder, needs no login/network, and reports a missing file instead of showing stale embedded text.
 
+## Quick mixer (development source)
+
+Left-click the tray icon to open or dismiss the compact **Quick mixer**; double-click or choose **Full manager** to open the existing window. Right-click retains all management commands, including an explicit Quick mixer entry. The popup shows the current OS default output as **System master**, followed by visible connected outputs (favorites first, then selected outputs) and active app sessions. Each row uses the existing native volume/mute APIs. Drag a slider and release, or use keyboard/arrow changes, to set the level. Moving one physical device or app does not change the master or other device trims. The master row follows Windows' console default or Linux's default sink; if the default changes outside the manager, the popup reports that its master is not the running capture bus. Direct physical app routes are still outside the capture-bus master.
+
+**Linked volume:** choose **Visible selected outputs** or **Visible pinned outputs**, then click -5% or +5%. This changes all connected members by the same number of percentage points, preserving differences in their native scalar volumes. For example 70%/30% becomes 75%/35%; 98%/40% becomes 100%/42% because the entire group stops at its first boundary. A group containing a device already at that boundary cannot move farther in that direction until you adjust a trim. Hidden, disconnected, input and virtual devices are excluded. Mute, selection, EQ, delay and saved scene contents are untouched. If one native write fails, successful writes remain applied and the failure is reported; refresh and correct the affected device. These are temporary group choices built from existing selections/pins, not custom named groups or independent gain buses. Native endpoint volume persistence is owned by the OS.
+
+**Mute outputs / Mute mics** use the existing reversible group mute guards. **Apply scene** uses the existing saved-scene controller, including its microphone opt-in and native-control limitations. To reset a level, move the same slider or reapply a saved scene. No separate quick-mixer profile is stored. App sessions appear/disappear through the normal app mixer poll. The popup polls endpoint state once per second only while open, updates existing controls without writing to the OS, and defers row rebuilds during a slider drag. If an endpoint disappears or the default changes before an edit, stale controls are rejected/refreshed. No microphone capture or audio processing stream is opened by the quick mixer. Live taskbar placement and physical-device behavior still require Windows/Linux hardware verification.
+
 ## Where sound goes
 
 When routing starts, system apps normally play into a Windows VB-CABLE endpoint or Linux PulseAudio/PipeWire-Pulse null sink used as the capture bus. The manager reads the combined stream, converts channels, applies system-input delay, mixes explicitly monitored microphones, and distributes blocks to selected outputs. Each output has an independent queue, channel conversion, delay and EQ. Microphones have separate processing workers before monitoring/metering.
@@ -92,7 +100,7 @@ Customize Ctrl/Alt/Shift plus one letter/digit; unique combinations required. Co
 
 **Updates** checks product-scoped GitHub tags, shows notes and offers Update/Not now. Downloaded assets are staged and SHA-256 checked against the published manifest before clean-stop installer handoff. Cancellation retains the current app; other tools' releases are filtered. Windows installs versioned folders behind a conventional C# launcher, prefers a checksum-verified Inno Setup installer for new releases, and retains ZIP installation for older releases; Linux uses source installation. Live Linux updater installation remains unverified.
 
-Tray Open/Start/Stop/mute/device-selection/scenes/previous-mix/backup/health/app-mixer/hotkey/update actions call the same controls. **Quit** stops/releases audio; closing the window retains the tray process.
+Tray Quick mixer/Open/Start/Stop/mute/device-selection/scenes/previous-mix/backup/health/app-mixer/hotkey/update actions call the same controls. **Quit** stops/releases audio; closing the window retains the tray process.
 
 ## Code map
 
@@ -101,6 +109,7 @@ Tray Open/Start/Stop/mute/device-selection/scenes/previous-mix/backup/health/app
 | run.py | Parse probe/tray/screenshot/action commands; establish lock/local server; wait for audio readiness; log Python/Qt crashes; construct Window. |
 | ui.py, eq_ui.py | Device/processing controls and EQ editor translate choices into settings/backend/engine calls. |
 | backend.py | Platform endpoint enumeration/control, capture bus creation and default restoration. |
+| quick_mixer.py | On-demand tray popup, native master/device/app controls, linked adjustments and existing scene/mute actions. |
 | engine.py | Engine capture and InputWorker/OutputWorker threads, COM setup, bounded queues, persistent delay/filter state, stream configuration/history/errors. |
 | playback.py | Native stream helpers, WASAPI frame-safe writes and latency reporting. |
 | dsp.py | Equalizer and coefficient generation; streaming graphic/classic/parametric filtering, gain/balance/headroom/peak protection. |

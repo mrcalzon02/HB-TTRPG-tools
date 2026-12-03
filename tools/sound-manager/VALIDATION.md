@@ -73,3 +73,7 @@ The user's missing-controls screenshot was traced to the obsolete root executabl
 ### Windows master-volume regression coverage (source change; live proof pending)
 
 The fake-device tests exercise initial non-full gain, live 100%/50%/zero and mute/unmute, independent output gain, no stream reopening, native-volume double-attenuation avoidance, invalid initial master reads, and no forced startup reset. Run `python -m unittest discover -s tests -p test_audio.py -v`. These tests are not evidence of installed-driver behavior. On an authorized Windows machine with VB-CABLE, verify ordinary system slider and media keys at 100/50/0, mute/unmute, two independent physical outputs, monitored microphone and clicks, restart at reduced volume, native-driver mode, and restoration after Stop. Capture per-output sample RMS and endpoint settings before/after, and restore all changed test settings. Do not claim live validation until these checks have run.
+
+### 0.11 development — quick mixer and linked adjustments
+
+Added hardware-independent Qt offscreen and pure logic tests in tests/test_quick_mixer.py: master/app/device API isolation, no writes on passive sync, stale default rejection, linked shared limits, pinned/selected membership, hidden-device exclusion, scene dispatch and popup timer lifecycle. Source checks run on the existing Windows workflow. Real taskbar opening/placement, media keys, endpoint writes, Bluetooth reconnect, and live application session changes need a headed hardware check. No physical-device validation is implied by the fake tests.

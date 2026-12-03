@@ -454,7 +454,7 @@ class Window(QMainWindow):
         layout.addWidget(note)
         self.tray = QSystemTrayIcon(icon(), self)
         self.tray.setToolTip("Simple Sound Manager")
-        self.tray.activated.connect(lambda reason: self.show_window() if reason == QSystemTrayIcon.ActivationReason.Trigger else None)
+        self.tray.activated.connect(self.tray_activated)
         if not screenshot and QSystemTrayIcon.isSystemTrayAvailable():
             self.tray.show()
         from .scenes_ui import SceneController
@@ -463,6 +463,8 @@ class Window(QMainWindow):
         self.backups = BackupController(self)
         from .app_mixer_ui import AppMixerController
         self.app_mixer=AppMixerController(self)
+        from .quick_mixer import QuickMixer
+        self.quick_mixer = QuickMixer(self)
         self.refresh(True)
         available = {d.id for d in self.devices}
         for identifier, config in self.settings.data['outputs'].items():
@@ -1180,6 +1182,7 @@ class Window(QMainWindow):
             return
         self.tray_signature = signature
         menu = QMenu(self)
+        menu.addAction("Quick mixer", self.quick_mixer.open_mixer)
         menu.addAction("Open sound manager", self.show_window)
         menu.addAction("Stop multi-output audio" if self.running else "Start multi-output audio", lambda: self.perform(self.toggle))
         menu.addAction('Resume outputs' if self.mutes.active('output') else 'Mute all outputs', lambda: self.perform(lambda: self.group_mute('output', not self.mutes.active('output'))))
@@ -1211,7 +1214,17 @@ class Window(QMainWindow):
         if previous:
             previous.deleteLater()
 
+    def tray_activated(self, reason):
+        if reason == QSystemTrayIcon.ActivationReason.Trigger:
+            if self.quick_mixer.isVisible():
+                self.quick_mixer.hide()
+            else:
+                self.quick_mixer.open_mixer()
+        elif reason == QSystemTrayIcon.ActivationReason.DoubleClick:
+            self.show_window()
+
     def show_window(self):
+        self.quick_mixer.hide()
         self.showNormal()
         self.raise_()
         self.activateWindow()
@@ -1228,6 +1241,7 @@ class Window(QMainWindow):
             self.status.setText("Could not finish audio cleanup: "+str(exc))
             return
         self.quitting = True
+        self.quick_mixer.hide()
         self.tray.hide()
         QApplication.instance().quit()
 

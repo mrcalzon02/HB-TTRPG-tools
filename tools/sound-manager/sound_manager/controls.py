@@ -1,6 +1,21 @@
 """Reversible group mute and bounded EQ editing history."""
 import copy
+import math
 import time
+
+def linked_volume_targets(levels, delta):
+    """Move a group by one shared normalized delta, retaining scalar offsets.
+
+    Clamp the shared movement, not individual outputs, so no member loses its
+    relative trim at either boundary. No mute or selection state is changed.
+    """
+    if not math.isfinite(delta) or any(not math.isfinite(v) or not 0 <= v <= 1 for v in levels.values()):
+        raise ValueError('Invalid linked volume levels')
+    if not levels:
+        return {}, 0.0
+    applied = max(-min(levels.values()), min(1-max(levels.values()), delta))
+    return {key: max(0.0, min(1.0, value+applied)) for key, value in levels.items()}, applied
+
 
 class MuteController:
     def __init__(self, settings):
