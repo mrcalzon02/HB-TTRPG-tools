@@ -12,6 +12,7 @@ from .playback import open_player, open_recorder, capture_latency
 from .channels import device_roles, LAYOUTS, convert
 from .timing import DelayLine, click_train
 from .waveform import WaveHistory
+from .output_guard import RoutedGain
 
 RATE, BLOCK = 48000, 480
 MASTER_POLL_SECONDS = .05
@@ -91,6 +92,7 @@ class OutputWorker(threading.Thread):
             count = len(roles)
             eq = Equalizer(channels=count)
             delay = DelayLine(channels=count)
+            guard = RoutedGain(RATE)
             with open_player(speaker, self.stop_event, roles=roles, samplerate=RATE, channels=count, blocksize=1920) as player:
                 self.ready.set()
                 while not self.stop_event.is_set():
@@ -115,11 +117,15 @@ class OutputWorker(threading.Thread):
                                            filters=config.get('filters', []), preamp=config.get('preamp', 0),
                                            balance=config.get('balance', 0), protect=config.get('protect', True),
                                            classic_gains=config.get('classic_gains'), tones=config.get('tones'))
-                    if config.get('_solo_silenced',False):
-                        processed *= 0
-                    # Last-stage master gain covers queued audio, EQ, monitored
-                    # microphones and test clicks without changing device trims.
-                    processed *= self.master_gain()
+                    # Final-stage protection covers all routed audio, including
+                    # monitored microphones and test clicks, even with EQ off.
+                    # Mute/solo/deselection and lower ceilings win immediately;
+                    # only increasing software gain is ramped.
+                    guard.apply(processed, self.master_gain(),
+                                config.get('_ceiling_percent', 100),
+                                config.get('_fade_ms', 0),
+                                muted=not config['selected'] or config.get('_panic', False)
+                                or config.get('_solo_silenced', False))
                     self.process_ms = (time.perf_counter()-processing_started)*1000
                     player.play(processed)
                     with self.lock:

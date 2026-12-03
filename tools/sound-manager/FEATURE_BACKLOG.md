@@ -320,3 +320,5 @@ Source implementation: read the active Windows capture cable's master level/mute
 | 1.0 | Qualified release | Build, launch, core routing, updater, help and verified release artifacts |
 
 0.11 increment 1 (development source): tray popup and linked selected/pinned output level adjustments. C06 partially implemented; custom named groups/independent gain buses remain open. C10 volume ceiling is next. The popup uses native master/output/app controls and existing scene/mute actions; no new audio streams. Hosted tests use fake endpoints; live tray and hardware qualification remain open.
+
+0.11 increment 2 (development source): C10 routed playback ceiling and C08 partial software gain-rise smoothing. Final worker attenuation is independent of EQ and native endpoint volume; decreases/mute apply immediately and settings persist locally. Native hardware fades, scene-wide crossfades and calibrated loudness protection remain open. Added deterministic gain-envelope, settings and fake-stream tests.

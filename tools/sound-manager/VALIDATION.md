@@ -77,3 +77,7 @@ The fake-device tests exercise initial non-full gain, live 100%/50%/zero and mut
 ### 0.11 development — quick mixer and linked adjustments
 
 Added hardware-independent Qt offscreen and pure logic tests in tests/test_quick_mixer.py: master/app/device API isolation, no writes on passive sync, stale default rejection, linked shared limits, pinned/selected membership, hidden-device exclusion, scene dispatch and popup timer lifecycle. Source checks run on the existing Windows workflow. Real taskbar opening/placement, media keys, endpoint writes, Bluetooth reconnect, and live application session changes need a headed hardware check. No physical-device validation is implied by the fake tests.
+
+### 0.11 development — playback protection and soft start
+
+Added deterministic tests of ceiling/master multiplication, zero/mute, immediate decreases, sample-counted six-channel fade equivalence across block sizes, invalid setting rejection, persistence and live fake-worker reconfiguration without stream reopening. Test command: python -m unittest discover -s tests -v. These are source/fake-device checks, not calibrated acoustic validation. Live Windows/Linux driver response, endpoint volume jumps outside the routed stage, and physical reconnect behavior remain unverified.

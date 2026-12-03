@@ -46,7 +46,9 @@ class FakeWindow(QWidget):
         self.backend = SimpleNamespace(windows=True, defaults=lambda: {'output:0': self.default},
                                        devices=lambda: self.devices, volume=Mock(side_effect=self.set_volume),
                                        mute=Mock(side_effect=self.set_mute))
-        self.settings = SimpleNamespace(preference=lambda key: {'favorite':key=='a','hidden':key=='hidden'})
+        self.settings = SimpleNamespace(preference=lambda key: {'favorite':key=='a','hidden':key=='hidden'},
+                                        playback_protection=lambda: (100, 200))
+        self.show_playback_protection = Mock()
         self.mutes = SimpleNamespace(active=lambda kind: False)
         self.scenes = SimpleNamespace(catalog={'Desk':{}}, apply=Mock())
         self.app_mixer = SimpleNamespace(mixer=SimpleNamespace(items={'game':{'name':'Game','volume':.6,'muted':False}},

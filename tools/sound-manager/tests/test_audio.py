@@ -104,6 +104,33 @@ class FakeMaster:
         return self.state[1]
 
 class RoutingTests(unittest.TestCase):
+    def test_live_routed_ceiling_and_soft_start_keep_existing_streams(self):
+        card = FakeCard()
+        engine = Engine(card)
+        base = dict(config(), eq=False, _ceiling_percent=50, _fade_ms=100)
+        engine.start('bus', {'a': base, 'b': base})
+        def wait_for_level(level):
+            deadline = time.monotonic()+2
+            while time.monotonic()<deadline:
+                if all(card.played.get(k) and abs(float(card.played[k][-1][-1, 0])-level)<.0001 for k in ('a','b')):
+                    return
+                time.sleep(.01)
+            self.fail(f'Outputs did not reach {level}')
+        try:
+            wait_for_level(.005)
+            self.assertTrue(all(float(abs(block).max())<=.005001 for blocks in card.played.values() for block in blocks))
+            self.assertLess(float(abs(card.played['a'][0]).max()), .005)
+            engine.configure({'a':dict(base, _ceiling_percent=20), 'b':dict(base, _ceiling_percent=20)})
+            wait_for_level(.002)
+            engine.configure({'a':dict(base, _panic=True), 'b':dict(base, _panic=True)})
+            wait_for_level(0)
+            self.assertFalse(card.played['a'][-1].any())
+            engine.configure({'a':base, 'b':base})
+            wait_for_level(.005)
+            self.assertEqual(card.opens, {'a':1,'b':1})
+        finally:
+            engine.stop()
+
     def test_windows_master_tracks_all_outputs_without_reopening(self):
         card = FakeCard()
         engine = Engine(card)

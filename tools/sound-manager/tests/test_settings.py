@@ -40,3 +40,18 @@ class WaveformSettingsTests(unittest.TestCase):
             reopened = Settings(path)
             self.assertTrue(reopened.output('speakers')['waveform'])
             self.assertTrue(reopened.input('microphone')['waveform'])
+
+class PlaybackProtectionSettingsTests(unittest.TestCase):
+    def test_local_protection_defaults_validation_and_roundtrip(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'settings.json'
+            settings = Settings(path)
+            self.assertEqual(settings.playback_protection(), (100, 200))
+            settings.set_playback_protection(65, 350)
+            settings.save()
+            self.assertEqual(Settings(path).playback_protection(), (65, 350))
+            with self.assertRaises(ValueError):
+                settings.set_playback_protection(101, 350)
+            self.assertEqual(settings.playback_protection(), (65, 350))
+            settings.data['routed_ceiling_percent'] = 'broken'
+            self.assertEqual(settings.playback_protection(), (0, 350))

@@ -4,6 +4,7 @@ import sys
 import math
 import copy
 from pathlib import Path
+from .output_guard import DEFAULT_CEILING, DEFAULT_FADE_MS, protection_values
 
 def data_dir():
     if os.environ.get("SOUND_MANAGER_DATA"):
@@ -37,6 +38,30 @@ class Settings:
                     self.save()
             except (ValueError, OSError) as exc:
                 self.warning = f"Could not read saved settings: {exc}"
+
+    def playback_protection(self):
+        """Local safety preferences are intentionally outside scenes/backups."""
+        ceiling = self.data.get('routed_ceiling_percent', DEFAULT_CEILING)
+        fade = self.data.get('routed_fade_ms', DEFAULT_FADE_MS)
+        try:
+            return protection_values(ceiling, fade)
+        except ValueError:
+            # Do not silently remove a potentially intentional attenuation
+            # setting when malformed local data is loaded.
+            try:
+                ceiling, _ = protection_values(ceiling, 0)
+            except ValueError:
+                ceiling = 0
+            try:
+                _, fade = protection_values(100, fade)
+            except ValueError:
+                fade = DEFAULT_FADE_MS
+            return ceiling, fade
+
+    def set_playback_protection(self, ceiling, fade_ms):
+        ceiling, fade_ms = protection_values(ceiling, fade_ms)
+        self.data['routed_ceiling_percent'] = ceiling
+        self.data['routed_fade_ms'] = fade_ms
 
     def output(self, identifier, selected=False):
         item = self.data["outputs"].setdefault(identifier, {})

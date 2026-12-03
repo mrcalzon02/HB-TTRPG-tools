@@ -10,6 +10,8 @@ A local desktop app for Windows 10/11 and Linux. No subscription, account, brows
 
 The development source adds a compact tray quick mixer for native master, output and active-app levels, output/microphone group mute, scene recall and linked ±5 percentage-point adjustment of visible selected or pinned outputs. Linked moves preserve scalar offsets and stop together at a boundary. No new audio streams are opened by the popup. See [Help](HELP.md) for limits and operation. This is not part of the published 0.10.2 installer; hardware/taskbar qualification remains pending.
 
+The next development increment adds a local **Playback protection** dialog, a 0–100% routed playback ceiling and configurable 0–2000 ms soft-start/software gain rise (default 200 ms). It applies after EQ without rewriting OS volume or native output trims. Decreases and mute are immediate at the worker; hardware volume changes and direct routes remain outside this protection. These settings survive restart and are not replaced by scenes/backups. Live hardware behavior and acoustic level remain unverified.
+
 ## Version 0.10.2 — Windows master volume correction
 
 The normal Windows master volume and mute now control manager-routed playback without replacing independent output trims, EQ or delays. Routing startup no longer forces the Windows virtual cable to full volume or unmutes it. See [release notes](RELEASE_NOTES.md) and [Help](HELP.md) for the optional native-volume compatibility mode. Automated source checks passed on the hosted Windows runner; live VB-CABLE hardware behavior remains unverified.

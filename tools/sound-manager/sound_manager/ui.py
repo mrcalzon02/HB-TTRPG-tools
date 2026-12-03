@@ -297,6 +297,7 @@ class Window(QMainWindow):
         self.manage_menu = QMenu(self)
         self.manage_menu.addAction('Scenes',lambda:self.scenes.show())
         self.manage_menu.addAction('Health / devices',self.show_health)
+        self.manage_menu.addAction('Playback protection', self.show_playback_protection)
         self.manage_menu.addAction('Backup / restore',lambda:self.backups.show())
         self.manage_menu.addAction('Help',self.show_help)
         self.manage_menu.addSeparator()
@@ -500,7 +501,23 @@ class Window(QMainWindow):
             traceback.print_exc()
 
     def configurations(self):
-        return {d.id: self.processing_config(dict(self.settings.output(d.id, d.default), selected=self.selected(d) and not self.returns.settling(d.id), _native_roles=d.channels, _panic=self.mutes.active('output'), _solo_silenced=self.solo_id is not None and d.id != self.solo_id)) for d in self.devices if d.kind == "output" and not d.virtual}
+        ceiling, fade = self.settings.playback_protection()
+        return {d.id: self.processing_config(dict(self.settings.output(d.id, d.default), selected=self.selected(d) and not self.returns.settling(d.id), _native_roles=d.channels, _panic=self.mutes.active('output'), _solo_silenced=self.solo_id is not None and d.id != self.solo_id, _ceiling_percent=ceiling, _fade_ms=fade)) for d in self.devices if d.kind == "output" and not d.virtual}
+
+    def show_playback_protection(self):
+        from .protection_ui import PlaybackProtectionDialog
+        self.quick_mixer.hide()
+        if not getattr(self, 'protection_dialog', None):
+            self.protection_dialog = PlaybackProtectionDialog(self)
+        self.protection_dialog.load()
+        self.protection_dialog.show()
+        self.protection_dialog.raise_()
+        self.protection_dialog.activateWindow()
+
+    def set_playback_protection(self, ceiling, fade_ms):
+        self.settings.set_playback_protection(ceiling, fade_ms)
+        self.save_and_apply()
+        self.status.setText(f'Routed playback ceiling {ceiling}% · soft start {fade_ms} ms. Native volume controls unchanged.')
 
     def processing_config(self, config):
         result = dict(config)
@@ -1123,7 +1140,9 @@ class Window(QMainWindow):
             if self.backend.windows:
                 level, muted = self.engine.master_state
                 master = ' · Windows master '+('muted' if muted else f'{round(level*100)}%')
-            self.signal_status.setText(f"{signal} · "+('all outputs muted' if self.mutes.active('output') else f'{len(active)} outputs active')+master)
+            ceiling, fade = self.settings.playback_protection()
+            protection = f' · routed ceiling {ceiling}%' if ceiling < 100 else ''
+            self.signal_status.setText(f"{signal} · "+('all outputs muted' if self.mutes.active('output') else f'{len(active)} outputs active')+master+protection)
             desired = any(c.get('selected', False) for c in self.settings.data['outputs'].values())
             if desired and not active and all(w.ready.is_set() for w in self.engine.workers.values()):
                 if not self.start_fallback():
@@ -1183,6 +1202,7 @@ class Window(QMainWindow):
         self.tray_signature = signature
         menu = QMenu(self)
         menu.addAction("Quick mixer", self.quick_mixer.open_mixer)
+        menu.addAction('Playback protection', self.show_playback_protection)
         menu.addAction("Open sound manager", self.show_window)
         menu.addAction("Stop multi-output audio" if self.running else "Start multi-output audio", lambda: self.perform(self.toggle))
         menu.addAction('Resume outputs' if self.mutes.active('output') else 'Mute all outputs', lambda: self.perform(lambda: self.group_mute('output', not self.mutes.active('output'))))
