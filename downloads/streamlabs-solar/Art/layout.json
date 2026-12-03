@@ -1,0 +1,78 @@
+{
+  "screens": [
+    [
+      "waiting",
+      "STARTING SOON",
+      "The stream will begin shortly.",
+      true
+    ],
+    [
+      "intermission",
+      "INTERMISSION",
+      "Back to the action in a moment.",
+      true
+    ],
+    [
+      "brb",
+      "BE RIGHT BACK",
+      "Thanks for waiting.",
+      true
+    ],
+    [
+      "paused",
+      "STREAM PAUSED",
+      "The broadcast will resume shortly.",
+      false
+    ],
+    [
+      "ending",
+      "ENDING SOON",
+      "Thanks for spending time here.",
+      true
+    ],
+    [
+      "offline",
+      "OFFLINE",
+      "See you at the next stream.",
+      false
+    ],
+    [
+      "capture_standby",
+      "CAPTURE STANDBY",
+      "Waiting for the selected application.",
+      false
+    ]
+  ],
+  "statuses": [
+    [
+      "live",
+      "LIVE",
+      "#f45c55"
+    ],
+    [
+      "waiting",
+      "WAITING",
+      "#e5bb67"
+    ],
+    [
+      "brb",
+      "BE RIGHT BACK",
+      "#e5bb67"
+    ],
+    [
+      "paused",
+      "PAUSED",
+      "#6fa6f6"
+    ],
+    [
+      "ending",
+      "ENDING",
+      "#99aec6"
+    ],
+    [
+      "offline",
+      "OFFLINE",
+      "#99aec6"
+    ]
+  ]
+}
