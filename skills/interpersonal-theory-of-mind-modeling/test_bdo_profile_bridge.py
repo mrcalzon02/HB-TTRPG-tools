@@ -25,7 +25,7 @@ class BDOBridge(unittest.TestCase):
         ])
         self.scene = {
             "schema": "fiction.bdo-reviewed-scene.v1", "scene_id": "later", "observer": "A",
-            "subject": "B", "personality_id": "WEB-1", "observer_profile": {"adult": True},
+            "subject": "B", "personality_id": "WEB-1", "rewrite_chapter": 3, "observer_profile": {"adult": True},
             "subject_adult": True, "observations": [{"trait": "hair-color", "value": "blond", "source": "example:1"}],
             "preferences": [{"trait": "hair-color", "value": "blond", "kind": "attraction",
                              "domain": "romantic", "source": "example character notes"}],
@@ -63,6 +63,28 @@ class BDOBridge(unittest.TestCase):
     def test_accepts_source_for_preference_without_existing_row(self):
         packet = self.assemble()
         self.assertEqual(packet["profiles"]["A"]["preferences"][0]["source"], "example character notes")
+
+    def test_later_row_is_rejected_even_for_the_correct_pair(self):
+        self.scene["rewrite_chapter"] = 1
+        with self.assertRaisesRegex(ValueError, "later rewrite chapter 2"):
+            self.assemble()
+
+    def test_same_chapter_requires_explicit_event_provenance(self):
+        self.scene["rewrite_chapter"] = 2
+        with self.assertRaisesRegex(ValueError, "exact same-chapter source"):
+            self.assemble()
+        self.scene["same_chapter_source"] = "Rewrite Ch. 2"
+        self.assertTrue(self.assemble()["viewpoints"]["A"]["B"]["impressions"])
+
+    def test_no_chapter_or_legacy_label_is_not_guessed(self):
+        del self.scene["rewrite_chapter"]
+        with self.assertRaisesRegex(ValueError, "reviewed scene"):
+            self.assemble()
+        web, attraction = source_rows(self.root, "A", "B")
+        web["WEB-1"]["Chapter / Time"] = "Original draft Ch. 2"
+        self.scene["rewrite_chapter"] = 2
+        with self.assertRaisesRegex(ValueError, "recognized rewrite chapter"):
+            build(web, attraction, self.scene, "A", "B")
 
     def test_duplicate_roster_id_rejected(self):
         self.write(ROSTER, ["Character ID", "Name"], [["A", "A"], ["A", "B"]])

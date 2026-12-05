@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import re
 
 from character_profile import obj, require, rows, token, words, review_character
 
@@ -65,6 +66,22 @@ def candidates(web, attraction):
     }
 
 
+def check_chronology(row, scene):
+    selected = row["Chapter / Time"].strip()
+    found = re.fullmatch(
+        r"(?:Rewrite|Rewritten) Ch\. ([1-9][0-9]{0,3})(?:[A-Z])?(?: opening| continuation)?",
+        selected,
+    )
+    require(found is not None, "Selected row lacks a recognized rewrite chapter label")
+    chapter = scene.get("rewrite_chapter")
+    require(type(chapter) is int and 1 <= chapter <= 9999, "Set the reviewed scene's rewrite_chapter")
+    source_chapter = int(found.group(1))
+    require(source_chapter <= chapter, f"Selected row is from later rewrite chapter {source_chapter}")
+    if source_chapter == chapter:
+        require(scene.get("same_chapter_source") == selected,
+                "Confirm the exact same-chapter source label is already known at this scene")
+
+
 def build(web, attraction, scene, observer, subject):
     scene = obj(scene)
     require(scene.get("schema") == "fiction.bdo-reviewed-scene.v1", "Unsupported review format")
@@ -103,6 +120,7 @@ def build(web, attraction, scene, observer, subject):
         ref = token(ref)
         require(ref in web, f"Personality row is not for this viewpoint: {ref}")
         row = web[ref]
+        check_chronology(row, scene)
         impressions = [{"domain": domain, "text": words(row[column]),
                         "source": f"{WEB}#{ref}"}
                        for domain, column in IMPRESSION_COLUMNS.items()

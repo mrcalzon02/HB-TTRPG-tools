@@ -65,11 +65,24 @@ prepare a snapshot, supply `--review reviewed.json` and redirect the output to a
   "scene_id": "reviewed.ch2.scene",
   "observer": "BDO-C005",
   "subject": "BDO-C006",
-  "personality_id": "WEB-009"
+  "personality_id": "WEB-009",
+  "rewrite_chapter": 2,
+  "same_chapter_source": "Rewritten Ch. 2"
 }
 ```
 
-Use this chapter-2 row only where it applies. Optional reviewed inputs are
+Use this chapter-2 row only after the viewpoint it records has formed. A
+selected row from a later chapter or an unrecognized timeline label is refused.
+For a same-chapter row, `same_chapter_source` confirms its exact source label
+after checking that its events precede the scene. It does not guess order among
+different scenes within the same chapter. For older chapters, omit that field.
+
+The current export has 18 roster entries and no structured appearance columns.
+All six attraction rows are person-specific imprints. Record general likes and
+dislikes, appearance, and what was actually perceived as separately reviewed,
+source-linked annotations. Leave undocumented traits unknown.
+
+Optional reviewed inputs are
 `observer_profile` (traits, values, goals, pressures, likes, dislikes,
 boundaries and adult confirmation), `subject_adult`, `observations`, and
 `preferences`. Use a source for each newly annotated preference, or
