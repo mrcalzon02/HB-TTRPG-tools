@@ -33,6 +33,7 @@ def source_files():
         ACTOR + 'SKILL.md', ACTOR + 'PROVENANCE.md', ACTOR + 'SCENE_MEMORY.md',
         ACTOR + 'scene_memory.py', ACTOR + 'scene_recall.py', ACTOR + 'scene-memory-schema.json',
         ACTOR + 'character_profile.py', ACTOR + 'character-profile-example.json', ACTOR + 'CHARACTER_PROFILE.md',
+        ACTOR + 'bdo_profile_bridge.py',
         ACTOR + 'harbor-clerk-scene.json', ACTOR + 'autumn-conversation.json',
         DICE + 'SKILL.md', DICE + 'PROVENANCE.md', DICE + 'manifest.json',
         DICE + 'scripts/secure_dice.py', DICE + 'scripts/secure-dice.js',

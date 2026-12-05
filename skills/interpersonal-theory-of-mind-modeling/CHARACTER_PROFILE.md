@@ -40,3 +40,40 @@ writer, not gates that permit a scene or override boundaries.
 The example deliberately gives the observer a different impression from the
 subject's private profile. Swap the observer and subject to see that the
 original impression is not reused in the reverse direction.
+
+## Start from the existing Beneath Dappled Oaks exports
+
+Run this from a checkout, or point the extracted GM kit at a directory with the
+three continuity CSVs (`03-characters.csv`, `06-attraction-intimacy.csv`,
+`13-directional-personality-web.csv`). The kit does not redistribute the CSVs.
+
+```sh
+python3 skills/interpersonal-theory-of-mind-modeling/bdo_profile_bridge.py \
+  --exports data/state-of-mind/beneath-dappled-oaks \
+  --observer BDO-C005 --subject BDO-C006
+```
+
+This lists existing row IDs, chapter labels and statuses for that direction. The
+exports lag the published story; never assume the latest row is current at your
+scene, and reconcile it against the chapter and original workbook first. To
+prepare a snapshot, supply `--review reviewed.json` and redirect the output to a
+**new** file, then run the checker on it. A minimal input is:
+
+```json
+{
+  "schema": "fiction.bdo-reviewed-scene.v1",
+  "scene_id": "reviewed.ch2.scene",
+  "observer": "BDO-C005",
+  "subject": "BDO-C006",
+  "personality_id": "WEB-009"
+}
+```
+
+Use this chapter-2 row only where it applies. Optional reviewed inputs are
+`observer_profile` (traits, values, goals, pressures, likes, dislikes,
+boundaries and adult confirmation), `subject_adult`, `observations`, and
+`preferences`. Use a source for each newly annotated preference, or
+`record_id` for an eligible general preference in the observer's export. A
+person-specific imprint is not a general type. The bridge copies only designated
+viewpoint columns from the selected row and deliberately excludes author-only
+contradictions and secrets. It does not open or modify the live Drive workbook.
