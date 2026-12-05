@@ -17,7 +17,12 @@ on:
       - 'skills/tabletop-sandbox-data-management/**'
       - 'tools/foundry-mcp/**'
       - 'api/ai/world-detail.json'
+      - 'api/ai/world-detail-catalog.json'
+      - 'api/ai/world-detail-domains/**'
+      - 'api/ai/world-economy.json'
       - 'world-detail-engine.js'
+      - 'world-economy-engine.js'
+      - 'scripts/validate-world-economy.cjs'
       - 'skills/iterative-world-detail/SKILL.md'
       - 'tools/world-detail/**'
       - 'tools/gm-quickstart.py'
@@ -52,6 +57,11 @@ jobs:
             /tools/foundry-mcp/
             /world-detail-engine.js
             /api/ai/world-detail.json
+            /api/ai/world-detail-catalog.json
+            /api/ai/world-detail-domains/
+            /api/ai/world-economy.json
+            /world-economy-engine.js
+            /scripts/validate-world-economy.cjs
             /skills/iterative-world-detail/SKILL.md
             /tools/world-detail/
             /tools/gm-quickstart.py
@@ -69,13 +79,30 @@ jobs:
           python3 -m unittest discover -s tests -p test_storyteller_guidance.py -v
           node --test tests/test-initiative-tracker.mjs
 
-      - name: Call the downloaded kit through a real MCP client
+      - name: Exercise both downloaded CLIs and the real MCP client
         run: |
           kit="$RUNNER_TEMP/gm-kit"
           python3 -m zipfile -e downloads/foundry-gm-tools.zip "$kit"
           cd "$kit"
           test -s tools/initiative-tracker.html
           node tools/world-detail/test-cli.mjs
+          node scripts/validate-world-economy.cjs
+          node tools/world-detail/economy-cli.cjs < tools/world-detail/examples/village-300.json > "$RUNNER_TEMP/gm-economy-baseline.json"
+          node tools/world-detail/economy-cli.cjs < tools/world-detail/examples/village-300-disrupted.json > "$RUNNER_TEMP/gm-economy-disrupted.json"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          base = Path(sys.argv[1])
+          for name, expected in [('baseline', (0, None)), ('disrupted', (520, 17))]:
+              data = json.loads((base / f'gm-economy-{name}.json').read_text())
+              food = next(resource for resource in data['resources'] if resource['id'] == 'food')
+              actual = (food['unmet'], food['firstShortageDay'])
+              if actual != expected:
+                  raise SystemExit(f'{name}: expected {expected}, got {actual}')
+              print(f'{name}: unmet food {actual[0]}, first shortfall day {actual[1]}')
+          PY
           python3 tools/gm-quickstart.py demo
           python3 -m venv "$RUNNER_TEMP/gm-kit-venv"
           py="$RUNNER_TEMP/gm-kit-venv/bin/python"

@@ -15,13 +15,19 @@ DICE = 'skills/tabletop-dice-rolling/'
 STATE = 'skills/tabletop-sandbox-data-management/'
 HANDBOOK = 'docs/storyteller-handbook/'
 CONNECTOR = 'tools/foundry-mcp/'
+WORLD = 'tools/world-detail/'
+WORLD_API = 'api/ai/'
 
 
 def source_files():
     paths = [
         'tools/initiative-tracker.html', 'tools/gm-quickstart.py', 'tools/storyteller_guidance.py',
-        'world-detail-engine.js', 'tools/world-detail/cli.mjs', 'tools/world-detail/test-cli.mjs',
-        'tools/world-detail/README.md', 'api/ai/world-detail.json', 'skills/iterative-world-detail/SKILL.md',
+        'world-detail-engine.js', WORLD + 'cli.mjs', WORLD + 'test-cli.mjs', WORLD + 'README.md',
+        WORLD + 'SOURCES.md', WORLD_API + 'world-detail.json', WORLD_API + 'world-detail-catalog.json',
+        'world-economy-engine.js', WORLD + 'economy-cli.cjs', WORLD + 'ECONOMY.md',
+        WORLD + 'examples/village-300.json', WORLD + 'examples/village-300-disrupted.json',
+        WORLD_API + 'world-economy.json', 'scripts/validate-world-economy.cjs',
+        'skills/iterative-world-detail/SKILL.md',
         'skills/index.json', 'docs/blacklight/charles-personality-engram.json',
         'docs/blacklight/charles-personality-engram-manifest.json',
         ACTOR + 'SKILL.md', ACTOR + 'PROVENANCE.md', ACTOR + 'SCENE_MEMORY.md',
@@ -34,6 +40,15 @@ def source_files():
         CONNECTOR + 'README.md', CONNECTOR + 'server.py', CONNECTOR + 'smoke.py',
         CONNECTOR + 'requirements.txt',
     ]
+    catalog = json.loads((ROOT / WORLD_API / 'world-detail-catalog.json').read_bytes())
+    if not catalog['domainIndexes'] or catalog['domains'].keys() != catalog['domainIndexes'].keys():
+        raise ValueError('World-detail catalog and domain indexes differ')
+    for domain, path in catalog['domainIndexes'].items():
+        if not domain.isascii() or not domain.replace('-', '').isalpha():
+            raise ValueError('Invalid world-detail domain ID')
+        if path != 'world-detail-domains/' + domain + '.json':
+            raise ValueError('Unexpected world-detail domain path')
+        paths.append(WORLD_API + path)
     index = json.loads((ROOT / HANDBOOK / 'ai/index.json').read_bytes())
     for topic in index['modules']:
         name = topic['id']
