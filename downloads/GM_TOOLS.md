@@ -22,6 +22,12 @@ python skills/interpersonal-theory-of-mind-modeling/scene_recall.py --help
 
 The dice command rolls on your machine. The handbook lookup returns whole topics under a byte budget. The actor-recall command reads a scene ledger at a chosen point in its history. [Scene format and examples](https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/skills/interpersonal-theory-of-mind-modeling/SCENE_MEMORY.md) · [Storyteller’s Handbook](https://github.com/mrcalzon02/HB-TTRPG-tools/blob/main/docs/storyteller-handbook/README.md)
 
+## Check a character's viewpoint and preferences
+
+Use the offline character profile checker (see `skills/interpersonal-theory-of-mind-modeling/CHARACTER_PROFILE.md` in the ZIP)
+for what the viewpoint character has noticed, how they regard the other person,
+and which authored traits or preferences might matter in this scene.
+
 ## Trace a world detail
 
 The optional Node.js command uses the bundled world-detail engine. Save the following as `flour.json`.

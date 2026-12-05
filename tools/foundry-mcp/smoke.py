@@ -26,7 +26,7 @@ async def smoke() -> None:
     async with stdio_client(params) as (reader, writer), ClientSession(reader, writer) as session:
         init = await session.initialize()
         names = sorted(tool.name for tool in (await session.list_tools()).tools)
-        assert names == ["recall_scene", "review_actor_at_scene", "roll_dice", "storyteller_guidance"], names
+        assert names == ["recall_scene", "review_actor_at_scene", "review_character_profile", "roll_dice", "storyteller_guidance"], names
 
         async def call(name, arguments):
             result = await session.call_tool(name, arguments)
@@ -44,6 +44,14 @@ async def smoke() -> None:
         after = await call("review_actor_at_scene", {"ledger": ledger, "actor_id": "clerk", "as_of": "harbor"})
         before = await call("review_actor_at_scene", {"ledger": ledger, "actor_id": "clerk", "before": "harbor"})
         assert "blue ledger" in json.dumps(after) and "blue ledger" not in json.dumps(before)
+        example = (HERE.parents[1] / "skills" / "interpersonal-theory-of-mind-modeling"
+                   / "character-profile-example.json")
+        snapshot = json.loads(example.read_text(encoding="utf-8"))
+        profile = await call("review_character_profile", {
+            "snapshot": snapshot, "observer_id": "clerk", "subject_id": "guest", "context": "romantic"})
+        assert profile["romance_assessed"] and profile["consent"] == "not-assessed"
+        assert profile["preference_checks"][0]["status"] == "matches-observation"
+        assert "auburn" not in json.dumps(profile) and "old map" not in json.dumps(profile)
         guidance = await call("storyteller_guidance", {"topic_ids": ["detail"]})
         assert guidance["kind"] == "advisory-static-guidance" and any(m["id"] == "detail" for m in guidance["modules"])
         encoded = json.dumps(guidance, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

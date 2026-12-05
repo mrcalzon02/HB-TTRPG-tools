@@ -76,6 +76,7 @@ jobs:
       - name: Exercise actor recall, storyteller guidance and initiative
         run: |
           python3 -m unittest discover -s skills/interpersonal-theory-of-mind-modeling -p 'test_scene*.py' -v
+          python3 -m unittest discover -s skills/interpersonal-theory-of-mind-modeling -p 'test_character_profile.py' -v
           python3 -m unittest discover -s tests -p test_storyteller_guidance.py -v
           node --test tests/test-initiative-tracker.mjs
 
@@ -103,6 +104,9 @@ jobs:
                   raise SystemExit(f'{name}: expected {expected}, got {actual}')
               print(f'{name}: unmet food {actual[0]}, first shortfall day {actual[1]}')
           PY
+          python3 skills/interpersonal-theory-of-mind-modeling/character_profile.py \
+            --snapshot skills/interpersonal-theory-of-mind-modeling/character-profile-example.json \
+            --observer clerk --subject guest --context romantic > "$RUNNER_TEMP/gm-character-viewpoint.json"
           python3 tools/gm-quickstart.py demo
           python3 -m venv "$RUNNER_TEMP/gm-kit-venv"
           py="$RUNNER_TEMP/gm-kit-venv/bin/python"

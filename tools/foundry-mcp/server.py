@@ -15,6 +15,7 @@ sys.path[:0] = [str(SKILLS.parent / "tools"), str(SKILLS / "tabletop-dice-rollin
 import secure_dice
 import scene_memory
 import scene_recall
+from character_profile import review_character
 from storyteller_guidance import get_guidance
 
 
@@ -68,6 +69,14 @@ def review_actor_at_scene(ledger: Record, actor_id: ActorId, as_of: ActorId | No
     result = scene_recall.actor_recall(ledger, actor_id, as_of=as_of, before=before,
                                        limit=limit, scene_order=scene_order)
     return compact(result)
+
+
+@server.tool(annotations=READ, structured_output=False)
+def review_character_profile(snapshot: Record, observer_id: ActorId, subject_id: ActorId,
+                             context: str = "general") -> str:
+    """Compare a fictional character's preferences and observed traits at one reviewed scene."""
+    bounded(snapshot, 512 * 1024)
+    return compact(review_character(snapshot, observer_id, subject_id, context))
 
 
 @server.tool(annotations=READ, structured_output=False)

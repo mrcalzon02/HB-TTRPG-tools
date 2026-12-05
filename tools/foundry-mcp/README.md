@@ -7,6 +7,7 @@ A desktop or command-line MCP client starts this Python process on the same mach
 | `roll_dice` | `{"command":"2d6+1"}` | Individual dice, subtotal, modifier, total and randomness source from the Foundry roller. |
 | `recall_scene` | One annotated scene, `actor_id`, a `cue` and optional `limit` | Cue-matched dialogue from that actor’s hearing. Each result retains its source memory ID and flags a shortened quotation. |
 | `review_actor_at_scene` | One ledger, `actor_id`, exactly one of `as_of` or `before`, optional `limit` | The recorded observations, statements and beliefs available at that boundary. Multi-scene ledgers require the reviewed list of scene IDs in `scene_order`. |
+| `review_character_profile` | One [reviewed scene snapshot](../../skills/interpersonal-theory-of-mind-modeling/CHARACTER_PROFILE.md), observer and subject IDs, and optional context | Directional character profile, observed traits, impressions and preference cues. No scene outcome or reciprocity inference. |
 | `storyteller_guidance` | `{"topic_ids":["detail"]}` or an empty list for discovery | Up to four handbook topics as compact, revision-tagged JSON, with a maximum of 1,250 bytes of tool content. |
 
 The client supplies the scene or ledger as JSON. It controls where its own copy is stored. A request can include up to 64 KiB of scene JSON or 512 KiB of ledger JSON.

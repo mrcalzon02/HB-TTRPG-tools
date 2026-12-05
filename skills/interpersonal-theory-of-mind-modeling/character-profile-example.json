@@ -1,0 +1,33 @@
+{
+  "schema": "fiction.character-profile-snapshot.v1",
+  "scene_id": "harbor.reception",
+  "profiles": {
+    "clerk": {
+      "adult": true,
+      "values": [{"text": "Keeps promises", "source": "character notes, p. 2"}],
+      "goals": [{"text": "Bring the guest list up to date", "source": "harbor.reception:1"}],
+      "pressures": [{"text": "On duty", "source": "harbor.reception:1"}],
+      "boundaries": [{"text": "Keep the conversation professional on duty", "source": "harbor.reception:1"}],
+      "preferences": [
+        {"trait": "hair-color", "value": "blond", "kind": "attraction", "domain": "romantic", "source": "character notes, p. 2"},
+        {"trait": "habit", "value": "interrupts", "kind": "dislike", "domain": "general", "source": "character notes, p. 3"}
+      ]
+    },
+    "guest": {
+      "adult": true,
+      "traits": [{"trait": "hair-color", "value": "auburn", "source": "author notes only"}],
+      "goals": [{"text": "PRIVATE: Recover the old map", "source": "author notes only"}]
+    }
+  },
+  "viewpoints": {
+    "clerk": {
+      "guest": {
+        "observations": [
+          {"trait": "hair-color", "value": "blond", "source": "harbor.reception:2 apparent wig"},
+          {"trait": "habit", "value": "interrupts", "source": "harbor.reception:3"}
+        ],
+        "impressions": [{"domain": "trust", "text": "Reliable on a deadline; discretion untested", "source": "harbor.previous:4"}]
+      }
+    }
+  }
+}

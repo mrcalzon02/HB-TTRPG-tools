@@ -84,6 +84,14 @@ For fiction writing, consult `SCENE_MEMORY.md` and the approved `scene-memory-sc
 
 The synthetic A/B/C/D autumn example and unit tests show intentional versus naturally curly winter hair, cold-weather preferences, a correction witnessed by C, and D's lack of information. BDO's original workbook and Nowhere King's canonical episode ledgers stay authoritative and unchanged. The source-annotation step is not yet fully automatic, and this module has not been qualified as an LCI native execution adapter. Pair with `procedural-story-directive-computation` for post-scene continuity checks.
 
+## Scene preparation from character profiles
+
+Use [CHARACTER_PROFILE.md](CHARACTER_PROFILE.md) for the runnable, read-only
+profile and personality-web check. Join an observer's documented traits,
+preferences and current pressures to that observer's recorded impressions and
+perceptions. Do not use the subject's hidden canon for viewpoint knowledge, or
+treat a preference match as a decision, mutual interest, or consent.
+
 ## Agentic workflow
 
 ### 1. Resolve direction
