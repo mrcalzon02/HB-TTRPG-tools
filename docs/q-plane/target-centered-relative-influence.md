@@ -51,3 +51,12 @@ console.log(JSON.stringify(exercise(),null,2));
 ```
 
 Next research question: which independent, observable target response variables and uncertainties would make a relative influence relationship identifiable? Establish this for abstract vector data and ordinary non-radiological measured systems before claiming a physical interpretation. No source handling, radiation experiment, apparatus or material design. Standalone runtime and website deployment unverified.
+
+## 5. Owner insight — target-relative prime falloff ranges
+
+The target-centred origin gives the previously proposed prime-regulated falloff ranges a concrete representational purpose: nested ranges relative to the recipient of an observed response, rather than ranges with respect to an unspecified origin. This is an owner-identified research direction, not a confirmation that physical effects follow prime-number laws.
+
+Retain three different objects: (1) the declared radial or directional range boundaries and their units/scale; (2) the conditional probability measure of a specified relative-position observation, including uncertainty and azimuth; (3) an independently observed response and its own units, direction or other outcome coordinates. Do not conflate the nested tail probability with the probability mass of one shell, the magnitude of a response, or a causal interaction strength. A tail is monotone because its events are nested; a response need not be monotone, and geometry alone cannot determine it. Unequal-width shells need not have monotonically decreasing masses. Preserve the originating traversal plane and distinguish the target-centred separation from the original normal Delta.
+
+This creates a general research question about target-anchored influence representations: can one preserve and compare independently observed response information across declared relative ranges without discarding direction, provenance or uncertainty? Any claim that primes improve the representation must be evaluated against matched nonprime alternatives. The observation bookkeeping is distinct from a physical interaction model. No radiological response calculation, particle prediction, new physical experiment or numerical validation is added by this clarification.
+
