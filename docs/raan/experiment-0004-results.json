@@ -1,0 +1,4556 @@
+{
+  "experiment": "RAAN-0004",
+  "date": "2026-12-06",
+  "architecture": {
+    "input_dimensions": 9,
+    "fixed_nonlinear_features": 24,
+    "regions": 3,
+    "active_nodes": 8,
+    "trainable_active_readout_coefficients": 8,
+    "epochs_per_phase": 120,
+    "train_examples": 192,
+    "validation_examples": 96,
+    "test_examples": 128,
+    "phase_schedule": [
+      "A",
+      "B",
+      "A"
+    ],
+    "seeds": [
+      7,
+      19,
+      41,
+      83,
+      131
+    ]
+  },
+  "summary": [
+    {
+      "mode": "static",
+      "mean_final_mse": [
+        0.22822176649214448,
+        0.13796008456574968,
+        0.23291821865702275
+      ],
+      "mean_early_return_mse": 0.322856820535335,
+      "mean_region_counts": [
+        [
+          2.6,
+          3.2,
+          2.2
+        ],
+        [
+          2.6,
+          3.2,
+          2.2
+        ],
+        [
+          2.6,
+          3.2,
+          2.2
+        ]
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "negative_loss_drops": 0,
+      "candidate_probes": 0
+    },
+    {
+      "mode": "random",
+      "mean_final_mse": [
+        0.04578911013867597,
+        0.16794545159372556,
+        0.027220348804218725
+      ],
+      "mean_early_return_mse": 0.09281505909272322,
+      "mean_region_counts": [
+        [
+          4,
+          3.4,
+          0.6
+        ],
+        [
+          3.4,
+          3,
+          1.6
+        ],
+        [
+          3.2,
+          3.4,
+          1.4
+        ]
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "negative_loss_drops": 32,
+      "candidate_probes": 0
+    },
+    {
+      "mode": "gradient",
+      "mean_final_mse": [
+        0.01695428953747023,
+        0.010260506316706988,
+        0.014097074453929858
+      ],
+      "mean_early_return_mse": 0.1142264655000674,
+      "mean_region_counts": [
+        [
+          4.4,
+          2.6,
+          1
+        ],
+        [
+          0.4,
+          4.4,
+          3.2
+        ],
+        [
+          3.8,
+          3.2,
+          1
+        ]
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "negative_loss_drops": 26,
+      "candidate_probes": 2640
+    },
+    {
+      "mode": "archive",
+      "mean_final_mse": [
+        0.016569249168814144,
+        0.01042770381049691,
+        0.012399880732721792
+      ],
+      "mean_early_return_mse": 0.13382780974535227,
+      "mean_region_counts": [
+        [
+          4.4,
+          2.4,
+          1.2
+        ],
+        [
+          0.4,
+          4.2,
+          3.4
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "restorations": 59,
+      "rejected_restorations": 16,
+      "accepted_warm_at_return": 18,
+      "negative_loss_drops": 27,
+      "candidate_probes": 2640
+    }
+  ],
+  "runs": [
+    {
+      "mode": "static",
+      "seed": 7,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.26101960699221644,
+          "final_mse": 0.012308082654905109,
+          "regional_counts": [
+            5,
+            2,
+            1
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            8,
+            12,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.20050798390885297,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.04307244048204768,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.017086997023332984,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.012814835426796081,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.012308082654905109,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.1637389481448182,
+          "final_mse": 0.05704274588119184,
+          "regional_counts": [
+            5,
+            2,
+            1
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            8,
+            12,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9031797630748591,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.17495590448910178,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.07456884678974496,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.06105160352975749,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.05704274588119184,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.0032889551831814,
+          "final_mse": 0.011784198433302527,
+          "regional_counts": [
+            5,
+            2,
+            1
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            8,
+            12,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.7580688213143162,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.09797382608719278,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.021732137769660594,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.013014077992526626,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.011784198433302527,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 0,
+      "rewires": 0,
+      "archive_records": 0
+    },
+    {
+      "mode": "random",
+      "seed": 7,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.26101960699221644,
+          "final_mse": 0.01169881766786537,
+          "regional_counts": [
+            4,
+            3,
+            1
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            4,
+            8,
+            11,
+            12,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.20050798390885297,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.04321819923836495,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.017742102428692993,
+              "regional_counts": [
+                4,
+                1,
+                3
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.013450500718081626,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.01169881766786537,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.1526855648295273,
+          "final_mse": 0.03849062563960025,
+          "regional_counts": [
+            4,
+            2,
+            2
+          ],
+          "active": [
+            0,
+            3,
+            4,
+            7,
+            8,
+            12,
+            20,
+            22
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.8951491972832913,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.1775002867236798,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.062497000925262614,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.046370446521906916,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.03849062563960025,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.0484598538864345,
+          "final_mse": 0.011837579049735095,
+          "regional_counts": [
+            4,
+            2,
+            2
+          ],
+          "active": [
+            0,
+            1,
+            3,
+            7,
+            8,
+            12,
+            20,
+            22
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.785142338834399,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.07776004763738423,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.014878972674058933,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.013049981665286765,
+              "regional_counts": [
+                3,
+                2,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.011837579049735095,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 5,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "gradient",
+      "seed": 7,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.26101960699221644,
+          "final_mse": 0.009927520627769373,
+          "regional_counts": [
+            5,
+            2,
+            1
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            8,
+            15,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.20050798390885297,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.045436125943804195,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.013015306337014271,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.01085285339218263,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.009927520627769373,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.1409533840461676,
+          "final_mse": 0.011268738942733553,
+          "regional_counts": [
+            2,
+            4,
+            2
+          ],
+          "active": [
+            3,
+            6,
+            8,
+            12,
+            14,
+            15,
+            18,
+            19
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9386853652853394,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.276563126066332,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.042233958484824315,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.019897498887142068,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.011268738942733553,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.0976884312775106,
+          "final_mse": 0.007747818157719948,
+          "regional_counts": [
+            4,
+            4,
+            0
+          ],
+          "active": [
+            0,
+            1,
+            3,
+            7,
+            10,
+            12,
+            14,
+            15
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.8590788321264827,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.18249537712289335,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.02127774739231282,
+              "regional_counts": [
+                3,
+                5,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.008301419647533819,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.007747818157719948,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 528,
+      "negative_loss_drops": 5,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "archive",
+      "seed": 7,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.26101960699221644,
+          "final_mse": 0.009968864924666549,
+          "regional_counts": [
+            5,
+            2,
+            1
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            8,
+            15,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.20050798390885297,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.045436125943804195,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.013015306337014271,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.01085285339218263,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.009968864924666549,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.138983867039051,
+          "final_mse": 0.011094731001200517,
+          "regional_counts": [
+            2,
+            3,
+            3
+          ],
+          "active": [
+            3,
+            6,
+            8,
+            12,
+            15,
+            18,
+            19,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9367758624411344,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.27563287801699343,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.042175404371656046,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.018094303612868394,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.011094731001200517,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.048124124089894,
+          "final_mse": 0.008306399461662508,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            0,
+            3,
+            7,
+            12,
+            14,
+            15,
+            20,
+            22
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.8334698232807013,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.20005399983232336,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.025656677605278403,
+              "regional_counts": [
+                3,
+                2,
+                3
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.012033801536493758,
+              "regional_counts": [
+                3,
+                2,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.008306399461662508,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 11,
+      "rejected_restorations": 4,
+      "accepted_warm_at_return": 4,
+      "candidate_probes": 528,
+      "negative_loss_drops": 3,
+      "rewires": 33,
+      "archive_records": 17
+    },
+    {
+      "mode": "static",
+      "seed": 19,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.0375104666496655,
+          "final_mse": 0.31927020285120805,
+          "regional_counts": [
+            2,
+            4,
+            2
+          ],
+          "active": [
+            0,
+            5,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9066875450450501,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.46163221406762606,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.3359329261757577,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.3238506791140636,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.31927020285120805,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.200175265392704,
+          "final_mse": 0.15162157182498132,
+          "regional_counts": [
+            2,
+            4,
+            2
+          ],
+          "active": [
+            0,
+            5,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0859226324150784,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5552910356656544,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.31363185903240237,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.23231041986057585,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.15162157182498132,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.13979791794451,
+          "final_mse": 0.35331895845415145,
+          "regional_counts": [
+            2,
+            4,
+            2
+          ],
+          "active": [
+            0,
+            5,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0337105987003747,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5565706838941724,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.3819658442989779,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.36503666933389345,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.35331895845415145,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 0,
+      "rewires": 0,
+      "archive_records": 0
+    },
+    {
+      "mode": "random",
+      "seed": 19,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.0375104666496655,
+          "final_mse": 0.04658199112209839,
+          "regional_counts": [
+            5,
+            3,
+            0
+          ],
+          "active": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            12,
+            13,
+            14
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9066875450450501,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.460307753604985,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.1630395946735769,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.05874971439516521,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.04658199112209839,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.4204923614148557,
+          "final_mse": 0.157793934889302,
+          "regional_counts": [
+            3,
+            4,
+            1
+          ],
+          "active": [
+            0,
+            4,
+            7,
+            10,
+            12,
+            13,
+            14,
+            18
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.2899795423528768,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.7620800866319477,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.47350132448840043,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.3161306398724542,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.157793934889302,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 0.9769869407795849,
+          "final_mse": 0.032588405427464,
+          "regional_counts": [
+            3,
+            4,
+            1
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            10,
+            12,
+            13,
+            14,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.8976172584709516,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.6463574878558503,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.08407053611111137,
+              "regional_counts": [
+                3,
+                5,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.0445927285205927,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.032588405427464,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 7,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "gradient",
+      "seed": 19,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.0375104666496655,
+          "final_mse": 0.009801546222818352,
+          "regional_counts": [
+            5,
+            3,
+            0
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            8,
+            9,
+            14
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9066875450450501,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.460307753604985,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.08999904230898745,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.016252105573786545,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.009801546222818352,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.3013331653633093,
+          "final_mse": 0.011352093243991189,
+          "regional_counts": [
+            0,
+            4,
+            4
+          ],
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            18,
+            19,
+            21,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0377524652693608,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.3270290922398194,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.10158801543816953,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.016199906521621246,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.011352093243991189,
+              "regional_counts": [
+                0,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.2893359206076862,
+          "final_mse": 0.015455839131262727,
+          "regional_counts": [
+            4,
+            2,
+            2
+          ],
+          "active": [
+            0,
+            3,
+            5,
+            7,
+            9,
+            14,
+            19,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.210947189588967,
+              "regional_counts": [
+                0,
+                4,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.8873624068853102,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.039824106516096254,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.01842171591235803,
+              "regional_counts": [
+                3,
+                2,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.015455839131262727,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 528,
+      "negative_loss_drops": 6,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "archive",
+      "seed": 19,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.0375104666496655,
+          "final_mse": 0.00964293376951834,
+          "regional_counts": [
+            5,
+            3,
+            0
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            9,
+            12,
+            14
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9066875450450501,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.460307753604985,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.08999904230898745,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.014441684489403098,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.00964293376951834,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.2957499759403908,
+          "final_mse": 0.008113853467185171,
+          "regional_counts": [
+            0,
+            5,
+            3
+          ],
+          "active": [
+            8,
+            9,
+            12,
+            13,
+            14,
+            16,
+            18,
+            22
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0586494221153218,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.46950858431458636,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.26986908830253586,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.025721231303488367,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.008113853467185171,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.3058051557556272,
+          "final_mse": 0.014661625150324587,
+          "regional_counts": [
+            6,
+            2,
+            0
+          ],
+          "active": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            14
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.23926160067244,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.92016151985612,
+              "regional_counts": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.03615208669390152,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.015895374220360338,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.014661625150324587,
+              "regional_counts": [
+                6,
+                2,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 8,
+      "rejected_restorations": 5,
+      "accepted_warm_at_return": 1,
+      "candidate_probes": 528,
+      "negative_loss_drops": 7,
+      "rewires": 33,
+      "archive_records": 18
+    },
+    {
+      "mode": "static",
+      "seed": 41,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.4702477808253611,
+          "final_mse": 0.16242178367100651,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            2,
+            5,
+            7,
+            8,
+            10,
+            14,
+            17,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.3631034603276249,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.7841846484533057,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.40155334053901603,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.2502513652630165,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.16242178367100651,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.8409384704296545,
+          "final_mse": 0.27531119186211284,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            2,
+            5,
+            7,
+            8,
+            10,
+            14,
+            17,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.6642656712109651,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.8864010270835495,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.48066719931818624,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.34203730524044623,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.27531119186211284,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.8303175642245275,
+          "final_mse": 0.1310023612909133,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            2,
+            5,
+            7,
+            8,
+            10,
+            14,
+            17,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.6429588781010016,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.8137260466828377,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.37416625642659523,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.21079873752852749,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.1310023612909133,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 0,
+      "rewires": 0,
+      "archive_records": 0
+    },
+    {
+      "mode": "random",
+      "seed": 41,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.4702477808253611,
+          "final_mse": 0.08264188751169288,
+          "regional_counts": [
+            4,
+            4,
+            0
+          ],
+          "active": [
+            0,
+            2,
+            5,
+            7,
+            8,
+            11,
+            14,
+            15
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.3631034603276249,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.7772977263753044,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.35060600947360476,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.16071757111322038,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.08264188751169288,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.9132437261883446,
+          "final_mse": 0.25197671075919914,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            0,
+            2,
+            7,
+            11,
+            12,
+            14,
+            20,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.6245737564390763,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.7668429371138633,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.5082187854311879,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.5126411694543761,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.25197671075919914,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.6188908729855687,
+          "final_mse": 0.02624589922526149,
+          "regional_counts": [
+            2,
+            5,
+            1
+          ],
+          "active": [
+            0,
+            6,
+            10,
+            11,
+            12,
+            14,
+            15,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.2180595662813212,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.18696731791685706,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.07463689880939678,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.05685971291285486,
+              "regional_counts": [
+                2,
+                5,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.02624589922526149,
+              "regional_counts": [
+                2,
+                5,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 3,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "gradient",
+      "seed": 41,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.4702477808253611,
+          "final_mse": 0.02103438042377629,
+          "regional_counts": [
+            2,
+            3,
+            3
+          ],
+          "active": [
+            0,
+            5,
+            8,
+            12,
+            14,
+            17,
+            18,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.3631034603276249,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.7772977263753044,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.1370590859429861,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.0485016325058603,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.02103438042377629,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.9759984602589526,
+          "final_mse": 0.006837172112157634,
+          "regional_counts": [
+            0,
+            4,
+            4
+          ],
+          "active": [
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.5631349574532563,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.30557184252892006,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.01903800542990401,
+              "regional_counts": [
+                0,
+                3,
+                5
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.015550980931607651,
+              "regional_counts": [
+                0,
+                3,
+                5
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.006837172112157634,
+              "regional_counts": [
+                0,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 2.1175728465430708,
+          "final_mse": 0.009614063101403014,
+          "regional_counts": [
+            4,
+            4,
+            0
+          ],
+          "active": [
+            0,
+            1,
+            3,
+            4,
+            11,
+            12,
+            14,
+            15
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.821472128872383,
+              "regional_counts": [
+                0,
+                4,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.8973572254645331,
+              "regional_counts": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.05052058343668573,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.018790233523867352,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.009614063101403014,
+              "regional_counts": [
+                4,
+                4,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 528,
+      "negative_loss_drops": 3,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "archive",
+      "seed": 41,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.4702477808253611,
+          "final_mse": 0.018920524882626095,
+          "regional_counts": [
+            2,
+            3,
+            3
+          ],
+          "active": [
+            0,
+            5,
+            8,
+            12,
+            14,
+            17,
+            18,
+            19
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.3631034603276249,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.7772977263753044,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.1370590859429861,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.04014063846642014,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.018920524882626095,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.9884979379798775,
+          "final_mse": 0.010216658481876664,
+          "regional_counts": [
+            0,
+            3,
+            5
+          ],
+          "active": [
+            9,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.5678292021459346,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.2981595891196137,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.033468153786673775,
+              "regional_counts": [
+                0,
+                3,
+                5
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.018464519618390966,
+              "regional_counts": [
+                0,
+                3,
+                5
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.010216658481876664,
+              "regional_counts": [
+                0,
+                3,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 2.0781625967209467,
+          "final_mse": 0.010487194141406664,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            0,
+            1,
+            4,
+            8,
+            9,
+            15,
+            18,
+            22
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.8608202032103873,
+              "regional_counts": [
+                0,
+                3,
+                5
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 1.12625585460279,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.11626747672169313,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.015665645866735446,
+              "regional_counts": [
+                3,
+                2,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.010487194141406664,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 13,
+      "rejected_restorations": 4,
+      "accepted_warm_at_return": 5,
+      "candidate_probes": 528,
+      "negative_loss_drops": 4,
+      "rewires": 33,
+      "archive_records": 18
+    },
+    {
+      "mode": "static",
+      "seed": 83,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.19902772816687,
+          "final_mse": 0.4922992930037304,
+          "regional_counts": [
+            2,
+            4,
+            2
+          ],
+          "active": [
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            21,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0625808440005122,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5893024660948084,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.488057547471056,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.4879400570768538,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.4922992930037304,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 2.0454472016407266,
+          "final_mse": 0.03085295415070427,
+          "regional_counts": [
+            2,
+            4,
+            2
+          ],
+          "active": [
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            21,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.6644391300356427,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5436214862422569,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.14451453338211884,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.046289689273858986,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.03085295415070427,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 2.331345039201642,
+          "final_mse": 0.4905261276684851,
+          "regional_counts": [
+            2,
+            4,
+            2
+          ],
+          "active": [
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            21,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.9565565356470103,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.8764171317512514,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.5361872907311686,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.4821268226852729,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.4905261276684851,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 0,
+      "rewires": 0,
+      "archive_records": 0
+    },
+    {
+      "mode": "random",
+      "seed": 83,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.19902772816687,
+          "final_mse": 0.05053645497449573,
+          "regional_counts": [
+            3,
+            4,
+            1
+          ],
+          "active": [
+            4,
+            5,
+            6,
+            10,
+            12,
+            13,
+            15,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0625808440005122,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5892926252002512,
+              "regional_counts": [
+                2,
+                5,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.49554717910575335,
+              "regional_counts": [
+                2,
+                5,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.2040478500332634,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.05053645497449573,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 2.229244607447847,
+          "final_mse": 0.1630963234051426,
+          "regional_counts": [
+            4,
+            3,
+            1
+          ],
+          "active": [
+            0,
+            4,
+            6,
+            7,
+            11,
+            12,
+            15,
+            19
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.9462750344655002,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 1.0374485845854986,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.6318057470724471,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.6115720860376792,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.1630963234051426,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 2.239138877636924,
+          "final_mse": 0.0051909430137491615,
+          "regional_counts": [
+            4,
+            3,
+            1
+          ],
+          "active": [
+            0,
+            4,
+            5,
+            6,
+            8,
+            9,
+            12,
+            19
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.892003987477127,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5211172080047624,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.07590019397771464,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.015428017494068795,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.0051909430137491615,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 7,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "gradient",
+      "seed": 83,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.19902772816687,
+          "final_mse": 0.011200321837135332,
+          "regional_counts": [
+            6,
+            2,
+            0
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            12,
+            13
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0625808440005122,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5905458281705429,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.19564778031317548,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.02300459651351375,
+              "regional_counts": [
+                6,
+                2,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.011200321837135332,
+              "regional_counts": [
+                6,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 2.3091411448929735,
+          "final_mse": 0.0026177276307108935,
+          "regional_counts": [
+            0,
+            5,
+            3
+          ],
+          "active": [
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 2.1296901051547033,
+              "regional_counts": [
+                6,
+                2,
+                0
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 1.3416544033375788,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.3813331558628747,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.06472835641862758,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.0026177276307108935,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 2.3930964523257874,
+          "final_mse": 0.006682419467055616,
+          "regional_counts": [
+            5,
+            3,
+            0
+          ],
+          "active": [
+            0,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 2.0493709847904054,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.9308328430367145,
+              "regional_counts": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.38065430853922877,
+              "regional_counts": [
+                3,
+                2,
+                3
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.01878731016611384,
+              "regional_counts": [
+                6,
+                2,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.006682419467055616,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 528,
+      "negative_loss_drops": 8,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "archive",
+      "seed": 83,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 1.19902772816687,
+          "final_mse": 0.0123308518858983,
+          "regional_counts": [
+            6,
+            1,
+            1
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            12,
+            18
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 1.0625808440005122,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.5905458281705429,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.19564778031317548,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.01762126046858661,
+              "regional_counts": [
+                6,
+                2,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.0123308518858983,
+              "regional_counts": [
+                6,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 2.2877334871665918,
+          "final_mse": 0.0026224222128014532,
+          "regional_counts": [
+            0,
+            5,
+            3
+          ],
+          "active": [
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 2.1243106408593917,
+              "regional_counts": [
+                6,
+                1,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 1.399250152133366,
+              "regional_counts": [
+                5,
+                2,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.3793377603943293,
+              "regional_counts": [
+                4,
+                2,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.06442846386674991,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.0026224222128014532,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 2.388112885831455,
+          "final_mse": 0.006334033017793055,
+          "regional_counts": [
+            5,
+            3,
+            0
+          ],
+          "active": [
+            0,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 2.0454352195264627,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.9304424919284691,
+              "regional_counts": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.38100462070341024,
+              "regional_counts": [
+                3,
+                2,
+                3
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.01899308799813119,
+              "regional_counts": [
+                6,
+                2,
+                0
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.006334033017793055,
+              "regional_counts": [
+                5,
+                3,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 10,
+      "rejected_restorations": 3,
+      "accepted_warm_at_return": 3,
+      "candidate_probes": 528,
+      "negative_loss_drops": 8,
+      "rewires": 33,
+      "archive_records": 19
+    },
+    {
+      "mode": "static",
+      "seed": 131,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.5622009868508422,
+          "final_mse": 0.15480947027987244,
+          "regional_counts": [
+            1,
+            3,
+            4
+          ],
+          "active": [
+            4,
+            10,
+            11,
+            15,
+            16,
+            17,
+            18,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.5169718756453253,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.3113884847964987,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.19953040811885558,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.1690963132295908,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.15480947027987244,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 0.9357014878677024,
+          "final_mse": 0.17497195910975819,
+          "regional_counts": [
+            1,
+            3,
+            4
+          ],
+          "active": [
+            4,
+            10,
+            11,
+            15,
+            16,
+            17,
+            18,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.8109610824521455,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.4998249580667114,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.3541024808387845,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.25648173845535904,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.17497195910975819,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 0.7657925334021112,
+          "final_mse": 0.1779594474382615,
+          "regional_counts": [
+            1,
+            3,
+            4
+          ],
+          "active": [
+            4,
+            10,
+            11,
+            15,
+            16,
+            17,
+            18,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.6572987281946409,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.4092232872582326,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.3002325734502726,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.23290859244738685,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.1779594474382615,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 0,
+      "rewires": 0,
+      "archive_records": 0
+    },
+    {
+      "mode": "random",
+      "seed": 131,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.5622009868508422,
+          "final_mse": 0.03748639941722746,
+          "regional_counts": [
+            4,
+            3,
+            1
+          ],
+          "active": [
+            0,
+            1,
+            3,
+            4,
+            10,
+            11,
+            15,
+            18
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.5169718756453253,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.3143216884078078,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.13215337519937304,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.0540244893175867,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.03748639941722746,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.030422978613011,
+          "final_mse": 0.2283696632753838,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            1,
+            3,
+            5,
+            9,
+            10,
+            11,
+            18,
+            22
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9649711720881043,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.6537251195039682,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.4328908409943843,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.2896268037555091,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.2283696632753838,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 0.6322022823191612,
+          "final_mse": 0.06023891730488388,
+          "regional_counts": [
+            3,
+            3,
+            2
+          ],
+          "active": [
+            0,
+            3,
+            5,
+            8,
+            9,
+            15,
+            18,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.5449630403947672,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.28488412870924434,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.21458869389133445,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.09195281731208768,
+              "regional_counts": [
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.06023891730488388,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 0,
+      "negative_loss_drops": 10,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "gradient",
+      "seed": 131,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.5622009868508422,
+          "final_mse": 0.032807678575851804,
+          "regional_counts": [
+            4,
+            3,
+            1
+          ],
+          "active": [
+            1,
+            2,
+            4,
+            6,
+            10,
+            11,
+            15,
+            18
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.5169718756453253,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.3143216884078078,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.07484009465884221,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.04592672984126807,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.032807678575851804,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.0449127028226057,
+          "final_mse": 0.019226799653941678,
+          "regional_counts": [
+            0,
+            5,
+            3
+          ],
+          "active": [
+            8,
+            10,
+            11,
+            12,
+            15,
+            17,
+            18,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9689275949626569,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.6515620031297554,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.06973963760606611,
+              "regional_counts": [
+                1,
+                5,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.021992399623299196,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.019226799653941678,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.104216741591505,
+          "final_mse": 0.030985232412207978,
+          "regional_counts": [
+            2,
+            3,
+            3
+          ],
+          "active": [
+            4,
+            5,
+            10,
+            11,
+            15,
+            18,
+            19,
+            21
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.8663018233375663,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.28113621084100854,
+              "regional_counts": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.07885558161601346,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.04337538333323501,
+              "regional_counts": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.030985232412207978,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 0,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 0,
+      "candidate_probes": 528,
+      "negative_loss_drops": 4,
+      "rewires": 33,
+      "archive_records": 0
+    },
+    {
+      "mode": "archive",
+      "seed": 131,
+      "active_budget": 8,
+      "regions": 3,
+      "phases": [
+        {
+          "phase": 1,
+          "task": "A",
+          "start_mse": 0.5622009868508422,
+          "final_mse": 0.031983070381361445,
+          "regional_counts": [
+            4,
+            3,
+            1
+          ],
+          "active": [
+            1,
+            2,
+            4,
+            6,
+            10,
+            11,
+            15,
+            18
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.5169718756453253,
+              "regional_counts": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.3143216884078078,
+              "regional_counts": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.07484009465884221,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.038585637738745425,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.031983070381361445,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "task": "B",
+          "start_mse": 1.0239589013569248,
+          "final_mse": 0.020090853889420737,
+          "regional_counts": [
+            0,
+            5,
+            3
+          ],
+          "active": [
+            8,
+            10,
+            11,
+            12,
+            15,
+            17,
+            18,
+            23
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.9486020710781229,
+              "regional_counts": [
+                4,
+                3,
+                1
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.6386884102527033,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.07373315052766438,
+              "regional_counts": [
+                1,
+                5,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.019984935759146092,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.020090853889420737,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "task": "A",
+          "start_mse": 1.096402309297969,
+          "final_mse": 0.02221015189242214,
+          "regional_counts": [
+            3,
+            4,
+            1
+          ],
+          "active": [
+            1,
+            4,
+            6,
+            10,
+            11,
+            12,
+            15,
+            18
+          ],
+          "timeline": [
+            {
+              "epoch": 1,
+              "heldout_mse": 0.8927752418459285,
+              "regional_counts": [
+                0,
+                5,
+                3
+              ]
+            },
+            {
+              "epoch": 10,
+              "heldout_mse": 0.29367932531297997,
+              "regional_counts": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "epoch": 30,
+              "heldout_mse": 0.11005818700247809,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 60,
+              "heldout_mse": 0.07504880172988365,
+              "regional_counts": [
+                3,
+                3,
+                2
+              ]
+            },
+            {
+              "epoch": 120,
+              "heldout_mse": 0.02221015189242214,
+              "regional_counts": [
+                3,
+                4,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "restorations": 17,
+      "rejected_restorations": 0,
+      "accepted_warm_at_return": 5,
+      "candidate_probes": 528,
+      "negative_loss_drops": 5,
+      "rewires": 33,
+      "archive_records": 15
+    }
+  ],
+  "ablation_fixture": {
+    "baseline_mse": 0.26999999999999996,
+    "helpful_negative_weight": -1,
+    "delta_loss_removing_helpful_negative": 1.6500000000000006,
+    "harmful_positive_weight": 0.6,
+    "delta_loss_removing_harmful_positive": -0.26999999999999996
+  },
+  "checks": [
+    "fixed active budget and finite loss",
+    "static topology unchanged",
+    "rewire cadence",
+    "negative weight is not harmful contribution",
+    "archive cap and inactive weights zero"
+  ],
+  "limitations": [
+    "Synthetic fixed tanh feature bank and trainable linear readout, not end-to-end hidden-layer training or RAAN angular semantic inference.",
+    "Full feature bank is retained and materialized for candidate probing. Active coefficients are not total model bytes, sparse hardware speed or peak RAM.",
+    "Random mode uses magnitude pruning; gradient modes use exact loss ablation and normalized gradient growth, so comparison does not isolate growth criterion alone.",
+    "Archive reuses a coefficient from same-task history if validation improves over zero. No test-set selection; no guarantee of benefit. Returning task identity is supplied.",
+    "Only five seeds, synthetic A/B/A tasks, no timing or target hardware benchmark. Full validation may be repeatedly consulted."
+  ]
+}
