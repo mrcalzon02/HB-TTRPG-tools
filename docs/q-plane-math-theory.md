@@ -95,3 +95,11 @@ Related continuations: [stereographic prime mapping](q-plane/prime-angle-stereog
 
 These are mathematical research results under declared assumptions, not empirical quantum trajectory measurements, a new physical law, or validation of the proposed Q-plane model. The next objective is measurement-aware, joint uncertainty and admissibility evaluation with explicit identification limits.
 
+## 15. Referential consistency and joint probability transport
+
+The observation layer now includes a proposed minimum unexplained probability discrepancy, D_Q. For a fixed known transformation, finite support and retained source range masses, define all permitted transfers from source cells to destination cells. The minimum total variation distance from their feasible target distributions to the observed target distribution equals one minus the maximum matched probability mass in a flow network. A minimum-cut witness identifies a jointly incompatible subset of destination ranges, even when all individual range checks pass.
+
+See [referential consistency and joint probability transport](q-plane/referential-consistency-and-joint-transport.md) and the [reproduction script](../scripts/q-plane-referential-consistency.mjs). Executed 33,403 repeated mathematical assertions, including 700 randomized small graph fixtures and 400 abstract finite-support probability scenarios. Joint magnitude/direction data detected all deliberately introduced alternatives at the illustrative 1% discrepancy threshold; coarse radial-only data missed most. Equal-solid-angle partitions had stronger mean discrepancy discrimination than prime partitions in these selected tests. All unchanged fields were compatible within numerical tolerance.
+
+An uncertain shared frame must be treated consistently across all transfers; independently combining possible edges from different frames can hide incompatibility. The research record derives deterministic total variation error bounds and distinguishes compatibility, unexplained discrepancy and physical state change. These are not a calibrated succession criterion, physical Critical Delta law, or proof of a prime-specific advantage. Preserve the originating traversal plane, phase, measurement definitions, support and provenance.
+
