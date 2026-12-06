@@ -13,7 +13,7 @@ Owner requirement: standard neural association baseline first, individually intr
 | 006-E | Dynamic random vs gradient regrowth at same active budget | Executed |
 | 006-F | Retroactive archive warm-start vs matched cold regrowth | Executed |
 | 007-A | Multiplicative vs additive node (matched weights), nested cosine profiles and tangential features independently (matched auxiliary width) | Executed in [RAAN-0007A](experiment-0007a.md); exact baseline replay, 50 runs. Equal-compute and fresh confirmation remain pending. |
-| 007-B | Rotation/permutation, shared vs unshared cores, window/truncation and residual recovery independently | Planned; RAAN-0003 is a separate mechanism fixture |
+| 007-B | Rotation/permutation, shared vs unshared cores, hard window/truncation and residual bypass, using matched controls | Executed in [RAAN-0007B](experiment-0007b.md); 70 runs, exact baseline replay. Equal-compute and fresh confirmation remain pending. |
 | 007-C | Reversible coupling and inverse inference/replay separately; explicit forward/backward training, held-out non-bijective graph | Planned |
 | 007-D | Nonuniform region-specific gradient allocation, adaptive inference-time routing, persistent typed graph edge rewiring and true node birth/death | Planned; RAAN-0006 tests node masks within a bank, not arbitrary graph topology |
 | 007-E | Context-aware gain, hysteresis and rare node retention with automatic context recognition, archive/optimizer-state policies | Planned; RAAN-0005 supplied labels |
