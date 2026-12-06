@@ -72,3 +72,16 @@ See [latest assumptions, spatial Q-transit theory and proposed test criteria](q-
 ## 12. Research continuation v0.3
 
 See [Maximum Delta, peak heading B, Q-Delta admissibility and typed coherence](q-plane/research-continuation-v0.3.md). This continuation records the owner's refinements, exact conditional geometric identities and ten additional proposed tests. No new numerical or physical validation is reported.
+
+## 13. Prime-regulated directional probability ranges
+
+**Owner's research conclusion:** prime progression is part of the directional measurement structure itself, not merely an index for reconstructed Delta curves. Preserve the full spherical Strange Entry and return directions, originating traversal plane, attachment identity, prime progression, signed polarity, and directional uncertainty.
+
+For a candidate angular discrepancy coordinate θ and ordered prime-regulated boundaries bₙ, let μ_D be a normalized directional probability measure conditional on evidence D. The cumulative range probability is Fₙ = μ_D(θ ≤ bₙ), the remaining exclusion tail is 1 − Fₙ, and a disjoint interval carries mass Fₙ − Fₙ₋₁. Retain partial intervals and residual probability; nested exclusion tails are monotone, but individual prime intervals need not have decreasing probability mass.
+
+The [prime-regulated directional measurement theory and test criteria](q-plane/prime-directional-measurement-ranges.md) record the full conclusion, including the illustrative 6°–10° restriction and its 20.338839% / 79.661161% solid-angle probability split. That example assumes prime-valued degree boundaries and a uniform solid-angle conditional measure; neither assumption is an established universal Q-plane law.
+
+Related derivations: [originating traversal plane correction](q-plane/origin-traversal-plane-correction.md), [inverse coherence geometric bound](q-plane/inverse-coherence-geometric-bound.md), [coherence admissibility envelope](q-plane/origin-coherence-admissibility-envelope.md), and [curvature-constrained Delta interpolation](q-plane/curvature-constrained-delta-interpolation.md).
+
+The prime-to-angle mapping and probability law remain open research problems. This clarification establishes the design requirement, not experimental confirmation of prime-dependent physical behavior.
+
