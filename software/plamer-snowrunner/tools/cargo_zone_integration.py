@@ -121,9 +121,9 @@ def element(template,r):
     if r["strings"][0]:n.set("Icon30x30",r["strings"][0])
     if r["strings"][1]:n.set("Icon40x40",r["strings"][1])
     return n
-def terrain_hashes(level,o):
+def terrain_hashes(level,o,size=2497):
     hm,h=dds_u16(read_scene_file(level,o,"height_map.dds"));sm,s=read_dds8(read_scene_file(level,o,"snow_map.dds"));em,e=read_dds8(read_scene_file(level,o,"extrude_map.dds"))
-    if any(v is None for v in (h,s,e)) or any((m["width"],m["height"])!=(2497,2497) for m in (hm,sm,em)):raise ValueError("terrain texture format")
+    if any(v is None for v in (h,s,e)) or any((m["width"],m["height"])!=(size,size) for m in (hm,sm,em)):raise ValueError("terrain texture format")
     return {"height":hm["sample_sha256"],"snow":sm["payload_sha256"],"extrude":em["payload_sha256"]}
 def repair_configs(a,maps,good):
     configs=load_configs(a.audit);fixed=copy.deepcopy(configs);m=map_rows(fixed)["level_central_plamer"];changes=[]
@@ -191,11 +191,11 @@ def stage(a):
     r={"schema":"plamer.e04g.central-zone-stage.v1","fixture":name,"prior_fixture":prior,"zone_ids":sorted(ids),"zones":good,"source_files":len(entries),"files":entries,"baseline_payload_hashes":current,"config_candidate":configs,"original_islands_modified":False}
     emit(a.output,r)
     print("PLAMER_E04G_STAGE "+json.dumps({k:v for k,v in r.items() if k not in ("files","zones")},separators=(",",":")))
-def verify(a):
+def verify(a, *, size=2497, schema="plamer.e04g.central-zone-verify.v1", marker="PLAMER_E04G_VERIFY"):
     s=verified_json(a.staged,a.stage_hash);o=verified_json(a.opened,a.open_hash)
     if s["fixture"]!=o["fixture"] or not o["locators_loaded"] or not o["scene_outputs_stable"] or not o["save_command_sent"] or o["warnings"] or o["save_modal"]:raise ValueError("native acceptance")
     media=root_media();pre=ensure_path(media/"prebuild"/s["fixture"]);level=ensure_path(media/"levels"/s["fixture"])
-    if terrain_hashes(level,o)!=s["baseline_payload_hashes"]:raise ValueError("terrain payload changed by locators")
+    if terrain_hashes(level,o,size)!=s["baseline_payload_hashes"]:raise ValueError("terrain payload changed by locators")
     p=ensure_path(pre/"_zones.xml");t=xml(p.read_bytes());nodes={v.get("Id"):v for v in t.findall("Zone")}
     if len(nodes)!=len(t) or set(nodes)!=set(s["zone_ids"]):raise ValueError("saved zone identities mismatch")
     data=read_scene_file(level,o,"data_for_ssl.bin")
@@ -213,8 +213,8 @@ def verify(a):
         actual=(*pair(n.get("Org")), *pair(n.get("Dir","(1; 0)")),float(n.get("Height")),float(n.get("LengthDiameter")),float(n.get("Width")))
         if any(abs(a-g[k])>.0002 for k,a in zip(FIELDS,actual)):raise ValueError("saved native geometry mismatch "+name)
         results.append({"id":name,"max_compiled_geometry_error":max(abs(v["geometry"][k]-g[k]) for k in FIELDS)})
-    r={"schema":"plamer.e04g.central-zone-verify.v1","fixture":s["fixture"],"native_locators":len(results),"zone_ids":sorted(nodes),"geometry_verified":results,"native_zone_source_sha256":digest(p),"terrain_payloads_unchanged":True,"config_candidate":s["config_candidate"],"native_warnings":0,"original_islands_modified":False,"gameplay_verified":False,"status":"original-compatible-rectangular-locators-native-verified"}
-    emit(a.output,r);print("PLAMER_E04G_VERIFY "+json.dumps(r,separators=(",",":")))
+    r={"schema":schema,"fixture":s["fixture"],"native_locators":len(results),"zone_ids":sorted(nodes),"geometry_verified":results,"native_zone_source_sha256":digest(p),"terrain_payloads_unchanged":True,"config_candidate":s["config_candidate"],"native_warnings":0,"original_islands_modified":False,"gameplay_verified":False,"status":"original-compatible-rectangular-locators-native-verified"}
+    emit(a.output,r);print(marker+" "+json.dumps(r,separators=(",",":")))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--mode",choices=("stage","verify"),required=True)
     for n in ("calibration","geometry","flags","snapshot","audit","central","output","staged","opened"):p.add_argument("--"+n,type=Path)

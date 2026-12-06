@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$ReportDir,[Parameter(Mandatory=$true)][string]$Fixture)
 $ErrorActionPreference='Stop'
-if($Fixture -notmatch '^level_plamer_e04_cargo_[0-9]{5,15}$'){throw 'Invalid isolated fixture name'}
+if($Fixture -notmatch '^level_plamer_e04_(cargo|lagner)_[0-9]{5,15}$'){throw 'Invalid isolated fixture name'}
 if($env:RUNNER_NAME -cne 'OLD-CORE30-homebrew' -or $env:COMPUTERNAME -cne 'OLD-CORE30' -or $env:GITHUB_REPOSITORY -cne 'mrcalzon02/Dens-Mortis' -or $env:GITHUB_REF -cne 'refs/heads/main' -or [Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0){throw 'Unauthorized host or session'}
 $meta=Get-Content -LiteralPath (Join-Path $ReportDir 'reference.json') -Raw | ConvertFrom-Json
 $exe=[string]$meta.editor_path

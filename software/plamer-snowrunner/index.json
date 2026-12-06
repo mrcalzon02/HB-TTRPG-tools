@@ -3501,8 +3501,8 @@
     },
     {
       "id": "E04",
-      "state": "original-zone-geometry-decoded-partial-central-native-integration",
-      "next": "Compile Central candidate with calibrated visibility/icon attributes, require cargo platform pairs and exact native metadata/terrain comparisons. Generate private three-platform ManualLoading config candidate only; no gameplay acceptance.",
+      "state": "central-44-native-locators-verified-lagner-33-qualified",
+      "next": "E04h: native Lagner 33 calibrated locators on independent mud-improved baseline; no inferred functional config changes. Then third metadata string, Salvage piles geometry, spawn points and scene recovery.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -3971,6 +3971,346 @@
             "Icon40x40": "strings[1]"
           },
           "third_string_unmapped": true
+        },
+        "cargo_native_locators": {
+          "private_run": 47710597842,
+          "job": 146275110776,
+          "stage_receipt_sha256": "a5a554e5794753fe0672f9825f3e1f7404b58b6471a24fa704ae55fdcb3cca16",
+          "open_receipt_sha256": "5ca1b9685acd121d96746096b4df382cd370035a2dc9c91844df8ec8b3f83f03",
+          "verify_receipt_sha256": "60646bfb49e5514b1f6f051bd807fb01c6a562ceaf64e4d22e126f6a4857081e",
+          "decode": {
+            "lagnerbay": {
+              "configured": 36,
+              "decoded": 36,
+              "eligible_rectangles": 33,
+              "unresolved": [],
+              "exclusions": {
+                "unmapped-third-string": 3
+              },
+              "shapes": {
+                "0": 36
+              }
+            },
+            "level_central_plamer": {
+              "configured": 52,
+              "decoded": 52,
+              "eligible_rectangles": 44,
+              "unresolved": [],
+              "exclusions": {
+                "unmapped-third-string": 7,
+                "implausible-geometry": 1
+              },
+              "shapes": {
+                "0": 52
+              }
+            }
+          },
+          "excluded": [
+            {
+              "id": "Automotive Repair",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "Blastzonet",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "City Clearance",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "From Lagner Extra",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "Lost things",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "Salvage piles",
+              "reason": "implausible-geometry"
+            },
+            {
+              "id": "blastzone",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "vulturepoint",
+              "reason": "unmapped-third-string"
+            }
+          ],
+          "baseline_payload_hashes": {
+            "height": "87c547c5deb1cef24d2b6b98b3d73995d94910b7370a7991eb18d7393b7f907d",
+            "snow": "8da8f116a5514c320af3565af803a76a95f1da792f9d4ece76806a3dad93829d",
+            "extrude": "d341606cc7a0e3b702ca3b95dbce1b73d5cfe07c3f0b025250991ed1c0269153"
+          },
+          "schema": "plamer.e04g.central-zone-verify.v1",
+          "fixture": "level_plamer_e04_cargo_47710597842",
+          "native_locators": 44,
+          "zone_ids": [
+            "Buford Cargo",
+            "Buford Workshop",
+            "Buford power",
+            "Bunker Entrance",
+            "Central Port",
+            "Central Port Cargo",
+            "Dalton Cargo",
+            "Dalton Mine",
+            "Dalton Power",
+            "From Lagner",
+            "Garage",
+            "Garage Exit",
+            "Gas Station",
+            "Jasper power",
+            "Jaspers",
+            "Jaspers cargo",
+            "John's Place",
+            "Old Pete's place",
+            "Power delviery",
+            "Race End",
+            "Race Start",
+            "Recovery",
+            "Saber point",
+            "Salvage 1",
+            "Salvage 2",
+            "Salvage 3",
+            "Salvage 4",
+            "Salvage 5",
+            "Sara's hot spot",
+            "Tim's House",
+            "To Lagner",
+            "Tower 1",
+            "Tower 2",
+            "Tower 3",
+            "Trailer Store",
+            "ent",
+            "ent2",
+            "ext",
+            "ext2",
+            "log 2",
+            "log 3",
+            "log1",
+            "upgrade A",
+            "upgrade B"
+          ],
+          "geometry_verified": [
+            {
+              "id": "Buford Cargo",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Buford Workshop",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Buford power",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Bunker Entrance",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Central Port",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Central Port Cargo",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Dalton Cargo",
+              "max_compiled_geometry_error": 2.9802322387695312e-8
+            },
+            {
+              "id": "Dalton Mine",
+              "max_compiled_geometry_error": 2.9802322387695312e-8
+            },
+            {
+              "id": "Dalton Power",
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "From Lagner",
+              "max_compiled_geometry_error": 4.656612873077393e-10
+            },
+            {
+              "id": "Garage",
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "Garage Exit",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Gas Station",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Jasper power",
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "Jaspers",
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "Jaspers cargo",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "John's Place",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Old Pete's place",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Power delviery",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Race End",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Race Start",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Recovery",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Saber point",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 1",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 2",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 3",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 4",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 5",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Sara's hot spot",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tim's House",
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "To Lagner",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 1",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 2",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 3",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Trailer Store",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "ent",
+              "max_compiled_geometry_error": 9.313225746154785e-10
+            },
+            {
+              "id": "ent2",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "ext",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "ext2",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "log 2",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "log 3",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "log1",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "upgrade A",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "upgrade B",
+              "max_compiled_geometry_error": 0
+            }
+          ],
+          "native_zone_source_sha256": "098f7f7bf4b8d7e4523a049a2f40ba625073154679803b5e441f50c8a09c35f9",
+          "terrain_payloads_unchanged": true,
+          "config_candidate": {
+            "changes": [
+              {
+                "facility": "Jaspers",
+                "platform": "Jaspers cargo",
+                "property": "ZonePropertyManualLoading"
+              },
+              {
+                "facility": "Dalton Mine",
+                "platform": "Dalton Cargo",
+                "property": "ZonePropertyManualLoading"
+              },
+              {
+                "facility": "Buford Workshop",
+                "platform": "Buford Cargo",
+                "property": "ZonePropertyManualLoading"
+              }
+            ],
+            "files": [
+              {
+                "relative": "level_central_plamer/zone_settings.json",
+                "bytes": 9316,
+                "sha256": "1af92767ecf018d5c61bdf982f33c78480b4b23dfc513196a2b1c1d92de01eaa"
+              },
+              {
+                "relative": "plamer.6/zone_settings.json",
+                "bytes": 24411,
+                "sha256": "3d7fa37cff66eeedca01cef7d71932d38487e089acf31616d42c4f9401585bb1"
+              }
+            ],
+            "runtime_verified": false,
+            "applied_to_native_source": false,
+            "scope": "private candidate JSON, original map IDs retained; no pack or install"
+          },
+          "native_warnings": 0,
+          "original_islands_modified": false,
+          "gameplay_verified": false,
+          "status": "original-compatible-rectangular-locators-native-verified"
         }
       }
     },
