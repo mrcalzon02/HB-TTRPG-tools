@@ -3501,8 +3501,8 @@
     },
     {
       "id": "E04",
-      "state": "central-44-native-locators-verified-lagner-33-qualified",
-      "next": "E04h: native Lagner 33 calibrated locators on independent mud-improved baseline; no inferred functional config changes. Then third metadata string, Salvage piles geometry, spawn points and scene recovery.",
+      "state": "77-of-88-native-rectangular-locators-verified",
+      "next": "E04i: native UI name field and distinct wall/circle record calibration; no speculative import. Continue spawn-point recovery and scene reconstruction.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -4306,6 +4306,217 @@
             "runtime_verified": false,
             "applied_to_native_source": false,
             "scope": "private candidate JSON, original map IDs retained; no pack or install"
+          },
+          "native_warnings": 0,
+          "original_islands_modified": false,
+          "gameplay_verified": false,
+          "status": "original-compatible-rectangular-locators-native-verified"
+        },
+        "lagner_native_locators": {
+          "private_run": 47711889282,
+          "job": 146279260169,
+          "stage_receipt_sha256": "0862127323e01ad41959c697e418ec6d2a844e8f91d2a083239a765bd49d471f",
+          "open_receipt_sha256": "6aeebda05c4f9344ce97dbe6e102345e3e635637c0c01a9b77f2692eaaa7f8b0",
+          "verify_receipt_sha256": "337976c66379c0d08b3bc1c4929c7ff9543e79dc12a1759b2fc813ba2bd428f0",
+          "excluded": [
+            {
+              "id": "Dock loading Lot",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "From Central Extra",
+              "reason": "unmapped-third-string"
+            },
+            {
+              "id": "Harbor office",
+              "reason": "unmapped-third-string"
+            }
+          ],
+          "baseline_payload_hashes": {
+            "height": "02e8171491a7636c7fa44f956583ff001b5a43ca6fd41eb3dc8da8203866d15e",
+            "snow": "8f5b37d4b74097e7ce82e18e1381f5c32b56e97d96bda01b2ec72f69ca7e5c12",
+            "extrude": "1a990c37c917ccaa0e7d371a13d72b14fbdb7f39b1c2ea13713fab6893722109"
+          },
+          "schema": "plamer.e04h.lagner-zone-verify.v1",
+          "fixture": "level_plamer_e04_lagner_47711889282",
+          "native_locators": 33,
+          "zone_ids": [
+            "Dock Platform",
+            "From Central",
+            "Fuel Storage",
+            "Garage",
+            "Garage Exit",
+            "Gas Depot",
+            "Log Point",
+            "Log Point 2",
+            "Log Point 3",
+            "Lost Tuz",
+            "Lost Tuz in the snow",
+            "Lumber barn",
+            "Metal Workshop",
+            "Mmetal Workshop Power",
+            "North Team",
+            "Postal Service",
+            "Recovery",
+            "Riverside Shanties",
+            "Rock blockage",
+            "Service Hub",
+            "South team",
+            "To Central",
+            "Tour",
+            "Tower 1",
+            "Tower 2",
+            "Tower 3",
+            "Trailer store",
+            "Transit lot",
+            "Upgrade",
+            "Workshop load",
+            "blasting",
+            "fuel_3",
+            "lumber_2"
+          ],
+          "geometry_verified": [
+            {
+              "id": "Dock Platform",
+              "max_compiled_geometry_error": 4.656612873077393e-10
+            },
+            {
+              "id": "From Central",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Fuel Storage",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Garage",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Garage Exit",
+              "max_compiled_geometry_error": 7.450580596923828e-9
+            },
+            {
+              "id": "Gas Depot",
+              "max_compiled_geometry_error": 3.725290298461914e-9
+            },
+            {
+              "id": "Log Point",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Log Point 2",
+              "max_compiled_geometry_error": 2.9802322387695312e-8
+            },
+            {
+              "id": "Log Point 3",
+              "max_compiled_geometry_error": 2.9802322387695312e-8
+            },
+            {
+              "id": "Lost Tuz",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Lost Tuz in the snow",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Lumber barn",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Metal Workshop",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Mmetal Workshop Power",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "North Team",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Postal Service",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Recovery",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Riverside Shanties",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Rock blockage",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Service Hub",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "South team",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "To Central",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tour",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 1",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 2",
+              "max_compiled_geometry_error": 3.725290298461914e-9
+            },
+            {
+              "id": "Tower 3",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Trailer store",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Transit lot",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Upgrade",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Workshop load",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "blasting",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "fuel_3",
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "lumber_2",
+              "max_compiled_geometry_error": 0
+            }
+          ],
+          "native_zone_source_sha256": "a40b9c0762e921805a6a0d6992a1ca71abd752c139d433a197d3ddf52b119be1",
+          "terrain_payloads_unchanged": true,
+          "config_candidate": {
+            "changes": [],
+            "files": [],
+            "runtime_verified": false,
+            "applied_to_native_source": false,
+            "scope": "geometry only; no Lagner functional config changes inferred"
           },
           "native_warnings": 0,
           "original_islands_modified": false,
