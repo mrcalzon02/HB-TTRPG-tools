@@ -68,3 +68,7 @@ See [executed validation](q-plane/validation.md), [raw results](q-plane/results.
 ## 11. Research continuation v0.2
 
 See [latest assumptions, spatial Q-transit theory and proposed test criteria](q-plane/research-continuation-v0.2.md) and [deferred environmental-coherence hypotheses](q-plane/environmental-coherence-hypotheses.md). Full spherical Strange Entry and general three-dimensional transit are now explicit research requirements; the v0.1 scalar sine is a restricted baseline. New criteria are pending, not executed. Historical formulas, diagrams and results above remain unchanged.
+
+## 12. Research continuation v0.3
+
+See [Maximum Delta, peak heading B, Q-Delta admissibility and typed coherence](q-plane/research-continuation-v0.3.md). This continuation records the owner's refinements, exact conditional geometric identities and ten additional proposed tests. No new numerical or physical validation is reported.

@@ -107,3 +107,7 @@ These are proposed acceptance criteria, not results. Initial evaluation uses gen
 The archived v0.1 run reports 22,143 passing numerical assertions, not independent proofs. Its prime lattice lost to the uniform lattice in all four initial signal reconstruction cases; this negative finding remains part of the research record. Those experiments did not specifically test prime probability exclusion from incomplete observations. No v0.2 test has been executed, no empirical correspondence demonstrated, no new force law derived, and no prime-specific advantage established.
 
 Next mathematical priorities: define a reproducible spatial boundary-value curve family, ensure full spherical entry and frame covariance, then evaluate probability-exclusion bookkeeping and candidate identifiability against conventional abstract baselines. Determine whether Critical Delta can be derived rather than chosen; keep environmental hypotheses deferred until the neutral-reference definitions are sufficiently specified. Naming, proposed shape basis and test identifiers are editorial research conventions subject to revision.
+
+## 8. Subsequent research continuation
+
+See [v0.3 — peak heading, admissibility and typed coherence](research-continuation-v0.3.md) for the owner's refinements. B is an angle at Maximum Delta, not a deformation coefficient. Maximum Delta is fundamental to intrinsic coherence; other coherence meanings remain separately typed. All prior test statuses are preserved.
