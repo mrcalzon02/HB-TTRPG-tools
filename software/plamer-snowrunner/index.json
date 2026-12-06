@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02i-compiled-height-equivalence-audit-pending",
+  "status": "E02i-exact-compiled-equivalence-verified-E03a-lagner-restoration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -28,7 +28,10 @@
     "larger_native_fixture": "tools/native_larger_fixture.ps1",
     "tiled_fixture_stage": "tools/tiled_fixture_stage.py",
     "native_tiled_open": "tools/native_tiled_open.ps1",
-    "compiled_calibration": "tools/compiled_calibration.py"
+    "compiled_calibration": "tools/compiled_calibration.py",
+    "native_island_scaffold": "tools/native_island_scaffold.ps1",
+    "native_island_open": "tools/native_island_open.ps1",
+    "island_restore": "tools/island_restore.py"
   },
   "checkpoints": [
     {
@@ -215,7 +218,7 @@
     },
     {
       "id": "E02",
-      "state": "partial-native-tiled-calibration-opened",
+      "state": "verified-native-source-to-compiled-exact",
       "evidence": {
         "private_run": 47612642974,
         "job": 145965564229,
@@ -499,13 +502,32 @@
           },
           "native_open_accepted": true,
           "source_to_compiled_verified": false
+        },
+        "compiled_equivalence": {
+          "private_run": 47626956089,
+          "job": 146010480496,
+          "receipt_sha256": "1aa8687134366c824fc86ae101ee26085b603d7478c314b3fa1b42a7e107fd9a",
+          "exact_samples": 148225,
+          "total_samples": 148225,
+          "max_abs_error": 0,
+          "orientation": "identity",
+          "normalized_scale": 1,
+          "offset": 0,
+          "persisted_height_exact": true,
+          "compiled_receipt_stable": true,
+          "source_files_checked": 179,
+          "unchanged_source_files": 178,
+          "editor_updated_descriptor": true,
+          "compiled_height_sha256": "2d3206832ac73c74231e7dc6f4ddd79a7ba863425ed255def2de1d4e014d7819",
+          "original_world_scale_verified": false
         }
       },
-      "next": "Independently compare persisted R32F native tile samples and verified compiled height_map.dds against authored calibration, all eight axis symmetries. Do not infer original elevation scale."
+      "next": "Source-to-compiled calibration verified. Native fixture save/reopen and visual proof remain distinct."
     },
     {
       "id": "E03",
-      "state": "pending-terrain-import-and-scale-calibration"
+      "state": "lagnerbay-native-height-restoration-authored-unverified",
+      "next": "Create 18x18 native blank, stage all original 865x865 samples into native tiled clone, verify compiled against preserved original. MaxHeight 64 provisional; materials and scene blank."
     },
     {
       "id": "E04",
