@@ -85,3 +85,13 @@ Related derivations: [originating traversal plane correction](q-plane/origin-tra
 
 The prime-to-angle mapping and probability law remain open research problems. This clarification establishes the design requirement, not experimental confirmation of prime-dependent physical behavior.
 
+## 14. Quantum observation and joint-range observability
+
+The Q-system now distinguishes the quantum state, the specified measurement, its prime-regulated outcome representation, and the admissible geometric Delta relationships. A prime partition can group outcomes of an explicitly defined measurement; it does not generate quantum probabilities independently of the measurement model. Preserve phase information, joint magnitude/direction/azimuth, zero-magnitude outcomes, the inherited traversal plane, reference-frame transformations, and observation provenance.
+
+The [quantum measurement and joint-range observability record](q-plane/quantum-measurement-and-joint-range-observability.md) derives sharp event-probability bounds from known finite support and retained cell masses, tests two-state phase observability, and measures the information lost through coarse-graining. In 600 abstract 1,024-outcome fixtures, the mean positive-normal probability interval width decreased from 99.49% for prime radial ranges alone to 15.05% for the joint magnitude/direction representation. The storage budgets differ across these representation levels. Matched nonprime partitions performed better on some targets, so no general prime-specific advantage is established. A total of 85,805 repeated mathematical assertions passed. [Reproduction script](../scripts/q-plane-quantum-measurement-observability.mjs).
+
+Related continuations: [stereographic prime mapping](q-plane/prime-angle-stereographic-projection.md), [signed spherical ranges and SLERP](q-plane/joint-directional-coherence-and-slerp.md), [directional probability convergence](q-plane/directional-probability-convergence.md), [population coherence and information exclusion](q-plane/population-coherence-and-information-exclusion.md), and [moving reference frames and quantum observation](q-plane/moving-reference-frames-and-quantum-observation.md).
+
+These are mathematical research results under declared assumptions, not empirical quantum trajectory measurements, a new physical law, or validation of the proposed Q-plane model. The next objective is measurement-aware, joint uncertainty and admissibility evaluation with explicit identification limits.
+
