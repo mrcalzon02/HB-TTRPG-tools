@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02c-native-source-format-mismatch-confirmed-E02d-source-dimensions-pending",
+  "status": "E02d-native-format-confirmed-mask-topology-unresolved-E02e-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -21,7 +21,8 @@
     "native_editor_probe": "tools/native_editor_probe.ps1",
     "native_fixture_probe": "tools/native_fixture_probe.ps1",
     "fixture_mask_audit": "tools/fixture_mask_audit.py",
-    "fixture_source_repair": "tools/fixture_source_repair.py"
+    "fixture_source_repair": "tools/fixture_source_repair.py",
+    "stock_layout_probe": "tools/stock_layout_probe.py"
   },
   "checkpoints": [
     {
@@ -286,9 +287,29 @@
           "stock_min_dimension": 2,
           "latest_native_open_verified": false,
           "latest_native_blocker": "material mask acknowledgement button not matched"
+        },
+        "same_size_reference_audit": {
+          "private_run": 47616245198,
+          "job": 145976905437,
+          "receipt_sha256": "67b9daac030399afef418c00155fe1e122703c63a93532acc8b94e2281687f92",
+          "same_size_references_checked": 80,
+          "native_dds_height_sources": 38,
+          "native_png_height_sources": 42,
+          "stock_height_dimensions": [
+            97,
+            97
+          ],
+          "stock_dds_fourcc": 111,
+          "generated_dds_fourcc": 114,
+          "generated_height_dimensions": [
+            24,
+            24
+          ],
+          "matched_per_tile_mask_references": 0,
+          "private_candidate_staged": false
         }
       },
-      "next": "E02d compare exact 2x2 native source references, stage only evidence-supported mask expansions and a true asymmetric 97x97 PNG in a private candidate; then native open and rebuild."
+      "next": "E02e identify actual stock material mask layout paths, inspect R16F source sample range, stage independent test height samples; then native source calibration without guessed resizing."
     },
     {
       "id": "E03",
