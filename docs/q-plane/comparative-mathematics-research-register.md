@@ -1,0 +1,128 @@
+# Q-Plane — comparative mathematics research register and Q01
+
+December 6, 2026 (Alaska). Base revision c81dd028335b22e7d9a0f4a84a1b2c326f7f4dd5. Owner direction: chart comparative usefulness against existing mathematics and investigate in turn. [Foundations](../q-plane-math-theory.md) · [Cross-domain experiments](cross-domain-application-experiments.md) · [Referential holonomy](referential-holonomy-and-prime-reciprocity.md) · [Coupled distributed referentials](coupled-distributed-referentials-and-shared-information.md).
+
+Status: proposed comparison program, exact abstract arithmetic identities and executed discrete encoding exercises. No claim of novelty or general superiority. Original Q geometry, attachment identity, signed Delta, prime probability ranges and metric distances remain distinct. No physical interaction model or physical validation.
+
+## 1. Comparative research register
+
+| ID | Q development | Conventional comparator | Evaluation | Status |
+|---|---|---|---|---|
+| Q01 | Prime structural identity | Integer encoding, tuples, count vectors, Gödel numbering | Exact identity, collisions, algebra, bit cost, actual runtime | First pass executed |
+| Q02 | Self-referential Delta | Hermite, B-splines, parametric curves | Equal observations; held-out shape error, uncertainty, compactness | Next |
+| Q03 | Fractional progression reconciliation | Rational arithmetic, interval intersections, resampling | Mass conservation, exactness, round-trip loss, cost | Staged |
+| Q04 | Prime-product holonomy | Spherical geometry and parallel transport | Nonprime controls, inverse ambiguity, conditioning | Prior identities; comparison pending |
+| Q05 | Referential succession | Change-point and state-space methods | False alarms, delay, uncertainty, regime shift | Staged |
+| Q06 | Strange Entry and directional arithmetic | Vector calculus, spherical geometry, SLERP | Covariance, angular error, degeneracy, cost | Prior identities |
+| Q07 | Moving referential transforms | Lie groups and standard frame transforms | Round-trip invariance, uncertainty, conditioning, cost | Prior identities |
+| Q08 | Prime probability and exclusion | Quantization, belief/plausibility, imprecise probability | Equal bits/evidence, coverage, width, matched irregular controls | Mixed prior results |
+| Q09 | Distributed referentials | Multivariate statistics, random fields | Joint uncertainty, higher-order ambiguity, calibration | Prior Gaussian exercises |
+| Q10 | Mutual influence and coherence | Jacobians, sensitivity, canonical correlation | Matched predictive information, identifiability, uncertainty | Prior conventional equivalents |
+| Q11 | Compound relational networks | Factor graphs, typed relations, constraint solving | Feasibility, witnesses, storage, runtime | Prior graph/flow tests |
+| Q12 | Integrated Delta and signals | Fourier, wavelets, feature extraction | Equal bit/compute budget, unseen classes, reconstruction | Prior selected waveform tests |
+
+For each track record assumptions, information retained, strong conventional comparators, equal observation and storage budgets where appropriate, known-answer checks, counterexamples, measured errors, complexity, actual runtime and memory when benchmarked, and reproducible code. Distinguish proof from synthetic evidence and empirical validation. Equivalence and negative results count as findings.
+
+Prior comparisons: restricted Q-Delta versus Hermite on synthetic sinusoidal-family hidden-mode curves gave normalized RMSE 0.092757 versus 0.143752; the generator favored the Q family. Three descriptors matched full-template classification on five selected waveform families; no actual memory or runtime benchmark. Equal eight-bin prime ranges beat uniform boundaries in a concentrated-query example and lost on three other regimes; no evidence primality itself caused the result. See cross-domain experiments for protocols and limitations.
+
+## 2. Q01: prime structural identity
+
+Can prime attachment labels carry identity, directed roles and ordered history as efficiently or usefully as existing encodings? Established comparator: prime-power sequence encoding is used in [Gödel numbering](https://plato.stanford.edu/Entries/goedel-incompleteness/sup1.html). Unique factorization identifies a multiset of primes, not their order.
+
+### Pair identity
+
+Assign distinct prime labels p_i to N referentials, with a known dictionary. U(i,j)=p_i*p_j is injective on unordered pairs with repetitions, but not directed pairs. O(i,j)=p_i*p_j^2 is injective on directed pairs: exponents 1 and 2 identify source and target, or exponent 3 identifies a repeated label. R(i,j)=p_j/p_i in lowest terms preserves ordered distinct endpoints, but all self-references map to 1. R(i,j)R(j,k)=R(i,k); all intermediate identities cancel. A closed chain gives 1. Ratio equality therefore cannot substitute for structural equality.
+
+Conventional ordered code i*N+j is equally injective, with fixed width ceil(log2(N^2)). Unordered combinations with repetitions number N(N+1)/2 and can be ranked in ceil(log2(N(N+1)/2)) bits. Enumerated every ordered pair for N=16,64,256; prime decoding checked exhaustively at 16 and 64 and every 17th deterministic case at 256. Exact BigInt codes compared by exact equality. Payload bit lengths exclude shared dictionary, framing, provenance and geometry; they are not measured RAM usage. Ordered and unordered encodings compared separately.
+
+| Labels | Ordered pairs | Unordered product codes | Ordered role codes | Ratio codes | Packed ordered bits | Role-tagged mean bits | Role-tagged maximum bits |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 256 | 136 | 256 | 241 | 8 | 12.66 | 18 |
+| 64 | 4096 | 2080 | 4096 | 4033 | 12 | 20.01 | 25 |
+| 256 | 65536 | 32896 | 65536 | 65281 | 16 | 27.33 | 32 |
+
+| Labels | Fixed unordered-rank bits | Mean unordered product bits | Max unordered product bits |
+|---:|---:|---:|---:|
+| 16 | 8 | 8.61 | 12 |
+| 64 | 12 | 13.51 | 17 |
+| 256 | 16 | 18.39 | 22 |
+
+### Path history
+
+Enumerated all 8^5 = 32,768 ordered sequences of five labels, with repetitions. Compare reduced endpoint ratio; product of node primes; product of distinct directed-edge primes (one prime per ordered edge); positional prime encoding product_j p_{i_j}^{2^j}; and base-8 packed sequence. Position exponents encode each position as a unique binary bit in the corresponding prime's exponent, even if a label repeats. Decoding needs the fixed dictionary and length.
+
+| Encoding | Distinct codes | Preserves full ordered history |
+|---|---:|---|
+| endpointRatio | 57 | No |
+| nodeProduct | 792 | No |
+| edgeProduct | 28596 | No |
+| positionTagged | 32768 | Yes |
+| packed | 32768 | Yes |
+
+Paths A→B→A→C→A and A→C→A→B→A have identical endpoints, node multiplicities and directed edge multiplicities but distinct histories. Both edge products coincide. Commutative accumulation alone cannot preserve chronology.
+
+Five-node sequences use 15 bits with conventional packed encoding versus mean 90.44 bits and worst 132 bits with this position-tagged prime encoding. Node and edge products are lossy summaries, not equivalent full-sequence encodings. Fixed dictionary of eight primes; worst positional integer p_max^(2^k-1), so its bit length grows exponentially in path length, unlike packed indices. This result applies to this simple positional construction, not every possible prime encoding.
+
+| Path length | Packed bits | Position-tagged prime worst bits |
+|---:|---:|---:|
+| 2 | 6 | 13 |
+| 4 | 12 | 64 |
+| 8 | 24 | 1084 |
+| 12 | 36 | 17396 |
+| 16 | 48 | 278388 |
+
+### Useful exact multiset operations
+
+For nonnegative integer count vectors a,b on a fixed prime dictionary, M(a)=product p_i^a_i. Then multiplication M(a)M(b)=M(a+b); M(a) divides M(b) iff every a_i<=b_i; gcd encodes componentwise minimum; lcm encodes componentwise maximum. Union means max multiplicity, not addition. This is an isomorphism with count-vector addition and coordinatewise order, not new arithmetic. Verified four identities on 2,000 seeded count-vector pairs (8 labels, counts 0..4). No assertion that BigInt operations outperform vector operations.
+
+## 3. Q01 conclusions and next experiment
+
+Role tagging can preserve direction, but the tested encodings are larger than conventional packed alternatives. Prime products may be useful auxiliary signatures for multiset operations; an ordered sequence or equivalent lossless representation is necessary when chronology matters. Retain separately directed ratio (net endpoint relation), multiset accumulation and ordered composition. Numeric encoding cannot recover branch, geometry, phase, uncertainty or provenance that was never encoded. Prime labels used as geometric coordinates are not the same as these optional discrete codes. No prime-specific efficiency advantage demonstrated.
+
+Q02 is next: compare self-referential eccentric Delta against strong conventional curve models under equal boundary observations and equal model complexity where possible, using both in-family and out-of-family shapes. Include identifiability counterexamples and uncertainty calibration. Q03–Q12 remain staged. No measurements of RAM or wall-clock time were performed in Q01.
+
+## 4. Reproduction
+
+120,805 exact repeated assertions passed in-session. Counts: {"ordered prime decoding":8208,"packed pair decoding":69888,"unordered cardinality":3,"ordered cardinality":3,"ratio cardinality":3,"ratio telescoping":32768,"prime path decoding":1928,"path role uniqueness":1,"packed uniqueness":1,"multiset count":1,"same edge multiset different history":1,"multiplication adds counts":2000,"divisibility is containment":2000,"gcd is multiset intersection":2000,"lcm is max-multiplicity union":2000}. No independent standalone execution, website deployment, or physical validation. Dictionary sizes, encoding choices and order of investigations are proposed research conventions.
+
+```js
+function exercise(){
+ const P=[];for(let n=2;P.length<256;n++){if(P.every(p=>p*p>n||n%p!==0))P.push(n)}
+ const bits=n=>n===0n?0:n.toString(2).length,clog=n=>bits(n-1n),sum=a=>a.reduce((s,v)=>s+v,0),gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t}return a},counts={};
+ function check(k,v){if(!v)throw Error(k);counts[k]=(counts[k]||0)+1}
+ function decode(x,p){let a=-1,b=-1;for(let i=0;i<p.length;i++){let e=0;while(x%p[i]===0n){x/=p[i];e++}if(e===1){if(a>=0)return null;a=i}else if(e===2){if(b>=0)return null;b=i}else if(e===3){if(a>=0||b>=0)return null;a=b=i}else if(e!==0)return null;if(x===1n)break}return x===1n&&a>=0&&b>=0?[a,b]:null}
+ const pairs=[];
+ for(const n of [16,64,256]){
+  const p=P.slice(0,n).map(BigInt),U=new Set(),O=new Set(),R=new Set();let bu=0,bo=0,mu=0,mo=0;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   const a=p[i],b=p[j],u=a*b,o=a*b*b,g=gcd(a,b);U.add(String(u));O.add(String(o));R.add(String(b/g)+"/"+String(a/g));
+   const x=bits(u),y=bits(o);bu+=x;bo+=y;mu=Math.max(mu,x);mo=Math.max(mo,y);
+   if(n<256||(i*257+j)%17===0){const d=decode(o,p);check("ordered prime decoding",d&&d[0]===i&&d[1]===j)}
+   check("packed pair decoding",Math.floor((i*n+j)/n)===i&&(i*n+j)%n===j)
+  }
+  check("unordered cardinality",U.size===n*(n+1)/2);check("ordered cardinality",O.size===n*n);check("ratio cardinality",R.size===n*(n-1)+1);
+  pairs.push({labels:n,largestPrime:P[n-1],pairs:n*n,unordered:U.size,ordered:O.size,ratios:R.size,packedOrderedBits:clog(BigInt(n*n)),packedUnorderedBits:clog(BigInt(n*(n+1)/2)),productMeanBits:bu/(n*n),productMaxBits:mu,roleMeanBits:bo/(n*n),roleMaxBits:mo})
+ }
+ const n=8,k=5,p=P.slice(0,n).map(BigInt),ep=P.slice(0,n*n).map(BigInt),sets={endpointRatio:new Set(),nodeProduct:new Set(),edgeProduct:new Set(),positionTagged:new Set(),packed:new Set()};let roleBits=0,roleMax=0,nodeBits=0,edgeBits=0;
+ for(let t=0;t<n**k;t++){
+  let x=t;const a=Array(k);for(let j=k-1;j>=0;j--){a[j]=x%n;x=Math.floor(x/n)}
+  let m=1n,e=1n,o=1n,b=0n,num=1n,den=1n;
+  for(let j=0;j<k;j++){m*=p[a[j]];o*=p[a[j]]**(1n<<BigInt(j));b=b*BigInt(n)+BigInt(a[j]);if(j){e*=ep[a[j-1]*n+a[j]];num*=p[a[j]];den*=p[a[j-1]]}}
+  const f=p[a[0]],l=p[a[k-1]],g=gcd(f,l);
+  sets.endpointRatio.add(String(l/g)+"/"+String(f/g));sets.nodeProduct.add(String(m));sets.edgeProduct.add(String(e));sets.positionTagged.add(String(o));sets.packed.add(String(b));
+  roleBits+=bits(o);nodeBits+=bits(m);edgeBits+=bits(e);roleMax=Math.max(roleMax,bits(o));check("ratio telescoping",num*f===den*l);
+  if(t%17===0){let z=o;const d=Array(k).fill(-1);for(let i=0;i<n;i++){let h=0;while(z%p[i]===0n){z/=p[i];h++}for(let j=0;j<k;j++)if((h>>j)&1){if(d[j]>=0)throw Error("invalid position");d[j]=i}}check("prime path decoding",z===1n&&d.every((v,i)=>v===a[i]))}
+ }
+ const cardinality=Object.fromEntries(Object.entries(sets).map(([a,b])=>[a,b.size]));
+ check("path role uniqueness",cardinality.positionTagged===n**k);check("packed uniqueness",cardinality.packed===n**k);check("multiset count",cardinality.nodeProduct===792);
+ const A=[0,1,0,2,0],B=[0,2,0,1,0],edge=a=>a.slice(1).reduce((s,j,i)=>s*ep[a[i]*n+j],1n);
+ check("same edge multiset different history",edge(A)===edge(B)&&A.join()!==B.join());
+ let seed=0x51535452;function rand(){seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
+ const code=a=>a.reduce((s,e,i)=>s*p[i]**BigInt(e),1n);
+ for(let t=0;t<2000;t++){const a=p.map(()=>Math.floor(rand()*5)),b=p.map(()=>Math.floor(rand()*5)),u=code(a),v=code(b),g=gcd(u,v);
+ check("multiplication adds counts",u*v===code(a.map((x,i)=>x+b[i])));check("divisibility is containment",(v%u===0n)===a.every((x,i)=>x<=b[i]));check("gcd is multiset intersection",g===code(a.map((x,i)=>Math.min(x,b[i]))));check("lcm is max-multiplicity union",u/g*v===code(a.map((x,i)=>Math.max(x,b[i]))))}
+ const growth=[2,4,8,12,16].map(k=>({length:k,packedBits:3*k,primeWorstBits:bits(p[n-1]**((1n<<BigInt(k))-1n))}));
+ return {pairs,path:{labels:n,length:k,total:n**k,cardinality,packedBits:3*k,roleMeanBits:roleBits/n**k,roleMaxBits:roleMax,nodeMeanBits:nodeBits/n**k,edgeMeanBits:edgeBits/n**k,collision:[A,B]},growth,counts,assertions:sum(Object.values(counts))};
+}
+console.log(JSON.stringify(exercise(),null,2));
+```
