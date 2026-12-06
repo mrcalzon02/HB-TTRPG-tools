@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E04d-named-native-geometry-verified-original-mixed-anchor-decode-pending",
+  "status": "E04e-variable-zone-metadata-and-central-native-integration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -51,7 +51,9 @@
     "native_zone_probe": "tools/native_zone_probe.ps1",
     "named_zone_calibration": "tools/named_zone_calibration.py",
     "native_named_zone_open": "tools/native_named_zone_open.ps1",
-    "zone_geometry_recover": "tools/zone_geometry_recover.py"
+    "zone_geometry_recover": "tools/zone_geometry_recover.py",
+    "central_zone_integration": "tools/central_zone_integration.py",
+    "native_central_zone_open": "tools/native_central_zone_open.ps1"
   },
   "checkpoints": [
     {
@@ -3496,7 +3498,7 @@
     {
       "id": "E04",
       "state": "four-named-native-locators-verified",
-      "next": "Read preserved original scene records with the calibrated mixed ID-start/ID-end offsets; enumerate loading and gateway links and unresolved records. Shape/flag validation and native placement remain separate.",
+      "next": "Decode variable metadata against native probe boundaries; place only matching rectangular geometry and known default flags in a separate Central snow-bearing source. Native verification of saved and compiled geometry and unchanged terrain payloads required. Candidate ManualLoading additions only for proven facility/platform pairs; no live config changes.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -3622,6 +3624,20 @@
           "saved_xml_sha256": "cfe6204fb8fd6fc374bc2735cbe5079a9251031e42bc36990da64addff212410",
           "verify_receipt_sha256": "53d324dff43f03aac002c34532caaf0f4b39f1834b509fe3a096442a87e0d5cf",
           "tree_label_refresh_false_negative": true
+        },
+        "mixed_anchor_recovery": {
+          "private_run": 47698372533,
+          "job": 146236473511,
+          "receipt_sha256": "a334440f8dffe2832c8a48291d5d8467207abc69877a3effc2dd107386a42aa0",
+          "candidate_ids": {
+            "lagnerbay": 17,
+            "level_central_plamer": 44
+          },
+          "configured_ids": {
+            "lagnerbay": 36,
+            "level_central_plamer": 52
+          },
+          "native_original_placement_verified": false
         }
       }
     },
