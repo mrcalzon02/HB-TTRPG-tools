@@ -140,7 +140,12 @@ def stage(a):
     print("PLAMER_E04E_DECODE "+json.dumps({name:{k:v for k,v in m.items() if k!="records"} for name,m in result.items()},separators=(",",":")))
     good=[r for r in result["level_central_plamer"]["records"] if r["eligible_for_rectangular_import"]]
     ids={r["id"] for r in good}
-    if len(good)<2 or not {"Buford Cargo","Buford Workshop"}.issubset(ids):raise ValueError("no qualified original facility/platform pair")
+    # Scope this build strictly to geometry-compatible records. The earlier
+    # facility-pair gate prevented useful independent locator verification.
+    # Unmapped records remain excluded; repair_configs still requires both
+    # original facility and platform and matching local/regional properties.
+    if len(good)<2:raise ValueError("insufficient qualified original geometry")
+    print("PLAMER_E04E_SCOPE "+json.dumps({"selected_ids":sorted(ids),"excluded":[{"id":r["id"],"reason":r["exclusion_reason"]} for r in result["level_central_plamer"]["records"] if not r["eligible_for_rectangular_import"]]},separators=(",",":")))
     s=verified_json(a.central/"snow-stage.json",CENTRAL_STAGE);o=verified_json(a.central/"snow-open.json",CENTRAL_OPEN);q=verified_json(a.central/"snow-measurement.json",CENTRAL_MEASURE)
     if s["fixture"]!=CENTRAL or o["fixture"]!=CENTRAL or q["fixture"]!=CENTRAL or not o["scene_outputs_stable"] or q["height"]["max_abs_error"]!=1:raise ValueError("central source baseline")
     current=terrain_hashes(ensure_path(root_media()/"levels"/CENTRAL),o)
