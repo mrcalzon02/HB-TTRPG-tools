@@ -191,7 +191,7 @@ function exercise(){
   const c=Math.floor(4*r()),k=Math.floor(3*r()),D=12;
   // Three candidate concepts; global concept center averages all context-conditioned centers.
   const centers=Array.from({length:3},(_,j)=>Array.from({length:4},(_,h)=>Array.from({length:D},(_,d)=>(d===h*3+j?1:0))));
-  // Independent permuted context mappings for distractors make global score ambiguous across contexts.
+  // Distinct orthogonal context/concept centers; global averaging dilutes contextual information.
   const query=centers[k][c].map(x=>x+semantic.noiseSD*normal());
   const cosine=(a,b)=>dot(a,b)/(norm(a)*norm(b));
   const global=centers.map(z=>z[0].map((_,d)=>sum(z.map(x=>x[d]))/4));
