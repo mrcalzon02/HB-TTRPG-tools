@@ -174,6 +174,35 @@ public static class FixtureUI {
    if(prompts.Count!=1||yes.Count!=1||no.Count!=1)return false;
    return PostMessage(dialog,0x0111,new IntPtr(6),new IntPtr(yes[0].Hwnd));
  }
+ public static string FixtureMaskWarning(IntPtr dialog,uint pid,string fixture){
+   if(Pid(dialog)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="SnowRunner Editor")return null;
+   if(!System.Text.RegularExpressions.Regex.IsMatch(fixture,@"^level_plamer_e02_cal_[0-9]{5,15}$"))return null;
+   foreach(var w in Children(dialog)){
+     if(!w.Visible||!w.Enabled||w.ClassName!="Static"||Pid(new IntPtr(w.Hwnd))!=pid)continue;
+     string raw=ControlText(new IntPtr(w.Hwnd),pid);
+     // This is a diagnostic-only blank fixture. Scope each acknowledgement
+     // to exactly the observed material layout warning and this fixture name.
+     string normalized=System.Text.RegularExpressions.Regex.Replace(raw,@"\s+","").Replace("\\","/");
+     string pattern=@"^Invalidlayoutmask,file'prebuild/"+System.Text.RegularExpressions.Regex.Escape(fixture)+@"/data/[0-9]+_[0-9]+/mtrl_layout\.tga',skipped\.$";
+     if(System.Text.RegularExpressions.Regex.IsMatch(normalized,pattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase))return raw;
+   }
+   return null;
+ }
+ public static bool AcknowledgeFixtureMask(IntPtr dialog,uint pid,string fixture){
+   if(FixtureMaskWarning(dialog,pid,fixture)==null)return false;
+   var buttons=new List<Win>();
+   foreach(var w in Children(dialog))if(w.Visible&&w.Enabled&&w.ClassName=="Button"&&w.Id==1&&Pid(new IntPtr(w.Hwnd))==pid&&ControlText(new IntPtr(w.Hwnd),pid).Replace("&","")=="OK")buttons.Add(w);
+   return buttons.Count==1&&PostMessage(dialog,0x0111,new IntPtr(1),new IntPtr(buttons[0].Hwnd));
+ }
+ public static TreeEntry[] InspectTree(IntPtr tree,uint pid){
+   if(IntPtr.Size!=8||Pid(tree)!=pid||ClassName(tree)!="SysTreeView32")throw new Exception("tree identity mismatch");
+   IntPtr proc=OpenProcess(0x1038,false,pid);if(proc==IntPtr.Zero)throw new Exception("tree process access denied");
+   IntPtr mem=IntPtr.Zero;
+   try{
+     mem=VirtualAllocEx(proc,IntPtr.Zero,(UIntPtr)4096,0x3000,4);if(mem==IntPtr.Zero)throw new Exception("tree buffer allocation failed");
+     var rows=new List<TreeEntry>();Visit(tree,Msg(tree,0x110a,IntPtr.Zero,IntPtr.Zero),0,proc,mem,rows);return rows.ToArray();
+   }finally{if(mem!=IntPtr.Zero)VirtualFreeEx(proc,mem,UIntPtr.Zero,0x8000);CloseHandle(proc);}
+ }
  public class Shot { public int Width,Height; public string Jpeg; }
  public static Shot Capture(IntPtr h,string path,bool screen){
    RECT r=Bounds(h);int w=r.Width,ht=r.Height;if(w<20||ht<20||w>5000||ht>3000)return null;
@@ -326,13 +355,38 @@ try{
           $receipt.scene_creation_confirmed=[FixtureUI]::ConfirmNewScene($sceneDlg,$epid)
           if($receipt.scene_creation_confirmed){
             $receipt.status='native-scene-create-confirmed'
-            for($wait=0;$wait -lt 60;$wait++){
-              Start-Sleep -Seconds 1
+            $receipt.mask_warnings=@()
+            $receipt.unknown_modal=$null
+            $deadline=[DateTime]::UtcNow.AddSeconds(120)
+            while([DateTime]::UtcNow -lt $deadline){
+              Start-Sleep -Milliseconds 350
               $p.Refresh()
               if($p.HasExited){break}
               $current=@([FixtureUI]::Tops($epid))
-              if($p.MainWindowTitle -match [regex]::Escape($fixture) -and @($current|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled}).Count -eq 0){break}
-              if(@($current|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Hwnd -ne $scenePrompts[0].Hwnd}).Count -gt 0){break}
+              $active=@($current|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled})
+              if($p.MainWindowTitle -match [regex]::Escape($fixture) -and $active.Count -eq 0){break}
+              if($active.Count -eq 0){continue}
+              $unexpected=@()
+              foreach($modal in $active){
+                if($modal.Title -ceq 'Building Terrain'){continue}
+                $win=[IntPtr]$modal.Hwnd
+                $msg=[FixtureUI]::FixtureMaskWarning($win,$epid,$fixture)
+                if($msg -and $receipt.mask_warnings.Count -lt 32){
+                  $entry=@{message=$msg;acknowledged=$false;index=$receipt.mask_warnings.Count}
+                  if($receipt.mask_warnings.Count -eq 0){$entry.screenshot=Shot $win 'first-fixture-mask-warning'}
+                  $entry.acknowledged=[FixtureUI]::AcknowledgeFixtureMask($win,$epid,$fixture)
+                  $receipt.mask_warnings+=,$entry
+                  Write-Host ('PLAMER_FIXTURE_MASK_WARNING '+($entry|ConvertTo-Json -Compress -Depth 6))
+                  if(-not $entry.acknowledged){$unexpected+=,$modal}
+                }else{
+                  $unexpected+=,$modal
+                }
+              }
+              if($unexpected.Count){
+                $receipt.unknown_modal=@($unexpected)
+                $receipt.status='blocked-unrecognized-or-excessive-build-warning'
+                break
+              }
             }
           }
         }
@@ -357,10 +411,20 @@ try{
             }
           }
         }
+        $receipt.scene_tree=@()
         if($receipt.created_title -match [regex]::Escape($fixture)){
+          $now=@([FixtureUI]::Children($h))
+          $scenePane=@($now|Where-Object {$_.Title -ceq 'Scene View' -and $_.Visible -and $_.Enabled})
+          if($scenePane.Count -eq 1){
+            $sp=$scenePane[0]
+            $st=@($now|Where-Object {$_.ClassName -ceq 'SysTreeView32' -and $_.Visible -and $_.X -ge $sp.X -and ($_.X+$_.W) -le ($sp.X+$sp.W) -and $_.Y -ge $sp.Y -and ($_.Y+$_.H) -le ($sp.Y+$sp.H)})
+            if($st.Count -eq 1){$receipt.scene_tree=@([FixtureUI]::InspectTree([IntPtr]$st[0].Hwnd,$epid))}
+          }
           $receipt.fixture_created=$true
+          $receipt.scene_tree_verified=@($receipt.scene_tree|Where-Object {$_.Name -ceq 'Terrain'}).Count -gt 0
           $receipt.status='native-fixture-created'
-          if($receipt.created_sources.Count -gt 0){$receipt.status='native-fixture-source-written'}
+          if($receipt.created_sources.Count -gt 0 -and $receipt.scene_tree_verified){$receipt.status='native-fixture-source-written'}
+          if(@($receipt.mask_warnings).Count -gt 0){$receipt.status='native-fixture-opened-with-material-warnings'}
         }
       }
 

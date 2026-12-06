@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02b-native-source-scaffold-written-scene-acceptance-pending",
+  "status": "E02c-mask-audit-and-bounded-native-build-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -19,7 +19,8 @@
     "terrain_recovery": "tools/terrain_recovery.py",
     "editor_reference_probe": "tools/editor_reference_probe.py",
     "native_editor_probe": "tools/native_editor_probe.ps1",
-    "native_fixture_probe": "tools/native_fixture_probe.ps1"
+    "native_fixture_probe": "tools/native_fixture_probe.ps1",
+    "fixture_mask_audit": "tools/fixture_mask_audit.py"
   },
   "checkpoints": [
     {
@@ -265,7 +266,7 @@
           "original_map_dimensions_verified": false
         }
       },
-      "next": "Complete native .STG creation and prove open terrain; save/reopen, insert asymmetric known heightmap, rebuild and compare compiled height texture."
+      "next": "E02c inspect prior native material masks and source metadata; observe isolated build while individually acknowledging only the verified fixture-specific mask warning, then qualify native terrain tree. Material integrity and packed calibration are separate gates."
     },
     {
       "id": "E03",
