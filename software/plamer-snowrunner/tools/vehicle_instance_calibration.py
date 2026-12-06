@@ -66,7 +66,7 @@ def inspect_stock():
                     model=n.get("Type")
                     score=("trailer" in model.lower(),n.get("IsActive","false").lower() not in ("false","0"),"Up" in pos.attrib,len(n.attrib),v.filename)
                     if rank is None or score<rank:
-                        chosen=(v.filename,copy.deepcopy(n));rank=score
+                        chosen=(v.filename,copy.deepcopy(n),[child.tag for child in r],dict(section.attrib));rank=score
     return chosen,{"scanned":count,"candidate_xml_count":len(entries),"parse_errors":invalid,"eligible_type_specimens":eligible,"observations":observations}
 def anchor_positions(data,ident):
     b=ident.encode("utf8")+b"\0";found=[];p=0
@@ -86,6 +86,26 @@ def offsets(data,i,value):
     return set(result)
 def common_offsets(rows):
     return {label:sorted(set.intersection(*(offsets(d,i,p[k]) for d,i,p in rows))) if rows else [] for label,k in (("x",0),("y",1),("z",2))}
+def prepare_trucks(root,stock_order,stock_attributes):
+    """Preserve all existing source children; synthesize only a missing empty container."""
+    if root.tag!="Terrain" or stock_order.count("Trucks")!=1:raise ValueError("native Terrain schema mismatch")
+    existing=root.findall("Trucks")
+    if len(existing)>1 or (existing and len(existing[0])):raise ValueError("existing vehicle definitions: refuse overwrite")
+    if existing:return existing[0],"existing-empty"
+    at=stock_order.index("Trucks")
+    children=list(root)
+    # Use a unique successor from the actual stock Terrain root if possible.
+    for tag in stock_order[at+1:]:
+        matches=[i for i,n in enumerate(children) if n.tag==tag]
+        if len(matches)==1:
+            section=ET.Element("Trucks",stock_attributes);root.insert(matches[0],section)
+            return section,"created-before-"+tag
+    for tag in reversed(stock_order[:at]):
+        matches=[i for i,n in enumerate(children) if n.tag==tag]
+        if len(matches)==1:
+            section=ET.Element("Trucks",stock_attributes);root.insert(matches[0]+1,section)
+            return section,"created-after-"+tag
+    raise ValueError("no unique stock sibling for missing Trucks container")
 def self_test():
     rows=[]
     for ident,p,_ in PROBES:
@@ -102,20 +122,39 @@ def self_test():
     assert eligible_specimen(specimen)
     specimen.find("Position").set("Dir","(invalid)")
     assert not eligible_specimen(specimen)
-    print("PLAMER_E04N_SELF_TEST_PASS")
+    stock=["PbrMaterials","Models","Trucks","Daytimes"]
+    root=ET.fromstring("<Terrain><PbrMaterials/><Models/><Daytimes/></Terrain>")
+    baseline=ET.tostring(root)
+    sec,status=prepare_trucks(root,stock,{})
+    assert status=="created-before-Daytimes" and [n.tag for n in root]==stock
+    root.remove(sec)
+    assert ET.tostring(root)==baseline
+    root.append(ET.Element("Trucks"))
+    assert prepare_trucks(root,stock,{})[1]=="existing-empty"
+    root.find("Trucks").append(ET.Element("Truck"))
+    try:prepare_trucks(root,stock,{})
+    except ValueError:pass
+    else:raise AssertionError("occupied vehicle container must be rejected")
+    print("PLAMER_E04O_SELF_TEST_PASS")
 def stage(a):
     p=verified_json(a.port,PORT_SHA);l=verified_json(a.logistics,LOGISTICS_SHA)
     if not p["port"]["candidate_generated"] or p["config_applied"] or l["semantic_additions"]!=8:raise ValueError("prior proof")
     chosen,inventory=inspect_stock();emit(a.output.parent/"vehicle-source-inventory.json",inventory)
-    print("PLAMER_E04N_INVENTORY "+json.dumps(inventory,separators=(",",":")))
+    print("PLAMER_E04O_INVENTORY "+json.dumps(inventory,separators=(",",":")))
     if chosen is None:
-        emit(a.output,{"schema":"plamer.e04n.vehicle-stage.v1","status":"no-simple-native-truck-template","native_ready":False,"stock_inventory":inventory,"original_islands_modified":False})
+        emit(a.output,{"schema":"plamer.e04o.vehicle-stage.v1","status":"no-simple-native-truck-template","native_ready":False,"stock_inventory":inventory,"original_islands_modified":False})
         return
-    member,node=chosen
+    member,node,stock_order,stock_attributes=chosen
     s=verified_json(a.prior/"tile-stage.json",PRIOR_SHA);c=verified_json(a.calibration,CAL_SHA)
     if s["fixture"]!=PRIOR or not c["compiled_equivalence_verified"] or c["compiled_height"]["sample_sha256"]!=HEIGHT:raise ValueError("terrain baseline")
-    prior,files=read_files(s,a.prior/"tiled-source");root=xml(files[prior+".xml"]);section=root.find("Trucks")
-    if section is None or len(section):raise ValueError("fixture truck section not empty")
+    prior,files=read_files(s,a.prior/"tiled-source");root=xml(files[prior+".xml"])
+    original_children=[n.tag for n in root]
+    print("PLAMER_E04O_ROOT_SCHEMA "+json.dumps({"root":root.tag,"original_children":original_children,"existing_trucks":[len(n) for n in root.findall("Trucks")],"stock_children":stock_order},separators=(",",":")))
+    section,container_status=prepare_trucks(root,stock_order,stock_attributes)
+    root_without_probes=copy.deepcopy(root)
+    # Inverse structural comparison: remove only the new container if created.
+    if container_status!="existing-empty":root_without_probes.remove(root_without_probes.find("Trucks"))
+    if ET.tostring(root_without_probes)!=ET.tostring(xml(files[prior+".xml"])):raise ValueError("unexpected root structure change")
     probes=[]
     for ident,origin,direction in PROBES:
         n=copy.deepcopy(node);n.set("Id",ident)
@@ -134,8 +173,8 @@ def stage(a):
     for f in sorted(entries,key=lambda v:v["relative"]==name+".xml"):
         rel=f["relative"]
         if write_new(pre/Path(rel),(work/Path(rel)).read_bytes())["sha256"]!=f["sha256"]:raise ValueError("source readback")
-    r={"schema":"plamer.e04n.vehicle-stage.v1","status":"native-vehicle-probe-staged","native_ready":True,"fixture":name,"source_files":len(entries),"files":entries,"probes":probes,"stock_member":member,"stock_model_type":node.get("Type"),"stock_schema":{"tag":node.tag,"attributes":sorted(node.attrib),"position_attributes":sorted(node.find("Position").attrib)},"original_islands_modified":False}
-    emit(a.output,r);print("PLAMER_E04N_STAGE "+json.dumps({k:v for k,v in r.items() if k!="files"},separators=(",",":")))
+    r={"schema":"plamer.e04o.vehicle-stage.v1","status":"native-vehicle-probe-staged","native_ready":True,"fixture":name,"source_files":len(entries),"files":entries,"probes":probes,"stock_member":member,"container_status":container_status,"original_root_children":original_children,"stock_root_children":stock_order,"stock_model_type":node.get("Type"),"stock_schema":{"tag":node.tag,"attributes":sorted(node.attrib),"position_attributes":sorted(node.find("Position").attrib)},"original_islands_modified":False}
+    emit(a.output,r);print("PLAMER_E04O_STAGE "+json.dumps({k:v for k,v in r.items() if k!="files"},separators=(",",":")))
 def verify(a):
     s=verified_json(a.staged,a.stage_hash);o=verified_json(a.opened,a.open_hash)
     if not s["native_ready"] or s["fixture"]!=o["fixture"] or not o["scene_tree_verified"] or not o["trucks_group_present"] or not o["scene_outputs_stable"] or not o["save_command_sent"] or o["warnings"] or o["save_modal"]:raise ValueError("native acceptance")
@@ -174,8 +213,8 @@ def verify(a):
                     if all(math.isfinite(v) and abs(v)<=5000 for v in xyz):r["positions"].append(xyz)
             rows.append(r)
         owners[name]=rows
-    result={"schema":"plamer.e04n.vehicle-calibration.v1","fixture":s["fixture"],"native_probes":observed,"native_height_exact":True,"native_warnings":0,"saved_xml_sha256":digest(p),"position_offset_candidates":candidates,"native_xyz_offsets_unique":qualified,"owner_anchor_diagnostics":owners,"owner_vehicle_transforms_qualified":False,"gameplay_verified":False,"original_islands_modified":False,"limits":"Native offsets do not alone qualify owner model/record identity, direction, grounding or collision."}
-    emit(a.output,result);print("PLAMER_E04N_VERIFY "+json.dumps(result,separators=(",",":"),allow_nan=False))
+    result={"schema":"plamer.e04o.vehicle-calibration.v1","fixture":s["fixture"],"native_probes":observed,"native_height_exact":True,"native_warnings":0,"saved_xml_sha256":digest(p),"position_offset_candidates":candidates,"native_xyz_offsets_unique":qualified,"owner_anchor_diagnostics":owners,"owner_vehicle_transforms_qualified":False,"gameplay_verified":False,"original_islands_modified":False,"limits":"Native offsets do not alone qualify owner model/record identity, direction, grounding or collision."}
+    emit(a.output,result);print("PLAMER_E04O_VERIFY "+json.dumps(result,separators=(",",":"),allow_nan=False))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--mode",choices=("stage","verify"));p.add_argument("--self-test",action="store_true")
     for n in ("port","logistics","prior","calibration","snapshot","output","staged","opened"):p.add_argument("--"+n,type=Path)
