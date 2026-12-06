@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "P03a-verified-P03b-exact-audit-candidate-pending",
+  "status": "editable-terrain-recovery-required",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -15,7 +15,8 @@
     "reference_audit": "tools/reference_audit.py",
     "stock_discovery": "tools/stock_discovery.py",
     "semantic_probe": "tools/semantic_probe.py",
-    "exact_audit": "tools/exact_audit.py"
+    "exact_audit": "tools/exact_audit.py",
+    "terrain_recovery": "tools/terrain_recovery.py"
   },
   "checkpoints": [
     {
@@ -85,7 +86,7 @@
     },
     {
       "id": "P03",
-      "state": "partial-semantic-probe-verified",
+      "state": "verified-exact-loading-link-audit; geometry-unverified",
       "evidence": {
         "private_run": 47610972344,
         "job": 145960337302,
@@ -96,13 +97,30 @@
         "central_manual_loading_properties": 0,
         "central_platform_links": 4,
         "editable_source_found": false,
-        "editor_archive_zip64_candidate": true
+        "editor_archive_zip64_candidate": true,
+        "exact_audit": {
+          "private_run": 47611235798,
+          "job": 145961156633,
+          "receipt_sha256": "bd2c6162448e9973984b247a2c69dba75024a8a7941c190fbe36e821904d3d6d",
+          "eligible_empty_platforms": 4,
+          "missing_platform_references": 1,
+          "gateway_extra_zone_records": 2,
+          "editor_archive_entries": 30789,
+          "editor_zone_xml_candidates": 737
+        }
       }
     },
     {
       "id": "P04",
-      "state": "single-property-candidate-tool-authored-unverified",
-      "evidence": null
+      "state": "local-json-candidate-generated-not-packaged-or-tested",
+      "evidence": {
+        "private_run": 47611235798,
+        "map": "lagnerbay",
+        "facility": "Lumber barn",
+        "zone": "lumber_2",
+        "semantic_additions": 2,
+        "runtime_verified": false
+      }
     },
     {
       "id": "P05",
@@ -121,5 +139,33 @@
       "state": "pending"
     }
   ],
-  "publication": "reviewed-owner-source-and-derived-findings-only"
+  "publication": "reviewed-owner-source-and-derived-findings-only",
+  "recovery_strategy": {
+    "primary": "reconstruct-editable-maps-in-current-editor",
+    "originals": "owner believes original terrain sources unavailable; preserve all recovered compiled assets",
+    "configuration_candidate": "isolated diagnostic only",
+    "release_gate": "both maps editable; native placement, save/reopen/rebuild/pack and headed functional scenario proof"
+  },
+  "editor_recovery": [
+    {
+      "id": "E01",
+      "state": "terrain-probe-authored-unverified"
+    },
+    {
+      "id": "E02",
+      "state": "pending-editor-native-fixture"
+    },
+    {
+      "id": "E03",
+      "state": "pending-terrain-import-and-scale-calibration"
+    },
+    {
+      "id": "E04",
+      "state": "pending-scene-and-placement-reconstruction"
+    },
+    {
+      "id": "E05",
+      "state": "pending-editor-save-reopen-rebuild-pack-and-gameplay"
+    }
+  ]
 }
