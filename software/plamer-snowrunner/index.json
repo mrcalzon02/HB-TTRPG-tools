@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E04e-all-original-zone-records-decoded-31-central-native-locators-verified",
+  "status": "E04f-native-locator-metadata-calibration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -53,7 +53,9 @@
     "native_named_zone_open": "tools/native_named_zone_open.ps1",
     "zone_geometry_recover": "tools/zone_geometry_recover.py",
     "central_zone_integration": "tools/central_zone_integration.py",
-    "native_central_zone_open": "tools/native_central_zone_open.ps1"
+    "native_central_zone_open": "tools/native_central_zone_open.ps1",
+    "zone_flag_calibration": "tools/zone_flag_calibration.py",
+    "native_zone_flag_open": "tools/native_zone_flag_open.ps1"
   },
   "checkpoints": [
     {
@@ -3498,7 +3500,7 @@
     {
       "id": "E04",
       "state": "original-zone-geometry-decoded-partial-central-native-integration",
-      "next": "E04f: calibrate original header/body flags, icon/name/distribution metadata and wall/minimap fields from controlled native property-grid edits; prioritize cargo platforms Buford Cargo, Dalton Cargo, Jaspers cargo, Central Port Cargo, receiving extras and exit locators. Place remaining verified geometry in Central and Lagner native sources. Link and validate original scenario props, resolve missing port point_m without blind substitution, verify placement heights and trailer/loading mechanics in headed game. Preserve all prior candidates.",
+      "next": "E04f inspect original flag/string distributions and compile isolated one-property XML hypotheses against native default records. Only use attributes with observed native changes; prioritize cargo-platform visibility and receiving-area metadata.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
