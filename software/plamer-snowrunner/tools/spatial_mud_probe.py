@@ -44,12 +44,13 @@ def stage(a):
         m=re.fullmatch(re.escape(fixture)+r"/data/([0-3])_([0-3])/_quickmud\.tga",rel)
         if not m:continue
         x,y=int(m[1]),int(m[2]);info,_,_,_=decode_tga(data);w,h=info["width"],info["height"]
-        if not(30<=w<=33 and 30<=h<=33):raise ValueError("unexpected native mud dimensions")
+        if not(18<=w<=64 and 18<=h<=64):raise ValueError("unexpected native mud dimensions "+str((x,y,w,h)))
+        print("PLAMER_E03K_NATIVE_TILE "+json.dumps({"tile":[x,y],"dimensions":[w,h]}))
         pairs=[DEFAULT]*(w*h)
         for k,r in enumerate(REDS):
             # Three-by-three sparse impulses, separated by at least nine cells.
             # Shift the red-strength assignment on each tile for replication.
-            i=(5,w//2,w-6)[k%3];j=(5,h//2,h-6)[k//3]
+            i=(w//6,w//2,5*w//6)[k%3];j=(h//6,h//2,5*h//6)[k//3]
             red=REDS[(k+3*x+y)%len(REDS)]
             pairs[j*w+i]=(red,255)
             cx,cy=nominal(x,y,w,h,i,j)
