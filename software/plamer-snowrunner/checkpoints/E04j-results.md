@@ -1,0 +1,3 @@
+# E04j complete native locator recovery
+
+Run 47713417689 passed both map jobs (Central 146284161012, Lagner 146284160838). Central 52/52 and Lagner 36/36 original configured locators, including all ten nonempty UiName fields and original Salvage piles circle, passed native source save and compiled-output geometry/metadata verification. All three terrain payload hashes unchanged on both maps. Zero warnings. Prior terrain candidates and originals untouched. This is 88/88 locator recovery, not full scenario or gameplay acceptance. E04k run 47713860503 is the next private logistics/reference audit, not live configuration application.
