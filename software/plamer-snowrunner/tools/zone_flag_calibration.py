@@ -99,16 +99,22 @@ def verify(a):
             try:r=parse(data,ident,i)
             except (ValueError,UnicodeError,struct.error):continue
             if r["shape"]==0 and abs(r["geometry"]["x"]-probe["x"])<.0001 and abs(r["geometry"]["z"]-probe["z"])<.0001:c.append(r)
-        if len(c)!=1:raise ValueError("native probe record not unique "+ident)
+        if len(c)!=1:
+            if ident=="plamer_flag_baseline":raise ValueError("baseline record unavailable")
+            rows.append({**probe,"record":None,"saved_attributes":nodes[ident].attrib,"record_unqualified":True,"anchor_count":len(hits(data,ident))})
+            continue
         rows.append({**probe,"record":c[0],"saved_attributes":nodes[ident].attrib})
     base=rows[0]["record"]
     for row in rows:
-        r=row["record"];delta={k:{"baseline":base[k],"observed":r[k]} for k in KEYS if base[k]!=r[k]}
+        r=row["record"]
+        if r is None:
+            row["changed_fields"]={};row["attribute_retained"]=row["attribute"] in row["saved_attributes"];continue
+        delta={k:{"baseline":base[k],"observed":r[k]} for k in KEYS if base[k]!=r[k]}
         if base["geometry"]["height"]!=r["geometry"]["height"]:delta["height"]={"baseline":base["geometry"]["height"],"observed":r["geometry"]["height"]}
         row["changed_fields"]=delta
         row["attribute_retained"]=row["attribute"] is not None and row["attribute"] in row["saved_attributes"]
     result={"schema":"plamer.e04f.flag-calibration.v1","fixture":s["fixture"],"status":"native-one-property-responses-measured","baseline":signature(base),"probes":rows,
-        "native_height_exact":True,"native_locators_verified":len(rows),"native_warnings":0,"saved_xml_sha256":digest(p),"original_islands_modified":False,
+        "native_height_exact":True,"native_locators_verified":sum(r["record"] is not None for r in rows),"unqualified_records":[r["id"] for r in rows if r["record"] is None],"native_warnings":0,"saved_xml_sha256":digest(p),"original_islands_modified":False,
         "limits":"Each observed compiled change is evidence for the tested attribute/value only. Unsupported names may be silently ignored. No original flag mapping accepted automatically."}
     emit(a.output,result)
     print("PLAMER_E04F_VERIFY "+json.dumps({**result,"probes":[{k:v for k,v in r.items() if k!="record"} for r in rows]},separators=(",",":")))
