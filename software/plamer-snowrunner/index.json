@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02i-exact-compiled-equivalence-verified-E03a-lagner-restoration-pending",
+  "status": "E03a-lagnerbay-exact-native-height-restored-E03b-central-restoration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -526,8 +526,56 @@
     },
     {
       "id": "E03",
-      "state": "lagnerbay-native-height-restoration-authored-unverified",
-      "next": "Create 18x18 native blank, stage all original 865x865 samples into native tiled clone, verify compiled against preserved original. MaxHeight 64 provisional; materials and scene blank."
+      "state": "lagnerbay-exact-native-normalized-height-restored",
+      "next": "Run equivalent 52x52-block native scaffold, staged Central Plamer 2497x2497 elevation, and exact native compiled comparison. Both normalized grids then require world scale and non-height terrain layers.",
+      "evidence": {
+        "lagnerbay": {
+          "private_run": 47627399504,
+          "blank_job": 146011874399,
+          "restore_job": 146012107473,
+          "blank_receipt_sha256": "5a919baa391ac2162a9425d2333add7766dac36835adab90af4c8b5fde399f63",
+          "stage_receipt_sha256": "fcc6f82fdf62379ea5b4b83f7d3aa4ca79277d9feb72f3ee76d360b3fbcda5ac",
+          "open_receipt_sha256": "6b4ecaf534c36a3c05ebf0139285af995c579c258b0c9bec6900f3fbd0496239",
+          "verify_receipt_sha256": "aefb8fbae0fadc91532f76a0d57fc6fa0e3c11f0716fecdc6edc370b36ffc4d4",
+          "fixture": "level_plamer_e03_lagner_47627399504",
+          "blocks": [
+            18,
+            18
+          ],
+          "candidate_metres": [
+            432,
+            432
+          ],
+          "height_resolution": [
+            865,
+            865
+          ],
+          "tile_widths": [
+            216,
+            216,
+            216,
+            217
+          ],
+          "tile_heights": [
+            216,
+            216,
+            216,
+            217
+          ],
+          "sample_count": 748225,
+          "exact_count": 748225,
+          "max_abs_error": 0,
+          "sample_sha256": "38e768382a161296e72eb402b3d971f7cc65ca90f43c2c7353e162a218a4a238",
+          "native_open_verified": true,
+          "compiled_height_exact": true,
+          "compiled_files": 10,
+          "save_command_sent": true,
+          "provisional_max_height": 64,
+          "original_world_scale_verified": false,
+          "rendered_geometry_verified": false,
+          "scene_reconstructed": false
+        }
+      }
     },
     {
       "id": "E04",
