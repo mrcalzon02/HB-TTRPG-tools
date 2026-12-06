@@ -45,6 +45,65 @@ public static class FixtureUI {
  public static Win[] Tops(uint p){var a=new List<Win>();EnumWindows((x,l)=>{if(Pid(x)==p&&IsWindowVisible(x)&&a.Count<40)a.Add(Record(x));return true;},IntPtr.Zero);return a.ToArray();}
  public static string AccessibleName(int x,int y){try{IAccessible a;object child;var point=new POINT{X=x,Y=y};if(AccessibleObjectFromPoint(point,out a,out child)==0&&a!=null)return a.get_accName(child); }catch{}return null;}
  public static bool Click(uint p,int x,int y,bool right){if(Pid(GetForegroundWindow())!=p||Pid(WindowFromPoint(new POINT{X=x,Y=y}))!=p)return false;if(!SetCursorPos(x,y))return false;mouse_event(right?8u:2u,0,0,0,UIntPtr.Zero);mouse_event(right?16u:4u,0,0,0,UIntPtr.Zero);return true;}
+
+ [StructLayout(LayoutKind.Sequential)] struct TVITEM { public uint mask;public IntPtr item;public uint state,stateMask;public IntPtr text;public int textMax,image,selectedImage,children;public IntPtr lParam; }
+ [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr OpenProcess(uint access,bool inherit,uint pid);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr VirtualAllocEx(IntPtr p,IntPtr address,UIntPtr size,uint allocation,uint protect);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool VirtualFreeEx(IntPtr p,IntPtr address,UIntPtr size,uint type);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool WriteProcessMemory(IntPtr p,IntPtr addr,byte[] b,UIntPtr size,out UIntPtr count);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool ReadProcessMemory(IntPtr p,IntPtr addr,byte[] b,UIntPtr size,out UIntPtr count);
+ [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+ [DllImport("user32.dll",SetLastError=true)] static extern IntPtr SendMessageTimeout(IntPtr h,uint m,IntPtr w,IntPtr l,uint flags,uint timeout,out UIntPtr result);
+ [DllImport("user32.dll",SetLastError=true)] static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
+ [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h,ref POINT p);
+ [DllImport("user32.dll")] static extern int GetMenuItemCount(IntPtr m);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetMenuString(IntPtr m,uint pos,StringBuilder text,int max,uint flags);
+ [DllImport("user32.dll")] static extern uint GetMenuItemID(IntPtr m,int pos);
+ [DllImport("user32.dll")] static extern uint GetMenuState(IntPtr m,uint pos,uint flags);
+ [DllImport("user32.dll")] static extern IntPtr GetSubMenu(IntPtr m,int pos);
+ public static IntPtr Msg(IntPtr h,uint m,IntPtr w,IntPtr l){UIntPtr result;if(SendMessageTimeout(h,m,w,l,2,1500,out result)==IntPtr.Zero)throw new Exception("native control message timed out or denied "+m);return new IntPtr(unchecked((long)result.ToUInt64()));}
+ static byte[] Bytes<T>(T val){int n=Marshal.SizeOf(typeof(T));IntPtr p=Marshal.AllocHGlobal(n);try{Marshal.StructureToPtr(val,p,false);byte[] b=new byte[n];Marshal.Copy(p,b,0,n);return b;}finally{Marshal.FreeHGlobal(p);}}
+ static void Write(IntPtr p,IntPtr dst,byte[] b){UIntPtr n;if(!WriteProcessMemory(p,dst,b,(UIntPtr)b.Length,out n)||n.ToUInt64()!=(ulong)b.Length)throw new Exception("tree control buffer write failed");}
+ static byte[] Read(IntPtr p,IntPtr src,int n){var b=new byte[n];UIntPtr got;if(!ReadProcessMemory(p,src,b,(UIntPtr)n,out got)||got.ToUInt64()!=(ulong)n)throw new Exception("tree control buffer read failed");return b;}
+ public class TreeEntry {public long Handle;public string Name;public int Depth;}
+ static string ItemText(IntPtr t,IntPtr item,IntPtr proc,IntPtr mem){IntPtr txt=IntPtr.Add(mem,256);Write(proc,txt,new byte[1024]);var v=new TVITEM{mask=1,item=item,text=txt,textMax=512};Write(proc,mem,Bytes(v));if(Msg(t,0x113e,IntPtr.Zero,mem)==IntPtr.Zero)throw new Exception("TVM_GETITEMW failed");string result=Encoding.Unicode.GetString(Read(proc,txt,1024));int end=result.IndexOf('\0');return end<0?result:result.Substring(0,end);}
+ static void Visit(IntPtr t,IntPtr item,int depth,IntPtr proc,IntPtr mem,List<TreeEntry> rows){while(item!=IntPtr.Zero&&rows.Count<100&&depth<8){rows.Add(new TreeEntry{Handle=item.ToInt64(),Name=ItemText(t,item,proc,mem),Depth=depth});Visit(t,Msg(t,0x110a,new IntPtr(4),item),depth+1,proc,mem,rows);item=Msg(t,0x110a,new IntPtr(1),item);}}
+ public class TreeResult {public TreeEntry[] Items;public string Status;public int X,Y;}
+ public static TreeResult TreeContext(IntPtr tree,uint pid,string label){
+   if(IntPtr.Size!=8||Pid(tree)!=pid||ClassName(tree)!="SysTreeView32")throw new Exception("tree identity mismatch");
+   IntPtr proc=OpenProcess(0x1038,false,pid);if(proc==IntPtr.Zero)throw new Exception("tree process access denied");
+   IntPtr mem=IntPtr.Zero;
+   try{
+     mem=VirtualAllocEx(proc,IntPtr.Zero,(UIntPtr)4096,0x3000,4);if(mem==IntPtr.Zero)throw new Exception("tree buffer allocation failed");
+     var rows=new List<TreeEntry>();Visit(tree,Msg(tree,0x110a,IntPtr.Zero,IntPtr.Zero),0,proc,mem,rows);
+     var matches=rows.FindAll(x=>x.Name==label);var result=new TreeResult{Items=rows.ToArray(),Status="target-not-unique"};
+     if(matches.Count!=1)return result;
+     var item=new IntPtr(matches[0].Handle);
+     Msg(tree,0x1114,IntPtr.Zero,item);
+     Msg(tree,0x110b,new IntPtr(9),item);
+     if(Msg(tree,0x110a,new IntPtr(9),IntPtr.Zero)!=item)throw new Exception("tree item selection not confirmed");
+     byte[] rect=new byte[16];Array.Copy(BitConverter.GetBytes(item.ToInt64()),rect,8);Write(proc,mem,rect);
+     if(Msg(tree,0x1104,new IntPtr(1),mem)==IntPtr.Zero)throw new Exception("tree item rectangle unavailable");
+     rect=Read(proc,mem,16);var pt=new POINT{X=(BitConverter.ToInt32(rect,0)+BitConverter.ToInt32(rect,8))/2,Y=(BitConverter.ToInt32(rect,4)+BitConverter.ToInt32(rect,12))/2};
+     if(!ClientToScreen(tree,ref pt))throw new Exception("tree coordinate conversion failed");
+     result.X=pt.X;result.Y=pt.Y;
+     if(Pid(WindowFromPoint(pt))!=pid){result.Status="target-occluded";return result;}
+     // Target only the qualified tree; do not move the global cursor or type into another app.
+     int packed=(pt.X&0xffff)|((pt.Y&0xffff)<<16);
+     result.Status=PostMessage(tree,0x007b,tree,new IntPtr(packed))?"context-request-posted":"context-request-failed";
+     return result;
+   }finally{if(mem!=IntPtr.Zero)VirtualFreeEx(proc,mem,UIntPtr.Zero,0x8000);CloseHandle(proc);}
+ }
+ public class MenuEntry {public uint Id,State;public string Name;public bool HasSubmenu;}
+ public static MenuEntry[] PopupItems(IntPtr h,uint pid){
+   var rows=new List<MenuEntry>();if(Pid(h)!=pid||ClassName(h)!="#32768")return rows.ToArray();
+   IntPtr menu;try{menu=Msg(h,0x01e1,IntPtr.Zero,IntPtr.Zero);}catch{return rows.ToArray();}
+   if(menu==IntPtr.Zero)return rows.ToArray();int count=GetMenuItemCount(menu);
+   for(int i=0;i<count&&i<100;i++){var name=new StringBuilder(256);GetMenuString(menu,(uint)i,name,256,0x400);rows.Add(new MenuEntry{Id=GetMenuItemID(menu,i),Name=name.ToString(),State=GetMenuState(menu,(uint)i,0x400),HasSubmenu=GetSubMenu(menu,i)!=IntPtr.Zero});}
+   return rows.ToArray();
+ }
+ public static bool InvokeMenu(IntPtr main,uint pid,uint id){return Pid(main)==pid&&id!=0xffffffff&&id!=0&&PostMessage(main,0x0111,new IntPtr((long)id),IntPtr.Zero);}
+
  public class Shot { public int Width,Height; public string Jpeg; }
  public static Shot Capture(IntPtr h,string path,bool screen){
    RECT r=Bounds(h);int w=r.Width,ht=r.Height;if(w<20||ht<20||w>5000||ht>3000)return null;
@@ -88,42 +147,41 @@ function UIList([IntPtr]$win){
 }
 $receipt=[ordered]@{schema='plamer.e02b.fixture-interaction.v1';stage=$Stage;status='editor-launched';pid=$epid;fixture_created=$false;input_sent=$false;initial=Shot $h 'fixture-initial';windows=@([FixtureUI]::Children($h));uia=@(UIList $h)}
 try{
- $bounds=[FixtureUI]::Bounds($h)
- # The location is from the verified E02a capture: 1828x1096, File View
- # 300 px wide, prebuild label on its second tree row. Prefer MSAA identity.
  $panes=@($receipt.uia|Where-Object {$_.name -ceq 'File View' -and $_.id -ceq '133' -and -not $_.offscreen -and $_.enabled})
  if($panes.Count -ne 1){$receipt.status='blocked-file-view-not-unique';return}
  $pane=$panes[0]
- $x=[int]($pane.x+48);$y=[int]($pane.y+59)
- $hit=[FixtureUI]::WindowFromPoint((New-Object FixtureUI+POINT -Property @{X=$x;Y=$y}))
- $msaa=[FixtureUI]::AccessibleName($x,$y)
- $receipt.tree_target=@{x=$x;y=$y;name=$msaa;class=[FixtureUI]::ClassName($hit);pane=$pane;window_width=$bounds.Width;window_height=$bounds.Height}
- if($msaa -cne 'prebuild'){
-   # Only use the exact previously reviewed layout, not a generic coordinate.
-   if($bounds.Width -ne 1828 -or $bounds.Height -ne 1096 -or $pane.width -ne 300 -or $pane.height -ne 989 -or ($pane.x-$bounds.Left) -lt 8 -or ($pane.x-$bounds.Left) -gt 25 -or ($pane.y-$bounds.Top) -lt 80 -or ($pane.y-$bounds.Top) -gt 110){$receipt.status='blocked-layout-not-matched';return}
- }
- if([FixtureUI]::Pid($hit) -ne $epid -or -not [FixtureUI]::Click($epid,$x,$y,$true)){$receipt.status='blocked-foreground-or-target';return}
+ $trees=@($receipt.windows|Where-Object {$_.ClassName -ceq 'SysTreeView32' -and $_.Visible -and $_.Enabled -and $_.X -ge $pane.x -and ($_.X+$_.W) -le ($pane.x+$pane.width) -and $_.Y -ge $pane.y -and ($_.Y+$_.H) -le ($pane.y+$pane.height)})
+ if($trees.Count -ne 1){$receipt.status='blocked-file-tree-not-unique';return}
+ $receipt.tree_native=[FixtureUI]::TreeContext([IntPtr]$trees[0].Hwnd,$epid,'prebuild')
+ if($receipt.tree_native.Status -cne 'context-request-posted'){$receipt.status=$receipt.tree_native.Status;return}
  $receipt.input_sent=$true
- Start-Sleep -Milliseconds 850
- $receipt.status='prebuild-menu-observed'
- $receipt.menu_shot=Shot $h 'fixture-menu' $true
+ Start-Sleep -Milliseconds 1000
  $receipt.menu_windows=@([FixtureUI]::Tops($epid))
  $receipt.menu_uia=@(UIList $h)
+ $receipt.native_menu=@()
  foreach($w in $receipt.menu_windows){
    if($w.Hwnd -eq $h.ToInt64()){continue}
    $receipt.menu_uia+=@(UIList ([IntPtr]$w.Hwnd))
+   $receipt.native_menu+=@([FixtureUI]::PopupItems([IntPtr]$w.Hwnd,$epid))
+   if($w.W -gt 20 -and $w.H -gt 20){$null=Shot ([IntPtr]$w.Hwnd) ('popup-'+$w.Hwnd)}
  }
- $items=@($receipt.menu_uia|Where-Object {$_.name -match '^New Terrain(?:\.\.\.)?$' -and $_.enabled -and -not $_.offscreen -and $_.width -gt 0 -and $_.height -gt 0})
+ $receipt.status='tree-context-requested'
+ $receipt.menu_shot=Shot $h 'fixture-menu' $true
+ $items=@($receipt.native_menu|Where-Object {($_.Name -replace '&','') -match '^New Terrain(?:\.\.\.)?$' -and -not $_.HasSubmenu -and ($_.State -band 3) -eq 0 -and $_.Id -ne 4294967295})
  if($Stage -eq 'dialog' -and $items.Count -eq 1){
-    $item=$items[0];$mx=[int]($item.x+$item.width/2);$my=[int]($item.y+$item.height/2)
-    if([FixtureUI]::Click($epid,$mx,$my,$false)){
+    if([FixtureUI]::InvokeMenu($h,$epid,[uint32]$items[0].Id)){
       Start-Sleep -Seconds 2
-      $receipt.status='new-terrain-dialog-probed'
+      $receipt.status='new-terrain-command-posted'
       $receipt.dialog_windows=@([FixtureUI]::Tops($epid))
       $receipt.dialog_uia=@()
-      foreach($w in $receipt.dialog_windows){$receipt.dialog_uia+=@(UIList ([IntPtr]$w.Hwnd))}
+      foreach($w in $receipt.dialog_windows){
+        $receipt.dialog_uia+=@(UIList ([IntPtr]$w.Hwnd))
+        if($w.Hwnd -ne $h.ToInt64()){$null=Shot ([IntPtr]$w.Hwnd) ('dialog-'+$w.Hwnd)}
+      }
       $receipt.dialog_shot=Shot $h 'fixture-dialog' $true
     }
+ }else{
+   $receipt.menu_label_matches=@($receipt.menu_uia|Where-Object {$_.name -match '^New Terrain(?:\.\.\.)?$' -and $_.enabled -and -not $_.offscreen})
  }
 }finally{
  $receipt|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $ReportDir 'fixture-probe.json') -Encoding UTF8
