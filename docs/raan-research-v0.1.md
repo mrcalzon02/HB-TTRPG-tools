@@ -152,3 +152,7 @@ Primary inspiration: The Action Lab, “This Pile of Sticks Reveals a Strange Tr
 Related research leads: second-order distributional similarity / “Uncovering Divergent Linguistic Information in Word Embeddings” (2018); Poincaré embeddings/hyperbolic hierarchies (2017); RotatE complex rotations for knowledge graphs (2019); path-compositional knowledge-graph reasoning (2015); GNN oversmoothing and oversquashing. Verify literature before formal publication. Conventional vector identities are not novel mathematics; the proposed combination and resource/accuracy trade-off require testing.
 
 Open questions: optimal anchors, residual transport and compact neural operators; maximum useful depth; topology information beyond embeddings; best accuracy/size/latency trade-off; coherence of editable locks and incrementally trained modules; confidence/evidence calibration. Preserve this baseline; append dated experiment records, including negative outcomes.
+
+## Experiment ledger (2026-12-06)
+
+- [RAAN-0001 — executable geometry and compact neural relation network](raan/experiment-0001.md). Executed synthetic baseline; 4D concept coordinates, shared nonlinear operators with 56/108/212 parameters, tested through 16 hops. Includes the failed narrow model, exact graph control, trained weights and reproduction command. [Results JSON](raan/experiment-0001-results.json) · [Source](../scripts/raan/experiment-0001.mjs).
