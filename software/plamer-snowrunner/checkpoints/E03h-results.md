@@ -1,0 +1,9 @@
+# E03h — native Lagner Bay snow import and elevation compensation
+
+Both jobs in [physical run 47678562284](https://github.com/mrcalzon02/Dens-Mortis/actions/runs/47678562284) passed native execution and measurement. The initial candidate level_plamer_e03_snow_lagner_measure_47678562284 reverified all 179 source files, inserted all 748225 original snow values into 16 native red-channel tiles, and compiled with no warnings. Original snow: 335765 nonzero samples. Native emission matched 657196/748225 samples exactly (87.83%), mean absolute intensity error 0.177154/255, maximum error 19. Native compiler added up to 938 uint16 elevation units (approximately 2.376 m at the provisional 166 m span). The inverse had no out-of-range values.
+
+The separate candidate level_plamer_e03_snow_lagner_correct_47678562284 compensated all 345622 changed elevations. Its native open/save succeeded; eleven stable compiled output files were observed. 748224/748225 elevation samples match exactly, with a single -1 uint16 residual (about 2.533 mm at provisional 166 m). All samples within one unit; not hash-identical. The compiled snow and extrusion payloads are byte-identical to the measurement candidate, not to the original: snow retains 91029 differing samples, extrusion retains 118448. This is a viable editable snow-bearing recovery candidate but not exact joint restoration, and mud reconstruction remains unqualified. The prior height-exact candidates and original archives are unchanged.
+
+Do not spend unbounded iterations on sub-centimetre rounding: keep quantitative residuals as diagnostics, pursue bounded snow inverse/filter calibration and restoration of the remaining layers and scene/functional zones. The native viewport was not qualified as rendered geometry proof. MaxHeight=166 is provisional. No game launch, packing, functioning logistics or scenario acceptance is claimed.
+
+Receipt hashes and actual native measurement metrics are indexed in index.json.

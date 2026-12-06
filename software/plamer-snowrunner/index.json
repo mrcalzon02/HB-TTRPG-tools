@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03h-lagner-original-snow-import-and-measured-inverse-pending",
+  "status": "E03h-lagner-native-snow-import-compensated-height-within-one-unit-snow-residual",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -536,8 +536,8 @@
     },
     {
       "id": "E03",
-      "state": "exact-native-island-height-and-inverse-snow-calibration-verified",
-      "next": "E03h clone verified 166m Lagner source, import original snow red samples, measure native compiled response, then apply measured per-sample inverse in separate clone. Compare height and snow against preserved originals; record extrusion residual rather than claim mud restored.",
+      "state": "both-island-height-grids-exact-prior-candidates-lagner-snow-candidate-near-exact-height",
+      "next": "E03i: bounded original-snow residual correction or equivalent Central Plamer snow import using the measured inverse method; retain existing candidates. Treat the one-unit Lagner height rounding residual as a diagnostic, not a functional release blocker. Continue independent reconstruction of quickmud extrusion categories, water surfaces, material layers, original scene objects and editor-native zone placement. Exact original world scale and headed visual/gameplay proof remain required.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -976,6 +976,368 @@
             "original_layer_import_qualified": false,
             "original_islands_modified": false
           }
+        },
+        "lagner_snow_restoration": {
+          "private_run": 47678562284,
+          "source_commit": "474f876881fa6647553184e1ed28c8f4211b928a",
+          "workflow_commit": "6df76f56bfc9d4ccf8bcbb7465fcba62dd50a007",
+          "original_height_sha256": "38e768382a161296e72eb402b3d971f7cc65ca90f43c2c7353e162a218a4a238",
+          "original_snow_sha256": "53b58535d96e496b1ac5c4969d246329a4f4e792b4f323f5984d49acaf40f184",
+          "measure": {
+            "job": 146173972104,
+            "fixture": "level_plamer_e03_snow_lagner_measure_47678562284",
+            "stage_receipt_sha256": "2b6988c17e693459cc8cc11b1f8e112537551aa92a6ba2746af8164471a9effb",
+            "open_receipt_sha256": "3f60203040d7ba9dca289d65557e43e4646d924454a2f659d1ea66478666db95",
+            "measurement_receipt_sha256": "34844bfe7ebc3822cd6187789faa64497e3708d5ca41338488687eb0c2078402",
+            "source_files": 179,
+            "modified_files": 16,
+            "compensated_samples": null,
+            "source_snow_samples": 748225,
+            "nonzero_original_snow": 335765,
+            "native_open_verified": true,
+            "scene_outputs_stable": true,
+            "compiled_files": 11,
+            "native_warnings": 0,
+            "save_command_sent": true,
+            "measurement": {
+              "schema": "plamer.e03h.snow-measure.v1",
+              "fixture": "level_plamer_e03_snow_lagner_measure_47678562284",
+              "phase": "measure",
+              "status": "native-original-layer-response-measured",
+              "height": {
+                "samples": 748225,
+                "exact_samples": 402603,
+                "changed_samples": 345622,
+                "min_signed": 0,
+                "max_signed": 938,
+                "max_abs_error": 938,
+                "mean_abs_error": 32.29015737244813,
+                "common_delta": [
+                  [
+                    0,
+                    402603
+                  ],
+                  [
+                    37,
+                    32573
+                  ],
+                  [
+                    6,
+                    12675
+                  ],
+                  [
+                    24,
+                    11889
+                  ],
+                  [
+                    18,
+                    11774
+                  ],
+                  [
+                    12,
+                    9793
+                  ],
+                  [
+                    30,
+                    8868
+                  ],
+                  [
+                    21,
+                    5098
+                  ],
+                  [
+                    15,
+                    5021
+                  ],
+                  [
+                    27,
+                    4876
+                  ],
+                  [
+                    34,
+                    4748
+                  ],
+                  [
+                    9,
+                    4670
+                  ]
+                ]
+              },
+              "snow": {
+                "samples": 748225,
+                "exact_samples": 657196,
+                "changed_samples": 91029,
+                "min_signed": -15,
+                "max_signed": 19,
+                "max_abs_error": 19,
+                "mean_abs_error": 0.17715393096996224,
+                "common_delta": [
+                  [
+                    0,
+                    657196
+                  ],
+                  [
+                    -1,
+                    33973
+                  ],
+                  [
+                    1,
+                    31762
+                  ],
+                  [
+                    -2,
+                    8767
+                  ],
+                  [
+                    2,
+                    7640
+                  ],
+                  [
+                    -3,
+                    2847
+                  ],
+                  [
+                    3,
+                    2136
+                  ],
+                  [
+                    -4,
+                    1089
+                  ],
+                  [
+                    4,
+                    974
+                  ],
+                  [
+                    5,
+                    502
+                  ],
+                  [
+                    -5,
+                    491
+                  ],
+                  [
+                    6,
+                    242
+                  ]
+                ]
+              },
+              "extrude": {
+                "samples": 748225,
+                "exact_samples": 629777,
+                "changed_samples": 118448,
+                "min_signed": -255,
+                "max_signed": 128,
+                "max_abs_error": 255,
+                "mean_abs_error": 34.18612850412643,
+                "common_delta": [
+                  [
+                    0,
+                    629777
+                  ],
+                  [
+                    -255,
+                    82134
+                  ],
+                  [
+                    -128,
+                    22175
+                  ],
+                  [
+                    -127,
+                    12671
+                  ],
+                  [
+                    127,
+                    775
+                  ],
+                  [
+                    128,
+                    693
+                  ]
+                ]
+              },
+              "payload_hashes": {
+                "height": "0a6bb052db3e189997886f53a6964edf456870d8c8def0ce080aaecb6af569ad",
+                "snow": "8f5b37d4b74097e7ce82e18e1381f5c32b56e97d96bda01b2ec72f69ca7e5c12",
+                "extrude": "1d7b0b524b6386daaedc12bf0feb4c444f03718666c435eb01366b69b8271d1c"
+              },
+              "native_open_verified": true,
+              "scene_outputs_stable": true,
+              "correction_clipping_samples": 0,
+              "compensation_min": 6788,
+              "compensation_max": 41663,
+              "native_max_height_provisional_m": 166,
+              "snow_exact": false,
+              "height_exact": false,
+              "extrude_exact": false
+            },
+            "screenshot_sha256": "ceded550e8398adc362b3cfb4f5232b94e196a87fc5eb6cb8638aaa9fb2824b1",
+            "rendered_geometry_verified": false
+          },
+          "correct": {
+            "job": 146174303729,
+            "fixture": "level_plamer_e03_snow_lagner_correct_47678562284",
+            "stage_receipt_sha256": "a8f2483d1b6b2c6bc3591759e6c880b4a8441807b5eef9b4ce9cb9b3edf49a39",
+            "open_receipt_sha256": "56a3bcc43988f651d4b758cf9238362471bc3247d71cc3da1433605c54966ba8",
+            "measurement_receipt_sha256": "5983833ac8d8584a7a1e22092c9f54e9454fddc88b39189c322158fae4c67c5d",
+            "source_files": 179,
+            "modified_files": 17,
+            "compensated_samples": 345622,
+            "source_snow_samples": null,
+            "nonzero_original_snow": null,
+            "native_open_verified": true,
+            "scene_outputs_stable": true,
+            "compiled_files": 11,
+            "native_warnings": 0,
+            "save_command_sent": true,
+            "measurement": {
+              "schema": "plamer.e03h.snow-measure.v1",
+              "fixture": "level_plamer_e03_snow_lagner_correct_47678562284",
+              "phase": "correct",
+              "status": "original-height-snow-inexact",
+              "height": {
+                "samples": 748225,
+                "exact_samples": 748224,
+                "changed_samples": 1,
+                "min_signed": -1,
+                "max_signed": 0,
+                "max_abs_error": 1,
+                "mean_abs_error": 0.0000013364963747535834,
+                "common_delta": [
+                  [
+                    0,
+                    748224
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              },
+              "snow": {
+                "samples": 748225,
+                "exact_samples": 657196,
+                "changed_samples": 91029,
+                "min_signed": -15,
+                "max_signed": 19,
+                "max_abs_error": 19,
+                "mean_abs_error": 0.17715393096996224,
+                "common_delta": [
+                  [
+                    0,
+                    657196
+                  ],
+                  [
+                    -1,
+                    33973
+                  ],
+                  [
+                    1,
+                    31762
+                  ],
+                  [
+                    -2,
+                    8767
+                  ],
+                  [
+                    2,
+                    7640
+                  ],
+                  [
+                    -3,
+                    2847
+                  ],
+                  [
+                    3,
+                    2136
+                  ],
+                  [
+                    -4,
+                    1089
+                  ],
+                  [
+                    4,
+                    974
+                  ],
+                  [
+                    5,
+                    502
+                  ],
+                  [
+                    -5,
+                    491
+                  ],
+                  [
+                    6,
+                    242
+                  ]
+                ]
+              },
+              "extrude": {
+                "samples": 748225,
+                "exact_samples": 629777,
+                "changed_samples": 118448,
+                "min_signed": -255,
+                "max_signed": 128,
+                "max_abs_error": 255,
+                "mean_abs_error": 34.18612850412643,
+                "common_delta": [
+                  [
+                    0,
+                    629777
+                  ],
+                  [
+                    -255,
+                    82134
+                  ],
+                  [
+                    -128,
+                    22175
+                  ],
+                  [
+                    -127,
+                    12671
+                  ],
+                  [
+                    127,
+                    775
+                  ],
+                  [
+                    128,
+                    693
+                  ]
+                ]
+              },
+              "payload_hashes": {
+                "height": "02e8171491a7636c7fa44f956583ff001b5a43ca6fd41eb3dc8da8203866d15e",
+                "snow": "8f5b37d4b74097e7ce82e18e1381f5c32b56e97d96bda01b2ec72f69ca7e5c12",
+                "extrude": "1d7b0b524b6386daaedc12bf0feb4c444f03718666c435eb01366b69b8271d1c"
+              },
+              "native_open_verified": true,
+              "scene_outputs_stable": true,
+              "correction_clipping_samples": 0,
+              "compensation_min": 6788,
+              "compensation_max": 41663,
+              "native_max_height_provisional_m": 166,
+              "snow_exact": false,
+              "height_exact": false,
+              "extrude_exact": false,
+              "measured_mask_preserved": true,
+              "measured_extrude_preserved": true,
+              "joint_original_height_snow_exact": false
+            },
+            "screenshot_sha256": "7568e6278054164c54b13eae9ce5a6f4dcf6b8d6fb7931cb2f26098656989789",
+            "rendered_geometry_verified": false
+          },
+          "max_height_error_m_at_provisional_166": 0.002532997634851606,
+          "snow_exact": false,
+          "height_exact": false,
+          "extrusion_exact": false,
+          "all_height_samples_within_one_u16": true,
+          "original_islands_modified": false,
+          "original_world_scale_verified": false,
+          "rendered_geometry_verified": false
         }
       }
     },
