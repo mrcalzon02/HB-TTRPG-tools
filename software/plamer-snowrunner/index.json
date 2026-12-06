@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02d-native-format-confirmed-mask-topology-unresolved-E02e-pending",
+  "status": "E02e-stock-root-layout-verified-calibration-samples-generated-native-open-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -209,7 +209,7 @@
     },
     {
       "id": "E02",
-      "state": "partial-native-source-scaffold-written-scene-acceptance-pending",
+      "state": "partial-native-dialog-source-and-reference-layout-verified",
       "evidence": {
         "private_run": 47612642974,
         "job": 145965564229,
@@ -307,9 +307,99 @@
           ],
           "matched_per_tile_mask_references": 0,
           "private_candidate_staged": false
+        },
+        "stock_layout_audit": {
+          "private_run": 47616459825,
+          "job": 145977593905,
+          "receipt_sha256": "3af02372d29ff7b2721554b7d1ba7b0c2dbf68eb379d416197b5f85ab3478af7",
+          "stock_reference_roots": 429,
+          "stock_layout_files": 745,
+          "matched_root_layout_masks": 429,
+          "same_size_material_masks": [
+            {
+              "blocks": [
+                2,
+                2
+              ],
+              "path_pattern": "mtrl_layout.tga",
+              "width": 2,
+              "height": 2,
+              "bits": 32,
+              "count": 159
+            }
+          ],
+          "stock_height_formats": [
+            {
+              "format": "dds",
+              "width": 49,
+              "height": 49,
+              "fourcc": "6f000000",
+              "bits": null,
+              "color_type": null,
+              "count": 2
+            },
+            {
+              "format": "dds",
+              "width": 97,
+              "height": 97,
+              "fourcc": "6f000000",
+              "bits": null,
+              "color_type": null,
+              "count": 85
+            },
+            {
+              "format": "png",
+              "width": 97,
+              "height": 97,
+              "fourcc": null,
+              "bits": 16,
+              "color_type": 6,
+              "count": 72
+            }
+          ],
+          "calibration_samples": [
+            {
+              "name": "asymmetric-source-97.png",
+              "bytes": 18026,
+              "sha256": "b266b97db545f6eff56137b27db17382065c4e386f4086251c37b7324b8d9488",
+              "texture": {
+                "format": "png",
+                "width": 97,
+                "height": 97,
+                "bits": 16,
+                "color_type": 0
+              }
+            },
+            {
+              "name": "asymmetric-native-r16f-97.dds",
+              "bytes": 18946,
+              "sha256": "6e923b88641b7bf2b7c2745112f5641cbcd28a36073103cd83afa49074f59e39",
+              "texture": {
+                "format": "dds",
+                "width": 97,
+                "height": 97,
+                "pitch_or_linear_size": 0,
+                "mips": 0,
+                "pixel_format_size": 32,
+                "pixel_flags": 4,
+                "fourcc_hex": "6f000000",
+                "rgb_bits": 0,
+                "channel_masks": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "file_bytes": 18946
+              }
+            }
+          ],
+          "png_roundtrip_exact": true,
+          "native_calibration_verified": false,
+          "stock_assets_exported": false
         }
       },
-      "next": "E02e identify actual stock material mask layout paths, inspect R16F source sample range, stage independent test height samples; then native source calibration without guessed resizing."
+      "next": "E02f create a uniquely named, isolated root-layout calibration source using native descriptor and original authored height samples; test editor open, save/reopen and rebuild without suppressing warnings. Reference-root layout compatibility with full levels remains unverified. Do not apply to original Plamer or resize recovered terrain until calibrated."
     },
     {
       "id": "E03",
