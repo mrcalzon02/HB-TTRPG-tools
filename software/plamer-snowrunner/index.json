@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E04a-native-zone-locator-created-and-source-geometry-verified",
+  "status": "E04b-named-native-zone-transform-and-binary-calibration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -48,7 +48,9 @@
     "native_mud_open": "tools/native_mud_open.ps1",
     "spatial_mud_probe": "tools/spatial_mud_probe.py",
     "zone_fixture": "tools/zone_fixture.py",
-    "native_zone_probe": "tools/native_zone_probe.ps1"
+    "native_zone_probe": "tools/native_zone_probe.ps1",
+    "named_zone_calibration": "tools/named_zone_calibration.py",
+    "native_named_zone_open": "tools/native_named_zone_open.ps1"
   },
   "checkpoints": [
     {
@@ -3493,7 +3495,7 @@
     {
       "id": "E04",
       "state": "native-locator-created-and-source-schema-verified-unnamed",
-      "next": "E04b native locator property-grid calibration: assign a unique ID and asymmetric position/direction/dimensions in a fresh clone, save and reopen, verify native XML and compiled data_for_ssl.bin deltas. Then derive actual original locator positions from calibrated records, match original JSON props, and place facility/loading/gateway locators via editor. Do not use default coordinates for original zones. Rendered viewport remains unresolved; native output panel shows D3D9 device-loss/reset events, cause not established.",
+      "next": "Verify exact named asymmetric locator source via native reopen/save, derive compiled record offsets across four known geometries, extract only structurally qualified original zone candidates. Continue physical zone integration.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
