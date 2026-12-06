@@ -65,10 +65,15 @@ def inspect_prior(receipt):
     node=ET.fromstring(raw)
     png=ensure_path(root/FIXTURE/"_height_source.png")
     with png.open("rb") as f:b=f.read(33)
-    if b[:8]!=b"\x89PNG\r\n\x1a\n" or b[12:16]!=b"IHDR":raise ValueError("unexpected native height PNG")
-    w,h,depth,ctype,_,_,_=struct.unpack(">IIBBBBB",b[16:29])
+    # The native editor may use a wrapped or alternate encoding despite
+    # its filename. Preserve the exact bytes; report the signature instead
+    # of excluding the remainder of this independent mask audit.
+    height={"file_bytes":png.stat().st_size,"prefix_hex":b.hex(),"format":"unknown-native-encoding"}
+    if b[:8]==b"\x89PNG\r\n\x1a\n" and b[12:16]==b"IHDR" and len(b)>=29:
+        w,h,depth,ctype,_,_,_=struct.unpack(">IIBBBBB",b[16:29])
+        height.update({"format":"png","width":w,"height":h,"bit_depth":depth,"color_type":ctype})
     return {"fixture":FIXTURE,"verified_source_files":len(expected),"descriptor":{"root":node.tag,"attributes":node.attrib},
-            "height_png":{"width":w,"height":h,"bit_depth":depth,"color_type":ctype},"layout_masks":rows}
+            "height_png":height,"layout_masks":rows}
 
 def stock():
     results=[]
