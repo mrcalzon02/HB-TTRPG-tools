@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "P03a-diagnostics-pending",
+  "status": "P03a-verified-P03b-exact-audit-candidate-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -14,7 +14,8 @@
     "preservation": "tools/preserve.py",
     "reference_audit": "tools/reference_audit.py",
     "stock_discovery": "tools/stock_discovery.py",
-    "semantic_probe": "tools/semantic_probe.py"
+    "semantic_probe": "tools/semantic_probe.py",
+    "exact_audit": "tools/exact_audit.py"
   },
   "checkpoints": [
     {
@@ -84,12 +85,24 @@
     },
     {
       "id": "P03",
-      "state": "semantic-probe-authored-unverified",
-      "evidence": null
+      "state": "partial-semantic-probe-verified",
+      "evidence": {
+        "private_run": 47610972344,
+        "job": 145960337302,
+        "receipt_sha256": "4337e09d082d8db65e4a4cd41dc608ab1e3764be61e2b88945d5b08c4de69373",
+        "owner_scenes": 2,
+        "stock_scenes": 4,
+        "empty_gateway_extra_fields": 4,
+        "central_manual_loading_properties": 0,
+        "central_platform_links": 4,
+        "editable_source_found": false,
+        "editor_archive_zip64_candidate": true
+      }
     },
     {
       "id": "P04",
-      "state": "pending"
+      "state": "single-property-candidate-tool-authored-unverified",
+      "evidence": null
     },
     {
       "id": "P05",
