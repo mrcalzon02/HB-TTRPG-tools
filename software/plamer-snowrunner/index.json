@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03j-native-quickmud-factorial-and-lagner-candidate-pending",
+  "status": "E03j-lagner-partial-extrusion-improved-native-height-snow-preserved",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -540,8 +540,8 @@
     },
     {
       "id": "E03",
-      "state": "both-island-snow-bearing-native-candidates-measured",
-      "next": "E03j factorial native quickmud red/alpha/snow response test; stage one bounded original Lagner extrusion candidate from stable measured category pairs. Accept only compiled improvement with unchanged compensated elevation and snow payloads.",
+      "state": "both-island-snow-bearing-native-candidates-and-lagner-partial-extrusion",
+      "next": "E03k: calibrate spatial quickmud interpolation and category-128 transition/noise response with controlled isolated cells; use bounded corrections and preserve original category-0 regions. Evaluate Central Plamer partial mud restoration separately. Prioritize native scene/object and zone geometry, water/material restoration and functional gameplay proof instead of unbounded mask exactness. Retain all earlier candidates; no release acceptance yet.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -1770,6 +1770,1449 @@
           "original_islands_modified": false,
           "original_world_scale_verified": false,
           "rendered_geometry_verified": false
+        },
+        "mud_recovery": {
+          "calibration": {
+            "private_run": 47690795660,
+            "job": 146212576851,
+            "fixture": "level_plamer_e03_mud_cal_47690795660",
+            "stage_receipt_sha256": "3f8ee2192482946c9e472b6d42da7e052c34537a47c73d523b05aee21e176d66",
+            "open_receipt_sha256": "f1f563772d971dfb4ea6e73d52518978c1759ef150f5388116d815e75176ec9b",
+            "diagnostic_run": 47690965537,
+            "diagnostic_job": 146213094715,
+            "response_receipt_sha256": "0af6153ca1b504a6e848731a6957ea42f92d651272e057e15367d05092726cf3",
+            "probe_count": 16,
+            "stable_pairs": 11,
+            "dry_height_changed_samples": 0,
+            "stable_dry_categories": [
+              0,
+              255
+            ],
+            "full_three_category_qualified": false,
+            "snow_levels": [
+              0,
+              1,
+              6,
+              32
+            ],
+            "responses": [
+              {
+                "red": 0,
+                "alpha": 0,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 16,
+                "alpha": 0,
+                "stable": false,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        128,
+                        20
+                      ],
+                      [
+                        255,
+                        29
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        128,
+                        15
+                      ],
+                      [
+                        255,
+                        34
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        128,
+                        12
+                      ],
+                      [
+                        255,
+                        37
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 64,
+                "alpha": 0,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 255,
+                "alpha": 0,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 0,
+                "alpha": 16,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 16,
+                "alpha": 16,
+                "stable": false,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 128,
+                    "extrude_counts": [
+                      [
+                        0,
+                        3
+                      ],
+                      [
+                        128,
+                        25
+                      ],
+                      [
+                        255,
+                        21
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        128,
+                        16
+                      ],
+                      [
+                        255,
+                        33
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 128,
+                    "extrude_counts": [
+                      [
+                        0,
+                        6
+                      ],
+                      [
+                        128,
+                        29
+                      ],
+                      [
+                        255,
+                        14
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 64,
+                "alpha": 16,
+                "stable": false,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        128,
+                        1
+                      ],
+                      [
+                        255,
+                        48
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        128,
+                        1
+                      ],
+                      [
+                        255,
+                        48
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 255,
+                "alpha": 16,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 0,
+                "alpha": 128,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 16,
+                "alpha": 128,
+                "stable": false,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 128,
+                    "extrude_counts": [
+                      [
+                        0,
+                        6
+                      ],
+                      [
+                        128,
+                        29
+                      ],
+                      [
+                        255,
+                        14
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 128,
+                    "extrude_counts": [
+                      [
+                        0,
+                        2
+                      ],
+                      [
+                        128,
+                        24
+                      ],
+                      [
+                        255,
+                        23
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 128,
+                    "extrude_counts": [
+                      [
+                        0,
+                        16
+                      ],
+                      [
+                        128,
+                        24
+                      ],
+                      [
+                        255,
+                        9
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 64,
+                "alpha": 128,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 255,
+                "alpha": 128,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 0,
+                "alpha": 255,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 0,
+                    "extrude_counts": [
+                      [
+                        0,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 16,
+                "alpha": 255,
+                "stable": false,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        0,
+                        2
+                      ],
+                      [
+                        128,
+                        17
+                      ],
+                      [
+                        255,
+                        30
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 128,
+                    "extrude_counts": [
+                      [
+                        0,
+                        15
+                      ],
+                      [
+                        128,
+                        24
+                      ],
+                      [
+                        255,
+                        10
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        128,
+                        23
+                      ],
+                      [
+                        255,
+                        26
+                      ]
+                    ],
+                    "stable": false,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 64,
+                "alpha": 255,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              },
+              {
+                "red": 255,
+                "alpha": 255,
+                "stable": true,
+                "responses": [
+                  {
+                    "snow": 0,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "snow": 1,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      16,
+                      16
+                    ]
+                  },
+                  {
+                    "snow": 6,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      96,
+                      96
+                    ]
+                  },
+                  {
+                    "snow": 32,
+                    "extrude": 255,
+                    "extrude_counts": [
+                      [
+                        255,
+                        49
+                      ]
+                    ],
+                    "stable": true,
+                    "height_delta_range": [
+                      514,
+                      514
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "lagner_partial": {
+            "private_run": 47691107361,
+            "job": 146213545107,
+            "fixture": "level_plamer_e03_mud_lagner_47691107361",
+            "stage_receipt_sha256": "c1387200e682de989774c2b97d4b4d9700fd8d71cea784c93fbfb709fdd6b96d",
+            "open_receipt_sha256": "ab082e21b3d36e0d5235ec6c188ae8ba39600fa89130d034ec15a1958b00d811",
+            "response_receipt_sha256": "7eddb404424bf652c347ec7d04ae5e30ca6fe8acc1b5e657caca232bbeeabc16",
+            "source_files": 179,
+            "modified_files": 16,
+            "source_cells": 16129,
+            "edited_cells": 1435,
+            "predicted_improvement_samples": 40653,
+            "scope": "partial category-255 only; minimum 80% target category-255 per cell, exclude cells with original category 128",
+            "measurement": {
+              "schema": "plamer.e03j.original-extrude-result.v1",
+              "fixture": "level_plamer_e03_mud_lagner_47691107361",
+              "status": "native-extrude-improved",
+              "native_open_verified": true,
+              "scene_outputs_stable": true,
+              "height": {
+                "samples": 748225,
+                "exact_samples": 748224,
+                "changed_samples": 1,
+                "min_signed": -1,
+                "max_signed": 0,
+                "max_abs_error": 1,
+                "mean_abs_error": 0.0000013364963747535834,
+                "common_delta": [
+                  [
+                    0,
+                    748224
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              },
+              "snow": {
+                "samples": 748225,
+                "exact_samples": 657196,
+                "changed_samples": 91029,
+                "min_signed": -15,
+                "max_signed": 19,
+                "max_abs_error": 19,
+                "mean_abs_error": 0.17715393096996224,
+                "common_delta": [
+                  [
+                    0,
+                    657196
+                  ],
+                  [
+                    -1,
+                    33973
+                  ],
+                  [
+                    1,
+                    31762
+                  ],
+                  [
+                    -2,
+                    8767
+                  ],
+                  [
+                    2,
+                    7640
+                  ],
+                  [
+                    -3,
+                    2847
+                  ],
+                  [
+                    3,
+                    2136
+                  ],
+                  [
+                    -4,
+                    1089
+                  ],
+                  [
+                    4,
+                    974
+                  ],
+                  [
+                    5,
+                    502
+                  ],
+                  [
+                    -5,
+                    491
+                  ],
+                  [
+                    6,
+                    242
+                  ]
+                ]
+              },
+              "extrude": {
+                "samples": 748225,
+                "exact_samples": 647462,
+                "changed_samples": 100763,
+                "min_signed": -255,
+                "max_signed": 255,
+                "max_abs_error": 255,
+                "mean_abs_error": 26.412420060810586,
+                "common_delta": [
+                  [
+                    0,
+                    647462
+                  ],
+                  [
+                    -255,
+                    43198
+                  ],
+                  [
+                    -127,
+                    16954
+                  ],
+                  [
+                    -128,
+                    16556
+                  ],
+                  [
+                    255,
+                    11033
+                  ],
+                  [
+                    128,
+                    7408
+                  ],
+                  [
+                    127,
+                    5614
+                  ]
+                ]
+              },
+              "baseline_extrude": {
+                "samples": 748225,
+                "exact_samples": 629777,
+                "changed_samples": 118448,
+                "min_signed": -255,
+                "max_signed": 128,
+                "max_abs_error": 255,
+                "mean_abs_error": 34.18612850412643,
+                "common_delta": [
+                  [
+                    0,
+                    629777
+                  ],
+                  [
+                    -255,
+                    82134
+                  ],
+                  [
+                    -128,
+                    22175
+                  ],
+                  [
+                    -127,
+                    12671
+                  ],
+                  [
+                    127,
+                    775
+                  ],
+                  [
+                    128,
+                    693
+                  ]
+                ]
+              },
+              "improved_samples": 17685,
+              "height_payload_unchanged": true,
+              "snow_payload_unchanged": true,
+              "confusion_categories": [
+                0,
+                128,
+                255
+              ],
+              "original_vs_candidate": [
+                [
+                  471339,
+                  7408,
+                  11033
+                ],
+                [
+                  16556,
+                  12591,
+                  5614
+                ],
+                [
+                  43198,
+                  16954,
+                  163532
+                ]
+              ],
+              "original_vs_baseline": [
+                [
+                  489087,
+                  693,
+                  0
+                ],
+                [
+                  22175,
+                  11811,
+                  775
+                ],
+                [
+                  82134,
+                  12671,
+                  128879
+                ]
+              ],
+              "payload_hashes": {
+                "height": "02e8171491a7636c7fa44f956583ff001b5a43ca6fd41eb3dc8da8203866d15e",
+                "snow": "8f5b37d4b74097e7ce82e18e1381f5c32b56e97d96bda01b2ec72f69ca7e5c12",
+                "extrude": "1a990c37c917ccaa0e7d371a13d72b14fbdb7f39b1c2ea13713fab6893722109"
+              },
+              "candidate_qualified": true,
+              "original_islands_modified": false,
+              "limits": "Partial category-255 experiment; the full three-category calibration remains unqualified. Categorical agreement only, not original mud depth/wetness or gameplay proof."
+            },
+            "category_changes": [
+              {
+                "category": 0,
+                "original_count": 489780,
+                "prior_exact": 489087,
+                "candidate_exact": 471339,
+                "delta": -17748
+              },
+              {
+                "category": 128,
+                "original_count": 34761,
+                "prior_exact": 11811,
+                "candidate_exact": 12591,
+                "delta": 780
+              },
+              {
+                "category": 255,
+                "original_count": 223684,
+                "prior_exact": 128879,
+                "candidate_exact": 163532,
+                "delta": 34653
+              }
+            ],
+            "overall_agreement_before": 0.8416946774031876,
+            "overall_agreement_after": 0.8653306157907047,
+            "mismatch_reduction_fraction": 0.14930602458462786,
+            "qualified_only_for_partial_improvement": true,
+            "native_open_verified": true,
+            "native_warnings": 0,
+            "compiled_files": 11,
+            "rendered_geometry_verified": false,
+            "prior_candidate_preserved": true,
+            "original_mud_depth_and_wetness_verified": false
+          },
+          "source_commit": "232c57ff7fcee280bca13855904fb929ce593aef",
+          "workflow_commit": "b9295c5fa44ddc286527290638a6e59ad6e67cf5",
+          "original_islands_modified": false
         }
       }
     },
