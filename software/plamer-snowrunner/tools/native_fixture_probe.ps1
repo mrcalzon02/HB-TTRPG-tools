@@ -276,17 +276,7 @@ try{
         $receipt.creation_dimensions=@{u=$blocksU;v=$blocksV;max_height=$height}
         if($blocksU -cne '2' -or $blocksV -cne '2' -or $height -cne '64'){$receipt.status='blocked-unexpected-calibration-dimensions';return}
         $run=[string]$env:GITHUB_RUN_ID
-        if($run -notmatch '^[0-9]{5,15}
-    }
- }else{
-   $receipt.menu_label_matches=@($receipt.menu_uia|Where-Object {$_.name -match '^New Terrain(?:\.\.\.)?$' -and $_.enabled -and -not $_.offscreen})
- }
-}finally{
- $receipt|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $ReportDir 'fixture-probe.json') -Encoding UTF8
- Write-Host ('PLAMER_E02B_PROBE '+($receipt|ConvertTo-Json -Depth 12 -Compress))
- Write-Host ('PLAMER_E02B_RECEIPT_HASH '+(Get-FileHash -LiteralPath (Join-Path $ReportDir 'fixture-probe.json') -Algorithm SHA256).Hash)
-}
-){throw 'Invalid run identity'}
+        if($run -notmatch '^[0-9]{5,15}$'){throw 'Invalid run identity'}
         $fixture='level_plamer_e02_cal_'+$run
         $receipt.fixture_name=$fixture
         $roots=@()
