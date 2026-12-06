@@ -55,3 +55,17 @@ function exercise(){
 }
 console.log(JSON.stringify(exercise(),null,2));
 ```
+
+## 5. Owner correction — distributed, thermally moving referentials
+
+The owner emphasizes that a bound crystalline site is not a fixed instantaneous atomic position. It is an equilibrium reference associated with uncertain, time-dependent atomic displacement. A bound atom can move within its local environment, with thermal fluctuations and quantum zero-point motion. Neighboring motions can be correlated. The prior scalar network is a teaching model, not an atomistic representation or a claim of fixed copper sites.
+
+Established crystallography represents atomic displacement distributions using atomic displacement parameters (ADPs), including anisotropic covariance ellipsoids under a Gaussian approximation. These parameters may also reflect static disorder; a measured cloud is not necessarily exclusively thermal. The positional distribution of an atomic center is distinct from its electronic density, and a marginal probability distribution does not specify an exact instantaneous path or a complete joint quantum state.
+
+References: [IUCr atomic displacement parameter nomenclature](https://www.iucr.org/who-we-are/commissions/commission-on-crystallographic-nomenclature/published-reports/adp); [Hoser and Madsen, Models of thermal motion in small-molecule crystallography, IUCrJ (2025)](https://journals.iucr.org/m/issues/2025/04/00/woz5008/).
+
+Proposed generalized Q record: retain equilibrium referential identity separately from the distribution of deviations; declare the time or statistical ensemble, the observation basis, positional covariance and any independently supported correlations. Do not replace original signed traversal-plane Delta with equilibrium displacement. The latter is a separate quantity. A distribution width is not a rigid enclosure, an absolute maximum excursion, or a physical interaction boundary.
+
+Abstract probability identity: for scalar random deviations U and V with equal standard deviation sigma and correlation c, Var(U-V)=2 sigma²(1-c). With standardized dimensionless sigma=1, the difference standard deviation is 0 for c=1, sqrt(2) for c=0, and 2 for c=-1. Thus identical marginal distributions can conceal very different relational uncertainty. This is ordinary covariance algebra, not a copper-specific or particle-interaction calculation. The source of the correlation must be independently established. Neither marginal clouds nor covariance determine a general joint distribution, actual time history, or quantum state.
+
+Next research objective: abstract correlated probabilistic referentials, including uncertainty in relative relationships and collective versus independent variation. No radiological interaction calculation, strike probability, material-specific parameterization, collection geometry or apparatus optimization is developed. No physical validation is added by this clarification.
