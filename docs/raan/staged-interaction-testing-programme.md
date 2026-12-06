@@ -17,7 +17,15 @@ Owner requirement: standard neural association baseline first, individually intr
 | 007-C | Reversible coupling and inverse inference/replay separately; explicit forward/backward training, held-out non-bijective graph | Executed in [RAAN-0007C](experiment-0007c.md); 35 new training runs, group-disjoint ambiguity test, negative results retained. Fresh confirmation and hardware measurements pending. |
 | 007-D | Nonuniform region-specific gradient allocation, adaptive inference-time routing, persistent typed graph edge rewiring and true node birth/death | Executed initial [RAAN-0007D](experiment-0007d.md): 65 primary runs plus 15 router heads; actual neural-edge/node records and reverse indexes. Jointly trained conditional routes, validation-gated edits and semantic-relation graph restructuring remain follow-ups. |
 | 007-E | Context-aware gain, hysteresis and rare node retention with automatic context recognition, archive/optimizer-state policies | Executed initial [RAAN-0007E](experiment-0007e.md): 30 predictors plus five context heads; supervised noisy-cue recognition, persistent/rapid streams, rare strata, exact archive control replay. Adaptive hysteresis and stale-moment handling remain follow-ups. |
-| 008 | Prespecified pairwise interactions with matched controls (e.g. gradient routing × gain, utility cull × regrowth/restore, rotation × reversible coupling, nested cosine × tangent, inverse replay × cross-match) | Planned; do not run indiscriminate cumulative stacking |
+| 008 | Prespecified pairwise interactions with matched controls; no indiscriminate cumulative stacking | In progress: [0008A](experiment-0008a.md) executed, 160 runs |
+| 008-A | Multiplicative nodes × shared cores | Executed; unfavorable local interaction and coupled-task bottleneck |
+| 008-B | Multiplicative nodes × tangential projections | Next; duplicate-feature and width controls |
+| 008-C | Nested cosines × tangential projections | Planned |
+| 008-D | Rotation × reversible coupling | Planned |
+| 008-E | Reverse traversal × cross-match/refeed | Planned |
+| 008-F | Gradient routing × adaptive gain | Planned |
+| 008-G | Utility culling × retroactive repopulation | Planned |
+| 008-H | Context recognition × adaptive hysteresis | Planned |
 | 009 | Selected combined models and independent confirmation on new seeds, unseen graphs, context/semantic tasks and hardware benchmarks | Planned |
 
 ## Experimental contract
