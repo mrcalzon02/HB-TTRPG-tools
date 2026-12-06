@@ -1,0 +1,53 @@
+# Q-Plane — target-centred relative influence
+
+Research continuation, 2026-12-06 Alaska. Owner clarification: consider the target itself as zero, and describe another object's passage and observed effects relative to it. [Cross-system influence](cross-system-influence-and-electrical-response.md) · [Originating traversal plane](origin-traversal-plane-correction.md) · [Moving reference frames](moving-reference-frames-and-quantum-observation.md).
+
+Status: proposed target-centred Q representation, established relative-coordinate identities, and generic dimensionless numerical checks. Not a physical interaction law, radiological calculation, particle-transport model, or experimental validation.
+
+## 1. Target as referential zero
+
+For target position x_T and another object's position x_P at a corresponding event/time in a common frame, define r=x_P-x_T. The target is identically at the coordinate origin by construction; this does not imply it is stationary or unaffected in an external frame. Retain target identity, state and uncertainty. For r!=0, d=||r|| is separation and u=r/d is the relative line-of-sight direction from target to other object. In classical smooth kinematics, v_rel=v_P-v_T and d_dot=u dot v_rel; negative indicates decreasing separation, positive increasing separation. The minimal angular velocity of the line of sight is r cross v_rel / ||r||²; it differs from the rate of change of the velocity heading, spin, and a physical interaction. At coincident positions the line of sight is undefined. These are coordinate identities, not an assumed continuous quantum trajectory.
+
+The actual originating traversal plane remains authoritative for signed spatial Delta. Translating the coordinate origin to the target does not silently relocate or rotate that plane. If an additional target-centred plane through the target with inherited normal is useful, label it separately; only when it coincides with the relevant originating plane may the target-relative normal coordinate be called the original Delta. A single direction or point alone does not determine a plane. Retain inherited plane and independent target-centred geometry.
+
+## 2. Relative influence versus geometric proximity
+
+Suppose an independently measured, spatial vector-valued target response Y_T is compared to an explicitly justified reference or counterfactual Y_ref in the same units and frame. Define response w=Y_T-Y_ref. Relative to u at a declared corresponding observation, decompose
+
+    w_rad = w dot u
+    w_lat = w - w_rad u
+    ||w||² = w_rad² + ||w_lat||².
+
+Positive w_rad indicates a response component directed toward the other object's location; negative indicates away; w_lat represents the transverse component. This is a projection of an observed vector response, not proof of the cause, a force law, or a rule for predicting a response from separation. A zero response has no heading. If the response is in another space (e.g. complex impedance), do not dot its components with a spatial direction: retain the measured response and its own coordinate meaning separately, linked through independently justified observation/response models. Proximity, directional alignment, response amplitude and causality are different quantities. The target may respond to more than one influence.
+
+## 3. Quantum interpretation
+
+For quantum systems, the target position need not be sharply known; use a specified joint relative-position measurement or a justified conditional probability measure with uncertainty. Relative position is a quantum observable, not permission to assign exact simultaneous classical paths and responses to both objects. Joint outcome distributions, correlations and conditional target responses can be investigated only for specified measurement models and independently available data. An observation of a passing system does not uniquely identify the target response; correlations alone do not establish causal influence. The previous Q prime ranges may organize relative directional and separation uncertainty after their scale and measure are declared, but do not supply an interaction strength. No new physical predictions are made here.
+
+## 4. Executed mathematical checks
+
+1000 abstract dimensionless relative-vector fixtures; 7000 repeated assertions passed. Tested common translation/rotation of the target and second point, heading covariance, radial and transverse response decomposition, and finite differences of generic smooth range/direction functions. Not physical particle simulations. Seed 0x51544152. Largest discrepancies: {"target-relative separation invariant":2.220446049250313e-15,"target-relative heading covariance":8.899114524108741e-16,"response radial projection invariant":1.0685896612017132e-15,"response lateral orthogonality":6.730727086790012e-16,"response decomposition magnitude":1.1171619185290638e-15,"relative range rate finite difference":1.8349555208629909e-10,"line of sight direction derivative":7.475313887807327e-10}. The explicit response vectors are unrelated synthetic inputs; no interaction response has been inferred or calibrated.
+
+```js
+function exercise(){
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),norm=a=>Math.hypot(...a),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ let seed=0x51544152;function rand(){seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
+ const vec=()=>Array.from({length:3},()=>2*rand()-1),unit=a=>mul(a,1/norm(a));
+ const rot=(v,n,t)=>add(add(mul(v,Math.cos(t)),mul(cross(n,v),Math.sin(t))),mul(n,dot(v,n)*(1-Math.cos(t))));
+ const counts={},errors={};function check(k,e,tol=1e-11){if(!Number.isFinite(e)||e>tol)throw Error(k+": "+e);counts[k]=(counts[k]||0)+1;errors[k]=Math.max(errors[k]||0,e)}
+ for(let i=0;i<1000;i++){
+  const target=vec(),r=mul(unit(vec()),.5+2*rand()),other=add(target,r),v=vec(),response=vec(),n=unit(vec()),theta=2*Math.PI*rand(),d=vec(),R=a=>rot(a,n,theta),rr=sub(add(R(other),d),add(R(target),d)),u=unit(r),uu=unit(rr),p=dot(response,u),perp=sub(response,mul(u,p)),w=mul(cross(r,v),1/dot(r,r)),h=1e-5;
+  check("target-relative separation invariant",Math.abs(norm(rr)-norm(r)));
+  check("target-relative heading covariance",norm(sub(uu,R(u))));
+  check("response radial projection invariant",Math.abs(dot(R(response),uu)-p));
+  check("response lateral orthogonality",Math.abs(dot(perp,u)));
+  check("response decomposition magnitude",Math.abs(dot(response,response)-p*p-dot(perp,perp)));
+  check("relative range rate finite difference",Math.abs((norm(add(r,mul(v,h)))-norm(sub(r,mul(v,h))))/(2*h)-dot(u,v)),2e-8);
+  check("line of sight direction derivative",norm(sub(mul(sub(unit(add(r,mul(v,h))),unit(sub(r,mul(v,h)))),1/(2*h)),cross(w,u))),2e-8);
+ }
+ return {fixtures:1000,seed:"0x51544152",total:Object.values(counts).reduce((s,v)=>s+v,0),counts,errors};
+}
+console.log(JSON.stringify(exercise(),null,2));
+```
+
+Next research question: which independent, observable target response variables and uncertainties would make a relative influence relationship identifiable? Establish this for abstract vector data and ordinary non-radiological measured systems before claiming a physical interpretation. No source handling, radiation experiment, apparatus or material design. Standalone runtime and website deployment unverified.
