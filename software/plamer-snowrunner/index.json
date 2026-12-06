@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03k-native-spatial-quickmud-impulse-test-pending",
+  "status": "E04a-native-zone-locator-fixture-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -46,7 +46,9 @@
     "native_central_snow_open": "tools/native_central_snow_open.ps1",
     "mud_recovery": "tools/mud_recovery.py",
     "native_mud_open": "tools/native_mud_open.ps1",
-    "spatial_mud_probe": "tools/spatial_mud_probe.py"
+    "spatial_mud_probe": "tools/spatial_mud_probe.py",
+    "zone_fixture": "tools/zone_fixture.py",
+    "native_zone_probe": "tools/native_zone_probe.ps1"
   },
   "checkpoints": [
     {
@@ -542,7 +544,7 @@
     {
       "id": "E03",
       "state": "both-island-snow-bearing-native-candidates-and-lagner-partial-extrusion",
-      "next": "Measure 144 isolated quickmud impulses at actual Lagner native source resolution against dry exact-height control; quantify category boundaries and spatial offset, retain no-change gates. Then use measured footprint to avoid original dry regions and proceed with scene/zone calibration.",
+      "next": "Spatial calibration completed as diagnostic; global-grid coordinate registration remains unresolved. Defer bounded correction while beginning native scene and zone recovery.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -3214,12 +3216,284 @@
           "source_commit": "232c57ff7fcee280bca13855904fb929ce593aef",
           "workflow_commit": "b9295c5fa44ddc286527290638a6e59ad6e67cf5",
           "original_islands_modified": false
+        },
+        "spatial_mud": {
+          "private_run": 47692716642,
+          "job": 146218638793,
+          "fixture": "level_plamer_e03_mud_cal_47692716642",
+          "stage_receipt_sha256": "f44f64fa2a851b24e0055ba39ff0ff199cf14a73be72ef601912d7c80cfb0f2d",
+          "open_receipt_sha256": "f79b9f1203c14976195b3880f19652b865e433ff01c0916bf3b2cbdf0eb29916",
+          "response_receipt_sha256": "43c7a75eb9b4fbe0c4ca65c8f1f5e975b2e50552b2494d6bf35d026b1f7e938a",
+          "native_axis_partitions": [
+            31,
+            31,
+            31,
+            34
+          ],
+          "schema": "plamer.e03k.spatial-response.v1",
+          "status": "spatial-impulse-unqualified",
+          "native_open_verified": true,
+          "height_payload_unchanged": true,
+          "snow_absent_or_zero": true,
+          "samples": 748225,
+          "probe_count": 144,
+          "unassigned_changed_pixels": 513,
+          "compiled_extrude_sha256": "da3f22ffe7b29811d03d3b1cad5cc4e2d897b2bcaf1412a20c0ecf6813ad45df",
+          "strength_summary": [
+            {
+              "red": 4,
+              "probes": 16,
+              "active": 0,
+              "categories": [],
+              "median_pixels": 0,
+              "median_centroid_offset": null,
+              "max_radius": 0
+            },
+            {
+              "red": 8,
+              "probes": 16,
+              "active": 8,
+              "categories": [
+                [
+                  128,
+                  129
+                ],
+                [
+                  255,
+                  28
+                ]
+              ],
+              "median_pixels": 6,
+              "median_centroid_offset": [
+                -7.845588235294144,
+                -5.989819734345332
+              ],
+              "max_radius": 22.376147736217007
+            },
+            {
+              "red": 12,
+              "probes": 16,
+              "active": 10,
+              "categories": [
+                [
+                  128,
+                  189
+                ],
+                [
+                  255,
+                  57
+                ]
+              ],
+              "median_pixels": 15.5,
+              "median_centroid_offset": [
+                -8.234297912713515,
+                -8.517631246046818
+              ],
+              "max_radius": 23.18277444289237
+            },
+            {
+              "red": 16,
+              "probes": 16,
+              "active": 13,
+              "categories": [
+                [
+                  128,
+                  387
+                ],
+                [
+                  255,
+                  125
+                ]
+              ],
+              "median_pixels": 38,
+              "median_centroid_offset": [
+                -7.689655172413779,
+                -7.903225806451616
+              ],
+              "max_radius": 23.490749486099553
+            },
+            {
+              "red": 24,
+              "probes": 16,
+              "active": 16,
+              "categories": [
+                [
+                  128,
+                  628
+                ],
+                [
+                  255,
+                  333
+                ]
+              ],
+              "median_pixels": 65,
+              "median_centroid_offset": [
+                -7.651384052380294,
+                -7.0810119641077165
+              ],
+              "max_radius": 23.22556003453514
+            },
+            {
+              "red": 32,
+              "probes": 16,
+              "active": 16,
+              "categories": [
+                [
+                  128,
+                  576
+                ],
+                [
+                  255,
+                  364
+                ]
+              ],
+              "median_pixels": 59.5,
+              "median_centroid_offset": [
+                -7.895245466607719,
+                -7.815975659873374
+              ],
+              "max_radius": 23.536828802828445
+            },
+            {
+              "red": 64,
+              "probes": 16,
+              "active": 16,
+              "categories": [
+                [
+                  128,
+                  835
+                ],
+                [
+                  255,
+                  887
+                ]
+              ],
+              "median_pixels": 108,
+              "median_centroid_offset": [
+                -8.509180994000744,
+                -7.91773157832823
+              ],
+              "max_radius": 26.642935156557098
+            },
+            {
+              "red": 128,
+              "probes": 16,
+              "active": 16,
+              "categories": [
+                [
+                  128,
+                  1189
+                ],
+                [
+                  255,
+                  1710
+                ]
+              ],
+              "median_pixels": 142,
+              "median_centroid_offset": [
+                -8.196226208157839,
+                -8.935754000764689
+              ],
+              "max_radius": 26.94331669441289
+            },
+            {
+              "red": 255,
+              "probes": 16,
+              "active": 16,
+              "categories": [
+                [
+                  128,
+                  1693
+                ],
+                [
+                  255,
+                  2952
+                ]
+              ],
+              "median_pixels": 288.5,
+              "median_centroid_offset": [
+                -7.956131422498402,
+                -8.459162507859133
+              ],
+              "max_radius": 27
+            }
+          ],
+          "red64_support_radius_max": 26.642935156557098,
+          "red64_centroid_offsets": [
+            [
+              0.7928039702233249,
+              -3.042803970223332
+            ],
+            [
+              -3.087867116032754,
+              -7.365671641791039
+            ],
+            [
+              -2.7469879518072275,
+              -14.843373493975946
+            ],
+            [
+              0.3137829912023449,
+              -9.582085561497365
+            ],
+            [
+              -6.330645161290306,
+              -3.3790322580645125
+            ],
+            [
+              -9.988343724586628,
+              -7.776362157766329
+            ],
+            [
+              -7.720338983050851,
+              -10.059868780754528
+            ],
+            [
+              -8.31247963506027,
+              -13.476678550208021
+            ],
+            [
+              -10.548667601683007,
+              1.3817671809256709
+            ],
+            [
+              -14.869419354838783,
+              -9.245419354838702
+            ],
+            [
+              -13.523809523809518,
+              -15.029800307219716
+            ],
+            [
+              -11.781764318630678,
+              -5.295018007202884
+            ],
+            [
+              -13.82459066100671,
+              -3.1825739940139783
+            ],
+            [
+              -3.298768225238746,
+              -6.692307692307679
+            ],
+            [
+              -8.705882352941217,
+              -15.235294117647072
+            ],
+            [
+              -14.650110987791322,
+              -8.05910099889013
+            ]
+          ],
+          "qualified_for_dry_spatial_model": false,
+          "limits": "Dry isolated impulse response, not proof of superposition, snow interaction, exact interpolation or original mud depth. No original or prior source modified."
         }
       }
     },
     {
       "id": "E04",
-      "state": "pending-scene-and-placement-reconstruction"
+      "state": "native-zone-locator-calibration-authored-pending",
+      "next": "Create and save one isolated native locator, inspect source XML and property controls; exact original zone positions and functioning props remain separate."
     },
     {
       "id": "E05",
