@@ -162,6 +162,18 @@ public static class FixtureUI {
    if(Pid(dialog)!=pid||Pid(button)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="Create New Terrain"||GetParent(button)!=dialog||ClassName(button)!="Button"||GetDlgCtrlID(button)!=1||ControlText(button,pid)!="OK"||!IsWindowEnabled(button))return false;
    return PostMessage(dialog,0x0111,new IntPtr(1),button);
  }
+ public static bool ConfirmNewScene(IntPtr dialog,uint pid){
+   if(Pid(dialog)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="SnowRunner Editor")return false;
+   var controls=Children(dialog);var prompts=new List<Win>();var yes=new List<Win>();var no=new List<Win>();
+   foreach(var w in controls){
+      if(!w.Visible||!w.Enabled||Pid(new IntPtr(w.Hwnd))!=pid)continue;
+      if(w.ClassName=="Static"&&ControlText(new IntPtr(w.Hwnd),pid).Trim()=="Could not load terrain .STG file. Create it?")prompts.Add(w);
+      if(w.ClassName=="Button"&&w.Id==6&&ControlText(new IntPtr(w.Hwnd),pid)=="Yes")yes.Add(w);
+      if(w.ClassName=="Button"&&w.Id==7&&ControlText(new IntPtr(w.Hwnd),pid)=="No")no.Add(w);
+   }
+   if(prompts.Count!=1||yes.Count!=1||no.Count!=1)return false;
+   return PostMessage(dialog,0x0111,new IntPtr(6),new IntPtr(yes[0].Hwnd));
+ }
  public class Shot { public int Width,Height; public string Jpeg; }
  public static Shot Capture(IntPtr h,string path,bool screen){
    RECT r=Bounds(h);int w=r.Width,ht=r.Height;if(w<20||ht<20||w>5000||ht>3000)return null;
@@ -301,6 +313,28 @@ try{
            $current=@([FixtureUI]::Tops($epid))
            if($p.MainWindowTitle -match [regex]::Escape($fixture)){break}
            if(@($current|Where-Object {$_.ClassName -ceq '#32770' -and $_.Title -cne 'Create New Terrain'}).Count -gt 0){break}
+        }
+        # The initial native creation writes source scaffolding before asking
+        # whether to create its missing scene. Only confirm the exact observed
+        # prompt for this freshly named, isolated calibration map.
+        $p.Refresh()
+        $scenePrompts=@([FixtureUI]::Tops($epid)|Where-Object {$_.ClassName -ceq '#32770' -and $_.Title -ceq 'SnowRunner Editor' -and $_.Enabled})
+        if($scenePrompts.Count -eq 1){
+          $sceneDlg=[IntPtr]$scenePrompts[0].Hwnd
+          $receipt.scene_prompt_shot=Shot $sceneDlg 'fixture-create-scene-prompt'
+          $receipt.scene_prompt_controls=@([FixtureUI]::Children($sceneDlg))
+          $receipt.scene_creation_confirmed=[FixtureUI]::ConfirmNewScene($sceneDlg,$epid)
+          if($receipt.scene_creation_confirmed){
+            $receipt.status='native-scene-create-confirmed'
+            for($wait=0;$wait -lt 60;$wait++){
+              Start-Sleep -Seconds 1
+              $p.Refresh()
+              if($p.HasExited){break}
+              $current=@([FixtureUI]::Tops($epid))
+              if($p.MainWindowTitle -match [regex]::Escape($fixture) -and @($current|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled}).Count -eq 0){break}
+              if(@($current|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Hwnd -ne $scenePrompts[0].Hwnd}).Count -gt 0){break}
+            }
+          }
         }
         $p.Refresh()
         $receipt.created_title=$p.MainWindowTitle
