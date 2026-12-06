@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03g-native-inverse-snow-height-calibration-exact-original-layer-import-pending",
+  "status": "E03h-lagner-original-snow-import-and-measured-inverse-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -39,7 +39,9 @@
     "native_mask_open": "tools/native_mask_open.ps1",
     "mask_response_diagnose": "tools/mask_response_diagnose.py",
     "snow_inverse_calibration": "tools/snow_inverse_calibration.py",
-    "native_inverse_open": "tools/native_inverse_open.ps1"
+    "native_inverse_open": "tools/native_inverse_open.ps1",
+    "lagner_snow_restore": "tools/lagner_snow_restore.py",
+    "native_snow_open": "tools/native_snow_open.ps1"
   },
   "checkpoints": [
     {
@@ -535,7 +537,7 @@
     {
       "id": "E03",
       "state": "exact-native-island-height-and-inverse-snow-calibration-verified",
-      "next": "E03h: stage separate Lagner Bay snow-red candidate from verified original snow bytes; preserve base-layer sources, measure emitted snow and native height deltas at provisional 166m; derive per-sample compensation with range checks and native rebuild. Test exact target snow and height, account for smoothing/quantization and categorical quickmud resolution independently. Do not claim full original mask restoration or rendered geometry until validated. Then repeat on Central Plamer.",
+      "next": "E03h clone verified 166m Lagner source, import original snow red samples, measure native compiled response, then apply measured per-sample inverse in separate clone. Compare height and snow against preserved originals; record extrusion residual rather than claim mud restored.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
