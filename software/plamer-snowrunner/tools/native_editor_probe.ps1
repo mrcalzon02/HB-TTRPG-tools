@@ -16,9 +16,12 @@ if($existing.Count -eq 1){
     $launched=$true
 }
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing
-Add-Type -TypeDefinition @'
+Add-Type -ReferencedAssemblies 'System.Drawing.dll' -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
 public static class PlamerEditorWin {
  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left,Top,Right,Bottom; }
  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
@@ -31,6 +34,25 @@ public static class PlamerEditorWin {
  [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
  [StructLayout(LayoutKind.Sequential)] public struct POINT {public int X,Y;}
  [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
+ public sealed class CaptureResult { public int Width, Height; public string Jpeg; }
+ public static CaptureResult Capture(IntPtr h, string path) {
+   RECT r; if(!GetWindowRect(h,out r)) return null;
+   int w=r.Right-r.Left, height=r.Bottom-r.Top;
+   if(w<100 || height<100 || w>5000 || height>3000) return null;
+   using(var bmp=new Bitmap(w,height)) {
+     using(var g=Graphics.FromImage(bmp)) {
+       IntPtr dc=g.GetHdc(); bool ok; try { ok=PrintWindow(h,dc,2); } finally {g.ReleaseHdc(dc);}
+       if(!ok) return null;
+     }
+     bmp.Save(path,ImageFormat.Png);
+     double scale=Math.Min(1.0,900.0/Math.Max(w,height));
+     using(var thumb=new Bitmap(bmp,Math.Max(1,(int)(w*scale)),Math.Max(1,(int)(height*scale))))
+     using(var ms=new MemoryStream()) {
+       thumb.Save(ms,ImageFormat.Jpeg);
+       return new CaptureResult {Width=w,Height=height,Jpeg=ms.Length<=120000 ? Convert.ToBase64String(ms.ToArray()) : null};
+     }
+   }
+ }
 }
 '@
 $handle=[IntPtr]::Zero
@@ -62,33 +84,20 @@ function Read-EditorTree {
 }
 function Capture-Editor {
     param([IntPtr]$H,[string]$Name)
-    $r=New-Object PlamerEditorWin+RECT
-    if(-not [PlamerEditorWin]::GetWindowRect($H,[ref]$r)){return $null}
-    $w=[int]($r.Right-$r.Left);$h=[int]($r.Bottom-$r.Top)
-    if($w -lt 100 -or $h -lt 100 -or $w -gt 5000 -or $h -gt 3000){return $null}
-    $bmp=New-Object Drawing.Bitmap($w,$h)
-    $g=[Drawing.Graphics]::FromImage($bmp)
-    $dc=$g.GetHdc()
-    try{$ok=[PlamerEditorWin]::PrintWindow($H,$dc,2)}finally{$g.ReleaseHdc($dc);$g.Dispose()}
-    if(-not $ok){$bmp.Dispose();return $null}
     $path=Join-Path $ReportDir ($Name+'.png')
-    try{$bmp.Save($path,[Drawing.Imaging.ImageFormat]::Png)}finally{$bmp.Dispose()}
-    $img=[Drawing.Image]::FromFile($path)
     try {
-        $scale=[Math]::Min(1.0,900.0/[Math]::Max($w,$h))
-        $thumb=New-Object Drawing.Bitmap($img,[int]($w*$scale),[int]($h*$scale))
-        $ms=New-Object IO.MemoryStream
-        try {
-            $thumb.Save($ms,[Drawing.Imaging.ImageFormat]::Jpeg)
-            if($ms.Length -le 120000){
-                Write-Host ('PLAMER_EDITOR_JPEG '+$Name+' '+[Convert]::ToBase64String($ms.ToArray()))
-            }
-        }finally{$ms.Dispose();$thumb.Dispose()}
-    }finally{$img.Dispose()}
-    return @{file=($Name+'.png');sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash;width=$w;height=$h}
+        $c=[PlamerEditorWin]::Capture($H,$path)
+        if($null -eq $c){Write-Host ('PLAMER_CAPTURE_UNAVAILABLE '+$Name);return $null}
+        if($c.Jpeg){Write-Host ('PLAMER_EDITOR_JPEG '+$Name+' '+$c.Jpeg)}
+        return @{file=($Name+'.png');sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash;width=$c.Width;height=$c.Height}
+    }catch{
+        Write-Host ('PLAMER_CAPTURE_ERROR '+$_.Exception.Message)
+        return $null
+    }
 }
 Write-Host 'PLAMER_E02_NATIVE_READ_TREE'
 $tree=@(Read-EditorTree $root)
+Write-Host ('PLAMER_EDITOR_TREE '+(@($tree|Where-Object {-not $_.offscreen -and $_.name}|Select-Object -First 100)|ConvertTo-Json -Depth 6 -Compress))
 Write-Host 'PLAMER_E02_NATIVE_CAPTURE'
 $screenshot=Capture-Editor $handle 'editor-start'
 $receipt=[ordered]@{schema='plamer.e02a.native-probe.v1';status='native-window-observed';launched=$launched;pid=$p.Id;session=$session;title=$p.MainWindowTitle;control_count=$tree.Count;controls=$tree;screenshot=$screenshot;fixture_created=$false;input_sent=$false}
