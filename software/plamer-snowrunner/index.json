@@ -3501,8 +3501,8 @@
     },
     {
       "id": "E04",
-      "state": "77-of-88-native-rectangular-locators-verified",
-      "next": "E04i: native UI name field and distinct wall/circle record calibration; no speculative import. Continue spawn-point recovery and scene reconstruction.",
+      "state": "77-native-verified-remaining-11-format-calibrated",
+      "next": "E04j: rebuild both maps with all 88 original locator IDs, exact native UiName and circle geometry, unchanged terrain. Keep existing candidate configs separate; then recover spawn points and scenery.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -4522,6 +4522,102 @@
           "original_islands_modified": false,
           "gameplay_verified": false,
           "status": "original-compatible-rectangular-locators-native-verified"
+        },
+        "remaining_metadata_calibration": {
+          "private_run": 47712983047,
+          "job": 146282749131,
+          "stage_receipt_sha256": "613bc791fdc246cfde4c16392f640e3e19060cb6509146408d6449a8ea24f678",
+          "open_receipt_sha256": "3c514af12fc46a71aac033fdc4757859107b254896bba3fd402a985c677509b7",
+          "verify_receipt_sha256": "688c19bf70a3c15e0805ac9c6085bcc31ab337af883a1674d0dde4ccc4a14ecb",
+          "native_locators": 8,
+          "native_height_exact": true,
+          "ui_name_attribute": "UiName",
+          "native_shape_field": "ShapeType",
+          "compiled_shape_offset": "header_flags",
+          "compiled_wall_offset": 29,
+          "circle_payload": {
+            "diameter_offset": 33,
+            "trailing_uint32_offset": 37,
+            "trailing_uint32_value": 2
+          },
+          "original_salvage_record": {
+            "id": "Salvage piles",
+            "offset": 829281,
+            "header_flags": 1,
+            "pre_id_scalar": -1,
+            "origin": [
+              -499.21185302734375,
+              510.9789123535156
+            ],
+            "direction": [
+              1,
+              0
+            ],
+            "strings": [
+              "",
+              "",
+              ""
+            ],
+            "body_flag": 1,
+            "body_words": [
+              {
+                "offset": 1,
+                "uint32": 1104150528,
+                "float32": 26
+              },
+              {
+                "offset": 5,
+                "uint32": 1093402624,
+                "float32": 10.75
+              },
+              {
+                "offset": 9,
+                "uint32": 3212836864,
+                "float32": -1
+              },
+              {
+                "offset": 13,
+                "uint32": 1065353216,
+                "float32": 1
+              },
+              {
+                "offset": 17,
+                "uint32": 1065353216,
+                "float32": 1
+              },
+              {
+                "offset": 21,
+                "uint32": 1065353216,
+                "float32": 1
+              },
+              {
+                "offset": 25,
+                "uint32": 1065353216,
+                "float32": 1
+              },
+              {
+                "offset": 29,
+                "uint32": 0,
+                "float32": 0
+              },
+              {
+                "offset": 33,
+                "uint32": 1123024896,
+                "float32": 120
+              },
+              {
+                "offset": 37,
+                "uint32": 2,
+                "float32": 2.802596928649634e-45
+              },
+              {
+                "offset": 41,
+                "uint32": 0,
+                "float32": 0
+              }
+            ]
+          },
+          "gameplay_verified": false
         }
       }
     },
