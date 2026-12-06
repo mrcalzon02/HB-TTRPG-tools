@@ -1,0 +1,143 @@
+{
+  "total": 22143,
+  "checks": {
+    "endpoints": 162,
+    "peak and amplitude": 162,
+    "noncrossing and derivative sign": 16038,
+    "reverse junction C1": 162,
+    "retained amplitude C1": 162,
+    "retained length C1": 162,
+    "reflected profile": 486,
+    "prime normalized slopes": 1024,
+    "inferred gap identity": 1024,
+    "variable progression junction": 30,
+    "spherical unit norm": 2664,
+    "polar azimuth degeneracy": 1,
+    "coherence bounds": 28,
+    "probability normalization": 28,
+    "undefined zero mass": 1,
+    "undefined nonpositive gap": 1,
+    "repeated gap ambiguity": 1,
+    "fractional reconciliation": 1,
+    "length and reciprocal symmetry": 3,
+    "zero amplitude length": 3
+  },
+  "comparison": [
+    {
+      "signal": "smooth",
+      "prime": 0.005342535729993833,
+      "uniform": 0.0026448076137591987,
+      "shuffledMean": 0.008716570018386313,
+      "shuffledMin": 0.003978709783226794,
+      "shuffledMax": 0.019329774606256834,
+      "primePercentile": 28.125
+    },
+    {
+      "signal": "chirp",
+      "prime": 0.34877677085810144,
+      "uniform": 0.07752341325607463,
+      "shuffledMean": 0.16777027290955543,
+      "shuffledMin": 0.08698906430995341,
+      "shuffledMax": 0.3356545232329276,
+      "primePercentile": 100
+    },
+    {
+      "signal": "localized",
+      "prime": 0.23215168381675605,
+      "uniform": 0.10692521258713823,
+      "shuffledMean": 0.13638690205551063,
+      "shuffledMin": 0.05445666769244619,
+      "shuffledMax": 0.2849759742468338,
+      "primePercentile": 95.3125
+    },
+    {
+      "signal": "multiscale",
+      "prime": 0.12452330989795925,
+      "uniform": 0.0525185537275711,
+      "shuffledMean": 0.09631816801950778,
+      "shuffledMin": 0.049556725609939296,
+      "shuffledMax": 0.12947369063518607,
+      "primePercentile": 98.4375
+    }
+  ],
+  "calibration": {
+    "candidate": [
+      2,
+      4,
+      6,
+      8,
+      14
+    ],
+    "truth": [
+      0.08,
+      0.17,
+      0.31,
+      0.29,
+      0.15
+    ],
+    "counts": [
+      1557,
+      3345,
+      6213,
+      5775,
+      3110
+    ],
+    "n": 20000,
+    "coherence": [
+      0.06293117798051152,
+      0.17114801127602333,
+      0.27871123845634876,
+      0.3209841404715846,
+      0.16622543181553195
+    ],
+    "coherenceMetrics": {
+      "brier": 0.764318504930871,
+      "logLoss": 1.51458065593293
+    },
+    "uniformMetrics": {
+      "brier": 0.8000000000000002,
+      "logLoss": 1.6094379124341
+    },
+    "oracleMetrics": {
+      "brier": 0.7619509999999997,
+      "logLoss": 1.5092541279216154
+    }
+  },
+  "primeNodes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131
+  ],
+  "seed": "0x517ab123",
+  "shuffledControls": 64,
+  "holdoutPoints": 4096
+}

@@ -1,0 +1,50 @@
+# Q-Plane diagram atlas
+
+Fourteen reconstructed static SVG plates from the discussion, not pixel-identical exports of earlier interactive widgets. The radial angular plate uses the source reference rather than the central angle. Schematic plates are illustrative; the sampling chart uses numerical benchmark results.
+
+## 01 radial prime plane
+![01-radial-prime-plane.svg](diagrams/01-radial-prime-plane.svg)
+
+## 02 progression inversion
+![02-progression-inversion.svg](diagrams/02-progression-inversion.svg)
+
+## 03 fractional reconciliation
+![03-fractional-reconciliation.svg](diagrams/03-fractional-reconciliation.svg)
+
+## 04 delta mediation
+![04-delta-mediation.svg](diagrams/04-delta-mediation.svg)
+
+## 05 eccentric sine
+![05-eccentric-sine.svg](diagrams/05-eccentric-sine.svg)
+
+## 06 reciprocal transmission
+![06-reciprocal-transmission.svg](diagrams/06-reciprocal-transmission.svg)
+
+## 07 quantized normalization
+![07-quantized-normalization.svg](diagrams/07-quantized-normalization.svg)
+
+## 08 strange entry
+![08-strange-entry.svg](diagrams/08-strange-entry.svg)
+
+## 09 spatial delta
+![09-spatial-delta.svg](diagrams/09-spatial-delta.svg)
+
+## 10 coherence attraction
+![10-coherence-attraction.svg](diagrams/10-coherence-attraction.svg)
+
+## 11 probability field
+![11-probability-field.svg](diagrams/11-probability-field.svg)
+
+## 12 sampling benchmark
+![12-sampling-benchmark.svg](diagrams/12-sampling-benchmark.svg)
+
+## 13 referential succession
+![13-referential-succession.svg](diagrams/13-referential-succession.svg)
+
+## 14 wave representation
+![14-wave-representation.svg](diagrams/14-wave-representation.svg)
+
+## Original image provenance — binary transfer pending
+Both exact originals are retained in the conversation's downloadable local ZIP; the GitHub connector could not directly consume local binary files. This revision commits the reconstructed SVGs, not the original binary files.
+- image-1796538207222.jpg SHA-256: 4534ad88c48b20e8f569e87af0d947e6f6bca6bf3448c69d60f2f4f5209635a3
+- q_range_vector_mathematics_diagram.png SHA-256: 954bd1d076649a71ff7adacedc08ad4bf7f3fc514ace7fa1065e1e0fc6159cc4
