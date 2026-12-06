@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "P00-pending-runner-evidence",
+  "status": "P00-verified-P01-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -10,17 +10,29 @@
   "files": {
     "plan": "RESTORATION.md",
     "reference": "reference/README.md",
-    "inventory": "tools/inventory.py"
+    "inventory": "tools/inventory.py",
+    "preservation": "tools/preserve.py"
   },
   "checkpoints": [
     {
       "id": "P00",
-      "state": "tool-authored-unverified",
-      "evidence": null
+      "state": "verified-inventory",
+      "evidence": {
+        "private_run": 47609699174,
+        "job": 145956315681,
+        "receipt_sha256": "b2fa2547d280355c44676a288ff58d3363c967aae9d1c08f53d513c87e993319",
+        "steam_build": "26218478",
+        "editors_found": 2,
+        "owner_zip_candidates": 2,
+        "subscription_package_found": true,
+        "editable_roots_found": false,
+        "reference_archive_found": true
+      }
     },
     {
       "id": "P01",
-      "state": "pending"
+      "state": "tool-authored-unverified",
+      "evidence": null
     },
     {
       "id": "P02",
