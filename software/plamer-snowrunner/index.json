@@ -1,0 +1,55 @@
+{
+  "schema": "plamer.project-index.v1",
+  "name": "Plamer",
+  "platform": "SnowRunner",
+  "status": "P00-pending-runner-evidence",
+  "source_imported": false,
+  "archive": "mrcalzon02/HB-TTRPG-tools",
+  "project_path": "software/plamer-snowrunner/",
+  "runner_controller": "mrcalzon02/Dens-Mortis",
+  "files": {
+    "plan": "RESTORATION.md",
+    "reference": "reference/README.md",
+    "inventory": "tools/inventory.py"
+  },
+  "checkpoints": [
+    {
+      "id": "P00",
+      "state": "tool-authored-unverified",
+      "evidence": null
+    },
+    {
+      "id": "P01",
+      "state": "pending"
+    },
+    {
+      "id": "P02",
+      "state": "pending"
+    },
+    {
+      "id": "P03",
+      "state": "pending"
+    },
+    {
+      "id": "P04",
+      "state": "pending"
+    },
+    {
+      "id": "P05",
+      "state": "pending"
+    },
+    {
+      "id": "P06",
+      "state": "pending"
+    },
+    {
+      "id": "P07",
+      "state": "pending"
+    },
+    {
+      "id": "P08",
+      "state": "pending"
+    }
+  ],
+  "publication": "reviewed-owner-source-and-derived-findings-only"
+}
