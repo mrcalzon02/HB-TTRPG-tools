@@ -1,0 +1,27 @@
+# RAAN — staged single-method and interaction testing programme (2026-12-06)
+
+Owner requirement: standard neural association baseline first, individually introduce methods under matched conditions, then combine. Earlier RAAN-0001–0005 are small mechanism fixtures, not a common end-to-end benchmark. RAAN-0006 begins the standardized series.
+
+## Sequence and status
+
+| Stage | Independent intervention | Status |
+|---|---|---|
+| 006-A | Standard fully trained MLP, 6/8/12 hidden widths | Executed in RAAN-0006 |
+| 006-B | Preferential training gradients vs random update masking | Executed |
+| 006-C | Amplitude decay only; magnification only | Executed |
+| 006-D | Static amplitude culling vs exact utility culling vs negative-only | Executed |
+| 006-E | Dynamic random vs gradient regrowth at same active budget | Executed |
+| 006-F | Retroactive archive warm-start vs matched cold regrowth | Executed |
+| 007-A | Multiplicative vs additive node (match weights/compute), nested cosine profiles and tangential features independently | Planned; earlier geometry fixtures do not substitute |
+| 007-B | Rotation/permutation, shared vs unshared cores, window/truncation and residual recovery independently | Planned; RAAN-0003 is a separate mechanism fixture |
+| 007-C | Reversible coupling and inverse inference/replay separately; explicit forward/backward training, held-out non-bijective graph | Planned |
+| 007-D | Nonuniform region-specific gradient allocation, adaptive inference-time routing, persistent typed graph edge rewiring and true node birth/death | Planned; RAAN-0006 tests node masks within a bank, not arbitrary graph topology |
+| 007-E | Context-aware gain, hysteresis and rare node retention with automatic context recognition, archive/optimizer-state policies | Planned; RAAN-0005 supplied labels |
+| 008 | Prespecified pairwise interactions with matched controls (e.g. gradient routing × gain, utility cull × regrowth/restore, rotation × reversible coupling, nested cosine × tangent, inverse replay × cross-match) | Planned; do not run indiscriminate cumulative stacking |
+| 009 | Selected combined models and independent confirmation on new seeds, unseen graphs, context/semantic tasks and hardware benchmarks | Planned |
+
+## Experimental contract
+
+Keep a single reproducible baseline fixture and independent initialization per seed; record data split, run ID, seed, operator implementation, parent revision, precision, all hyperparameters, model bytes and active counts. Hold out source–relation edges, and later unseen graphs and concepts. Explicitly identify task switches and externally supplied labels. Use train/validation for selection and keep a fresh confirmation test set for later combined trials; no selecting methods based solely on repeated test exposure. Run all methods even when results are poor. Report variability across seeds, loss, accuracy, deep traversal, reverse ambiguity/abstention, rare-sense recall, stability, forgetting, structural churn and resource counts. Match active budget and separately match total bytes and compute; include baseline width/capacity controls. Actual RSS, wall clock, process startup, inactive storage, reverse index, generated weights and optimizer states must be measured before claiming hardware efficiency. No more than 1 GB serialized package and peak training memory are separate initial engineering targets, not verified by the current experiments.
+
+Interactions: estimate the benefit of A, B and A+B against baseline at matched budgets; compare A+B to each individual, not just baseline. Use paired seeds and a fresh held-out confirmation set, report negative interactions. Avoid promoting a combined configuration before each component's isolated behavior and failure modes are recorded. Preserve revisioned source, raw results, human-readable report and research ledger for every executed increment.
