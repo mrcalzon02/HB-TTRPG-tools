@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03b-both-original-normalized-height-grids-restored-native-compiled-exact",
+  "status": "E03c-original-layer-extraction-and-world-scale-diagnostics-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -31,7 +31,8 @@
     "compiled_calibration": "tools/compiled_calibration.py",
     "native_island_scaffold": "tools/native_island_scaffold.ps1",
     "native_island_open": "tools/native_island_open.ps1",
-    "island_restore": "tools/island_restore.py"
+    "island_restore": "tools/island_restore.py",
+    "layer_scale_audit": "tools/layer_scale_audit.py"
   },
   "checkpoints": [
     {
@@ -527,7 +528,7 @@
     {
       "id": "E03",
       "state": "both-islands-native-normalized-height-restored-exact",
-      "next": "Recover original physical elevation scale using validated scene/terrain metadata and controlled fixtures. Restore water, material and terrain layers without changing exact original normalized height grid. Verify saved candidates reopen; capture rendered terrain.",
+      "next": "E03c export and independently validate six original compiled layer payloads per map, inventory original scene material and object candidates, estimate vertical scale from ground positions, and verify persisted native output completeness after prior editor exit.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
