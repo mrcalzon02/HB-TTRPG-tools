@@ -119,9 +119,10 @@ def verify_cal(a):
             probes.append({"red":r,"alpha":alpha,"responses":responses,"stable":all(v["stable"] for v in responses)})
     stable=[p for p in probes if p["stable"]]
     # Require observed dry controls and every categorical output, not a guessed inverse.
-    if dry_changed or not any((p["red"],p["alpha"])==DEFAULT for p in stable) or {p["responses"][0]["extrude"] for p in stable}!=set(CATS):raise ValueError("factorial calibration lacks stable dry controls or category coverage")
-    r={"schema":"plamer.e03j.mud-calibration.v1","fixture":s["fixture"],"status":"factorial-native-response-qualified","probe_count":len(probes),"stable_pair_count":len(stable),"snow_levels":SNOW,"categories":CATS,"dry_height_changed_samples":dry_changed,"payload_hashes":hashes,"responses":probes,"native_open_verified":True,"original_islands_modified":False}
+    qualified=not dry_changed and any((p["red"],p["alpha"])==DEFAULT for p in stable) and {p["responses"][0]["extrude"] for p in stable}==set(CATS)
+    r={"schema":"plamer.e03j.mud-calibration.v1","fixture":s["fixture"],"status":"factorial-native-response-qualified" if qualified else "factorial-native-response-unqualified","qualified":qualified,"dry_category_coverage":sorted({p["responses"][0]["extrude"] for p in stable}),"default_pair_stable":any((p["red"],p["alpha"])==DEFAULT for p in stable),"probe_count":len(probes),"stable_pair_count":len(stable),"snow_levels":SNOW,"categories":CATS,"dry_height_changed_samples":dry_changed,"payload_hashes":hashes,"responses":probes,"native_open_verified":True,"original_islands_modified":False}
     report(a.output,r,"PLAMER_E03J_CALIBRATION")
+    if not qualified:raise SystemExit(2)
 def stage_lagner(a):
     q=verified_json(a.response,a.response_hash)
     if q["status"]!="factorial-native-response-qualified" or q["dry_height_changed_samples"] or not q["fixture"].startswith("level_plamer_e03_mud_cal_"):raise ValueError("factorial receipt not qualified")
