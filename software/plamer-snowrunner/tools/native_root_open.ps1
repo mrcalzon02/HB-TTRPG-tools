@@ -217,8 +217,8 @@ public static class FixtureUI {
      if(Msg(tree,0x110a,new IntPtr(9),IntPtr.Zero)!=item)throw new Exception("selected item mismatch");
      byte[] rect=new byte[16];Array.Copy(BitConverter.GetBytes(item.ToInt64()),rect,8);Write(proc,mem,rect);
      if(Msg(tree,0x1104,new IntPtr(1),mem)==IntPtr.Zero)throw new Exception("tree item rectangle unavailable");
-     rect=Read(proc,mem,16);int x=(BitConverter.ToInt32(rect,0)+BitConverter.ToInt32(rect,8))/2,y=(BitConverter.ToInt32(rect,4)+BitConverter.ToInt32(rect,12))/2;
-     result.X=x;result.Y=y;int packed=(x&0xffff)|((y&0xffff)<<16);
+     rect=Read(proc,mem,16);int cx=(BitConverter.ToInt32(rect,0)+BitConverter.ToInt32(rect,8))/2,cy=(BitConverter.ToInt32(rect,4)+BitConverter.ToInt32(rect,12))/2;
+     result.X=cx;result.Y=cy;int packed=(cx&0xffff)|((cy&0xffff)<<16);
      result.Status=PostMessage(tree,0x0201,new IntPtr(1),new IntPtr(packed))&&PostMessage(tree,0x0202,IntPtr.Zero,new IntPtr(packed))&&PostMessage(tree,0x0203,new IntPtr(1),new IntPtr(packed))&&PostMessage(tree,0x0202,IntPtr.Zero,new IntPtr(packed))?"double-click-posted":"double-click-failed";
      return result;
    }finally{if(mem!=IntPtr.Zero)VirtualFreeEx(proc,mem,UIntPtr.Zero,0x8000);CloseHandle(proc);}
