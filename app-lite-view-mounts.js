@@ -239,7 +239,7 @@
     if (viewId === 'scientific-tools' || viewId === 'network-investigator') {
       ensureScientificToolsView();
       scientificToolsEntryPromise ||= Promise.all([
-        loadScript('scientific-tools-entry.js?v=20260809-scientific-help-1'),
+        loadScript('scientific-tools-entry.js?v=20261206-raan-record-1'),
         loadScript('live-signals-activity-status.js?v=20260813-live-signals-status-1'),
         loadScript('network-investigator-site-entry.js?v=20260817-network-investigator-1')
       ]);
