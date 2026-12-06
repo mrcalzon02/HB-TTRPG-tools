@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02c-mask-audit-and-bounded-native-build-pending",
+  "status": "E02c-native-source-format-mismatch-confirmed-E02d-source-dimensions-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -20,7 +20,8 @@
     "editor_reference_probe": "tools/editor_reference_probe.py",
     "native_editor_probe": "tools/native_editor_probe.ps1",
     "native_fixture_probe": "tools/native_fixture_probe.ps1",
-    "fixture_mask_audit": "tools/fixture_mask_audit.py"
+    "fixture_mask_audit": "tools/fixture_mask_audit.py",
+    "fixture_source_repair": "tools/fixture_source_repair.py"
   },
   "checkpoints": [
     {
@@ -264,9 +265,30 @@
           },
           "calibration_complete": false,
           "original_map_dimensions_verified": false
+        },
+        "mask_audit": {
+          "private_run": 47615867145,
+          "job": 145975722327,
+          "receipt_sha256": "6917c51a54243660a53975c40509a7162bca999f50b275d83d006795f2437444",
+          "native_fixture_files_verified": 179,
+          "generated_height_signature": "DDS ",
+          "generated_height_dimensions": [
+            24,
+            24
+          ],
+          "requested_height_dimensions": [
+            97,
+            97
+          ],
+          "native_layout_mask_count": 16,
+          "native_tga_containers_valid": true,
+          "stock_layout_samples": 40,
+          "stock_min_dimension": 2,
+          "latest_native_open_verified": false,
+          "latest_native_blocker": "material mask acknowledgement button not matched"
         }
       },
-      "next": "E02c inspect prior native material masks and source metadata; observe isolated build while individually acknowledging only the verified fixture-specific mask warning, then qualify native terrain tree. Material integrity and packed calibration are separate gates."
+      "next": "E02d compare exact 2x2 native source references, stage only evidence-supported mask expansions and a true asymmetric 97x97 PNG in a private candidate; then native open and rebuild."
     },
     {
       "id": "E03",
