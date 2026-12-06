@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03j-lagner-partial-extrusion-improved-native-height-snow-preserved",
+  "status": "E03k-native-spatial-quickmud-impulse-test-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -45,7 +45,8 @@
     "central_snow_restore": "tools/central_snow_restore.py",
     "native_central_snow_open": "tools/native_central_snow_open.ps1",
     "mud_recovery": "tools/mud_recovery.py",
-    "native_mud_open": "tools/native_mud_open.ps1"
+    "native_mud_open": "tools/native_mud_open.ps1",
+    "spatial_mud_probe": "tools/spatial_mud_probe.py"
   },
   "checkpoints": [
     {
@@ -541,7 +542,7 @@
     {
       "id": "E03",
       "state": "both-island-snow-bearing-native-candidates-and-lagner-partial-extrusion",
-      "next": "E03k: calibrate spatial quickmud interpolation and category-128 transition/noise response with controlled isolated cells; use bounded corrections and preserve original category-0 regions. Evaluate Central Plamer partial mud restoration separately. Prioritize native scene/object and zone geometry, water/material restoration and functional gameplay proof instead of unbounded mask exactness. Retain all earlier candidates; no release acceptance yet.",
+      "next": "Measure 144 isolated quickmud impulses at actual Lagner native source resolution against dry exact-height control; quantify category boundaries and spatial offset, retain no-change gates. Then use measured footprint to avoid original dry regions and proceed with scene/zone calibration.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
