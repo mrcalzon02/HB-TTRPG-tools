@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E04a-native-zone-locator-fixture-pending",
+  "status": "E04a-native-zone-locator-created-and-source-geometry-verified",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -3492,8 +3492,73 @@
     },
     {
       "id": "E04",
-      "state": "native-zone-locator-calibration-authored-pending",
-      "next": "Create and save one isolated native locator, inspect source XML and property controls; exact original zone positions and functioning props remain separate."
+      "state": "native-locator-created-and-source-schema-verified-unnamed",
+      "next": "E04b native locator property-grid calibration: assign a unique ID and asymmetric position/direction/dimensions in a fresh clone, save and reopen, verify native XML and compiled data_for_ssl.bin deltas. Then derive actual original locator positions from calibrated records, match original JSON props, and place facility/loading/gateway locators via editor. Do not use default coordinates for original zones. Rendered viewport remains unresolved; native output panel shows D3D9 device-loss/reset events, cause not established.",
+      "evidence": {
+        "native_zone_fixture": {
+          "private_run": 47693220533,
+          "job": 146220233356,
+          "fixture": "level_plamer_e04_zone_47693220533",
+          "stage_receipt_sha256": "746ad78df5433f26a6fedc27c4f1eca032bc8d7e67fe03ac90345716d5c6c8ba",
+          "open_receipt_sha256": "e6b0b5cb82738266168ac8cea6a3f4e46171e86a8d6bd49daf4fa3b352837728",
+          "verify_receipt_sha256": "3494c1416b8b8e1a7fccc0852a67180c9f6618db0217b5efde4134678b7f1edd",
+          "source_files": 179,
+          "native_menu_label": "Zones - Add Zone",
+          "native_menu_command_id": 39007,
+          "native_menu_owner_class": "AfxFrameOrView140u",
+          "native_locator_created": true,
+          "native_locator_named": false,
+          "native_locator_tree_label": "no_id",
+          "native_save_verified": true,
+          "native_height_exact": true,
+          "stable_scene_outputs": true,
+          "native_warnings": 0,
+          "zone_source_files": [
+            {
+              "relative": "_zones.xml",
+              "bytes": 267,
+              "sha256": "46a039600928a2af5cb131ee5841a70e739ebcc41710f32e92ede87d75a316ce",
+              "xml": {
+                "root": "Zones",
+                "nodes": [
+                  {
+                    "tag": "Zones",
+                    "attributes": {}
+                  },
+                  {
+                    "tag": "Zone",
+                    "attributes": {
+                      "ShapeType": "0",
+                      "Org": "(-3.23760; -3.23760)",
+                      "DistributionGroupName": "",
+                      "Height": "2",
+                      "LengthDiameter": "10",
+                      "Width": "10",
+                      "IsWall": "false",
+                      "BorderRoundingRadius": "1.5",
+                      "BorderThickness": "0.75",
+                      "BorderScrollSpeed": "-1",
+                      "Color": "(1; 1; 1; 1)"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "zone_capture_sha256": "259d9c4d3007dcccf6b4065a09077360b4d040d1c2721f17f023761b54531ed4",
+          "rendered_geometry_verified": false,
+          "original_zone_geometry_recovered": false,
+          "locator_gameplay_verified": false,
+          "first_attempt": {
+            "run": 47693060009,
+            "job": 146219716707,
+            "status": "blocked-no-new-locator",
+            "reason": "generic Add Zone command did not create locator; exact group-specific command corrected",
+            "stage_receipt_sha256": "27540843939902090d301f85fbc473c56d8d22c7167391ba891be9c1d3b1992b",
+            "open_receipt_sha256": "94af8d1a85004d0c5fb3ea227f579c8cc7c9f90130bdd9a5f0e6e75ba03f981e"
+          }
+        }
+      }
     },
     {
       "id": "E05",
