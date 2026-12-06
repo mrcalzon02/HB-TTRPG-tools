@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "editable-terrain-recovery-required",
+  "status": "E01-height-samples-recovered-E02-native-calibration-required",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -144,16 +144,53 @@
     "primary": "reconstruct-editable-maps-in-current-editor",
     "originals": "owner believes original terrain sources unavailable; preserve all recovered compiled assets",
     "configuration_candidate": "isolated diagnostic only",
-    "release_gate": "both maps editable; native placement, save/reopen/rebuild/pack and headed functional scenario proof"
+    "release_gate": "both maps editable; native placement, save/reopen/rebuild/pack and headed functional scenario proof",
+    "size_constraint": {
+      "owner_recollection": "one map was minimum editor size, the other maximum; smaller presumed Lagner Bay, larger presumed Central Plamer; verify exact sizes",
+      "documented_block_metres": 24,
+      "documented_max_blocks_per_axis": 84,
+      "documented_max_world_metres_per_axis": 2016,
+      "compiled_sample_dimensions_not_world_size": true
+    }
   },
   "editor_recovery": [
     {
       "id": "E01",
-      "state": "terrain-probe-authored-unverified"
+      "state": "verified-both-compiled-heightmaps-exported",
+      "evidence": {
+        "private_run": 47611748036,
+        "job": 145962768724,
+        "receipt_sha256": "873b13746682ee7517a556d9c98f70ea9b22a88308d515683721f31f72ee3f04",
+        "sample_total": 6983234,
+        "maps": [
+          {
+            "map": "lagnerbay",
+            "width": 865,
+            "height": 865,
+            "samples": 748225,
+            "min_sample": 6788,
+            "max_sample": 41663,
+            "png_sha256": "d69397ef7b0b0b1a11b6af472c83abaa50625fddce4a3ac96dc7ea16a61e660c",
+            "exact_roundtrip": true
+          },
+          {
+            "map": "level_central_plamer",
+            "width": 2497,
+            "height": 2497,
+            "samples": 6235009,
+            "min_sample": 0,
+            "max_sample": 65535,
+            "png_sha256": "879403965f94116e65881e7ee12b310b714b00c3a93535d5406bc2974a94356f",
+            "exact_roundtrip": true
+          }
+        ],
+        "seven_terrain_layer_resources_per_map": true,
+        "editor_import_verified": false
+      }
     },
     {
       "id": "E02",
-      "state": "pending-editor-native-fixture"
+      "state": "native-min-max-dimension-and-height-calibration-required"
     },
     {
       "id": "E03",

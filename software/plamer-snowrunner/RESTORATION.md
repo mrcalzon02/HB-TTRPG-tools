@@ -13,6 +13,9 @@ The owner believes the original terrain source files are unavailable and explici
 
 Saber documents single-channel 16-bit _height_source.png import, source map XML/texture directories, automatic XML-only backups, and bundled original-game reference source sections. The editor's stock reference archive is not a complete editable version of Plamer. No unsupported binary edits or unreviewed third-party executable downloads.
 
+### Size calibration constraint (owner recollection)
+One map used the minimum editor size and the other maximum editor size; identify exact native dimensions before importing. The smaller recovered height texture is Lagner Bay (865 x 865); the larger is Central Plamer (2497 x 2497). Treat their association with min/max editor settings as a working hypothesis, not a validated source dimension. Official docs specify 24 metres per block, maximum 84 blocks per axis (2016 m), and recommend at least 5 x 5 blocks; the recommended minimum is not necessarily the actual minimum allowed by the editor. Do not resize compiled textures or normalize elevation values until a current native fixture establishes source dimensions, compiled texture padding/cropping, axis orientation and max-height scale. Use an asymmetric marker/ramp in the fixture and compare the exported/compiled sample values and landmarks.
+
 ## Scope and rules
 Preserve the maps, existing terrain, assets and campaign design. Fix demonstrably broken functionality. Loading/unloading zones, trailer spawns and gateway arrivals are separate systems until evidence connects them. Do not conflate cargo, trailer store, garage or transition issues. Work from installed build and editor output, not guessed schemas. Keep original game packages read-only and use a dedicated test save.
 
