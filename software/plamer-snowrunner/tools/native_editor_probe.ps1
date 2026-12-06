@@ -39,9 +39,10 @@ for($i=0;$i -lt 90;$i++){
     $p.Refresh()
     if($p.HasExited){throw 'Editor exited before window acquisition'}
     $handle=$p.MainWindowHandle
-    if($handle -ne [IntPtr]::Zero -and $p.MainWindowTitle){break}
+    if($handle.ToInt64() -ne 0 -and $p.MainWindowTitle){break}
 }
-if($handle -eq [IntPtr]::Zero){throw 'No native editor window'}
+if($handle.ToInt64() -eq 0){throw 'No native editor window'}
+Write-Host ('PLAMER_E02_NATIVE_HWND '+$handle.ToInt64())
 $root=[System.Windows.Automation.AutomationElement]::FromHandle($handle)
 function Read-EditorTree {
     param([System.Windows.Automation.AutomationElement]$Root)
@@ -63,7 +64,7 @@ function Capture-Editor {
     param([IntPtr]$H,[string]$Name)
     $r=New-Object PlamerEditorWin+RECT
     if(-not [PlamerEditorWin]::GetWindowRect($H,[ref]$r)){return $null}
-    $w=$r.Right-$r.Left;$h=$r.Bottom-$r.Top
+    $w=[int]($r.Right-$r.Left);$h=[int]($r.Bottom-$r.Top)
     if($w -lt 100 -or $h -lt 100 -or $w -gt 5000 -or $h -gt 3000){return $null}
     $bmp=New-Object Drawing.Bitmap($w,$h)
     $g=[Drawing.Graphics]::FromImage($bmp)
@@ -72,9 +73,23 @@ function Capture-Editor {
     if(-not $ok){$bmp.Dispose();return $null}
     $path=Join-Path $ReportDir ($Name+'.png')
     try{$bmp.Save($path,[Drawing.Imaging.ImageFormat]::Png)}finally{$bmp.Dispose()}
+    $img=[Drawing.Image]::FromFile($path)
+    try {
+        $scale=[Math]::Min(1.0,900.0/[Math]::Max($w,$h))
+        $thumb=New-Object Drawing.Bitmap($img,[int]($w*$scale),[int]($h*$scale))
+        $ms=New-Object IO.MemoryStream
+        try {
+            $thumb.Save($ms,[Drawing.Imaging.ImageFormat]::Jpeg)
+            if($ms.Length -le 120000){
+                Write-Host ('PLAMER_EDITOR_JPEG '+$Name+' '+[Convert]::ToBase64String($ms.ToArray()))
+            }
+        }finally{$ms.Dispose();$thumb.Dispose()}
+    }finally{$img.Dispose()}
     return @{file=($Name+'.png');sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash;width=$w;height=$h}
 }
+Write-Host 'PLAMER_E02_NATIVE_READ_TREE'
 $tree=@(Read-EditorTree $root)
+Write-Host 'PLAMER_E02_NATIVE_CAPTURE'
 $screenshot=Capture-Editor $handle 'editor-start'
 $receipt=[ordered]@{schema='plamer.e02a.native-probe.v1';status='native-window-observed';launched=$launched;pid=$p.Id;session=$session;title=$p.MainWindowTitle;control_count=$tree.Count;controls=$tree;screenshot=$screenshot;fixture_created=$false;input_sent=$false}
 # Only open the documented New Terrain menu when this job launched the editor
@@ -98,7 +113,7 @@ if($launched){
         $pt.X=[int]($rect.X+$rect.Width/2);$pt.Y=[int]($rect.Y+$rect.Height/2)
         $under=[PlamerEditorWin]::WindowFromPoint($pt);$underpid=[uint32]0
         [PlamerEditorWin]::GetWindowThreadProcessId($under,[ref]$underpid)|Out-Null
-        if($fgpid -eq $p.Id -and $underpid -eq $p.Id -and $rect.Width -gt 0 -and $rect.Height -gt 0){
+        if($fgpid -eq $p.Id -and $underpid -eq $p.Id -and [double]$rect.Width -gt 0 -and [double]$rect.Height -gt 0){
             [PlamerEditorWin]::SetCursorPos($pt.X,$pt.Y)|Out-Null
             [PlamerEditorWin]::mouse_event(8,0,0,0,[UIntPtr]::Zero)
             [PlamerEditorWin]::mouse_event(16,0,0,0,[UIntPtr]::Zero)
