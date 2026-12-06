@@ -9,8 +9,8 @@ Status: proposed comparison program, exact abstract arithmetic identities and ex
 | ID | Q development | Conventional comparator | Evaluation | Status |
 |---|---|---|---|---|
 | Q01 | Prime structural identity | Integer encoding, tuples, count vectors, Gödel numbering | Exact identity, collisions, algebra, bit cost, actual runtime | First pass executed |
-| Q02 | Self-referential Delta | Hermite, B-splines, parametric curves | Equal observations; held-out shape error, uncertainty, compactness | Next |
-| Q03 | Fractional progression reconciliation | Rational arithmetic, interval intersections, resampling | Mass conservation, exactness, round-trip loss, cost | Staged |
+| Q02 | Self-referential Delta | Hermite, B-splines, parametric curves | Equal observations; held-out shape error, uncertainty, compactness | [First pass executed](comparative-q02-delta-reconstruction.md) |
+| Q03 | Fractional progression reconciliation | Rational arithmetic, interval intersections, resampling | Mass conservation, exactness, round-trip loss, cost | Next |
 | Q04 | Prime-product holonomy | Spherical geometry and parallel transport | Nonprime controls, inverse ambiguity, conditioning | Prior identities; comparison pending |
 | Q05 | Referential succession | Change-point and state-space methods | False alarms, delay, uncertainty, regime shift | Staged |
 | Q06 | Strange Entry and directional arithmetic | Vector calculus, spherical geometry, SLERP | Covariance, angular error, degeneracy, cost | Prior identities |
@@ -126,3 +126,7 @@ function exercise(){
 }
 console.log(JSON.stringify(exercise(),null,2));
 ```
+
+## 5. Q02 — reconstruction and uncertainty comparison
+
+[Full Q02 investigation](comparative-q02-delta-reconstruction.md) · [Executable benchmark](../../scripts/q-plane-comparative-q02.mjs). Six synthetic scalar normal-profile families; 1,800 calibration and 3,000 held-out curves. Boundary-only Q RMSE 29.533% versus Hermite 31.489% in the chosen equal-family mixture. At matched interior data, Q plus residual correction 23.364% versus conventional clamped spline 23.371%: effectively equivalent. Q boundary-only sine-family calibration covered just 16.67% across the six test families, versus 93.07% with separately matched calibration. An exact positive hidden-mode family preserves all stated finite observations while allowing unbounded Maximum Delta unless additional restrictions are supplied. No universal interpolation advantage or physical validation established. Q02 first pass executed; Q03 next. The original signed Delta and full 3D peak heading B are preserved and were not replaced by this scalar exercise.
