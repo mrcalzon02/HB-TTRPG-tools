@@ -125,6 +125,12 @@ public static class FixtureUI {
    int packed=(pt.X&0xffff)|((pt.Y&0xffff)<<16);
    return PostMessage(pop,0x0200,IntPtr.Zero,new IntPtr(packed))&&PostMessage(pop,0x0201,new IntPtr(1),new IntPtr(packed))&&PostMessage(pop,0x0202,IntPtr.Zero,new IntPtr(packed));
  }
+ public static bool InvokeClosedMenuOwner(IntPtr owner,uint pid,uint id){
+   if(Pid(owner)!=pid||id==0||id==0xffffffff||!IsWindowEnabled(owner))return false;
+   var cls=ClassName(owner);
+   if(cls!="SysTreeView32"&&!cls.StartsWith("Afx:ControlBar")&&!cls.StartsWith("Afx:TabWnd")&&!cls.StartsWith("Afx:"))return false;
+   return PostMessage(owner,0x0111,new IntPtr((long)id),IntPtr.Zero);
+ }
  public static bool CancelAndInvoke(IntPtr pop,IntPtr owner,uint pid,uint id){
    if(Pid(pop)!=pid||Pid(owner)!=pid||ClassName(pop)!="#32768"||MenuOwner(pop,pid)!=owner.ToInt64()||id==0||id==0xffffffff)return false;
    if(!PostMessage(pop,0x0100,new IntPtr(27),IntPtr.Zero))return false;
@@ -199,13 +205,23 @@ try{
  if($Stage -eq 'dialog' -and $items.Count -eq 1){
     $selection=$items[0]
     $receipt.menu_owner=[FixtureUI]::MenuOwner([IntPtr]$selection.Popup,$epid)
+    if($receipt.menu_owner -ne 0){$receipt.menu_owner_class=[FixtureUI]::ClassName([IntPtr]$receipt.menu_owner);$receipt.menu_owner_title=[FixtureUI]::Title([IntPtr]$receipt.menu_owner)}
     $receipt.menu_click_posted=[FixtureUI]::InvokePopup($selection,$epid)
     Start-Sleep -Seconds 2
     $still=@([FixtureUI]::Tops($epid)|Where-Object {$_.Hwnd -eq $selection.Popup})
     if($still.Count -eq 1 -and $receipt.menu_owner -ne 0){
        $receipt.cancel_and_command_posted=[FixtureUI]::CancelAndInvoke([IntPtr]$selection.Popup,[IntPtr]$receipt.menu_owner,$epid,[uint32]$selection.Id)
     }
-    if($receipt.menu_click_posted -or $receipt.cancel_and_command_posted){
+    # A posted popup click may dismiss the menu without selecting anything
+    # when the real cursor is elsewhere. If there is no modal or new document,
+    # deliver the exact discovered command to its original native menu owner.
+    Start-Sleep -Seconds 2
+    $tops=@([FixtureUI]::Tops($epid))
+    $p.Refresh()
+    if($tops.Count -eq 1 -and $tops[0].Hwnd -eq $h.ToInt64() -and $p.MainWindowTitle -match '^Untitled - SnowRunner' -and $receipt.menu_owner -ne 0 -and -not $receipt.cancel_and_command_posted){
+       $receipt.owner_command_posted=[FixtureUI]::InvokeClosedMenuOwner([IntPtr]$receipt.menu_owner,$epid,[uint32]$selection.Id)
+    }
+    if($receipt.menu_click_posted -or $receipt.cancel_and_command_posted -or $receipt.owner_command_posted){
       Start-Sleep -Seconds 2
       $receipt.status='new-terrain-command-posted'
       $receipt.dialog_windows=@([FixtureUI]::Tops($epid))
@@ -215,6 +231,7 @@ try{
         if($w.Hwnd -ne $h.ToInt64()){$null=Shot ([IntPtr]$w.Hwnd) ('dialog-'+$w.Hwnd)}
       }
       $receipt.dialog_shot=Shot $h 'fixture-dialog' $true
+      if(@($receipt.dialog_windows|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled}).Count -gt 0){$receipt.status='native-dialog-observed'}
     }
  }else{
    $receipt.menu_label_matches=@($receipt.menu_uia|Where-Object {$_.name -match '^New Terrain(?:\.\.\.)?$' -and $_.enabled -and -not $_.offscreen})
