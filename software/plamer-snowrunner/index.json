@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E04f-native-locator-metadata-calibration-pending",
+  "status": "E04g-native-hidden-cargo-platform-integration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -55,7 +55,9 @@
     "central_zone_integration": "tools/central_zone_integration.py",
     "native_central_zone_open": "tools/native_central_zone_open.ps1",
     "zone_flag_calibration": "tools/zone_flag_calibration.py",
-    "native_zone_flag_open": "tools/native_zone_flag_open.ps1"
+    "native_zone_flag_open": "tools/native_zone_flag_open.ps1",
+    "cargo_zone_integration": "tools/cargo_zone_integration.py",
+    "native_cargo_zone_open": "tools/native_cargo_zone_open.ps1"
   },
   "checkpoints": [
     {
@@ -3500,7 +3502,7 @@
     {
       "id": "E04",
       "state": "original-zone-geometry-decoded-partial-central-native-integration",
-      "next": "E04f inspect original flag/string distributions and compile isolated one-property XML hypotheses against native default records. Only use attributes with observed native changes; prioritize cargo-platform visibility and receiving-area metadata.",
+      "next": "Compile Central candidate with calibrated visibility/icon attributes, require cargo platform pairs and exact native metadata/terrain comparisons. Generate private three-platform ManualLoading config candidate only; no gameplay acceptance.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -3951,6 +3953,24 @@
           "gameplay_verified": false,
           "rendered_geometry_verified": false,
           "original_islands_modified": false
+        },
+        "flag_calibration": {
+          "private_run": 47699508987,
+          "job": 146240092555,
+          "diagnostic_run": 47710175020,
+          "diagnostic_job": 146273782246,
+          "receipt_sha256": "d8df0a1ff33eb691e66df7b4d0f24be00c66d1db99dbe07a9d2c15c3d28439db",
+          "native_probes": 17,
+          "decoded_probes": 16,
+          "unqualified": [
+            "IsWall"
+          ],
+          "verified_mapping": {
+            "IsVisibleOnMinimap": "body_flag",
+            "Icon30x30": "strings[0]",
+            "Icon40x40": "strings[1]"
+          },
+          "third_string_unmapped": true
         }
       }
     },
