@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02a-native-editor-and-reference-calibration-pending",
+  "status": "E02a-reference-grid-and-native-editor-launch-verified-E02b-fixture-required",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -152,7 +152,20 @@
       "documented_block_metres": 24,
       "documented_max_blocks_per_axis": 84,
       "documented_max_world_metres_per_axis": 2016,
-      "compiled_sample_dimensions_not_world_size": true
+      "compiled_sample_dimensions_not_world_size": true,
+      "candidate_dimensions": [
+        {
+          "map": "lagnerbay",
+          "blocks_per_axis": 18,
+          "metres_per_axis": 432
+        },
+        {
+          "map": "level_central_plamer",
+          "blocks_per_axis": 52,
+          "metres_per_axis": 1248
+        }
+      ],
+      "candidate_basis": "observed stock source 48 intervals/block; equality of original compiled and native source grid unverified"
     }
   },
   "editor_recovery": [
@@ -192,8 +205,27 @@
     },
     {
       "id": "E02",
-      "state": "native-editor-probe-authored-unverified",
-      "evidence": null
+      "state": "partial-reference-grid-and-native-editor-launch-verified",
+      "evidence": {
+        "private_run": 47612642974,
+        "job": 145965564229,
+        "reference_receipt_sha256": "25cab4fe2b22df4ebef516fce5d7338f9e72eea4f468128e9aa99b955dcdb5e2",
+        "native_receipt_sha256": "f586e0ca596f256941441c4b420935db3754d2fd2ae9dc1603de53eee5a57b72",
+        "native_editor_screenshot_sha256": "984a3c8e2f4f732a51319edcde3e574d8f2ff62b64bc0e9b7edd9aa68b46fd37",
+        "native_session": 1,
+        "stock_reference_entries": 30789,
+        "source_height_headers_checked": 218,
+        "source_descriptor_pairs": 97,
+        "source_intervals_per_block_observed": 48,
+        "documented_block_metres": 24,
+        "source_zone_xml_checked": 737,
+        "nonempty_zone_xml": 1,
+        "native_window_observed": true,
+        "fixture_created": false,
+        "native_input_sent": false,
+        "original_map_dimensions_verified": false
+      },
+      "next": "E02b native calibration fixture with safe visual or Win32 file-tree interaction; confirm source and compiled dimensions, height scaling and axis orientation."
     },
     {
       "id": "E03",
