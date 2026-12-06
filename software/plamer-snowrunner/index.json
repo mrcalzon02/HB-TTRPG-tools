@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03e-native-snow-mud-channel-calibration-pending",
+  "status": "E03e-native-mask-output-emitted-height-gate-failed-E03f-diagnosis-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -36,7 +36,8 @@
     "scale_candidate": "tools/scale_candidate.py",
     "native_scale_open": "tools/native_scale_open.ps1",
     "mask_channel_calibration": "tools/mask_channel_calibration.py",
-    "native_mask_open": "tools/native_mask_open.ps1"
+    "native_mask_open": "tools/native_mask_open.ps1",
+    "mask_response_diagnose": "tools/mask_response_diagnose.py"
   },
   "checkpoints": [
     {
@@ -532,7 +533,7 @@
     {
       "id": "E03",
       "state": "both-height-grids-exact-layer-payloads-recovered-provisional-scale-qualified",
-      "next": "Probe _snow, _merge_mud_wetness and _quickmud source channels in a unique verified 8x8 calibration clone; measure compiled layer response and preserve height exactly before inverse mapping.",
+      "next": "Diagnose already-built fixture: compare saved editable height tiles against intended base samples, quantify compiled height displacement per tile/band and extract native snow/mud channel response. No original island changes.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -872,6 +873,21 @@
           "rendered_geometry_verified": false,
           "original_world_scale_verified": false,
           "prior_candidate_preserved": true
+        },
+        "mask_calibration": {
+          "private_run": 47632872906,
+          "job": 146029201235,
+          "fixture": "level_plamer_e03_mask_47632872906",
+          "stage_receipt_sha256": "100c74812b024316b49354332ea751f88bdd58dd81665045aeda7e2f47c7bb37",
+          "open_receipt_sha256": "13808c50ed9e6de12a2d6b6ffe9fce3a79e1e43e305b5b7dba2717c9650abe39",
+          "verified_source_files": 179,
+          "isolated_channel_probes": 12,
+          "native_open_verified": true,
+          "scene_outputs_stable": true,
+          "snow_output_emitted": true,
+          "extrude_output_emitted": true,
+          "height_gate_passed": false,
+          "rendered_geometry_verified": false
         }
       }
     },
