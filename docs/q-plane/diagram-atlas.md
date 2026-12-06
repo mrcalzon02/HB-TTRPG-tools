@@ -54,7 +54,18 @@ Traces the original photograph's asymmetric boundaries, branch ticks, connectors
 
 Recreates the generated octagonal grid and prime-index nodes. The highlighted chord is measured at its source; the symmetric lattice is schematic and can be degenerate for opposing branches. Equal index spacing is not metric prime spacing. The Delta guide is symbolic only.
 
-## Original image provenance — binary transfer pending
-Both exact originals are retained in the conversation's downloadable local ZIP; the GitHub connector could not directly consume local binary files. This revision commits the reconstructed SVGs, not the original binary files.
-- image-1796538207222.jpg SHA-256: 4534ad88c48b20e8f569e87af0d947e6f6bca6bf3448c69d60f2f4f5209635a3
-- q_range_vector_mathematics_diagram.png SHA-256: 954bd1d076649a71ff7adacedc08ad4bf7f3fc514ace7fa1065e1e0fc6159cc4
+## Original illustrations — verified binary archive
+
+These are the original unmodified files, transferred through Google Drive and verified against their original Git blob identifiers and SHA-256 checksums. The SVG reconstructions are secondary historical illustrations, not replacements for the originals.
+
+### Founding handwritten sketch
+![Original handwritten sketch](originals/image-1796538207222.jpg)
+
+SHA-256: `4534ad88c48b20e8f569e87af0d947e6f6bca6bf3448c69d60f2f4f5209635a3`
+
+### Original radial Q-Range illustration
+![Original radial plate](originals/q_range_vector_mathematics_diagram.png)
+
+SHA-256: `954bd1d076649a71ff7adacedc08ad4bf7f3fc514ace7fa1065e1e0fc6159cc4`
+
+The original radial illustration is a historical conceptual plate; its annotations do not supersede the written specification.
