@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02a-reference-grid-and-native-editor-launch-verified-E02b-fixture-required",
+  "status": "E02b-guarded-native-fixture-interaction-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -18,7 +18,8 @@
     "exact_audit": "tools/exact_audit.py",
     "terrain_recovery": "tools/terrain_recovery.py",
     "editor_reference_probe": "tools/editor_reference_probe.py",
-    "native_editor_probe": "tools/native_editor_probe.ps1"
+    "native_editor_probe": "tools/native_editor_probe.ps1",
+    "native_fixture_probe": "tools/native_fixture_probe.ps1"
   },
   "checkpoints": [
     {
