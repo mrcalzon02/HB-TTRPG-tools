@@ -1,0 +1,868 @@
+{
+  "experiment": "RAAN-0002",
+  "date": "2026-12-06",
+  "parent": "RAAN-0001",
+  "parent_commit": "9a36d5cf3bd346c9fdee454a8f45fd03833ae111",
+  "seed": 813771,
+  "neural": [
+    {
+      "width": 4,
+      "parameters": 56,
+      "weights_bytes": 224,
+      "depths": [
+        {
+          "depth": 1,
+          "n": 256,
+          "forward_accuracy": 0.515625,
+          "reverse_accuracy": 0.56640625,
+          "reverse_snap_accuracy": 0.56640625,
+          "raw_reverse_mean_forward_squared_error": 0.9774995222146692,
+          "top4_replay_mean_forward_squared_error": 0.792394234535401,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.56640625,
+              "replay_accuracy": 0.56640625,
+              "cycle_score_accuracy": 0.56640625,
+              "operator_calls_per_query_if_bounded": 2
+            },
+            {
+              "k": 2,
+              "recall": 0.75,
+              "replay_accuracy": 0.58203125,
+              "cycle_score_accuracy": 0.6015625,
+              "operator_calls_per_query_if_bounded": 3
+            },
+            {
+              "k": 4,
+              "recall": 0.88671875,
+              "replay_accuracy": 0.6171875,
+              "cycle_score_accuracy": 0.63671875,
+              "operator_calls_per_query_if_bounded": 5
+            },
+            {
+              "k": 8,
+              "recall": 0.984375,
+              "replay_accuracy": 0.66796875,
+              "cycle_score_accuracy": 0.6328125,
+              "operator_calls_per_query_if_bounded": 9
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 0.61328125,
+              "cycle_score_accuracy": 0.63671875,
+              "operator_calls_per_query_if_bounded": 26
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "n": 256,
+          "forward_accuracy": 0.12890625,
+          "reverse_accuracy": 0.09765625,
+          "reverse_snap_accuracy": 0.31640625,
+          "raw_reverse_mean_forward_squared_error": 4.927419609994204,
+          "top4_replay_mean_forward_squared_error": 2.649526875813828,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.09765625,
+              "replay_accuracy": 0.09765625,
+              "cycle_score_accuracy": 0.09765625,
+              "operator_calls_per_query_if_bounded": 4
+            },
+            {
+              "k": 2,
+              "recall": 0.1953125,
+              "replay_accuracy": 0.16015625,
+              "cycle_score_accuracy": 0.1640625,
+              "operator_calls_per_query_if_bounded": 6
+            },
+            {
+              "k": 4,
+              "recall": 0.41015625,
+              "replay_accuracy": 0.21484375,
+              "cycle_score_accuracy": 0.234375,
+              "operator_calls_per_query_if_bounded": 10
+            },
+            {
+              "k": 8,
+              "recall": 0.65234375,
+              "replay_accuracy": 0.21875,
+              "cycle_score_accuracy": 0.23046875,
+              "operator_calls_per_query_if_bounded": 18
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 0.15625,
+              "cycle_score_accuracy": 0.2265625,
+              "operator_calls_per_query_if_bounded": 52
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "n": 256,
+          "forward_accuracy": 0.03125,
+          "reverse_accuracy": 0.0390625,
+          "reverse_snap_accuracy": 0.17578125,
+          "raw_reverse_mean_forward_squared_error": 8.374886368017716,
+          "top4_replay_mean_forward_squared_error": 6.018817906246733,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.0390625,
+              "replay_accuracy": 0.0390625,
+              "cycle_score_accuracy": 0.0390625,
+              "operator_calls_per_query_if_bounded": 8
+            },
+            {
+              "k": 2,
+              "recall": 0.0859375,
+              "replay_accuracy": 0.0625,
+              "cycle_score_accuracy": 0.05859375,
+              "operator_calls_per_query_if_bounded": 12
+            },
+            {
+              "k": 4,
+              "recall": 0.17578125,
+              "replay_accuracy": 0.04296875,
+              "cycle_score_accuracy": 0.0390625,
+              "operator_calls_per_query_if_bounded": 20
+            },
+            {
+              "k": 8,
+              "recall": 0.40234375,
+              "replay_accuracy": 0.0625,
+              "cycle_score_accuracy": 0.04296875,
+              "operator_calls_per_query_if_bounded": 36
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 0.05859375,
+              "cycle_score_accuracy": 0.05859375,
+              "operator_calls_per_query_if_bounded": 104
+            }
+          ]
+        },
+        {
+          "depth": 8,
+          "n": 256,
+          "forward_accuracy": 0.03125,
+          "reverse_accuracy": 0.02734375,
+          "reverse_snap_accuracy": 0.07421875,
+          "raw_reverse_mean_forward_squared_error": 10.159188023665166,
+          "top4_replay_mean_forward_squared_error": 9.453609450359469,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.02734375,
+              "replay_accuracy": 0.02734375,
+              "cycle_score_accuracy": 0.02734375,
+              "operator_calls_per_query_if_bounded": 16
+            },
+            {
+              "k": 2,
+              "recall": 0.07421875,
+              "replay_accuracy": 0.03515625,
+              "cycle_score_accuracy": 0.03515625,
+              "operator_calls_per_query_if_bounded": 24
+            },
+            {
+              "k": 4,
+              "recall": 0.1796875,
+              "replay_accuracy": 0.05078125,
+              "cycle_score_accuracy": 0.04296875,
+              "operator_calls_per_query_if_bounded": 40
+            },
+            {
+              "k": 8,
+              "recall": 0.375,
+              "replay_accuracy": 0.046875,
+              "cycle_score_accuracy": 0.02734375,
+              "operator_calls_per_query_if_bounded": 72
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 0.0390625,
+              "cycle_score_accuracy": 0.03125,
+              "operator_calls_per_query_if_bounded": 208
+            }
+          ]
+        },
+        {
+          "depth": 16,
+          "n": 256,
+          "forward_accuracy": 0.04296875,
+          "reverse_accuracy": 0.02734375,
+          "reverse_snap_accuracy": 0.0546875,
+          "raw_reverse_mean_forward_squared_error": 10.405694798982614,
+          "top4_replay_mean_forward_squared_error": 10.352633359234897,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.02734375,
+              "replay_accuracy": 0.02734375,
+              "cycle_score_accuracy": 0.02734375,
+              "operator_calls_per_query_if_bounded": 32
+            },
+            {
+              "k": 2,
+              "recall": 0.07421875,
+              "replay_accuracy": 0.046875,
+              "cycle_score_accuracy": 0.02734375,
+              "operator_calls_per_query_if_bounded": 48
+            },
+            {
+              "k": 4,
+              "recall": 0.171875,
+              "replay_accuracy": 0.0625,
+              "cycle_score_accuracy": 0.03125,
+              "operator_calls_per_query_if_bounded": 80
+            },
+            {
+              "k": 8,
+              "recall": 0.37890625,
+              "replay_accuracy": 0.04296875,
+              "cycle_score_accuracy": 0.03125,
+              "operator_calls_per_query_if_bounded": 144
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 0.04296875,
+              "cycle_score_accuracy": 0.03125,
+              "operator_calls_per_query_if_bounded": 416
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "parameters": 108,
+      "weights_bytes": 432,
+      "depths": [
+        {
+          "depth": 1,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 1,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.016026606663878947,
+          "top4_replay_mean_forward_squared_error": 0.016026606663878947,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 2
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 3
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 5
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 9
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 26
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 1,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.03338600890428842,
+          "top4_replay_mean_forward_squared_error": 0.03338600890428842,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 4
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 6
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 10
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 18
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 52
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 1,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.07585159738342208,
+          "top4_replay_mean_forward_squared_error": 0.07585159738342208,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 8
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 12
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 20
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 36
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 104
+            }
+          ]
+        },
+        {
+          "depth": 8,
+          "n": 256,
+          "forward_accuracy": 0.98046875,
+          "reverse_accuracy": 0.97265625,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.18440792207696866,
+          "top4_replay_mean_forward_squared_error": 0.156074377302808,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.97265625,
+              "replay_accuracy": 0.97265625,
+              "cycle_score_accuracy": 0.97265625,
+              "operator_calls_per_query_if_bounded": 16
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 24
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 40
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 72
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 208
+            }
+          ]
+        },
+        {
+          "depth": 16,
+          "n": 256,
+          "forward_accuracy": 0.7890625,
+          "reverse_accuracy": 0.7890625,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.5930990994133356,
+          "top4_replay_mean_forward_squared_error": 0.41103070189935764,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.7890625,
+              "replay_accuracy": 0.7890625,
+              "cycle_score_accuracy": 0.7890625,
+              "operator_calls_per_query_if_bounded": 32
+            },
+            {
+              "k": 2,
+              "recall": 0.93359375,
+              "replay_accuracy": 0.91796875,
+              "cycle_score_accuracy": 0.921875,
+              "operator_calls_per_query_if_bounded": 48
+            },
+            {
+              "k": 4,
+              "recall": 0.9921875,
+              "replay_accuracy": 0.94140625,
+              "cycle_score_accuracy": 0.96875,
+              "operator_calls_per_query_if_bounded": 80
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 0.91796875,
+              "cycle_score_accuracy": 0.96875,
+              "operator_calls_per_query_if_bounded": 144
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 0.91015625,
+              "cycle_score_accuracy": 0.96875,
+              "operator_calls_per_query_if_bounded": 416
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "parameters": 212,
+      "weights_bytes": 848,
+      "depths": [
+        {
+          "depth": 1,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 1,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.000042804331415565874,
+          "top4_replay_mean_forward_squared_error": 0.000042804331415565874,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 2
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 3
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 5
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 9
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 26
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 1,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.00007989910814475968,
+          "top4_replay_mean_forward_squared_error": 0.00007989910814475968,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 4
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 6
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 10
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 18
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 52
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 1,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.0001682513527312745,
+          "top4_replay_mean_forward_squared_error": 0.0001682513527312745,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 8
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 12
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 20
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 36
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 104
+            }
+          ]
+        },
+        {
+          "depth": 8,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 1,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.0005520723321483475,
+          "top4_replay_mean_forward_squared_error": 0.0005520723321483475,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 16
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 24
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 40
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 72
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 208
+            }
+          ]
+        },
+        {
+          "depth": 16,
+          "n": 256,
+          "forward_accuracy": 1,
+          "reverse_accuracy": 0.99609375,
+          "reverse_snap_accuracy": 1,
+          "raw_reverse_mean_forward_squared_error": 0.008810931052160857,
+          "top4_replay_mean_forward_squared_error": 0.0038637147865705286,
+          "shortlists": [
+            {
+              "k": 1,
+              "recall": 0.99609375,
+              "replay_accuracy": 0.99609375,
+              "cycle_score_accuracy": 0.99609375,
+              "operator_calls_per_query_if_bounded": 32
+            },
+            {
+              "k": 2,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 48
+            },
+            {
+              "k": 4,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 80
+            },
+            {
+              "k": 8,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 144
+            },
+            {
+              "k": 25,
+              "recall": 1,
+              "replay_accuracy": 1,
+              "cycle_score_accuracy": 1,
+              "operator_calls_per_query_if_bounded": 416
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_graph_inverse_accuracy": 1,
+  "noninjective": {
+    "edges": [
+      [
+        "A",
+        "produces",
+        "signal"
+      ],
+      [
+        "B",
+        "produces",
+        "signal"
+      ],
+      [
+        "C",
+        "produces",
+        "signal"
+      ],
+      [
+        "A",
+        "has",
+        "blue"
+      ],
+      [
+        "B",
+        "has",
+        "blue"
+      ],
+      [
+        "C",
+        "has",
+        "red"
+      ],
+      [
+        "A",
+        "connected_to",
+        "north"
+      ],
+      [
+        "B",
+        "connected_to",
+        "south"
+      ],
+      [
+        "C",
+        "connected_to",
+        "north"
+      ],
+      [
+        "D",
+        "produces",
+        "other"
+      ],
+      [
+        "D",
+        "has",
+        "blue"
+      ],
+      [
+        "D",
+        "connected_to",
+        "north"
+      ]
+    ],
+    "ambiguity": [
+      {
+        "observations": [
+          [
+            "produces",
+            "signal"
+          ]
+        ],
+        "candidates": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "observations": [
+          [
+            "produces",
+            "signal"
+          ],
+          [
+            "has",
+            "blue"
+          ]
+        ],
+        "candidates": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "observations": [
+          [
+            "produces",
+            "signal"
+          ],
+          [
+            "has",
+            "blue"
+          ],
+          [
+            "connected_to",
+            "north"
+          ]
+        ],
+        "candidates": [
+          "A"
+        ]
+      }
+    ],
+    "contradiction": [],
+    "duplicate_observation_candidates": [
+      "A"
+    ]
+  },
+  "tree_search": {
+    "nodes": 5461,
+    "branch": 4,
+    "height": 6,
+    "forward": {
+      "visits": 5461,
+      "discovered": 5461
+    },
+    "backward": {
+      "visits": 7,
+      "discovered": 7
+    },
+    "scope": "single-parent complete tree; goal is last breadth-first leaf; reverse uses known incoming links"
+  },
+  "checks": [
+    "exact inverse all probes",
+    "network shapes",
+    "ambiguity intersection",
+    "contradiction rejection",
+    "duplicate evidence invariance",
+    "shortlist recall bound",
+    "tree search counts"
+  ],
+  "limitations": [
+    "The parent trained on all individual edges in the torus, including opposite relations; reverse uses supplied inverse mapping. No unseen-edge generalization or learned inverse discovery.",
+    "Replays use the same learned model, so agreement is internal consistency, not independent evidence.",
+    "Top-k results use the known concept codebook; cost counts operator calls, excludes codebook scans and indexing.",
+    "Single prior training seed and synthetic probes. No target hardware timing, RSS, or natural language benchmark."
+  ]
+}
