@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "P02-owner-configs-recovered-reference-discovery-blocked",
+  "status": "P03a-diagnostics-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -13,7 +13,8 @@
     "inventory": "tools/inventory.py",
     "preservation": "tools/preserve.py",
     "reference_audit": "tools/reference_audit.py",
-    "stock_discovery": "tools/stock_discovery.py"
+    "stock_discovery": "tools/stock_discovery.py",
+    "semantic_probe": "tools/semantic_probe.py"
   },
   "checkpoints": [
     {
@@ -61,12 +62,30 @@
         "stock_paks_found": 84,
         "stock_paks_checked": 24,
         "readable_stock_config_shapes": 0,
-        "followup": "P02b full bounded archive discovery"
+        "followup": "P02b full bounded archive discovery",
+        "stock_discovery": {
+          "private_run": 47610449110,
+          "job": 145958670724,
+          "receipt_sha256": "1df4a38ed6d80a2ce01dcdfb314f47ba3edfcee3704055fea1bccd866ab7fcc3",
+          "archive_locations": 84,
+          "readable_stock_config_shapes": 0,
+          "stock_scene_resources": [
+            "[scene]/data_for_ssl.bin",
+            "[scene]/data.stg"
+          ],
+          "remaining_parser_limits": [
+            "editor.pak",
+            "main_menu_textures.pak",
+            "shared_sound.pak",
+            "shared_textures.pak"
+          ]
+        }
       }
     },
     {
       "id": "P03",
-      "state": "pending"
+      "state": "semantic-probe-authored-unverified",
+      "evidence": null
     },
     {
       "id": "P04",
