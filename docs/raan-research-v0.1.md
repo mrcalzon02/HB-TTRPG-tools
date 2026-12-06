@@ -172,6 +172,8 @@ Open questions: optimal anchors, residual transport and compact neural operators
 
 - [RAAN-0008D — rotation × reversible coupling](raan/experiment-0008d.md). 60 paired runs at near-matched weights and dense products; fixed permutation strongly harms the reversible partition, rotation gives mixed local effects, and coupled deep traversal remains poor. Numerical inversion is not predictive accuracy. [Summary and raw-run manifest](raan/experiment-0008d-results.json) · [Source](../scripts/raan/experiment-0008d.mjs).
 
+- [RAAN-0008E — reverse traversal × cross-match/refeed](raan/experiment-0008e.md). 20 newly trained heads, 10 frozen forward heads, exact parent replay; bounded four-candidate replay matches exhaustive ambiguity metrics, joint scoring improves coupled reverse traversal but remains weak; refeed mixed. [Summary and raw-run manifest](raan/experiment-0008e-results.json) · [Source](../scripts/raan/experiment-0008e.mjs).
+
 ## Architecture literature and design notes
 
 - [Architecture precedents and gradient preferential diversion (2026-12-06)](raan/architecture-precedents-2026-12-06.md). Maps owner-proposed multipliers, inversion nodes, gradient diversions and synthetic width to existing literature; distinguishes inference routing, training-gradient masks and sparse rewiring. Proposed experiment only.
