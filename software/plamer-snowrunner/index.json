@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02e-stock-root-layout-verified-calibration-samples-generated-native-open-pending",
+  "status": "E02f-stock-backed-root-calibration-native-test-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -22,7 +22,9 @@
     "native_fixture_probe": "tools/native_fixture_probe.ps1",
     "fixture_mask_audit": "tools/fixture_mask_audit.py",
     "fixture_source_repair": "tools/fixture_source_repair.py",
-    "stock_layout_probe": "tools/stock_layout_probe.py"
+    "stock_layout_probe": "tools/stock_layout_probe.py",
+    "root_fixture_stage": "tools/root_fixture_stage.py",
+    "native_root_open": "tools/native_root_open.ps1"
   },
   "checkpoints": [
     {
@@ -399,7 +401,7 @@
           "stock_assets_exported": false
         }
       },
-      "next": "E02f create a uniquely named, isolated root-layout calibration source using native descriptor and original authored height samples; test editor open, save/reopen and rebuild without suppressing warnings. Reference-root layout compatibility with full levels remains unverified. Do not apply to original Plamer or resize recovered terrain until calibrated."
+      "next": "Test unique local stock-backed root-format level with the independently generated R16F height; confirm native scene tree and save state. No stock source publication."
     },
     {
       "id": "E03",
