@@ -22,3 +22,7 @@ For an abstract local direction example only, take b_n in degrees equal to 2,3,5
 - Preserve B, Strange Entry, return direction, eccentricity and signed Delta relative to the actual originating traversal plane.
 
 No new general numerical benchmark or physical experiment was performed. The illustrative mapping and probability measure are editorial trial conventions; the owner's prime-regulated directional measurement requirement is the substantive clarification.
+
+## Subsequent research: geometric prime-angle projection
+
+See [prime-to-angle mapping by spherical stereographic projection](prime-angle-stereographic-projection.md) for a candidate normalized prime radial coordinate, reciprocal angular complement, exact isotropic exclusion tails, and executed spherical probability comparisons. The benchmark does not establish a prime-specific advantage. The chart is not the originating traversal plane, and neither the mapping nor the probability law is adopted as a universal physical law.
