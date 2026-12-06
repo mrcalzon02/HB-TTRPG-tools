@@ -1,0 +1,57 @@
+# Q-Plane — bound referentials and force information
+
+Research continuation, 2026-12-06 Alaska. Owner proposes considering a bound lattice rather than an isolated receiving referential. [Target-centred influence](target-centered-relative-influence.md) · [Cross-system influence](cross-system-influence-and-electrical-response.md).
+
+Status: conceptual extension and established mechanical network identities, with dimensionless synthetic verification. No copper-specific force constants, atomic interaction potential, radiation-induced force prediction, collection apparatus design or physical experiment is supplied.
+
+## 1. Physical context and abstract reference
+
+Crystalline copper has the face-centred cubic structure ([OpenStax Chemistry 2e, 10.6](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids)). Its geometry does not specify its binding forces. Actual metallic binding involves collective electronic structure, so individual sites are not independent isolated copper atoms. Crystal force constants are derivatives of an independently established energy model. See [Lin et al., general invariance and equilibrium conditions for lattice dynamics](https://www.nature.com/articles/s41524-022-00920-6) for the established mathematical framework.
+
+Retain each site's identity and its own equilibrium reference, plus a common coordinate system, declared units, metric, constraints and observation provenance. Original signed Q-Delta remains displacement relative to its inherited traversal plane; generalized displacement from an equilibrium site is a separate optional quantity.
+
+For a declared smooth conservative mechanical model with energy U(x), force is minus the gradient of U. Near a stable equilibrium x0, with small displacements u=x-x0, the conventional harmonic approximation is U(x)-U(x0) approximately (1/2)u^T K u, with K the Hessian of the energy at equilibrium. The associated restoring force is approximately -K u. K must be established independently. For physical displacement coordinates its entries have units of force per length. This is not a proposed derivation of K from prime labels or a prescription for modelling an incident particle.
+
+## 2. Abstract scalar network model
+
+For a purely mathematical network with scalar node displacements u_i and positive dimensionless edge weights k_ij, declare an energy E=sum_edges k_ij(u_j-u_i)^2/2. Its gradient gives an abstract restoring vector. For each edge the endpoint contributions are equal and opposite; the network force vector is -L u, with L its weighted graph Laplacian. In a physical mechanical analogue the edge coefficients would have to be independently calibrated.
+
+Properties for this declared model:
+- Uniform translation leaves internal differences and E invariant.
+- The sum of all internal force components is zero, even when individual components are nonzero.
+- 2E=-u dot f. This holds for this homogeneous quadratic energy, not an arbitrary nonlinear energy.
+- On a connected graph of strictly positive edge weights, the only zero-energy configurations are constant node displacements.
+- Multiplying every stiffness by a positive constant changes force magnitude and stored energy without changing the displacement geometry. Thus Q geometry alone does not determine force magnitude.
+
+Three-node teaching fixture, edges 0–1 and 1–2 with unit weights. u=[0,1,0] gives abstract f=[1,-2,1] and E=1. A uniform u=[1,1,1] gives f=[0,0,0] and E=0. These numbers are dimensionless; neither example represents actual copper or a radiological event.
+
+## 3. Proposed Q descriptors and identifiability
+
+Record observed or inferred local displacement, relative deformation, restoring-vector direction, collective force balance, internal energy and uncertainty separately. A scalar displacement or original spatial Delta alone cannot identify the full force vector. A zero net internal force does not prove absence of internal deformation or stress. Static displacement is not necessarily a measure of externally applied force outside a stated equilibrium model. In a dynamical case inertia and time dependence also matter. Quantum effective forces require a justified energy/state model; do not infer exact particle paths or interactions from this network.
+
+A Q lattice record could preserve distinct source/recipient relationships while representing compound deformation. Any proposed prime partition is an encoding of independently justified observations, not a force falloff law. A lattice site's geometric proximity does not establish physical causality or energy transfer. No relation to electrical resistance or collection efficiency follows from these identities without additional evidence.
+
+## 4. Executed abstract verification
+
+1000 randomly generated connected scalar graphs with 3–8 nodes, positive arbitrary edge weights and dimensionless displacements. Verified force balance, translation invariance, energy-gradient identity and stiffness ambiguity. 10,477 repeated assertions passed; maximum residuals {"internal force balance":1.887379141862766e-15,"energy force identity":7.105427357601002e-15,"rigid translation preserves internal force":0,"rigid translation preserves energy":0,"stiffness ambiguity at fixed geometry":0,"energy gradient":1.610720445910374e-10}. No empirical measurements, atomistic model or physical optimization performed. The model and test parameters are illustrative editorial choices. Standalone runtime and website deployment unverified.
+
+```js
+function exercise(){
+ const sum=a=>a.reduce((s,v)=>s+v,0),dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),norm=a=>Math.hypot(...a);
+ const counts={},errors={};function check(k,e,t=1e-10){if(!Number.isFinite(e)||e>t)throw Error(k+": "+e);counts[k]=(counts[k]||0)+1;errors[k]=Math.max(errors[k]||0,e)}
+ function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+ const r=rng(0x514c4154);
+ // Abstract scalar network coordinates, not an atomistic or radiological model.
+ function evaluate(u,edges){const f=u.map(()=>0);let E=0;for(const [i,j,k] of edges){const d=u[j]-u[i];E+=.5*k*d*d;f[i]+=k*d;f[j]-=k*d}return {f,E}}
+ const N=1000;for(let t=0;t<N;t++){
+  const n=3+Math.floor(6*r()),u=Array.from({length:n},()=>2*r()-1),edges=[];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(j===i+1||r()<.25)edges.push([i,j,.25+2*r()]);
+  const a=evaluate(u,edges),b=evaluate(u.map(x=>x+5*r()*0+3),edges),c=evaluate(u,edges.map(([i,j,k])=>[i,j,2*k]));
+  check("internal force balance",Math.abs(sum(a.f)));check("energy force identity",Math.abs(2*a.E+dot(u,a.f)));check("rigid translation preserves internal force",norm(a.f.map((x,i)=>x-b.f[i])));check("rigid translation preserves energy",Math.abs(a.E-b.E));check("stiffness ambiguity at fixed geometry",norm(c.f.map((x,i)=>x-2*a.f[i])));
+  const h=1e-5;for(let i=0;i<n;i++){const p=u.slice(),m=u.slice();p[i]+=h;m[i]-=h;check("energy gradient",Math.abs((evaluate(p,edges).E-evaluate(m,edges).E)/(2*h)+a.f[i]),2e-8)}
+ }
+ const examples={local:evaluate([0,1,0],[[0,1,1],[1,2,1]]),common:evaluate([1,1,1],[[0,1,1],[1,2,1]])};
+ return {seed:"0x514c4154",fixtures:N,total:sum(Object.values(counts)),counts,errors,examples}
+}
+console.log(JSON.stringify(exercise(),null,2));
+```
