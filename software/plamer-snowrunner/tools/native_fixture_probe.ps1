@@ -168,8 +168,8 @@ public static class FixtureUI {
    foreach(var w in controls){
       if(!w.Visible||!w.Enabled||Pid(new IntPtr(w.Hwnd))!=pid)continue;
       if(w.ClassName=="Static"&&ControlText(new IntPtr(w.Hwnd),pid).Trim()=="Could not load terrain .STG file. Create it?")prompts.Add(w);
-      if(w.ClassName=="Button"&&w.Id==6&&ControlText(new IntPtr(w.Hwnd),pid)=="Yes")yes.Add(w);
-      if(w.ClassName=="Button"&&w.Id==7&&ControlText(new IntPtr(w.Hwnd),pid)=="No")no.Add(w);
+      if(w.ClassName=="Button"&&w.Id==6&&ControlText(new IntPtr(w.Hwnd),pid).Replace("&","")=="Yes")yes.Add(w);
+      if(w.ClassName=="Button"&&w.Id==7&&ControlText(new IntPtr(w.Hwnd),pid).Replace("&","")=="No")no.Add(w);
    }
    if(prompts.Count!=1||yes.Count!=1||no.Count!=1)return false;
    return PostMessage(dialog,0x0111,new IntPtr(6),new IntPtr(yes[0].Hwnd));
