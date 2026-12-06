@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E01-height-samples-recovered-E02-native-calibration-required",
+  "status": "E02a-native-editor-and-reference-calibration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -16,7 +16,9 @@
     "stock_discovery": "tools/stock_discovery.py",
     "semantic_probe": "tools/semantic_probe.py",
     "exact_audit": "tools/exact_audit.py",
-    "terrain_recovery": "tools/terrain_recovery.py"
+    "terrain_recovery": "tools/terrain_recovery.py",
+    "editor_reference_probe": "tools/editor_reference_probe.py",
+    "native_editor_probe": "tools/native_editor_probe.ps1"
   },
   "checkpoints": [
     {
@@ -190,7 +192,8 @@
     },
     {
       "id": "E02",
-      "state": "native-min-max-dimension-and-height-calibration-required"
+      "state": "native-editor-probe-authored-unverified",
+      "evidence": null
     },
     {
       "id": "E03",
