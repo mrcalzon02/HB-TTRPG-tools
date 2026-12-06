@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03i-central-native-snow-import-compensated-build-measured",
+  "status": "E03j-native-quickmud-factorial-and-lagner-candidate-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -43,7 +43,9 @@
     "lagner_snow_restore": "tools/lagner_snow_restore.py",
     "native_snow_open": "tools/native_snow_open.ps1",
     "central_snow_restore": "tools/central_snow_restore.py",
-    "native_central_snow_open": "tools/native_central_snow_open.ps1"
+    "native_central_snow_open": "tools/native_central_snow_open.ps1",
+    "mud_recovery": "tools/mud_recovery.py",
+    "native_mud_open": "tools/native_mud_open.ps1"
   },
   "checkpoints": [
     {
@@ -539,7 +541,7 @@
     {
       "id": "E03",
       "state": "both-island-snow-bearing-native-candidates-measured",
-      "next": "E03j: calibrate joint quickmud red/alpha categories against native extrusion, including snow-induced extrusion, then evaluate bounded original-map mask restoration on preserved snow-bearing candidates. Continue water, material and scene/zone recovery; any height rounding residual and snow filtering differences remain quantitative diagnostics.",
+      "next": "E03j factorial native quickmud red/alpha/snow response test; stage one bounded original Lagner extrusion candidate from stable measured category pairs. Accept only compiled improvement with unchanged compensated elevation and snow payloads.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
