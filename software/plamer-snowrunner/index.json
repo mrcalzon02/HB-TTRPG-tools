@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02b-guarded-native-fixture-interaction-pending",
+  "status": "E02b-native-source-scaffold-written-scene-acceptance-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -206,7 +206,7 @@
     },
     {
       "id": "E02",
-      "state": "partial-reference-grid-and-native-editor-launch-verified",
+      "state": "partial-native-source-scaffold-written-scene-acceptance-pending",
       "evidence": {
         "private_run": 47612642974,
         "job": 145965564229,
@@ -224,9 +224,48 @@
         "native_window_observed": true,
         "fixture_created": false,
         "native_input_sent": false,
-        "original_map_dimensions_verified": false
+        "original_map_dimensions_verified": false,
+        "native_fixture": {
+          "native_tree_control": "SysTreeView32",
+          "menu_command": 39010,
+          "dialog_verified_run": 47613520286,
+          "dialog_receipt_sha256": "2d42c38b37e2f806191486163c4199c6006e79241f9296513b93a0ea30881ee2",
+          "native_default_blocks": [
+            2,
+            2
+          ],
+          "native_default_metres": [
+            48,
+            48
+          ],
+          "native_default_texels": [
+            97,
+            97
+          ],
+          "native_default_max_height_metres": 64,
+          "source_scaffold_run": 47613819887,
+          "source_scaffold_receipt_sha256": "06a6532fc1cc02864d442f39f6c1e0be6247dba8242c5ab3c8218ef677da212a",
+          "source_scaffold_name": "level_plamer_e02_cal_47613819887",
+          "source_descriptor_sha256": "02fdb0f4c6c44d3a1e463c27cb411e7b244c405e77534f16081647e8e3e66ae7",
+          "scene_prompt_verified_run": 47613949072,
+          "scene_prompt_receipt_sha256": "cd03944d653c03a974bf120dcc79eb2d75d95768d5605cba6f706f6716cf33c",
+          "source_scaffold_files": 114,
+          "latest": {
+            "run": 47614059011,
+            "job": 145970048110,
+            "status": "completed",
+            "conclusion": "failure",
+            "receipt_sha256": "a19fbadfe45e98a1989152c42848626ad0d34f44bcc0291338f420032124e319",
+            "fixture_name": "level_plamer_e02_cal_47614059011",
+            "fixture_created": false,
+            "scene_creation_confirmed": true,
+            "created_source_count": 179
+          },
+          "calibration_complete": false,
+          "original_map_dimensions_verified": false
+        }
       },
-      "next": "E02b native calibration fixture with safe visual or Win32 file-tree interaction; confirm source and compiled dimensions, height scaling and axis orientation."
+      "next": "Complete native .STG creation and prove open terrain; save/reopen, insert asymmetric known heightmap, rebuild and compare compiled height texture."
     },
     {
       "id": "E03",
