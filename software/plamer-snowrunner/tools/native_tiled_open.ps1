@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$ReportDir,[Parameter(Mandatory=$true)][string]$Fixture)
 $ErrorActionPreference='Stop'
-if($Fixture -notmatch '^level_plamer_e02_tile_[0-9]{5,15}){throw 'Invalid isolated fixture name'}
+if($Fixture -notmatch '^level_plamer_e02_tile_[0-9]{5,15}$'){throw 'Invalid isolated fixture name'}
 if($env:RUNNER_NAME -cne 'OLD-CORE30-homebrew' -or $env:COMPUTERNAME -cne 'OLD-CORE30' -or $env:GITHUB_REPOSITORY -cne 'mrcalzon02/Dens-Mortis' -or $env:GITHUB_REF -cne 'refs/heads/main' -or [Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0){throw 'Unauthorized host or session'}
 $meta=Get-Content -LiteralPath (Join-Path $ReportDir 'reference.json') -Raw | ConvertFrom-Json
 $exe=[string]$meta.editor_path
@@ -664,17 +664,32 @@ try{
     }
     if($p.MainWindowTitle -match [regex]::Escape($Fixture) -and @($tops|Where-Object {$_.Title -ceq 'Building Terrain'}).Count -eq 0){$receipt.fixture_created=$true;break}
  }
- $p.Refresh();$receipt.title=$p.MainWindowTitle;$receipt.final=Shot $h 'root-opened';$receipt.scene_tree=@()
+ $p.Refresh();$receipt.title=$p.MainWindowTitle;$receipt.final=Shot $h 'tile-opened' $true;if(-not $receipt.final){$receipt.final=Shot $h 'tile-opened'};$receipt.scene_tree=@()
  if($receipt.fixture_created){
    $now=@([FixtureUI]::Children($h));$scenePane=@($now|Where-Object {$_.Title -ceq 'Scene View' -and $_.Visible -and $_.Enabled})
    if($scenePane.Count -eq 1){
      $sp=$scenePane[0];$st=@($now|Where-Object {$_.ClassName -ceq 'SysTreeView32' -and $_.Visible -and $_.X -ge $sp.X -and ($_.X+$_.W) -le ($sp.X+$sp.W) -and $_.Y -ge $sp.Y -and ($_.Y+$_.H) -le ($sp.Y+$sp.H)})
      if($st.Count -eq 1){$receipt.scene_tree=@([FixtureUI]::InspectTree([IntPtr]$st[0].Hwnd,$epid))}
    }
-   $receipt.scene_tree_verified=@($receipt.scene_tree|Where-Object {$_.Name -ceq 'Terrain'}).Count -gt 0
+   $names=@($receipt.scene_tree|ForEach-Object {$_.Name})
+   $receipt.scene_tree_verified=($names -ccontains '(Terrain)') -and ($names -ccontains '(Geometry)') -and ($names -ccontains 'Zones') -and ($names -ccontains 'PbrMaterials')
    if($receipt.scene_tree_verified -and $receipt.warnings.Count -eq 0){
       $receipt.status='native-tiled-terrain-opened';$receipt.save_command_sent=[FixtureUI]::SendSave($h,$epid,$Fixture)
-      Start-Sleep -Seconds 3;$receipt.after_save=Shot $h 'root-after-save';$receipt.after_save_windows=@([FixtureUI]::Tops($epid))
+      Start-Sleep -Seconds 3
+      $receipt.after_save=Shot $h 'tile-after-save' $true;if(-not $receipt.after_save){$receipt.after_save=Shot $h 'tile-after-save'}
+      $receipt.after_save_windows=@([FixtureUI]::Tops($epid))
+      $receipt.save_modal=@($receipt.after_save_windows|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -cne 'Snapping'})
+      $doc=[Environment]::GetFolderPath('MyDocuments')
+      $media=Join-Path $doc 'My Games\SnowRunner\Media'
+      $level=Join-Path (Join-Path $media 'levels') $Fixture
+      $receipt.compiled_files=@()
+      if(Test-Path -LiteralPath $level -PathType Container){
+        foreach($f in @(Get-ChildItem -LiteralPath $level -File -Recurse|Select-Object -First 300)){
+           if($f.Attributes -band [IO.FileAttributes]::ReparsePoint){continue}
+           $receipt.compiled_files+=@{relative=$f.FullName.Substring($level.Length+1);bytes=$f.Length;sha256=(Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash}
+        }
+      }
+      $receipt.save_and_compiled_files_observed=$receipt.save_command_sent -and $receipt.save_modal.Count -eq 0 -and $receipt.compiled_files.Count -gt 0
    }else{$receipt.status='native-title-only'}
  }
 }finally{
