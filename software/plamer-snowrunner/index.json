@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02f-stock-backed-root-calibration-native-test-pending",
+  "status": "E02f-root-layout-failed-E02g-larger-native-fixture-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -24,7 +24,8 @@
     "fixture_source_repair": "tools/fixture_source_repair.py",
     "stock_layout_probe": "tools/stock_layout_probe.py",
     "root_fixture_stage": "tools/root_fixture_stage.py",
-    "native_root_open": "tools/native_root_open.ps1"
+    "native_root_open": "tools/native_root_open.ps1",
+    "larger_native_fixture": "tools/native_larger_fixture.ps1"
   },
   "checkpoints": [
     {
@@ -399,9 +400,28 @@
           "png_roundtrip_exact": true,
           "native_calibration_verified": false,
           "stock_assets_exported": false
+        },
+        "root_layout_native_test": {
+          "stage_run": 47623142854,
+          "stage_job": 145998573212,
+          "stage_receipt_sha256": "f243dbb0101a9f62eb3d4f27ade0072c42d8c510a5c43c02cef641825db64aae",
+          "fixture": "level_plamer_e02_root_47623142854",
+          "stock_reference": "ref_mapple_forest_usa_02",
+          "source_files": 21,
+          "source_bytes": 500543,
+          "first_open_blocker": "C# variable shadowing corrected",
+          "open_run": 47623263801,
+          "open_job": 145998921877,
+          "open_receipt_sha256": "26d5620ddd17f98337960882e92cb5a44bbf6d0097c43020aac0949aeb7f47d0",
+          "source_rehash_verified": true,
+          "editor_open_attempt_verified": true,
+          "editor_generated_tiled_mask_warning": true,
+          "warning_acknowledgement_button_id": 2,
+          "fixture_opened": false,
+          "save_verified": false
         }
       },
-      "next": "Test unique local stock-backed root-format level with the independently generated R16F height; confirm native scene tree and save state. No stock source publication."
+      "next": "E02g create an 8x8 native terrain (192m) through exact verified slider controls. Test whether tiny 2x2 map subdividing into 4x4 material tiles caused the warning. No warning dismissal; compare new generated source dimensions."
     },
     {
       "id": "E03",
