@@ -1,6 +1,6 @@
 # Q-Plane diagram atlas
 
-Fourteen reconstructed static SVG plates from the discussion, not pixel-identical exports of earlier interactive widgets. The radial angular plate uses the source reference rather than the central angle. Schematic plates are illustrative; the sampling chart uses numerical benchmark results.
+Sixteen reconstructed static SVG plates from the discussion, not pixel-identical exports of earlier interactive widgets. The radial angular plate uses the source reference rather than the central angle. Schematic plates are illustrative; the sampling chart uses numerical benchmark results.
 
 ## 01 radial prime plane
 ![01-radial-prime-plane.svg](diagrams/01-radial-prime-plane.svg)
@@ -43,6 +43,16 @@ Fourteen reconstructed static SVG plates from the discussion, not pixel-identica
 
 ## 14 wave representation
 ![14-wave-representation.svg](diagrams/14-wave-representation.svg)
+
+## 15 founding sketch — archival vector reconstruction
+![Founding sketch](diagrams/15-founding-sketch-recreation.svg)
+
+Traces the original photograph's asymmetric boundaries, branch ticks, connectors, polarity divider and Q line. Faint superscripts omitted rather than guessed; labels are editorial guides.
+
+## 16 radial plate — historical reconstruction
+![Radial plate](diagrams/16-radial-plate-recreation.svg)
+
+Recreates the generated octagonal grid and prime-index nodes. The highlighted chord is measured at its source; the symmetric lattice is schematic and can be degenerate for opposing branches. Equal index spacing is not metric prime spacing. The Delta guide is symbolic only.
 
 ## Original image provenance — binary transfer pending
 Both exact originals are retained in the conversation's downloadable local ZIP; the GitHub connector could not directly consume local binary files. This revision commits the reconstructed SVGs, not the original binary files.
