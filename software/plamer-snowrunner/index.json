@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "P00-verified-P01-pending",
+  "status": "P01-verified-P02-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -11,7 +11,8 @@
     "plan": "RESTORATION.md",
     "reference": "reference/README.md",
     "inventory": "tools/inventory.py",
-    "preservation": "tools/preserve.py"
+    "preservation": "tools/preserve.py",
+    "reference_audit": "tools/reference_audit.py"
   },
   "checkpoints": [
     {
@@ -31,12 +32,26 @@
     },
     {
       "id": "P01",
-      "state": "tool-authored-unverified",
-      "evidence": null
+      "state": "verified-local-preservation",
+      "evidence": {
+        "private_run": 47610068340,
+        "job": 145957471513,
+        "receipt_sha256": "8626fc7fb29380e82c5d349bd01ce788c71fc7e45525c16f60e8703a91ed53d3",
+        "snapshot_files": 5,
+        "snapshot_bytes": 264140885,
+        "duplicate_downloads": true,
+        "map_packages": [
+          "lagnerbay.pak",
+          "level_central_plamer.pak"
+        ],
+        "vanilla_initial_entries": 12171,
+        "editable_terrain_source_found": false
+      }
     },
     {
       "id": "P02",
-      "state": "pending"
+      "state": "tool-authored-unverified",
+      "evidence": null
     },
     {
       "id": "P03",
