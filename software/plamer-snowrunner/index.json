@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E04b-named-native-zone-transform-and-binary-calibration-pending",
+  "status": "E04d-named-native-geometry-verified-original-mixed-anchor-decode-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -50,7 +50,8 @@
     "zone_fixture": "tools/zone_fixture.py",
     "native_zone_probe": "tools/native_zone_probe.ps1",
     "named_zone_calibration": "tools/named_zone_calibration.py",
-    "native_named_zone_open": "tools/native_named_zone_open.ps1"
+    "native_named_zone_open": "tools/native_named_zone_open.ps1",
+    "zone_geometry_recover": "tools/zone_geometry_recover.py"
   },
   "checkpoints": [
     {
@@ -3494,8 +3495,8 @@
     },
     {
       "id": "E04",
-      "state": "native-locator-created-and-source-schema-verified-unnamed",
-      "next": "Verify exact named asymmetric locator source via native reopen/save, derive compiled record offsets across four known geometries, extract only structurally qualified original zone candidates. Continue physical zone integration.",
+      "state": "four-named-native-locators-verified",
+      "next": "Read preserved original scene records with the calibrated mixed ID-start/ID-end offsets; enumerate loading and gateway links and unresolved records. Shape/flag validation and native placement remain separate.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -3559,6 +3560,68 @@
             "stage_receipt_sha256": "27540843939902090d301f85fbc473c56d8d22c7167391ba891be9c1d3b1992b",
             "open_receipt_sha256": "94af8d1a85004d0c5fb3ea227f579c8cc7c9f90130bdd9a5f0e6e75ba03f981e"
           }
+        },
+        "named_calibration": {
+          "private_run": 47695067791,
+          "job": 146226065499,
+          "fixture": "level_plamer_e04_named_47695067791",
+          "stage_receipt_sha256": "8768d1fc7d935de295fc4ac80b632a2374b6771438b9557a549e52ea51eac564",
+          "open_receipt_sha256": "5a7da38198ea24b61952953e5237e59b40391f58aa1b4f54e53f5820132f632c",
+          "verify_receipt_sha256": "a7f73c1e7e9fb9396f19edf08f7e23448c5d9397919aa253c29f7c028b081933",
+          "saved_zone_xml_sha256": "63687110953222e2ad67de54213603a659b3967e07693fb17c0020d19b698837",
+          "named_locators_saved": 4,
+          "native_geometry_matches": true,
+          "native_height_exact": true,
+          "native_warnings": 0,
+          "scene_outputs_stable": true,
+          "ssl_name_prefix": [
+            2,
+            1
+          ],
+          "mixed_anchor_offsets": {
+            "x": [
+              "start",
+              -22
+            ],
+            "z": [
+              "start",
+              -18
+            ],
+            "dx": [
+              "start",
+              -14
+            ],
+            "dz": [
+              "start",
+              -10
+            ],
+            "height": [
+              "end",
+              10
+            ],
+            "length": [
+              "end",
+              42
+            ],
+            "width": [
+              "end",
+              46
+            ]
+          },
+          "original_placement_verified": false
+        },
+        "native_named_schema": {
+          "private_run": 47694892310,
+          "job": 146225535724,
+          "fixture": "level_plamer_e04_grid_47694892310",
+          "saved_id": "plamer_e04_probe",
+          "saved_direction": [
+            1,
+            0
+          ],
+          "saved_xml_sha256": "cfe6204fb8fd6fc374bc2735cbe5079a9251031e42bc36990da64addff212410",
+          "verify_receipt_sha256": "53d324dff43f03aac002c34532caaf0f4b39f1834b509fe3a096442a87e0d5cf",
+          "tree_label_refresh_false_negative": true
         }
       }
     },
