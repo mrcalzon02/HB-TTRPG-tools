@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$ReportDir,[ValidateSet('menu','dialog')][string]$Stage='menu')
+param([Parameter(Mandatory=$true)][string]$ReportDir,[ValidateSet('menu','dialog','create')][string]$Stage='menu')
 $ErrorActionPreference='Stop'
 if($env:RUNNER_NAME -cne 'OLD-CORE30-homebrew' -or $env:COMPUTERNAME -cne 'OLD-CORE30' -or $env:GITHUB_REPOSITORY -cne 'mrcalzon02/Dens-Mortis' -or $env:GITHUB_REF -cne 'refs/heads/main' -or [Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0){throw 'Unauthorized host or session'}
 $meta=Get-Content -LiteralPath (Join-Path $ReportDir 'reference.json') -Raw | ConvertFrom-Json
@@ -35,12 +35,15 @@ public static class FixtureUI {
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder s,int n);
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
  [DllImport("oleacc.dll")] static extern int AccessibleObjectFromPoint(POINT p,[MarshalAs(UnmanagedType.Interface)] out IAccessible a,[MarshalAs(UnmanagedType.Struct)] out object child);
- public class Win { public long Hwnd; public string ClassName,Title; public int X,Y,W,H; public bool Visible,Enabled; }
+ [DllImport("user32.dll")] static extern int GetDlgCtrlID(IntPtr h);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode,EntryPoint="SendMessageTimeoutW",SetLastError=true)] static extern IntPtr SendTextTimeout(IntPtr h,uint m,IntPtr w,string l,uint flags,uint timeout,out UIntPtr result);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode,EntryPoint="SendMessageTimeoutW",SetLastError=true)] static extern IntPtr GetTextTimeout(IntPtr h,uint m,IntPtr w,StringBuilder l,uint flags,uint timeout,out UIntPtr result);
+ public class Win { public int Id; public long Hwnd; public string ClassName,Title; public int X,Y,W,H; public bool Visible,Enabled; }
  public static uint Pid(IntPtr h){uint p; GetWindowThreadProcessId(h,out p);return p;}
  public static RECT Bounds(IntPtr h){RECT r;if(!GetWindowRect(h,out r))throw new Exception("window rect unavailable");return r;}
  public static string ClassName(IntPtr h){var s=new StringBuilder(256);GetClassName(h,s,256);return s.ToString();}
  public static string Title(IntPtr h){var s=new StringBuilder(256);GetWindowText(h,s,256);return s.ToString();}
- static Win Record(IntPtr h){RECT r=Bounds(h);return new Win{Hwnd=h.ToInt64(),ClassName=ClassName(h),Title=Title(h),X=r.Left,Y=r.Top,W=r.Width,H=r.Height,Visible=IsWindowVisible(h),Enabled=IsWindowEnabled(h)};}
+ static Win Record(IntPtr h){RECT r=Bounds(h);return new Win{Id=GetDlgCtrlID(h),Hwnd=h.ToInt64(),ClassName=ClassName(h),Title=Title(h),X=r.Left,Y=r.Top,W=r.Width,H=r.Height,Visible=IsWindowVisible(h),Enabled=IsWindowEnabled(h)};}
  public static Win[] Children(IntPtr h){var a=new List<Win>();EnumChildWindows(h,(x,l)=>{if(a.Count<500)a.Add(Record(x));return true;},IntPtr.Zero);return a.ToArray();}
  public static Win[] Tops(uint p){var a=new List<Win>();EnumWindows((x,l)=>{if(Pid(x)==p&&IsWindowVisible(x)&&a.Count<40)a.Add(Record(x));return true;},IntPtr.Zero);return a.ToArray();}
  public static string AccessibleName(int x,int y){try{IAccessible a;object child;var point=new POINT{X=x,Y=y};if(AccessibleObjectFromPoint(point,out a,out child)==0&&a!=null)return a.get_accName(child); }catch{}return null;}
@@ -138,6 +141,27 @@ public static class FixtureUI {
    return false;
  }
 
+ public static string ControlText(IntPtr h,uint pid){if(Pid(h)!=pid)throw new Exception("control PID mismatch");var b=new StringBuilder(1024);UIntPtr result;if(GetTextTimeout(h,0x000d,new IntPtr(b.Capacity),b,2,1500,out result)==IntPtr.Zero)throw new Exception("control text unavailable");return b.ToString();}
+ public static bool SetControlText(IntPtr h,uint pid,string value){
+   if(Pid(h)!=pid||ClassName(h)!="Edit"||!IsWindowEnabled(h)||!IsWindowVisible(h)||value==null||value.Length>80)return false;
+   UIntPtr result;if(SendTextTimeout(h,0x000c,IntPtr.Zero,value,2,1500,out result)==IntPtr.Zero)return false;
+   return ControlText(h,pid)==value;
+ }
+ public class Slider {public int Id;public long Hwnd;public int X,Y,Min,Max,Position;}
+ public static Slider[] DialogSliders(IntPtr dialog,uint pid){
+   if(Pid(dialog)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="Create New Terrain")throw new Exception("dialog identity mismatch");
+   var rows=new List<Slider>();
+   foreach(var w in Children(dialog)){
+     IntPtr h=new IntPtr(w.Hwnd);
+     if(w.ClassName.Equals("msctls_trackbar32",StringComparison.OrdinalIgnoreCase)&&w.Visible&&w.Enabled&&Pid(h)==pid)
+       rows.Add(new Slider{Id=w.Id,Hwnd=w.Hwnd,X=w.X,Y=w.Y,Min=Msg(h,0x401,IntPtr.Zero,IntPtr.Zero).ToInt32(),Max=Msg(h,0x402,IntPtr.Zero,IntPtr.Zero).ToInt32(),Position=Msg(h,0x400,IntPtr.Zero,IntPtr.Zero).ToInt32()});
+   }
+   rows.Sort((a,b)=>a.Y.CompareTo(b.Y));return rows.ToArray();
+ }
+ public static bool ConfirmTerrain(IntPtr dialog,IntPtr button,uint pid){
+   if(Pid(dialog)!=pid||Pid(button)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="Create New Terrain"||GetParent(button)!=dialog||ClassName(button)!="Button"||GetDlgCtrlID(button)!=1||ControlText(button,pid)!="OK"||!IsWindowEnabled(button))return false;
+   return PostMessage(dialog,0x0111,new IntPtr(1),button);
+ }
  public class Shot { public int Width,Height; public string Jpeg; }
  public static Shot Capture(IntPtr h,string path,bool screen){
    RECT r=Bounds(h);int w=r.Width,ht=r.Height;if(w<20||ht<20||w>5000||ht>3000)return null;
@@ -202,7 +226,7 @@ try{
  $receipt.status='tree-context-requested'
  $receipt.menu_shot=Shot $h 'fixture-menu' $true
  $items=@($receipt.native_menu|Where-Object {($_.Name -replace '&','') -match '^New Terrain(?:\.\.\.)?$' -and -not $_.HasSubmenu -and ($_.State -band 3) -eq 0 -and $_.Id -ne 4294967295})
- if($Stage -eq 'dialog' -and $items.Count -eq 1){
+ if($Stage -in @('dialog','create') -and $items.Count -eq 1){
     $selection=$items[0]
     $receipt.menu_owner=[FixtureUI]::MenuOwner([IntPtr]$selection.Popup,$epid)
     if($receipt.menu_owner -ne 0){$receipt.menu_owner_class=[FixtureUI]::ClassName([IntPtr]$receipt.menu_owner);$receipt.menu_owner_title=[FixtureUI]::Title([IntPtr]$receipt.menu_owner)}
@@ -232,6 +256,90 @@ try{
       }
       $receipt.dialog_shot=Shot $h 'fixture-dialog' $true
       if(@($receipt.dialog_windows|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled}).Count -gt 0){$receipt.status='native-dialog-observed'}
+      if($Stage -eq 'create' -and $receipt.status -eq 'native-dialog-observed'){
+        $dialogs=@($receipt.dialog_windows|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -ceq 'Create New Terrain'})
+        if($dialogs.Count -ne 1){$receipt.status='blocked-create-dialog-not-unique';return}
+        $dlg=[IntPtr]$dialogs[0].Hwnd
+        $controls=@([FixtureUI]::Children($dlg))
+        $receipt.create_controls=$controls
+        $sliders=@([FixtureUI]::DialogSliders($dlg,$epid))
+        $receipt.native_sliders=$sliders
+        $nameFields=@($controls|Where-Object {$_.ClassName -ceq 'Edit' -and $_.Enabled -and $_.Visible})
+        $ok=@($controls|Where-Object {$_.ClassName -ceq 'Button' -and $_.Id -eq 1 -and $_.Visible -and $_.Enabled})
+        $u=@($controls|Where-Object {$_.Id -eq 1076 -and $_.ClassName -ceq 'Static'})
+        $v=@($controls|Where-Object {$_.Id -eq 1077 -and $_.ClassName -ceq 'Static'})
+        $mh=@($controls|Where-Object {$_.Id -eq 1100 -and $_.ClassName -ceq 'Static'})
+        if($nameFields.Count -ne 1 -or $ok.Count -ne 1 -or $u.Count -ne 1 -or $v.Count -ne 1 -or $mh.Count -ne 1){$receipt.status='blocked-create-control-layout';return}
+        $blocksU=[FixtureUI]::ControlText([IntPtr]$u[0].Hwnd,$epid)
+        $blocksV=[FixtureUI]::ControlText([IntPtr]$v[0].Hwnd,$epid)
+        $height=[FixtureUI]::ControlText([IntPtr]$mh[0].Hwnd,$epid)
+        $receipt.creation_dimensions=@{u=$blocksU;v=$blocksV;max_height=$height}
+        if($blocksU -cne '2' -or $blocksV -cne '2' -or $height -cne '64'){$receipt.status='blocked-unexpected-calibration-dimensions';return}
+        $run=[string]$env:GITHUB_RUN_ID
+        if($run -notmatch '^[0-9]{5,15}
+    }
+ }else{
+   $receipt.menu_label_matches=@($receipt.menu_uia|Where-Object {$_.name -match '^New Terrain(?:\.\.\.)?$' -and $_.enabled -and -not $_.offscreen})
+ }
+}finally{
+ $receipt|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $ReportDir 'fixture-probe.json') -Encoding UTF8
+ Write-Host ('PLAMER_E02B_PROBE '+($receipt|ConvertTo-Json -Depth 12 -Compress))
+ Write-Host ('PLAMER_E02B_RECEIPT_HASH '+(Get-FileHash -LiteralPath (Join-Path $ReportDir 'fixture-probe.json') -Algorithm SHA256).Hash)
+}
+){throw 'Invalid run identity'}
+        $fixture='level_plamer_e02_cal_'+$run
+        $receipt.fixture_name=$fixture
+        $roots=@()
+        $doc=[Environment]::GetFolderPath('MyDocuments')
+        $gameData=Join-Path $doc 'My Games\SnowRunner'
+        foreach($r in @((Join-Path $gameData 'Media\prebuild'),(Join-Path $gameData 'base\Media\prebuild'),(Join-Path $gameData 'base\prebuild'))){if(Test-Path -LiteralPath $r -PathType Container){$roots+=,$r}}
+        $receipt.candidate_source_roots=$roots
+        foreach($r in $roots){
+          if((Test-Path -LiteralPath (Join-Path $r $fixture)) -or (Test-Path -LiteralPath (Join-Path $r ($fixture+'.xml')))){throw 'Fixture name already exists'}
+        }
+        $edit=[IntPtr]$nameFields[0].Hwnd
+        if([FixtureUI]::ControlText($edit,$epid) -ne ''){$receipt.status='blocked-nonempty-name';return}
+        if(-not [FixtureUI]::SetControlText($edit,$epid,$fixture)){$receipt.status='blocked-name-write';return}
+        $receipt.named_dialog=Shot $dlg 'fixture-named'
+        if(-not [FixtureUI]::ConfirmTerrain($dlg,[IntPtr]$ok[0].Hwnd,$epid)){$receipt.status='blocked-create-confirmation';return}
+        $receipt.status='terrain-create-command-posted'
+        $receipt.creation_command_sent=$true
+        for($wait=0;$wait -lt 50;$wait++){
+           Start-Sleep -Seconds 1
+           $p.Refresh()
+           if($p.HasExited){$receipt.status='editor-exited-during-create';break}
+           $current=@([FixtureUI]::Tops($epid))
+           if($p.MainWindowTitle -match [regex]::Escape($fixture)){break}
+           if(@($current|Where-Object {$_.ClassName -ceq '#32770' -and $_.Title -cne 'Create New Terrain'}).Count -gt 0){break}
+        }
+        $p.Refresh()
+        $receipt.created_title=$p.MainWindowTitle
+        $receipt.created_windows=@([FixtureUI]::Tops($epid))
+        $receipt.created_shot=Shot $h 'fixture-created'
+        foreach($w in $receipt.created_windows){if($w.Hwnd -ne $h.ToInt64()){$null=Shot ([IntPtr]$w.Hwnd) ('post-create-'+$w.Hwnd)}}
+        $receipt.created_sources=@()
+        # Search only the exact new fixture name under scoped editor source roots.
+        foreach($r in @((Join-Path $gameData 'Media\prebuild'),(Join-Path $gameData 'base\Media\prebuild'),(Join-Path $gameData 'base\prebuild'))){
+          if(-not(Test-Path -LiteralPath $r -PathType Container)){continue}
+          foreach($item in @((Join-Path $r $fixture),(Join-Path $r ($fixture+'.xml')))){
+            if(Test-Path -LiteralPath $item -PathType Leaf){
+              $f=Get-Item -LiteralPath $item
+              $receipt.created_sources+=@{root=$r;relative=$f.Name;bytes=$f.Length;sha256=(Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash}
+            }elseif(Test-Path -LiteralPath $item -PathType Container){
+              foreach($f in @(Get-ChildItem -LiteralPath $item -File -Recurse -ErrorAction Stop|Select-Object -First 300)){
+                if($f.Attributes -band [IO.FileAttributes]::ReparsePoint){continue}
+                $receipt.created_sources+=@{root=$r;relative=$f.FullName.Substring($r.Length+1);bytes=$f.Length;sha256=(Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash}
+              }
+            }
+          }
+        }
+        if($receipt.created_title -match [regex]::Escape($fixture)){
+          $receipt.fixture_created=$true
+          $receipt.status='native-fixture-created'
+          if($receipt.created_sources.Count -gt 0){$receipt.status='native-fixture-source-written'}
+        }
+      }
+
     }
  }else{
    $receipt.menu_label_matches=@($receipt.menu_uia|Where-Object {$_.name -match '^New Terrain(?:\.\.\.)?$' -and $_.enabled -and -not $_.offscreen})
