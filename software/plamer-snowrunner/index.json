@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03c-original-layer-extraction-and-world-scale-diagnostics-pending",
+  "status": "E03c-original-layers-recovered-scale-estimates-E03d-native-scale-test-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -32,7 +32,9 @@
     "native_island_scaffold": "tools/native_island_scaffold.ps1",
     "native_island_open": "tools/native_island_open.ps1",
     "island_restore": "tools/island_restore.py",
-    "layer_scale_audit": "tools/layer_scale_audit.py"
+    "layer_scale_audit": "tools/layer_scale_audit.py",
+    "scale_candidate": "tools/scale_candidate.py",
+    "native_scale_open": "tools/native_scale_open.ps1"
   },
   "checkpoints": [
     {
@@ -528,7 +530,7 @@
     {
       "id": "E03",
       "state": "both-islands-native-normalized-height-restored-exact",
-      "next": "E03c export and independently validate six original compiled layer payloads per map, inventory original scene material and object candidates, estimate vertical scale from ground positions, and verify persisted native output completeness after prior editor exit.",
+      "next": "E03d refine group-wise Lagner Bay scale fit, stage isolated descriptor-only scale candidate, native reopen/build and exact normalized elevation proof, then focus terrain preview. Original exact height setting and full scene import are unverified.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -622,7 +624,169 @@
           "rendered_geometry_verified": false,
           "scene_reconstructed": false
         },
-        "total_exact_original_samples": 6983234
+        "total_exact_original_samples": 6983234,
+        "layer_scale_audit": {
+          "private_run": 47628319087,
+          "job": 146014784024,
+          "receipt_sha256": "b638551f890d67e3d311e8d7b36462cb19df81c96d352c24584e3c9c3065a6ea",
+          "exact_original_layers": 12,
+          "settled_native_scene_files_verified": true,
+          "maps": [
+            {
+              "map": "lagnerbay",
+              "layers": [
+                {
+                  "layer": "water_height_map",
+                  "width": 73,
+                  "height": 73,
+                  "payload_sha256": "cd81764a2046043c8748704d1575cd99bd17385d617c71860b91be9d051286c0",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "snow_map",
+                  "width": 865,
+                  "height": 865,
+                  "payload_sha256": "53b58535d96e496b1ac5c4969d246329a4f4e792b4f323f5984d49acaf40f184",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "extrude_map",
+                  "width": 865,
+                  "height": 865,
+                  "payload_sha256": "27e7c89debb3afc2b4e3bc52e190ae7d430bc48bfbb527f7cacd3f9c41cce74a",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "fog_height",
+                  "width": 127,
+                  "height": 127,
+                  "payload_sha256": "4b13ed4f885bf1f309efe4a8b89861c8b75261c46e5f33eaf143eda0b39b1b0b",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "blend_map__cmp",
+                  "width": 868,
+                  "height": 868,
+                  "payload_sha256": "d5e0c6a78a953f00bb52c0873fc005ccc52440b90fc5d7ed877a0efa55698156",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "tint_map__cmp",
+                  "width": 868,
+                  "height": 868,
+                  "payload_sha256": "41c79f6ee30fc4857671eff1c461611fe2d795b0992465b76f68f11268e17036",
+                  "roundtrip_exact": true
+                }
+              ],
+              "object_groups": 58,
+              "object_instances": 1794,
+              "ground_like_objects": 1637,
+              "best_ground_fit": {
+                "orientation": 0,
+                "fitted_max_height_span_m": 166.28244180853383,
+                "fitted_offset_m": -0.4151144582748856,
+                "samples": 1637,
+                "inliers_1_25m": 1617,
+                "inlier_ratio": 0.9877825290164935,
+                "median_inlier_error_m": 0.09846706630222002,
+                "inlier_normalized_height_span": 0.4216619919653846,
+                "integer_height_candidate": 166,
+                "status": "estimate-not-original-setting"
+              },
+              "best_all_objects_fit": {
+                "orientation": 0,
+                "fitted_max_height_span_m": 166.19589271844782,
+                "fitted_offset_m": -0.3688314811668718,
+                "samples": 1794,
+                "inliers_1_25m": 1757,
+                "inlier_ratio": 0.9793756967670011,
+                "median_inlier_error_m": 0.10206564586564326,
+                "inlier_normalized_height_span": 0.4381633596582192,
+                "integer_height_candidate": 166,
+                "status": "estimate-not-original-setting"
+              },
+              "material_sets_status": "unsupported-stg-header",
+              "native_scene_files_nonempty": true
+            },
+            {
+              "map": "level_central_plamer",
+              "layers": [
+                {
+                  "layer": "water_height_map",
+                  "width": 209,
+                  "height": 209,
+                  "payload_sha256": "a9bdac69676c08abb77c2a683aa845802bc0f036ca90de91982d83d1a28a4d8c",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "snow_map",
+                  "width": 2497,
+                  "height": 2497,
+                  "payload_sha256": "7438b88f6a1ea1ba4d85dce19a6f89d2dc649ef9d20640ebdacb1602387632fc",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "extrude_map",
+                  "width": 2497,
+                  "height": 2497,
+                  "payload_sha256": "1c81815baa6e54ca7d421135a50b51469a88c93c592f0480f099f2559e7389af",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "fog_height",
+                  "width": 365,
+                  "height": 365,
+                  "payload_sha256": "bdc8109ac7c5358c1c391648962173616de97f179d40e6b3407773ae88ffc127",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "blend_map__cmp",
+                  "width": 2500,
+                  "height": 2500,
+                  "payload_sha256": "3b3a723358787fdcfbb87e48dc3db7fb1d03d30ca5f4178244670c735978a125",
+                  "roundtrip_exact": true
+                },
+                {
+                  "layer": "tint_map__cmp",
+                  "width": 2500,
+                  "height": 2500,
+                  "payload_sha256": "2034b35b8c8263dcca05f5b5bb5dc455d9e70f927f2f04fe5114c6544c264f98",
+                  "roundtrip_exact": true
+                }
+              ],
+              "object_groups": 46,
+              "object_instances": 9230,
+              "ground_like_objects": 8133,
+              "best_ground_fit": {
+                "orientation": 0,
+                "fitted_max_height_span_m": 64.20591206934246,
+                "fitted_offset_m": -0.3541211454211357,
+                "samples": 4000,
+                "inliers_1_25m": 3977,
+                "inlier_ratio": 0.99425,
+                "median_inlier_error_m": 0.09617927120812908,
+                "inlier_normalized_height_span": 0.9420197800967134,
+                "integer_height_candidate": 64,
+                "status": "estimate-not-original-setting"
+              },
+              "best_all_objects_fit": {
+                "orientation": 0,
+                "fitted_max_height_span_m": 63.9310479498126,
+                "fitted_offset_m": -0.20586197186001343,
+                "samples": 4000,
+                "inliers_1_25m": 3976,
+                "inlier_ratio": 0.994,
+                "median_inlier_error_m": 0.10413175033606947,
+                "inlier_normalized_height_span": 0.9256956757956715,
+                "integer_height_candidate": 64,
+                "status": "estimate-not-original-setting"
+              },
+              "material_sets_status": "unsupported-material-section",
+              "native_scene_files_nonempty": true
+            }
+          ],
+          "original_world_scale_verified": false
+        }
       }
     },
     {
