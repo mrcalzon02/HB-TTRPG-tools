@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03c-original-layers-recovered-scale-estimates-E03d-native-scale-test-pending",
+  "status": "E03d-lagner-provisional-166m-native-verified-original-layers-recovered",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -529,8 +529,8 @@
     },
     {
       "id": "E03",
-      "state": "both-islands-native-normalized-height-restored-exact",
-      "next": "E03d refine group-wise Lagner Bay scale fit, stage isolated descriptor-only scale candidate, native reopen/build and exact normalized elevation proof, then focus terrain preview. Original exact height setting and full scene import are unverified.",
+      "state": "both-height-grids-exact-layer-payloads-recovered-provisional-scale-qualified",
+      "next": "E03e calibrate editable snow and mud channel encoding on a uniquely named native fixture and compare compiled output to known authored masks. Recover original material definitions and water source conversion separately. Investigate viewport rendering and native reopen; exact original physical height setting remains unresolved (166m free-slope candidate, 165m alternative zero-offset fit). Continue scene reconstruction from verified object inventories and native zone placement, not guessed transforms.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -786,6 +786,90 @@
             }
           ],
           "original_world_scale_verified": false
+        },
+        "lagner_scale_candidate": {
+          "private_run": 47628680248,
+          "job": 146015913336,
+          "fixture": "level_plamer_e03_lagner_scale_47628680248",
+          "stage_receipt_sha256": "4fdaa7356b56eece8f0f65578307ac8a2eb34cc1241a8de89f29e468d62e910e",
+          "open_receipt_sha256": "7fff8cff65ac792ea1e2fba21fcaf9e92e7a32dc5d5976862e68cc45b59c9633",
+          "verify_receipt_sha256": "c55f111e4fd54ed9e881252e4d43b0ced309d005a8c3d392ad577141902f7a16",
+          "selected_provisional_max_height_m": 166,
+          "native_saved_max_height_m": 166,
+          "group_fit_count": 6,
+          "group_median_scale_m": 166.3460416498365,
+          "aggregate_fit": {
+            "orientation": 0,
+            "fitted_max_height_span_m": 166.28244180853383,
+            "fitted_offset_m": -0.4151144582748856,
+            "samples": 1637,
+            "inliers_1_25m": 1617,
+            "inlier_ratio": 0.9877825290164935,
+            "median_inlier_error_m": 0.09846706630222002,
+            "inlier_normalized_height_span": 0.4216619919653846,
+            "integer_height_candidate": 166,
+            "status": "estimate-not-original-setting"
+          },
+          "zero_offset_comparison": [
+            {
+              "max_height": 163,
+              "median_signed_offset_m": 0.7273902561694214,
+              "median_abs_error_zero_offset_m": 0.7404907086977985,
+              "within_1_25m_zero_offset": 1547,
+              "samples": 1637
+            },
+            {
+              "max_height": 164,
+              "median_signed_offset_m": 0.39091224672824865,
+              "median_abs_error_zero_offset_m": 0.41103669071911497,
+              "within_1_25m_zero_offset": 1624,
+              "samples": 1637
+            },
+            {
+              "max_height": 165,
+              "median_signed_offset_m": 0.06653100742741458,
+              "median_abs_error_zero_offset_m": 0.1376933112986407,
+              "within_1_25m_zero_offset": 1616,
+              "samples": 1637
+            },
+            {
+              "max_height": 166,
+              "median_signed_offset_m": -0.2633848680405677,
+              "median_abs_error_zero_offset_m": 0.2636910867270785,
+              "within_1_25m_zero_offset": 1610,
+              "samples": 1637
+            },
+            {
+              "max_height": 167,
+              "median_signed_offset_m": -0.6247770789935103,
+              "median_abs_error_zero_offset_m": 0.6255020377801515,
+              "within_1_25m_zero_offset": 1580,
+              "samples": 1637
+            },
+            {
+              "max_height": 168,
+              "median_signed_offset_m": -0.9855728547345137,
+              "median_abs_error_zero_offset_m": 0.9857703333294694,
+              "within_1_25m_zero_offset": 1400,
+              "samples": 1637
+            },
+            {
+              "max_height": 169,
+              "median_signed_offset_m": -1.3351714766352458,
+              "median_abs_error_zero_offset_m": 1.33653320260985,
+              "within_1_25m_zero_offset": 631,
+              "samples": 1637
+            }
+          ],
+          "normalized_samples_exact": 748225,
+          "compiled_sample_sha256": "38e768382a161296e72eb402b3d971f7cc65ca90f43c2c7353e162a218a4a238",
+          "scene_outputs_stable": true,
+          "native_open_verified": true,
+          "viewport_focus": "double-click-posted:AfxWnd140u",
+          "screenshot_sha256": "c258d575382c46fe15a872f1500d972638bc0e7857f20e15ea3ac427b0b61286",
+          "rendered_geometry_verified": false,
+          "original_world_scale_verified": false,
+          "prior_candidate_preserved": true
         }
       }
     },
