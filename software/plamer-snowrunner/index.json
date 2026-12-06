@@ -3502,7 +3502,7 @@
     {
       "id": "E04",
       "state": "88-of-88-original-configured-locators-native-verified",
-      "next": "E04k private logistics candidate and geometry/reference audit, run 47713860503. Then actual spawn transforms, scene reconstruction and gameplay acceptance.",
+      "next": "E04l: independently isolate Central Port reference experiment, audit destination-side arrival geometry, discover actual stock source layout; no game install.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -5282,6 +5282,411 @@
           "gameplay_verified": false,
           "config_changes_applied": false,
           "status": "all-original-configured-locators-native-verified"
+        },
+        "logistics_audit": {
+          "private_run": 47713860503,
+          "job": 146285504796,
+          "receipt_sha256": "c64e143cf09522a0f44607bff72816606c63cbc3221f3c0ee11f6da4849de8b2",
+          "schema": "plamer.e04k.logistics-audit.v1",
+          "manual_loading_repairs": [
+            {
+              "map": "lagnerbay",
+              "facility": "Lumber barn",
+              "platform": "lumber_2"
+            },
+            {
+              "map": "level_central_plamer",
+              "facility": "Buford Workshop",
+              "platform": "Buford Cargo"
+            },
+            {
+              "map": "level_central_plamer",
+              "facility": "Dalton Mine",
+              "platform": "Dalton Cargo"
+            },
+            {
+              "map": "level_central_plamer",
+              "facility": "Jaspers",
+              "platform": "Jaspers cargo"
+            }
+          ],
+          "semantic_additions": 8,
+          "inverse_semantic_proof": true,
+          "candidate_files": [
+            {
+              "relative": "lagnerbay/zone_settings.json",
+              "bytes": 7401,
+              "sha256": "dfeb393d7280b92ab48eabdfe13bffba9ef73f6934f025bb58424d759af73512"
+            },
+            {
+              "relative": "level_central_plamer/zone_settings.json",
+              "bytes": 9316,
+              "sha256": "1af92767ecf018d5c61bdf982f33c78480b4b23dfc513196a2b1c1d92de01eaa"
+            },
+            {
+              "relative": "plamer.6/zone_settings.json",
+              "bytes": 24478,
+              "sha256": "8ac88300cf893b65951c3bbbb3047d8df78b712d0f838ad7d3b2be59fc0e807f"
+            }
+          ],
+          "loading": [
+            {
+              "map": "lagnerbay",
+              "facility": "Metal Workshop",
+              "property": "ZonePropertyStorehouseCraft",
+              "platform": "Workshop load",
+              "original_local_props": [
+                "ZonePropertyManualLoading"
+              ],
+              "original_regional_props": [
+                "ZonePropertyManualLoading"
+              ],
+              "geometry": {
+                "center_distance_m": 6.055788379018931,
+                "separating_axis_gap_m": 0.5250955968373203,
+                "planar_overlap_under_length_axis_assumption": false,
+                "length_axis_assumption": true,
+                "collision_clearance_verified": false
+              }
+            },
+            {
+              "map": "lagnerbay",
+              "facility": "Lumber barn",
+              "property": "ZonePropertyCargoLoading",
+              "platform": "lumber_2",
+              "original_local_props": [],
+              "original_regional_props": [],
+              "geometry": {
+                "center_distance_m": 9.490111841645351,
+                "separating_axis_gap_m": 0.2783506709723724,
+                "planar_overlap_under_length_axis_assumption": false,
+                "length_axis_assumption": true,
+                "collision_clearance_verified": false
+              }
+            },
+            {
+              "map": "lagnerbay",
+              "facility": "Fuel Storage",
+              "property": "ZonePropertyCargoLoading",
+              "platform": "fuel_3",
+              "original_local_props": [
+                "ZonePropertyManualLoading"
+              ],
+              "original_regional_props": [
+                "ZonePropertyManualLoading"
+              ],
+              "geometry": {
+                "center_distance_m": 9.307905193788317,
+                "separating_axis_gap_m": 1.4459593103677477,
+                "planar_overlap_under_length_axis_assumption": false,
+                "length_axis_assumption": true,
+                "collision_clearance_verified": false
+              }
+            },
+            {
+              "map": "level_central_plamer",
+              "facility": "Jaspers",
+              "property": "ZonePropertyStorehouseCraft",
+              "platform": "Jaspers cargo",
+              "original_local_props": [],
+              "original_regional_props": [],
+              "geometry": {
+                "center_distance_m": 16.241928718683994,
+                "separating_axis_gap_m": 3.5508189257528446,
+                "planar_overlap_under_length_axis_assumption": false,
+                "length_axis_assumption": true,
+                "collision_clearance_verified": false
+              }
+            },
+            {
+              "map": "level_central_plamer",
+              "facility": "Dalton Mine",
+              "property": "ZonePropertyStorehouseCraft",
+              "platform": "Dalton Cargo",
+              "original_local_props": [],
+              "original_regional_props": [],
+              "geometry": {
+                "center_distance_m": 18.04582397117575,
+                "separating_axis_gap_m": 1.6514044389249989,
+                "planar_overlap_under_length_axis_assumption": false,
+                "length_axis_assumption": true,
+                "collision_clearance_verified": false
+              }
+            },
+            {
+              "map": "level_central_plamer",
+              "facility": "Buford Workshop",
+              "property": "ZonePropertyStorehouseCraft",
+              "platform": "Buford Cargo",
+              "original_local_props": [],
+              "original_regional_props": [],
+              "geometry": {
+                "center_distance_m": 18.002125332801132,
+                "separating_axis_gap_m": 1.3456580885307439,
+                "planar_overlap_under_length_axis_assumption": false,
+                "length_axis_assumption": true,
+                "collision_clearance_verified": false
+              }
+            },
+            {
+              "map": "level_central_plamer",
+              "facility": "Central Port",
+              "property": "ZonePropertyCargoLoading",
+              "platform": "port point_m",
+              "original_local_props": null,
+              "original_regional_props": null,
+              "missing_locator": true
+            }
+          ],
+          "gateways": [
+            {
+              "map": "lagnerbay",
+              "zone": "To Central",
+              "link": "~#@%$`*level_central_plamer~#@%$`* || From Lagner",
+              "extra_trucks": "",
+              "extra_winch": "",
+              "candidates": [
+                {
+                  "id": "From Central Extra",
+                  "length": 40,
+                  "width": 10,
+                  "meets_40_by_9": true,
+                  "empty_local_and_regional_props": true,
+                  "geometry": {
+                    "center_distance_m": 66.05582294937139,
+                    "separating_axis_gap_m": 31.51797372325895,
+                    "planar_overlap_under_length_axis_assumption": false,
+                    "length_axis_assumption": true,
+                    "collision_clearance_verified": false
+                  },
+                  "collision_verified": false
+                }
+              ]
+            },
+            {
+              "map": "level_central_plamer",
+              "zone": "To Lagner",
+              "link": "~#@%$`*lagnerbay~#@%$`* || From Central",
+              "extra_trucks": "",
+              "extra_winch": "",
+              "candidates": [
+                {
+                  "id": "From Lagner Extra",
+                  "length": 40,
+                  "width": 10,
+                  "meets_40_by_9": true,
+                  "empty_local_and_regional_props": true,
+                  "geometry": {
+                    "center_distance_m": 12.771707730601495,
+                    "separating_axis_gap_m": -3.972115036609215,
+                    "planar_overlap_under_length_axis_assumption": true,
+                    "length_axis_assumption": true,
+                    "collision_clearance_verified": false
+                  },
+                  "collision_verified": false
+                }
+              ]
+            }
+          ],
+          "trailer_attach": [
+            {
+              "map": "lagnerbay",
+              "zone": "Trailer store",
+              "geometry": {
+                "x": 108.65865325927734,
+                "z": -62.05125045776367,
+                "dx": 0.6167700290679932,
+                "dz": -0.7871400713920593,
+                "height": 2,
+                "length": 15,
+                "width": 10
+              },
+              "local_regional_property_match": true,
+              "collision_verified": false
+            },
+            {
+              "map": "level_central_plamer",
+              "zone": "Trailer Store",
+              "geometry": {
+                "x": 1.9155199527740479,
+                "z": 198.39833068847656,
+                "dx": 1,
+                "dz": 0,
+                "height": 2,
+                "length": 15,
+                "width": 10
+              },
+              "local_regional_property_match": true,
+              "collision_verified": false
+            }
+          ],
+          "unresolved": [
+            {
+              "map": "level_central_plamer",
+              "target": "port point_m",
+              "reference_paths": [
+                {
+                  "config": "plamer.6/zone_settings.json",
+                  "path": "$.SslValue.data.Plamer.mapDescs[1].zoneDesc[26].props.ZonePropertyCargoLoading.platformId"
+                },
+                {
+                  "config": "level_central_plamer/zone_settings.json",
+                  "path": "$.SslValue.zoneDesc[26].props.ZonePropertyCargoLoading.platformId"
+                }
+              ],
+              "exact_compiled_string_count": 0
+            }
+          ],
+          "central_port_candidate": {
+            "facility": "Central Port",
+            "candidate": "Central Port Cargo",
+            "geometry": {
+              "center_distance_m": 11.620085436890374,
+              "separating_axis_gap_m": 1.4510477810491302,
+              "planar_overlap_under_length_axis_assumption": false,
+              "length_axis_assumption": true,
+              "collision_clearance_verified": false
+            },
+            "original_refs": [
+              {
+                "config": "plamer.6/zone_settings.json",
+                "path": "$.SslValue.data.Plamer.mapDescs[1].zoneDesc[29].name"
+              },
+              {
+                "config": "level_central_plamer/zone_settings.json",
+                "path": "$.SslValue.zoneDesc[29].name"
+              }
+            ],
+            "replacement_authorized_by_evidence": false
+          },
+          "vehicle_reference_count": 6,
+          "vehicle_references": [
+            {
+              "value": " lost Tuz",
+              "configs": [
+                "lagnerbay/objective_settings.json",
+                "plamer.6/objective_settings.json"
+              ],
+              "exact_scene_string_hits": {
+                "lagnerbay": 0,
+                "level_central_plamer": 0
+              }
+            },
+            {
+              "value": "Generator 1",
+              "configs": [
+                "level_central_plamer/objective_settings.json",
+                "plamer.6/objective_settings.json"
+              ],
+              "exact_scene_string_hits": {
+                "lagnerbay": 0,
+                "level_central_plamer": 0
+              }
+            },
+            {
+              "value": "Generator 2",
+              "configs": [
+                "level_central_plamer/objective_settings.json",
+                "plamer.6/objective_settings.json"
+              ],
+              "exact_scene_string_hits": {
+                "lagnerbay": 0,
+                "level_central_plamer": 0
+              }
+            },
+            {
+              "value": "power1",
+              "configs": [
+                "level_central_plamer/objective_settings.json",
+                "plamer.6/objective_settings.json"
+              ],
+              "exact_scene_string_hits": {
+                "lagnerbay": 0,
+                "level_central_plamer": 1
+              }
+            },
+            {
+              "value": "power2",
+              "configs": [
+                "level_central_plamer/objective_settings.json",
+                "plamer.6/objective_settings.json"
+              ],
+              "exact_scene_string_hits": {
+                "lagnerbay": 0,
+                "level_central_plamer": 1
+              }
+            },
+            {
+              "value": "testtuz",
+              "configs": [
+                "lagnerbay/objective_settings.json",
+                "plamer.6/objective_settings.json"
+              ],
+              "exact_scene_string_hits": {
+                "lagnerbay": 1,
+                "level_central_plamer": 0
+              }
+            }
+          ],
+          "stock_source_schema": {
+            "_models.xml": {
+              "candidate_members": 0,
+              "scanned": 0,
+              "nonempty_examples": []
+            },
+            "_overlays.xml": {
+              "candidate_members": 0,
+              "scanned": 0,
+              "nonempty_examples": []
+            },
+            "_plants.xml": {
+              "candidate_members": 0,
+              "scanned": 0,
+              "nonempty_examples": []
+            },
+            "_rivers.xml": {
+              "candidate_members": 0,
+              "scanned": 0,
+              "nonempty_examples": []
+            },
+            "_trucks.xml": {
+              "candidate_members": 0,
+              "scanned": 0,
+              "nonempty_examples": []
+            },
+            "_zones.xml": {
+              "candidate_members": 737,
+              "scanned": 128,
+              "nonempty_examples": [
+                {
+                  "member": "[prebuild]/references/us16/ref_us16_logistics_center_01/_zones.xml",
+                  "root": "Zones",
+                  "node_count": 2,
+                  "tags": {
+                    "Zones": 1,
+                    "Zone": 1
+                  },
+                  "attribute_names": [
+                    "BorderRoundingRadius",
+                    "BorderScrollSpeed",
+                    "BorderThickness",
+                    "Color",
+                    "DistributionGroupName",
+                    "Height",
+                    "IsWall",
+                    "LengthDiameter",
+                    "Org",
+                    "ShapeType",
+                    "Width"
+                  ]
+                }
+              ]
+            }
+          },
+          "geometry_is_planar_diagnostic_only": true,
+          "config_applied": false,
+          "gameplay_verified": false,
+          "original_islands_modified": false
         }
       }
     },
