@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03f-snow-height-coupling-identified-E03g-inverse-calibration-pending",
+  "status": "E03g-native-inverse-snow-height-calibration-exact-original-layer-import-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -534,8 +534,8 @@
     },
     {
       "id": "E03",
-      "state": "both-height-grids-exact-layer-payloads-recovered-provisional-scale-qualified",
-      "next": "E03g native empirical inverse calibration: derive exact per-sample snow addition from the existing experiment and subtract it from a new clone's base heights. Native compiled target height and snow/extrude payloads must all match exactly; no original terrain changes.",
+      "state": "exact-native-island-height-and-inverse-snow-calibration-verified",
+      "next": "E03h: stage separate Lagner Bay snow-red candidate from verified original snow bytes; preserve base-layer sources, measure emitted snow and native height deltas at provisional 166m; derive per-sample compensation with range checks and native rebuild. Test exact target snow and height, account for smoothing/quantization and categorical quickmud resolution independently. Do not claim full original mask restoration or rendered geometry until validated. Then repeat on Central Plamer.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -941,6 +941,38 @@
               255
             ],
             "original_mask_import_qualified": false
+          },
+          "inverse_calibration": {
+            "private_run": 47633455805,
+            "job": 146031073142,
+            "fixture": "level_plamer_e03_inverse_47633455805",
+            "stage_receipt_sha256": "d92b7b18583a23ceb43118356ff4190c0cd92bbeb0a1404d5b8fc35bd6caff94",
+            "open_receipt_sha256": "b3a72a7fef35eda2f02723b05819d222d4f5d05be26fc052e0e8a53b64cc4b8e",
+            "verify_receipt_sha256": "a532d1a880e630974f9dbbe084bae91a2860d3472b88c1a5da3777b459a507b7",
+            "source_files": 179,
+            "compensated_samples": 4165,
+            "changed_height_files": 1,
+            "exact_compiled_height_samples": 148225,
+            "max_absolute_error": 0,
+            "compiled_height_payload_sha256": "94828c9e070a3113ca9bbe30b745a4dd4bafe673455862d10c42486047c14f9a",
+            "mask_comparison": {
+              "snow_map.dds": {
+                "expected_sha256": "8bbd9a7a3cf28dd8ec11af04f82046ce9e6757f857fe030d8a685079ff8347ca",
+                "observed_sha256": "8bbd9a7a3cf28dd8ec11af04f82046ce9e6757f857fe030d8a685079ff8347ca",
+                "exact": true
+              },
+              "extrude_map.dds": {
+                "expected_sha256": "3282c1d969c1fae395cc943fa040219ee1e31b13e2494639887d64a8fd047f35",
+                "observed_sha256": "3282c1d969c1fae395cc943fa040219ee1e31b13e2494639887d64a8fd047f35",
+                "exact": true
+              }
+            },
+            "native_open_verified": true,
+            "scene_outputs_stable": true,
+            "rendered_geometry_verified": false,
+            "inverse_qualified_for_fixture": true,
+            "original_layer_import_qualified": false,
+            "original_islands_modified": false
           }
         }
       }
