@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02h-native-tiled-calibration-opened-compiled-equivalence-pending",
+  "status": "E02i-compiled-height-equivalence-audit-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -27,7 +27,8 @@
     "native_root_open": "tools/native_root_open.ps1",
     "larger_native_fixture": "tools/native_larger_fixture.ps1",
     "tiled_fixture_stage": "tools/tiled_fixture_stage.py",
-    "native_tiled_open": "tools/native_tiled_open.ps1"
+    "native_tiled_open": "tools/native_tiled_open.ps1",
+    "compiled_calibration": "tools/compiled_calibration.py"
   },
   "checkpoints": [
     {
@@ -500,7 +501,7 @@
           "source_to_compiled_verified": false
         }
       },
-      "next": "Validate saved source and compiled height equivalence including axis orientation and height scale; then editor-native locators and full-scale restoration."
+      "next": "Independently compare persisted R32F native tile samples and verified compiled height_map.dds against authored calibration, all eight axis symmetries. Do not infer original elevation scale."
     },
     {
       "id": "E03",
