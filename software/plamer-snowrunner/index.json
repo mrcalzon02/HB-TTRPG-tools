@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02g-larger-native-terrain-opened-E02h-tile-calibration-pending",
+  "status": "E02h-native-tiled-calibration-opened-compiled-equivalence-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -214,7 +214,7 @@
     },
     {
       "id": "E02",
-      "state": "partial-native-dialog-source-and-reference-layout-verified",
+      "state": "partial-native-tiled-calibration-opened",
       "evidence": {
         "private_run": 47612642974,
         "job": 145965564229,
@@ -448,9 +448,59 @@
           "automation_acceptance_false_negative": true,
           "save_reopen_verified": false,
           "screenshot_sha256": "256c4d6ab8e7bfdea1a8f939fa97ed64bd3ca12a62b9d32a7a1ea9d7a3835970"
+        },
+        "tiled_calibration": {
+          "stage_run": 47624011702,
+          "stage_job": 146001256656,
+          "stage_receipt_sha256": "84b89c1edf668a21b29b94c3035de93584d8384f93c9719109137c16fff7cc5c",
+          "fixture": "level_plamer_e02_tile_47624011702",
+          "source_files": 179,
+          "original_fixture_files_rehashed": 179,
+          "grid": [
+            4,
+            4
+          ],
+          "widths": [
+            96,
+            96,
+            96,
+            97
+          ],
+          "heights": [
+            96,
+            96,
+            96,
+            97
+          ],
+          "samples": 148225,
+          "source_resolution": [
+            385,
+            385
+          ],
+          "material_masks_verified": 16,
+          "normalized_uint16_roundtrip_exact": true,
+          "root_height_alias": [
+            0,
+            0
+          ],
+          "filename_axes_transposed": false,
+          "native_retry": {
+            "run": 47624092523,
+            "job": 146001503751,
+            "status": "completed",
+            "conclusion": "success",
+            "receipt_sha256": "e021a5b18b71f7223338cc25ca542a241a2fddb4ac6cb945721aa6527d17b422",
+            "fixture_opened": true,
+            "scene_tree_verified": true,
+            "save_command_sent": true,
+            "compiled_count": 10,
+            "screenshot_sha256": "849B5D460B62A3D9F346500B5ED78FF7EDF1C9F5364AF3F916C49D2E5C6BF049"
+          },
+          "native_open_accepted": true,
+          "source_to_compiled_verified": false
         }
       },
-      "next": "Verify all 179 native source hashes and 4x4 tile coverage; stage a distinct 8x8 calibration clone with authored normalized R32F height tiles, then open and save. Native build and source-to-compiled comparison remain required."
+      "next": "Validate saved source and compiled height equivalence including axis orientation and height scale; then editor-native locators and full-scale restoration."
     },
     {
       "id": "E03",
