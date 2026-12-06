@@ -174,6 +174,8 @@ Open questions: optimal anchors, residual transport and compact neural operators
 
 - [RAAN-0008E — reverse traversal × cross-match/refeed](raan/experiment-0008e.md). 20 newly trained heads, 10 frozen forward heads, exact parent replay; bounded four-candidate replay matches exhaustive ambiguity metrics, joint scoring improves coupled reverse traversal but remains weak; refeed mixed. [Summary and raw-run manifest](raan/experiment-0008e-results.json) · [Source](../scripts/raan/experiment-0008e.mjs).
 
+- [RAAN-0008F — gradient routing × adaptive amplitude gain](raan/experiment-0008f.md). 110 new runs, exact baseline replay, matched six-group update budgets; gain improves adaptive regional routing but harms fixed regional and global preferential routing locally; substantial update concentration, full training stronger. [Summary and raw-run manifest](raan/experiment-0008f-results.json) · [Source](../scripts/raan/experiment-0008f.mjs).
+
 ## Architecture literature and design notes
 
 - [Architecture precedents and gradient preferential diversion (2026-12-06)](raan/architecture-precedents-2026-12-06.md). Maps owner-proposed multipliers, inversion nodes, gradient diversions and synthetic width to existing literature; distinguishes inference routing, training-gradient masks and sparse rewiring. Proposed experiment only.
