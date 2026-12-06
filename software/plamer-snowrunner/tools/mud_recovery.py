@@ -125,10 +125,12 @@ def verify_cal(a):
     if not qualified:raise SystemExit(2)
 def stage_lagner(a):
     q=verified_json(a.response,a.response_hash)
-    if q["status"]!="factorial-native-response-qualified" or q["dry_height_changed_samples"] or not q["fixture"].startswith("level_plamer_e03_mud_cal_"):raise ValueError("factorial receipt not qualified")
+    # Explicitly scoped two-category experiment. The original full calibration
+    # failed to establish a homogeneous category-128 response.
+    if q["status"]!="factorial-native-response-unqualified" or q["dry_category_coverage"]!=[0,255] or q["dry_height_changed_samples"] or q["fixture"]!="level_plamer_e03_mud_cal_47690795660":raise ValueError("partial-response receipt not qualified")
     lookup={(p["red"],p["alpha"]):[v["extrude"] for v in p["responses"]] for p in q["responses"] if p["stable"]}
-    if DEFAULT not in lookup:raise ValueError("default pair missing")
-    options=sorted((p for p in lookup if p!=DEFAULT),key=lambda p:(p[0]+255-p[1],p))
+    if lookup.get(DEFAULT)!=[0,0,0,255] or lookup.get((64,255))!=[255,255,255,255]:raise ValueError("observed stable response changed")
+    options=[(64,255)]
     s=verified_json(a.lagner/"snow-stage.json",LAGNER_STAGE);o=verified_json(a.lagner/"snow-open.json",LAGNER_OPEN);v=verified_json(a.lagner/"snow-measurement.json",LAGNER_MEASURE)
     if s["fixture"]!=LAGNER_FIXTURE or v["fixture"]!=LAGNER_FIXTURE or v["height"]["max_abs_error"]!=1:raise ValueError("Lagner baseline receipt")
     _,current_snow,current,hashes=read_native(s,o)
@@ -156,10 +158,17 @@ def stage_lagner(a):
         for c in cells:
             base_err=sum(n for (_,t,b),n in c.items() if t!=b)
             best=DEFAULT;cost=base_err
-            for pair in options:
-                guess=lookup[pair]
-                error=sum(n for (k,t,_),n in c.items() if guess[k]!=t)
-                if error<cost:best,cost=pair,error
+            # A conservative high-category repair: at least 80% of the
+            # cell's target samples must be category 255, and don't alter
+            # any cell containing original category 128 in this first pass.
+            total=sum(c.values())
+            high=sum(n for (_,t,_),n in c.items() if t==255)
+            middle=sum(n for (_,t,_),n in c.items() if t==128)
+            if total and high*5>=total*4 and middle==0:
+                for pair in options:
+                    guess=lookup[pair]
+                    error=sum(n for (k,t,_),n in c.items() if guess[k]!=t)
+                    if error<cost:best,cost=pair,error
             predicted_gain+=base_err-cost;baseline_errors+=base_err;pairs.append(best);pair_counts[best]+=1
         b,count=modify_quickmud(data,pairs);cell_count+=w*h;edited_cells+=count
         if b!=data:changes[rel]=b
@@ -167,7 +176,7 @@ def stage_lagner(a):
     if tiles!=KEYS or baseline_errors!=v["extrude"]["changed_samples"] or predicted_gain<=0 or not changes:raise ValueError("no qualified predicted improvement")
     clone(a,"lagner",fixture,files,changes,{"status":"bounded-original-extrude-candidate-staged","source_cells":cell_count,"edited_cells":edited_cells,
          "predicted_improvement_samples":predicted_gain,"baseline_extrude_mismatches":baseline_errors,"baseline_payload_hashes":hashes,
-         "pair_counts":[{"red":k[0],"alpha":k[1],"cells":n} for k,n in sorted(pair_counts.items())],"registration":"proportional coarse-cell estimate, unverified","height_and_snow_source_unchanged":True})
+         "pair_counts":[{"red":k[0],"alpha":k[1],"cells":n} for k,n in sorted(pair_counts.items())],"registration":"proportional coarse-cell estimate, unverified","scope":"partial category-255 only; minimum 80% target category-255 per cell, exclude cells with original category 128","height_and_snow_source_unchanged":True})
 def verify_lagner(a):
     s,o=native_receipts(a)
     if s["phase"]!="lagner":raise ValueError("wrong candidate")
@@ -185,7 +194,7 @@ def verify_lagner(a):
        "native_open_verified":True,"scene_outputs_stable":True,"height":diff(target,h),"snow":diff(original["snow_map"],snow),"extrude":errors,"baseline_extrude":before,
        "improved_samples":before["changed_samples"]-errors["changed_samples"],"height_payload_unchanged":unchanged_height,"snow_payload_unchanged":unchanged_snow,
        "confusion_categories":CATS,"original_vs_candidate":cm,"original_vs_baseline":cm0,"payload_hashes":hashes,"candidate_qualified":improved and unchanged_height and unchanged_snow,
-       "original_islands_modified":False,"limits":"Categorical agreement only, not original mud depth/wetness or gameplay proof."}
+       "original_islands_modified":False,"limits":"Partial category-255 experiment; the full three-category calibration remains unqualified. Categorical agreement only, not original mud depth/wetness or gameplay proof."}
     report(a.output,r,"PLAMER_E03J_RESULT")
 def self_test():
     head=struct.pack("<BBBHHBHHHHBB",0,0,2,0,0,0,0,0,2,2,32,0x28)
