@@ -94,15 +94,43 @@ public static class FixtureUI {
      return result;
    }finally{if(mem!=IntPtr.Zero)VirtualFreeEx(proc,mem,UIntPtr.Zero,0x8000);CloseHandle(proc);}
  }
- public class MenuEntry {public uint Id,State;public string Name;public bool HasSubmenu;}
+ [DllImport("user32.dll")] static extern bool GetMenuItemRect(IntPtr h,IntPtr menu,uint item,out RECT rect);
+ [DllImport("user32.dll")] static extern bool ScreenToClient(IntPtr h,ref POINT p);
+ [DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr h);
+ [StructLayout(LayoutKind.Sequential)] struct GUITHREADINFO {public uint cbSize,flags;public IntPtr hwndActive,hwndFocus,hwndCapture,hwndMenuOwner,hwndMoveSize,hwndCaret;public RECT rcCaret;}
+ [DllImport("user32.dll")] static extern bool GetGUIThreadInfo(uint thread,ref GUITHREADINFO info);
+ public class MenuEntry {public uint Id,State;public string Name;public bool HasSubmenu;public long Popup;public int Index;}
  public static MenuEntry[] PopupItems(IntPtr h,uint pid){
    var rows=new List<MenuEntry>();if(Pid(h)!=pid||ClassName(h)!="#32768")return rows.ToArray();
    IntPtr menu;try{menu=Msg(h,0x01e1,IntPtr.Zero,IntPtr.Zero);}catch{return rows.ToArray();}
    if(menu==IntPtr.Zero)return rows.ToArray();int count=GetMenuItemCount(menu);
-   for(int i=0;i<count&&i<100;i++){var name=new StringBuilder(256);GetMenuString(menu,(uint)i,name,256,0x400);rows.Add(new MenuEntry{Id=GetMenuItemID(menu,i),Name=name.ToString(),State=GetMenuState(menu,(uint)i,0x400),HasSubmenu=GetSubMenu(menu,i)!=IntPtr.Zero});}
+   for(int i=0;i<count&&i<100;i++){var name=new StringBuilder(256);GetMenuString(menu,(uint)i,name,256,0x400);rows.Add(new MenuEntry{Id=GetMenuItemID(menu,i),Name=name.ToString(),State=GetMenuState(menu,(uint)i,0x400),HasSubmenu=GetSubMenu(menu,i)!=IntPtr.Zero,Popup=h.ToInt64(),Index=i});}
    return rows.ToArray();
  }
- public static bool InvokeMenu(IntPtr main,uint pid,uint id){return Pid(main)==pid&&id!=0xffffffff&&id!=0&&PostMessage(main,0x0111,new IntPtr((long)id),IntPtr.Zero);}
+ public static long MenuOwner(IntPtr popup,uint pid){
+   if(Pid(popup)!=pid)return 0;uint unused;uint tid=GetWindowThreadProcessId(popup,out unused);
+   var info=new GUITHREADINFO{cbSize=(uint)Marshal.SizeOf(typeof(GUITHREADINFO))};
+   if(GetGUIThreadInfo(tid,ref info)&&Pid(info.hwndMenuOwner)==pid)return info.hwndMenuOwner.ToInt64();
+   return 0;
+ }
+ public static bool InvokePopup(MenuEntry selected,uint pid){
+   IntPtr pop=new IntPtr(selected.Popup);
+   if(Pid(pop)!=pid||ClassName(pop)!="#32768")return false;
+   var now=PopupItems(pop,pid);var matches=new List<MenuEntry>(now).FindAll(x=>x.Id==selected.Id&&x.Index==selected.Index&&x.Name==selected.Name&&!x.HasSubmenu&&(x.State&3)==0);
+   if(matches.Count!=1)return false;
+   IntPtr menu=Msg(pop,0x01e1,IntPtr.Zero,IntPtr.Zero);RECT r;
+   if(!GetMenuItemRect(IntPtr.Zero,menu,(uint)selected.Index,out r)&&!GetMenuItemRect(pop,menu,(uint)selected.Index,out r))return false;
+   var pt=new POINT{X=(r.Left+r.Right)/2,Y=(r.Top+r.Bottom)/2};RECT outer=Bounds(pop);
+   if(pt.X<outer.Left||pt.X>=outer.Right||pt.Y<outer.Top||pt.Y>=outer.Bottom||Pid(WindowFromPoint(pt))!=pid||!ScreenToClient(pop,ref pt))return false;
+   int packed=(pt.X&0xffff)|((pt.Y&0xffff)<<16);
+   return PostMessage(pop,0x0200,IntPtr.Zero,new IntPtr(packed))&&PostMessage(pop,0x0201,new IntPtr(1),new IntPtr(packed))&&PostMessage(pop,0x0202,IntPtr.Zero,new IntPtr(packed));
+ }
+ public static bool CancelAndInvoke(IntPtr pop,IntPtr owner,uint pid,uint id){
+   if(Pid(pop)!=pid||Pid(owner)!=pid||ClassName(pop)!="#32768"||MenuOwner(pop,pid)!=owner.ToInt64()||id==0||id==0xffffffff)return false;
+   if(!PostMessage(pop,0x0100,new IntPtr(27),IntPtr.Zero))return false;
+   for(int i=0;i<20;i++){System.Threading.Thread.Sleep(100);if(!IsWindowVisible(pop))return PostMessage(owner,0x0111,new IntPtr((long)id),IntPtr.Zero);}
+   return false;
+ }
 
  public class Shot { public int Width,Height; public string Jpeg; }
  public static Shot Capture(IntPtr h,string path,bool screen){
@@ -169,7 +197,15 @@ try{
  $receipt.menu_shot=Shot $h 'fixture-menu' $true
  $items=@($receipt.native_menu|Where-Object {($_.Name -replace '&','') -match '^New Terrain(?:\.\.\.)?$' -and -not $_.HasSubmenu -and ($_.State -band 3) -eq 0 -and $_.Id -ne 4294967295})
  if($Stage -eq 'dialog' -and $items.Count -eq 1){
-    if([FixtureUI]::InvokeMenu($h,$epid,[uint32]$items[0].Id)){
+    $selection=$items[0]
+    $receipt.menu_owner=[FixtureUI]::MenuOwner([IntPtr]$selection.Popup,$epid)
+    $receipt.menu_click_posted=[FixtureUI]::InvokePopup($selection,$epid)
+    Start-Sleep -Seconds 2
+    $still=@([FixtureUI]::Tops($epid)|Where-Object {$_.Hwnd -eq $selection.Popup})
+    if($still.Count -eq 1 -and $receipt.menu_owner -ne 0){
+       $receipt.cancel_and_command_posted=[FixtureUI]::CancelAndInvoke([IntPtr]$selection.Popup,[IntPtr]$receipt.menu_owner,$epid,[uint32]$selection.Id)
+    }
+    if($receipt.menu_click_posted -or $receipt.cancel_and_command_posted){
       Start-Sleep -Seconds 2
       $receipt.status='new-terrain-command-posted'
       $receipt.dialog_windows=@([FixtureUI]::Tops($epid))
