@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E02f-root-layout-failed-E02g-larger-native-fixture-pending",
+  "status": "E02g-larger-native-terrain-opened-E02h-tile-calibration-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -25,7 +25,9 @@
     "stock_layout_probe": "tools/stock_layout_probe.py",
     "root_fixture_stage": "tools/root_fixture_stage.py",
     "native_root_open": "tools/native_root_open.ps1",
-    "larger_native_fixture": "tools/native_larger_fixture.ps1"
+    "larger_native_fixture": "tools/native_larger_fixture.ps1",
+    "tiled_fixture_stage": "tools/tiled_fixture_stage.py",
+    "native_tiled_open": "tools/native_tiled_open.ps1"
   },
   "checkpoints": [
     {
@@ -419,9 +421,36 @@
           "warning_acknowledgement_button_id": 2,
           "fixture_opened": false,
           "save_verified": false
+        },
+        "larger_native_fixture": {
+          "private_run": 47623478713,
+          "job": 145999582436,
+          "receipt_sha256": "5c994e16ef061397060f473cba7db66e68066de62b845c5cd1d244075bb45e19",
+          "fixture": "level_plamer_e02_cal_47623478713",
+          "blocks": [
+            8,
+            8
+          ],
+          "world_metres": [
+            192,
+            192
+          ],
+          "native_dialog_height_resolution": [
+            385,
+            385
+          ],
+          "max_height": 64,
+          "native_document_opened": true,
+          "material_warnings": 0,
+          "native_source_files": 179,
+          "actual_terrain_tree": "(Terrain)",
+          "scene_tree_observed": true,
+          "automation_acceptance_false_negative": true,
+          "save_reopen_verified": false,
+          "screenshot_sha256": "256c4d6ab8e7bfdea1a8f939fa97ed64bd3ca12a62b9d32a7a1ea9d7a3835970"
         }
       },
-      "next": "E02g create an 8x8 native terrain (192m) through exact verified slider controls. Test whether tiny 2x2 map subdividing into 4x4 material tiles caused the warning. No warning dismissal; compare new generated source dimensions."
+      "next": "Verify all 179 native source hashes and 4x4 tile coverage; stage a distinct 8x8 calibration clone with authored normalized R32F height tiles, then open and save. Native build and source-to-compiled comparison remain required."
     },
     {
       "id": "E03",
