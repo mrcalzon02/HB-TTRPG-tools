@@ -64,3 +64,7 @@ The above records the owner's design requirements and provisional equations deve
 
 ## 10. Validation and visual archive
 See [executed validation](q-plane/validation.md), [raw results](q-plane/results.json), and [diagram atlas](q-plane/diagram-atlas.md). The numerical baseline does not prove novelty or empirical physics.
+
+## 11. Research continuation v0.2
+
+See [latest assumptions, spatial Q-transit theory and proposed test criteria](q-plane/research-continuation-v0.2.md) and [deferred environmental-coherence hypotheses](q-plane/environmental-coherence-hypotheses.md). Full spherical Strange Entry and general three-dimensional transit are now explicit research requirements; the v0.1 scalar sine is a restricted baseline. New criteria are pending, not executed. Historical formulas, diagrams and results above remain unchanged.
