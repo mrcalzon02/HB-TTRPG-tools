@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "P01-verified-P02-pending",
+  "status": "P02-owner-configs-recovered-reference-discovery-blocked",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -12,7 +12,8 @@
     "reference": "reference/README.md",
     "inventory": "tools/inventory.py",
     "preservation": "tools/preserve.py",
-    "reference_audit": "tools/reference_audit.py"
+    "reference_audit": "tools/reference_audit.py",
+    "stock_discovery": "tools/stock_discovery.py"
   },
   "checkpoints": [
     {
@@ -50,8 +51,18 @@
     },
     {
       "id": "P02",
-      "state": "tool-authored-unverified",
-      "evidence": null
+      "state": "partial-owner-recovered-vanilla-reference-search-incomplete",
+      "evidence": {
+        "private_run": 47610278116,
+        "job": 145958126764,
+        "receipt_sha256": "178821fa9109f16a9ae80f99bd5e6c385dc7877101deb22b4e7688e6b0930274",
+        "owner_json_recovered": 12,
+        "embedded_maps_match_subscription": true,
+        "stock_paks_found": 84,
+        "stock_paks_checked": 24,
+        "readable_stock_config_shapes": 0,
+        "followup": "P02b full bounded archive discovery"
+      }
     },
     {
       "id": "P03",
