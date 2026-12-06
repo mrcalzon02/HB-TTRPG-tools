@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03a-lagnerbay-exact-native-height-restored-E03b-central-restoration-pending",
+  "status": "E03b-both-original-normalized-height-grids-restored-native-compiled-exact",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -526,8 +526,8 @@
     },
     {
       "id": "E03",
-      "state": "lagnerbay-exact-native-normalized-height-restored",
-      "next": "Run equivalent 52x52-block native scaffold, staged Central Plamer 2497x2497 elevation, and exact native compiled comparison. Both normalized grids then require world scale and non-height terrain layers.",
+      "state": "both-islands-native-normalized-height-restored-exact",
+      "next": "Recover original physical elevation scale using validated scene/terrain metadata and controlled fixtures. Restore water, material and terrain layers without changing exact original normalized height grid. Verify saved candidates reopen; capture rendered terrain.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
@@ -574,7 +574,54 @@
           "original_world_scale_verified": false,
           "rendered_geometry_verified": false,
           "scene_reconstructed": false
-        }
+        },
+        "central_plamer": {
+          "private_run": 47627656786,
+          "blank_job": 146012709161,
+          "restore_job": 146012938274,
+          "blank_receipt_sha256": "fcd1972f0ef8907b8578208880682cab9b428b8963d44c67e01654914e74371e",
+          "stage_receipt_sha256": "029421d0e02d3e8af0f6f5e9d355de64f8dd4a4c21e68955c9e34940cc4638ab",
+          "open_receipt_sha256": "14c41152017d8b0b406441b85efb0fe6d5c8ade8cba3d50849793cf337b75122",
+          "verify_receipt_sha256": "f97c87b0616a81ea6353a4015e06813e23793274c9fb7a42f969c302c9ccd377",
+          "fixture": "level_plamer_e03_central_47627656786",
+          "blocks": [
+            52,
+            52
+          ],
+          "candidate_metres": [
+            1248,
+            1248
+          ],
+          "height_resolution": [
+            2497,
+            2497
+          ],
+          "tile_widths": [
+            624,
+            624,
+            624,
+            625
+          ],
+          "tile_heights": [
+            624,
+            624,
+            624,
+            625
+          ],
+          "sample_count": 6235009,
+          "exact_count": 6235009,
+          "max_abs_error": 0,
+          "sample_sha256": "ca25142da4e823eec4c33967a29e8a2404cb846547a440ca75fb7a30e8b662f8",
+          "native_open_verified": true,
+          "compiled_height_exact": true,
+          "compiled_files": 9,
+          "save_command_sent": true,
+          "provisional_max_height": 64,
+          "original_world_scale_verified": false,
+          "rendered_geometry_verified": false,
+          "scene_reconstructed": false
+        },
+        "total_exact_original_samples": 6983234
       }
     },
     {
