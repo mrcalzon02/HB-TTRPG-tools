@@ -375,20 +375,21 @@ try{
       foreach($w in @([FixtureUI]::Tops($epid))){
         if($w.ClassName -ceq '#32768'){$receipt.zone_menu+=@([FixtureUI]::PopupItems([IntPtr]$w.Hwnd,$epid));$null=Shot ([IntPtr]$w.Hwnd) 'zone-add-menu'}
       }
-      $add=@($receipt.zone_menu|Where-Object {($_.Name -replace '&','') -match '^Add Zone(\.\.\.)?$' -and -not $_.HasSubmenu -and ($_.State -band 3) -eq 0})
+      $add=@($receipt.zone_menu|Where-Object {($_.Name -replace '&','') -ceq 'Zones - Add Zone' -and $_.Id -eq 39007 -and -not $_.HasSubmenu -and ($_.State -band 3) -eq 0})
       if($add.Count -ne 1){$receipt.status='blocked-add-zone-command';return}
       $item=$add[0];$owner=[FixtureUI]::MenuOwner([IntPtr]$item.Popup,$epid)
       $receipt.zone_menu_owner=$owner
-      $receipt.zone_popup_posted=[FixtureUI]::InvokePopup($item,$epid)
-      Start-Sleep -Seconds 2
-      $tops=@([FixtureUI]::Tops($epid))
-      $after=@([FixtureUI]::InspectTree($zTree,$epid))
-      $added=@($after|Where-Object {$_.Name -ceq 'no_id' -or $_.Name -ceq '(no_id)'})
-      $modals=@($tops|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -cne 'Snapping'})
-      if($added.Count -eq 0 -and $modals.Count -eq 0 -and $owner -ne 0){
-        if(@($tops|Where-Object {$_.Hwnd -eq $item.Popup}).Count -eq 1){$receipt.zone_command_posted=[FixtureUI]::CancelAndInvoke([IntPtr]$item.Popup,[IntPtr]$owner,$epid,[uint32]$item.Id)}
-        else{$receipt.zone_command_posted=[FixtureUI]::InvokeClosedMenuOwner([IntPtr]$owner,$epid,[uint32]$item.Id)}
-      }else{$receipt.zone_command_posted=$receipt.zone_popup_posted}
+      # The first native inspection showed both the generic and group-specific
+      # command. The exact group command is the supported route here.
+      $receipt.zone_owner_class=if($owner -ne 0){[FixtureUI]::ClassName([IntPtr]$owner)}else{''}
+      $receipt.zone_command_posted=$false
+      if($owner -ne 0){
+        $receipt.zone_command_posted=[FixtureUI]::CancelAndInvoke([IntPtr]$item.Popup,[IntPtr]$owner,$epid,[uint32]$item.Id)
+      }
+      if(-not $receipt.zone_command_posted){
+        $tops=@([FixtureUI]::Tops($epid))
+        if(@($tops|Where-Object {$_.Hwnd -eq $item.Popup}).Count -eq 1){$receipt.zone_popup_posted=[FixtureUI]::InvokePopup($item,$epid);$receipt.zone_command_posted=$receipt.zone_popup_posted}
+      }
       Start-Sleep -Seconds 2
       $receipt.zone_after=@([FixtureUI]::InspectTree($zTree,$epid))
       $created=@($receipt.zone_after|Where-Object {$_.Name -ceq 'no_id' -or $_.Name -ceq '(no_id)'})
