@@ -3501,8 +3501,8 @@
     },
     {
       "id": "E04",
-      "state": "77-native-verified-remaining-11-format-calibrated",
-      "next": "E04j: rebuild both maps with all 88 original locator IDs, exact native UiName and circle geometry, unchanged terrain. Keep existing candidate configs separate; then recover spawn points and scenery.",
+      "state": "central-52-native-verified-lagner-full-in-progress",
+      "next": "E04k: consolidate four verified manual loading repairs into a reversible regional candidate; audit platform/gateway geometry, exact truck identifiers and native stock source schemas. No install or collision claims.",
       "evidence": {
         "native_zone_fixture": {
           "private_run": 47693220533,
@@ -4618,6 +4618,395 @@
             ]
           },
           "gameplay_verified": false
+        },
+        "central_full_native": {
+          "private_run": 47713417689,
+          "job": 146284161012,
+          "stage_receipt_sha256": "bd3b4933142739d637e3ae1de09728b4962ac631549e909ae750f7d7f12326e3",
+          "open_receipt_sha256": "dc6ee5c90374591c1acb458dc1f0026dbc3b5f7ca5302a31dfcb676c62d4cc43",
+          "verify_receipt_sha256": "10b233589b10b47bb74399c68a167947192f648905122650ee9ad29d6fea6b2a",
+          "schema": "plamer.e04j.full-zone-verify.v1",
+          "map": "central",
+          "fixture": "level_plamer_e04_full_central_47713417689",
+          "native_locators": 52,
+          "previous_native_count": 44,
+          "zone_ids": [
+            "Automotive Repair",
+            "Blastzonet",
+            "Buford Cargo",
+            "Buford Workshop",
+            "Buford power",
+            "Bunker Entrance",
+            "Central Port",
+            "Central Port Cargo",
+            "City Clearance",
+            "Dalton Cargo",
+            "Dalton Mine",
+            "Dalton Power",
+            "From Lagner",
+            "From Lagner Extra",
+            "Garage",
+            "Garage Exit",
+            "Gas Station",
+            "Jasper power",
+            "Jaspers",
+            "Jaspers cargo",
+            "John's Place",
+            "Lost things",
+            "Old Pete's place",
+            "Power delviery",
+            "Race End",
+            "Race Start",
+            "Recovery",
+            "Saber point",
+            "Salvage 1",
+            "Salvage 2",
+            "Salvage 3",
+            "Salvage 4",
+            "Salvage 5",
+            "Salvage piles",
+            "Sara's hot spot",
+            "Tim's House",
+            "To Lagner",
+            "Tower 1",
+            "Tower 2",
+            "Tower 3",
+            "Trailer Store",
+            "blastzone",
+            "ent",
+            "ent2",
+            "ext",
+            "ext2",
+            "log 2",
+            "log 3",
+            "log1",
+            "upgrade A",
+            "upgrade B",
+            "vulturepoint"
+          ],
+          "geometry_verified": [
+            {
+              "id": "Automotive Repair",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Blastzonet",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 4.656612873077393e-10
+            },
+            {
+              "id": "Buford Cargo",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Buford Workshop",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Buford power",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Bunker Entrance",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Central Port",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Central Port Cargo",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "City Clearance",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Dalton Cargo",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 2.9802322387695312e-8
+            },
+            {
+              "id": "Dalton Mine",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 2.9802322387695312e-8
+            },
+            {
+              "id": "Dalton Power",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "From Lagner",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 4.656612873077393e-10
+            },
+            {
+              "id": "From Lagner Extra",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 4.656612873077393e-10
+            },
+            {
+              "id": "Garage",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "Garage Exit",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Gas Station",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Jasper power",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "Jaspers",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "Jaspers cargo",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "John's Place",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Lost things",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Old Pete's place",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Power delviery",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Race End",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Race Start",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Recovery",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Saber point",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 1",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 2",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 3",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 4",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage 5",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Salvage piles",
+              "kind": "circle",
+              "diameter": 120,
+              "height": 26,
+              "border": 10.75,
+              "compiled_payload_verified": true
+            },
+            {
+              "id": "Sara's hot spot",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tim's House",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            },
+            {
+              "id": "To Lagner",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 1",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 2",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Tower 3",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "Trailer Store",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "blastzone",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 4.656612873077393e-10
+            },
+            {
+              "id": "ent",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 9.313225746154785e-10
+            },
+            {
+              "id": "ent2",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "ext",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "ext2",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "log 2",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "log 3",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "log1",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "upgrade A",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "upgrade B",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 0
+            },
+            {
+              "id": "vulturepoint",
+              "kind": "rectangle",
+              "ui_name_verified": true,
+              "max_compiled_geometry_error": 5.960464477539063e-8
+            }
+          ],
+          "native_zone_source_sha256": "2b2a4d7fe5ed57c81c93835a5b6419593ac8512827c9da91fadd08ab744bcdc2",
+          "terrain_payloads_unchanged": true,
+          "native_warnings": 0,
+          "original_islands_modified": false,
+          "gameplay_verified": false,
+          "config_changes_applied": false,
+          "status": "all-original-configured-locators-native-verified"
         }
       }
     },
