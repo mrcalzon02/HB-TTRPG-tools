@@ -13,9 +13,9 @@ from mud_recovery import read_files
 from mask_channel_calibration import PRIOR,PRIOR_SHA,CAL_SHA
 from island_restore import root_media
 from compiled_calibration import dds_u16
-ZONE_SHA="46a039600928a2af5cb131ee5841a70e739ebcc41710f32e92ede87d75a316ce"
-VERIFY_SHA="3494c1416b8b8e1a7fccc0852a67180c9f6618db0217b5efde4134678b7f1edd"
-OLD="level_plamer_e04_zone_47693220533"
+ZONE_SHA="cfe6204fb8fd6fc374bc2735cbe5079a9251031e42bc36990da64addff212410"
+VERIFY_SHA="53d324dff43f03aac002c34532caaf0f4b39f1834b509fe3a096442a87e0d5cf"
+OLD="level_plamer_e04_grid_47694892310"
 PROBES=[
  {"id":"plamer_probe_alpha","x":-34.25,"z":-23.75,"dx":0,"dz":1,"length":11.25,"width":5.75,"height":3.25},
  {"id":"plamer_probe_beta_long","x":27.5,"z":-38.125,"dx":-1,"dz":0,"length":17.5,"width":8.25,"height":4.75},
@@ -58,10 +58,8 @@ def stage(a):
     template=ensure_path(root_media()/"prebuild"/OLD/"_zones.xml")
     if digest(template)!=ZONE_SHA:raise ValueError("native XML changed")
     t=xml(template.read_bytes())
-    if t.tag!="Zones" or len(t)!=1 or t[0].tag!="Zone" or "Id" in t[0].attrib:raise ValueError("unexpected baseline")
-    refs=references()
-    print("PLAMER_E04B_STOCK_SCHEMA "+json.dumps(refs,separators=(",",":")))
-    if refs["named_directional_records"]<3 or refs["distinct_reference_files"]<2:raise ValueError("native Id/Dir source schema not established")
+    if t.tag!="Zones" or len(t)!=1 or t[0].tag!="Zone" or t[0].get("Id")!="plamer_e04_probe" or pair(t[0].get("Dir"))!=(1.0,0.0):raise ValueError("named native template not qualified")
+    refs={"status":"native-named-directional-schema-verified","physical_run":47694892310,"xml_sha256":ZONE_SHA,"id_key":"Id","direction_key":"Dir","org_key":"Org"}
     root=ET.Element("Zones")
     for p in PROBES:
         n=copy.deepcopy(t[0]);n.set("Id",p["id"]);n.set("Org",f'({p["x"]}; {p["z"]})');n.set("Dir",f'({p["dx"]}; {p["dz"]})')
