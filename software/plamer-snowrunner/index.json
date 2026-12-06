@@ -2,7 +2,7 @@
   "schema": "plamer.project-index.v1",
   "name": "Plamer",
   "platform": "SnowRunner",
-  "status": "E03h-lagner-native-snow-import-compensated-height-within-one-unit-snow-residual",
+  "status": "E03i-central-original-snow-headroom-measurement-and-inverse-pending",
   "source_imported": false,
   "archive": "mrcalzon02/HB-TTRPG-tools",
   "project_path": "software/plamer-snowrunner/",
@@ -41,7 +41,9 @@
     "snow_inverse_calibration": "tools/snow_inverse_calibration.py",
     "native_inverse_open": "tools/native_inverse_open.ps1",
     "lagner_snow_restore": "tools/lagner_snow_restore.py",
-    "native_snow_open": "tools/native_snow_open.ps1"
+    "native_snow_open": "tools/native_snow_open.ps1",
+    "central_snow_restore": "tools/central_snow_restore.py",
+    "native_central_snow_open": "tools/native_central_snow_open.ps1"
   },
   "checkpoints": [
     {
@@ -537,7 +539,7 @@
     {
       "id": "E03",
       "state": "both-island-height-grids-exact-prior-candidates-lagner-snow-candidate-near-exact-height",
-      "next": "E03i: bounded original-snow residual correction or equivalent Central Plamer snow import using the measured inverse method; retain existing candidates. Treat the one-unit Lagner height rounding residual as a diagnostic, not a functional release blocker. Continue independent reconstruction of quickmud extrusion categories, water surfaces, material layers, original scene objects and editor-native zone placement. Exact original world scale and headed visual/gameplay proof remain required.",
+      "next": "Native Central Plamer original snow import at provisional 64m; temporary measurement base headroom avoids uint16 saturation, then measured displacement is subtracted from the exact preserved target grid. Stop on out-of-range inverse. Compare original height/snow/extrude; no original source writes.",
       "evidence": {
         "lagnerbay": {
           "private_run": 47627399504,
