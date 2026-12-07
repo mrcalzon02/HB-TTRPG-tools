@@ -1,0 +1,278 @@
+{
+  "experiment": "RAAN-0010E2-C3-pilot",
+  "status": "executed_synthetic_algebraic",
+  "seeds": [
+    17,
+    103,
+    251,
+    409,
+    701
+  ],
+  "rows": [
+    {
+      "seed": 17,
+      "mode": "aligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 4.609478874014178e-17,
+      "visual_max_error": 0,
+      "audio_max_error": 2.220446049250313e-16,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 17,
+      "mode": "unaligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 0.6858165916092955,
+      "visual_max_error": 0,
+      "audio_max_error": 1.3629201608271675,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 17,
+      "mode": "no_readout",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 0.5749240025551083,
+      "visual_max_error": 0,
+      "audio_max_error": 0.7286775870638894,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 17,
+      "mode": "overwrite_active",
+      "test_cases": 256,
+      "visual_rmse": 1.4852322022602147,
+      "audio_rmse": 4.609478874014178e-17,
+      "visual_max_error": 3.0405345602869787,
+      "audio_max_error": 2.220446049250313e-16,
+      "active_nodes": 2,
+      "stored_scalar_slots": 14
+    },
+    {
+      "seed": 103,
+      "mode": "aligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 4.700188361290826e-17,
+      "visual_max_error": 0,
+      "audio_max_error": 2.220446049250313e-16,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 103,
+      "mode": "unaligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 1.1077389398229134,
+      "visual_max_error": 0,
+      "audio_max_error": 1.9584263492832459,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 103,
+      "mode": "no_readout",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 0.8639816582561684,
+      "visual_max_error": 0,
+      "audio_max_error": 0.9973451398961679,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 103,
+      "mode": "overwrite_active",
+      "test_cases": 256,
+      "visual_rmse": 2.2731068539421524,
+      "audio_rmse": 4.700188361290826e-17,
+      "visual_max_error": 4.008855690445303,
+      "audio_max_error": 2.220446049250313e-16,
+      "active_nodes": 2,
+      "stored_scalar_slots": 14
+    },
+    {
+      "seed": 251,
+      "mode": "aligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 5.836452740726917e-17,
+      "visual_max_error": 0,
+      "audio_max_error": 3.365363543395006e-16,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 251,
+      "mode": "unaligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 0.44228912421779765,
+      "visual_max_error": 0,
+      "audio_max_error": 0.9483277393659703,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 251,
+      "mode": "no_readout",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 0.3957854707010772,
+      "visual_max_error": 0,
+      "audio_max_error": 0.48306635291647504,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 251,
+      "mode": "overwrite_active",
+      "test_cases": 256,
+      "visual_rmse": 2.186470186099054,
+      "audio_rmse": 5.836452740726917e-17,
+      "visual_max_error": 3.674391092951992,
+      "audio_max_error": 3.365363543395006e-16,
+      "active_nodes": 2,
+      "stored_scalar_slots": 14
+    },
+    {
+      "seed": 409,
+      "mode": "aligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 1.6232414808539076e-16,
+      "visual_max_error": 0,
+      "audio_max_error": 8.881784197001252e-16,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 409,
+      "mode": "unaligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 1.9350698482921793,
+      "visual_max_error": 0,
+      "audio_max_error": 2.812129876307247,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 409,
+      "mode": "no_readout",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 1.5977814361607818,
+      "visual_max_error": 0,
+      "audio_max_error": 2.702325370187364,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 409,
+      "mode": "overwrite_active",
+      "test_cases": 256,
+      "visual_rmse": 1.7530829807304147,
+      "audio_rmse": 1.6232414808539076e-16,
+      "visual_max_error": 3.6630052871459164,
+      "audio_max_error": 8.881784197001252e-16,
+      "active_nodes": 2,
+      "stored_scalar_slots": 14
+    },
+    {
+      "seed": 701,
+      "mode": "aligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 1.514682820345994e-16,
+      "visual_max_error": 0,
+      "audio_max_error": 6.661338147750939e-16,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 701,
+      "mode": "unaligned",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 1.7089646471698205,
+      "visual_max_error": 0,
+      "audio_max_error": 3.6763099751748376,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 701,
+      "mode": "no_readout",
+      "test_cases": 256,
+      "visual_rmse": 0,
+      "audio_rmse": 1.5185390520036384,
+      "visual_max_error": 0,
+      "audio_max_error": 2.1725624745371013,
+      "active_nodes": 4,
+      "stored_scalar_slots": 28
+    },
+    {
+      "seed": 701,
+      "mode": "overwrite_active",
+      "test_cases": 256,
+      "visual_rmse": 1.9735472865411816,
+      "audio_rmse": 1.514682820345994e-16,
+      "visual_max_error": 3.7967241023406357,
+      "audio_max_error": 6.661338147750939e-16,
+      "active_nodes": 2,
+      "stored_scalar_slots": 14
+    }
+  ],
+  "summary": [
+    {
+      "mode": "aligned",
+      "mean_visual_rmse": 0,
+      "mean_audio_rmse": 9.305072597606187e-17,
+      "max_visual_error": 0,
+      "max_audio_error": 8.881784197001252e-16
+    },
+    {
+      "mode": "unaligned",
+      "mean_visual_rmse": 0,
+      "mean_audio_rmse": 1.1759758302224013,
+      "max_visual_error": 0,
+      "max_audio_error": 3.6763099751748376
+    },
+    {
+      "mode": "no_readout",
+      "mean_visual_rmse": 0,
+      "mean_audio_rmse": 0.9902023239353548,
+      "max_visual_error": 0,
+      "max_audio_error": 2.702325370187364
+    },
+    {
+      "mode": "overwrite_active",
+      "mean_visual_rmse": 1.9342879019146035,
+      "mean_audio_rmse": 9.305072597606187e-17,
+      "max_visual_error": 4.008855690445303,
+      "max_audio_error": 8.881784197001252e-16
+    }
+  ],
+  "checks": {
+    "seed_count": 5,
+    "cases_per_seed": 256,
+    "unique_test_inputs": 1280,
+    "mode_evaluations": 5120,
+    "training_steps": 0,
+    "aligned_threshold": 1e-12,
+    "passed": true
+  },
+  "limits": [
+    "Random fixed tanh circuits, not learned models or real modalities",
+    "Visual/audio labels represent distinct numeric feature pairs only",
+    "Known affine coordinate transformation; no automated alignment discovery",
+    "No latency, memory-residency, LLM integration or generalization claim"
+  ]
+}
