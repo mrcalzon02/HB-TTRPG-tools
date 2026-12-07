@@ -23,6 +23,27 @@ def alias_json(b,names):
     x=json.loads(b);y=transform(x,names)
     if transform(y,{v:k for k,v in names.items()})!=x:raise ValueError("alias inverse proof failed")
     return (json.dumps(y,ensure_ascii=False,indent=2)+"\n").encode() if x!=y else b
+def alias_load_list(b,names):
+    # The console load list can be textual or a compiled list. Only alter
+    # independently reversible text with recognizable file/path tokens.
+    if len(b)>4*1024**2:raise ValueError("load list size")
+    enc="utf-8"
+    if b.startswith(b"\xff\xfe"):enc="utf-16le"
+    elif b.startswith(b"\xfe\xff"):enc="utf-16be"
+    try:t=b.decode(enc)
+    except UnicodeError:
+        print("PLAMER_E07D_LOAD_LIST_HEADER "+b[:512].hex())
+        raise ValueError("load list encoding not qualified")
+    if any(ord(c)<32 and c not in "\r\n\t" for c in t):
+        print("PLAMER_E07D_LOAD_LIST_HEADER "+b[:512].hex())
+        raise ValueError("load list binary structure not qualified")
+    changed=rename(t,names)
+    if rename(changed,{v:k for k,v in names.items()})!=t:raise ValueError("load list inverse proof")
+    if any(k in changed for k in INNER):raise ValueError("unresolved original load-list map ID")
+    out=changed.encode(enc)
+    if t.encode(enc)!=b:raise ValueError("load list original encoding mismatch")
+    print("PLAMER_E07D_LOAD_LIST "+json.dumps({"encoding":enc,"bytes":len(b),"changed":out!=b,"inverse_exact":True,"lines":len(t.splitlines())}))
+    return out
 def leaf(x):return x.replace(chr(92),"/").rsplit("/",1)[-1]
 def build(src,dst,names,nested=None):
     expected={};changes=[]
@@ -32,6 +53,7 @@ def build(src,dst,names,nested=None):
             b=read(old,i);key=leaf(i.filename);target=rename(i.filename,names)
             if nested is not None and key in nested:data=nested[key]
             elif i.filename.lower().endswith(".json"):data=alias_json(b,names)
+            elif key.lower().endswith(".load_list"):data=alias_load_list(b,names)
             else:
                 hits=[k for k in INNER if k.encode() in b or k.encode("utf-16le") in b]
                 if hits:raise ValueError("opaque map reference "+i.filename+" "+str(hits))
@@ -50,7 +72,8 @@ def self_test():
     assert "level_test_a" in json.loads(b)["Plamer_test"]["link"]
     assert json.loads(alias_json(b,{v:k for k,v in names.items()}))==json.loads(a)
     assert rename("notlagnerbay",names)=="notlagnerbay"
-    print("PLAMER_E07C_SELF_TEST_PASS")
+    assert alias_load_list(b"levels/lagnerbay.pak\r\n",names)==b"levels/level_test_a.pak\r\n"
+    print("PLAMER_E07D_SELF_TEST_PASS")
 def main(a):
     r=verified_json(a.prior/"compiled-logistics-receipt.json",RECEIPT)
     if not r["original_packages_unchanged"] or not r["all_nonreplacement_payloads_exact"]:raise ValueError("candidate proof")
@@ -74,8 +97,8 @@ def main(a):
     mods=ensure_path(root_media()/"Mods")
     files=[work/(names[k]+".pak") for k in INNER]+[region]
     if any((mods/p.name).exists() for p in files):raise FileExistsError("local mod collision")
-    out={"schema":"plamer.e07c.local-test-region.v1","aliases":names,"archives":reports,"local_mod_directory":str(mods),"test_files":[{"name":p.name,"path":str(p),"bytes":p.stat().st_size,"sha256":digest(p)} for p in files],"candidate_installed":False,"gameplay_verified":False,"save_modified":False}
-    emit(a.output,out);print("PLAMER_E07C_ALIAS "+json.dumps(out,separators=(",",":")))
+    out={"schema":"plamer.e07d.local-test-region.v1","aliases":names,"archives":reports,"local_mod_directory":str(mods),"test_files":[{"name":p.name,"path":str(p),"bytes":p.stat().st_size,"sha256":digest(p)} for p in files],"candidate_installed":False,"gameplay_verified":False,"save_modified":False}
+    emit(a.output,out);print("PLAMER_E07D_ALIAS "+json.dumps(out,separators=(",",":")))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--prior",type=Path);p.add_argument("--output",type=Path);p.add_argument("--run")
     a=p.parse_args()
