@@ -223,8 +223,8 @@ All six integrated first-pass investigations are now executed. Phase I (Q01–Q1
 | E01 | Reusable typed library, validation and explicit unsupported/undefined outcomes | [Core v0.1 implemented](engineering-e01-core-library.md) |
 | E02 | Exact arithmetic and source-preserving transformations, progression bridges | [Implemented restricted bridges](engineering-e02-transformations.md) |
 | E03 | Joint feasible-set backends and independently checkable certificates | [Finite count backend implemented](engineering-e03-constraints.md) |
-| E04 | Continuous geometry envelopes and preferred-model separation | Next |
-| E05 | Succession alternatives, observation models and calibration | Staged |
+| E04 | Continuous geometry envelopes and preferred-model separation | [Exact graph envelopes implemented](engineering-e04-geometry.md) |
+| E05 | Succession alternatives, observation models and calibration | Next |
 | E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | Staged |
 
 Prefer a small modular library with automated tests, explicit assumptions, stable public contracts, and negative tests before building a general engine. Preserve the original four branches, prime progression conventions, nonzero Delta requirement for restricted self-reference, originating plane, Strange Entry and B; do not silently replace these concepts with statistical labels. Prioritize generic abstract examples and established mathematical controls. No physical law or universal performance advantage inferred. The Phase III sequence is a proposed engineering direction, not completed development.
@@ -240,3 +240,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 26. Engineering E03 — compound count constraints
 
 [API and verification](engineering-e03-constraints.md) · [Module](../../tools/q-plane/constraints.mjs) · [Regression tests](../../tests/q-plane-constraints.test.mjs). Implemented immutable scoped finite count networks, exact pruned feasibility/count and event bounds, rational proportions, attaining witnesses, inclusion-minimal conflict cores and independent unpruned replay with bounded search. 4574 in-session assertions passed across 360 fixtures, 960 query extrema and 120 planted random contradictions. Budget exhaustion explicit, not contradiction. Conventional finite integer constraint mathematics; no continuous solver, full module integration, physical validation, standalone Node/CI or actual RAM/runtime measurement. E04 next.
+
+## 27. Engineering E04 — exact graph geometry
+
+[API and verification](engineering-e04-geometry.md) · [Module](../../tools/q-plane/geometry.mjs) · [Regression tests](../../tests/q-plane-geometry.test.mjs). Implemented exact rational signed normal/lateral interpolation envelopes, continuous maximum bounds with grid correction, linked candidate peak cells and exact tangent-ratio intervals for B=atan(y'/L), immutable source evidence and separate approximate eccentric model evaluator. 11696 in-session assertions passed across 160 polynomial fixtures including 10560 exact coverage checks. Necessary outer bounds under supplied progression derivative constraints; not globally sufficient smooth feasibility or general spatial inversion. No physical validation, independent Node/CI, full module integration or runtime/RAM measurement. E05 next.
