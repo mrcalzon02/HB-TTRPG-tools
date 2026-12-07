@@ -51,7 +51,7 @@ def alias_load_list(b,names):
     for x in changes:
         reverse=reverse.replace(prefix+x["alias"].encode("ascii")+b"_",prefix+x["old"].encode("ascii")+b"_")
     if reverse!=b or len(out)!=len(b):raise ValueError("binary alias inverse/length proof failed")
-    print("PLAMER_E09A_LOAD_LIST "+json.dumps({"bytes":len(b),"changes":changes,"inverse_exact":True,"length_unchanged":True}))
+    print("PLAMER_E09C_LOAD_LIST "+json.dumps({"bytes":len(b),"changes":changes,"inverse_exact":True,"length_unchanged":True}))
     return out
 def alias_map_label(b,names):
     if len(b)>4096:raise ValueError("map label size")
@@ -64,7 +64,7 @@ def alias_map_label(b,names):
 def leaf(x):return x.replace(chr(92),"/").rsplit("/",1)[-1]
 # Only exact console map packages are omitted. Never drop an unknown member.
 def console_member(key):
-    return any(key.lower()==old.lower()+suffix+".pak" for old in INNER for suffix in ("_xbox_one","_xbox_series","_xbox_scarlett","_ps4","_ps5","_switch","_nx"))
+    return any(re.fullmatch(re.escape(old)+r"_(?:xbox_one|xbox_series(?:_x(?:_s)?|_s)?|xbox_scarlett|playstation_[45]|ps[45]|nintendo_switch|switch|nx)\.pak",key,re.I) for old in INNER)
 def resource_name(path,names):
     # Whole-token replacement alone misses texture basename prefixes followed
     # by underscores. Match only qualified map texture paths and PAK names.
@@ -79,7 +79,11 @@ def build(src,dst,names,nested=None):
     expected={};changes=[];omitted=[]
     with zipfile.ZipFile(src) as old,zipfile.ZipFile(dst,"x",allowZip64=True) as new:
         new.comment=old.comment
-        for i in inventory(old):
+        rows=inventory(old)
+        if nested is not None:
+            print("PLAMER_E09C_OUTER_INVENTORY "+json.dumps([{"name":i.filename,"bytes":i.file_size,"console":console_member(leaf(i.filename))} for i in rows],separators=(",",":")))
+            if {leaf(i.filename) for i in rows if leaf(i.filename) in nested}!=set(nested):raise ValueError("missing PC map package")
+        for i in rows:
             key=leaf(i.filename)
             if nested is not None and console_member(key):
                 omitted.append({"member":i.filename,"sha256":sha(read(old,i)),"reason":"console-specific map archive; Windows test only"})
@@ -134,7 +138,9 @@ def self_test():
     assert resource_name("[textures]\\pct\\lagnerbay_snow_map.pct",n)=="[textures]\\pct\\lgn123456_snow_map.pct"
     assert console_member("lagnerbay_xbox_one.pak") and not console_member("lagnerbay.pak")
     assert not console_member("lagnerbay_unknown.pak")
-    print("PLAMER_E09A_SELF_TEST_PASS")
+    assert console_member("lagnerbay_playstation_4.pak") and console_member("level_central_plamer_playstation_5.pak")
+    assert console_member("level_central_plamer_xbox_series_x.pak") and not console_member("lagnerbay_playstation_99.pak")
+    print("PLAMER_E09C_SELF_TEST_PASS")
 def main(a):
     r=verified_json(a.prior/"compiled-logistics-receipt.json",RECEIPT)
     if not r["original_packages_unchanged"] or not r["all_nonreplacement_payloads_exact"]:raise ValueError("candidate proof")
@@ -160,8 +166,8 @@ def main(a):
     if mods.exists():ensure_path(mods)
     files=[work/(names[k]+".pak") for k in INNER]+[region]
     if any((mods/p.name).exists() for p in files):raise FileExistsError("local mod collision")
-    out={"schema":"plamer.e09a.pc-only-original-map-test-region.v1","aliases":names,"archives":reports,"local_mod_directory":str(mods),"test_files":[{"name":p.name,"path":str(p),"bytes":p.stat().st_size,"sha256":digest(p)} for p in files],"candidate_installed":False,"gameplay_verified":False,"original_compiled_terrain_scenery_preserved":True,"pc_only":True,"save_modified":False}
-    emit(a.output,out);print("PLAMER_E09A_ALIAS "+json.dumps(out,separators=(",",":")))
+    out={"schema":"plamer.e09c.pc-only-original-map-test-region.v1","aliases":names,"archives":reports,"local_mod_directory":str(mods),"test_files":[{"name":p.name,"path":str(p),"bytes":p.stat().st_size,"sha256":digest(p)} for p in files],"candidate_installed":False,"gameplay_verified":False,"original_compiled_terrain_scenery_preserved":True,"pc_only":True,"save_modified":False}
+    emit(a.output,out);print("PLAMER_E09C_ALIAS "+json.dumps(out,separators=(",",":")))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--prior",type=Path);p.add_argument("--output",type=Path);p.add_argument("--run")
     a=p.parse_args()
