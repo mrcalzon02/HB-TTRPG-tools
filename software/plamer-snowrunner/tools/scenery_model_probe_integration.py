@@ -111,6 +111,18 @@ def verify_models(a,s,o,folder,level):
             n,offs=candidate_offsets(data,q["name"],q["requested_origin"])
             rows.append({"name":q["name"],"occurrences":n,"origin_offsets":offs})
         common=sorted(set.intersection(*(set(x["origin_offsets"]) for x in rows)))
+        # A native model may compile to a numeric asset ID rather than a name.
+        # The chosen positions are binary-exact floats, so independent exact
+        # vector searches can locate record neighborhoods even without strings.
+        for q,row in zip(s["scenery_probes"],rows):
+            needle=struct.pack("<3f",*q["requested_origin"]);start=0;locations=[]
+            while True:
+                i=data.find(needle,start)
+                if i<0:break
+                start=i+1
+                if len(locations)>=64:raise ValueError("probe position ambiguity cap")
+                locations.append({"offset":i,"before_48_hex":data[max(0,i-48):i].hex(),"after_48_hex":data[i+12:i+60].hex()})
+            row["exact_position_windows"]=locations
         layouts[member]={"probes":rows,"common_origin_offsets":common}
     proof={"schema":"plamer.e06c.scenery-probe.v1","fixture":s["fixture"],"native_models":result,"compiled_layout_candidates":layouts,"all_source_models_verified":len(records)==4 and all(r["source_verified"] for r in result),"original_scenery_placement_verified":False,"gameplay_verified":False}
     emit(a.output.parent/"scenery-probe-verification.json",proof);print("PLAMER_E06C_SCENERY "+json.dumps(proof,separators=(",",":")))
