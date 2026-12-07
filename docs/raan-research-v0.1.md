@@ -176,6 +176,8 @@ Open questions: optimal anchors, residual transport and compact neural operators
 
 - [RAAN-0008F — gradient routing × adaptive amplitude gain](raan/experiment-0008f.md). 110 new runs, exact baseline replay, matched six-group update budgets; gain improves adaptive regional routing but harms fixed regional and global preferential routing locally; substantial update concentration, full training stronger. [Summary and raw-run manifest](raan/experiment-0008f-results.json) · [Source](../scripts/raan/experiment-0008f.mjs).
 
+- [RAAN-0008G — utility culling × retroactive repopulation](raan/experiment-0008g.md). 100 new runs, exact baseline replay; 960 edit attempts, 230 exact rollbacks, 40 committed warm restorations. Conservative gates help versus compulsory swaps, but local dense retention remains stronger; no reliable coupled deep accuracy. [Summary and raw-run manifest](raan/experiment-0008g-results.json) · [Source](../scripts/raan/experiment-0008g.mjs).
+
 ## Architecture literature and design notes
 
 - [Architecture precedents and gradient preferential diversion (2026-12-06)](raan/architecture-precedents-2026-12-06.md). Maps owner-proposed multipliers, inversion nodes, gradient diversions and synthetic width to existing literature; distinguishes inference routing, training-gradient masks and sparse rewiring. Proposed experiment only.
