@@ -180,6 +180,8 @@ Open questions: optimal anchors, residual transport and compact neural operators
 
 - [RAAN-0008H — context recognition × adaptive hysteresis](raan/experiment-0008h.md). Five new heads, 750 policy-stream evaluations, 38,400 fresh observations, exact parent replay and causal prefix checks. Adaptive posterior filtering and soft output mixing improve aggregate error; additional switching margin mixed; independent contexts favor memoryless soft inference. Pairwise campaign complete: 675 newly trained models/heads. [Summary and raw manifest](raan/experiment-0008h-results.json) · [Source](../scripts/raan/experiment-0008h.mjs).
 
+- [RAAN-0009A — independent graph instances, bilinear cross-coordinate features and bidirectional verification](raan/experiment-0009a.md). Protocol committed before execution; 180 fitted heads, 15 new graph instances with entire test concepts held out. Bilinear relation maps solve single-shear family with 100% continuous 16-hop accuracy in both directions; simpler affine maps solve local translations. Dense24 improves with bounded cross-match; arbitrary permutations remain unresolved. [Prespecified protocol](raan/experiment-0009a-protocol.md) · [Summary and raw manifest](raan/experiment-0009a-results.json) · [Source](../scripts/raan/experiment-0009a.mjs).
+
 ## Architecture literature and design notes
 
 - [Architecture precedents and gradient preferential diversion (2026-12-06)](raan/architecture-precedents-2026-12-06.md). Maps owner-proposed multipliers, inversion nodes, gradient diversions and synthetic width to existing literature; distinguishes inference routing, training-gradient masks and sparse rewiring. Proposed experiment only.
