@@ -224,8 +224,8 @@ All six integrated first-pass investigations are now executed. Phase I (Q01–Q1
 | E02 | Exact arithmetic and source-preserving transformations, progression bridges | [Implemented restricted bridges](engineering-e02-transformations.md) |
 | E03 | Joint feasible-set backends and independently checkable certificates | [Finite count backend implemented](engineering-e03-constraints.md) |
 | E04 | Continuous geometry envelopes and preferred-model separation | [Exact graph envelopes implemented](engineering-e04-geometry.md) |
-| E05 | Succession alternatives, observation models and calibration | Next |
-| E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | Staged |
+| E05 | Succession alternatives, observation models and calibration | [Finite history engine implemented; calibration pending](engineering-e05-succession.md) |
+| E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | Next |
 
 Prefer a small modular library with automated tests, explicit assumptions, stable public contracts, and negative tests before building a general engine. Preserve the original four branches, prime progression conventions, nonzero Delta requirement for restricted self-reference, originating plane, Strange Entry and B; do not silently replace these concepts with statistical labels. Prioritize generic abstract examples and established mathematical controls. No physical law or universal performance advantage inferred. The Phase III sequence is a proposed engineering direction, not completed development.
 
@@ -244,3 +244,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 27. Engineering E04 — exact graph geometry
 
 [API and verification](engineering-e04-geometry.md) · [Module](../../tools/q-plane/geometry.mjs) · [Regression tests](../../tests/q-plane-geometry.test.mjs). Implemented exact rational signed normal/lateral interpolation envelopes, continuous maximum bounds with grid correction, linked candidate peak cells and exact tangent-ratio intervals for B=atan(y'/L), immutable source evidence and separate approximate eccentric model evaluator. 11696 in-session assertions passed across 160 polynomial fixtures including 10560 exact coverage checks. Necessary outer bounds under supplied progression derivative constraints; not globally sufficient smooth feasibility or general spatial inversion. No physical validation, independent Node/CI, full module integration or runtime/RAM measurement. E05 next.
+
+## 28. Engineering E05 — temporal succession
+
+[API and verification](engineering-e05-succession.md) · [Module](../../tools/q-plane/succession.mjs) · [Tests](../../tests/q-plane-succession.test.mjs). Implemented immutable scoped temporal records, separate state/frame changes and observation violation costs, fixed context, hard/robust inference, all tied optimal predecessors, arbitrary-precision path counts, retrospective alternative nodes, rank-based optimal path extraction and direct audit. 2416 in-session assertions across 240 randomized short sequences and 846 exhaustively enumerated optimal paths. Cost assumptions provisional, no causal attribution, calibrated probability, full integration, independent Node/CI or physical validation. E06 next.
