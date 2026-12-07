@@ -1,0 +1,168 @@
+{
+  "schema_version": "RAAN-MODULAR-EVOLUTION-1",
+  "date": "2026-12-07",
+  "parent_fitness_commit": "81692ac2b43d5798215c5668db5f2def14ea64a0",
+  "campaign": "RAAN-0010E2",
+  "status": "owner_directed_design_not_executed",
+  "goal": "Evolve reusable regional neural shapes, organizational subnetworks and hyperspecialists; compose verified modules into larger selectively activated models; integrate prescribed-task evolution with LCI only after isolated qualification.",
+  "levels": [
+    "operator/node",
+    "motif (typed reusable shape)",
+    "regional circuit",
+    "domain specialist",
+    "task/instance hyperspecialist",
+    "compiled organizational model",
+    "distributed LCI organization"
+  ],
+  "module_contract": {
+    "required": [
+      "stable module ID, version, content hash and parents",
+      "typed input/output including shape, dtype, vocabulary/coordinate/timebase and semantics",
+      "preprocessing, encoder, decoder and adapter versions",
+      "graph/operator IR and immutable weight artifact",
+      "parameter counts and total artifact bytes including dependencies",
+      "calibrated capability/coverage, uncertainty and task-distribution fingerprint",
+      "training provenance, split hashes, permitted data use, evaluation receipts",
+      "runtime compatibility, estimated and measured resource envelopes",
+      "failure behavior, fallback and state isolation contract"
+    ],
+    "interface_rule": "Shape agreement alone is insufficient; test semantic alignment, normalization and output calibration. No arbitrary tensor concatenation or opaque generated executable operators."
+  },
+  "regional_anticipation": {
+    "definition": "Predict which specialist regions are likely to be required next given permitted task metadata, input evidence, previous activations and uncertainty; selectively schedule or prefetch only within budget.",
+    "baseline": "reactive routing, always-on dense/shared baseline, oracle routing for upper bound",
+    "policies": [
+      "hard top-k with fallback",
+      "soft weighted routing",
+      "hierarchical domain then specialist",
+      "confidence-sensitive escalation and parallel verification",
+      "bounded anticipatory prefetch"
+    ],
+    "metrics": [
+      "task-level quality",
+      "routing recall and wrong-region rate",
+      "rare-region recall",
+      "p50/p95 end-to-end latency including router and transfers",
+      "peak resident bytes and cache churn",
+      "wasted prefetch bytes/time/energy",
+      "calibration and abstention",
+      "load balance and cold-start cost"
+    ],
+    "safeguards": [
+      "Never equate high activation magnitude with task utility",
+      "No anticipation solely from private user data without authorization",
+      "On low confidence use bounded fallback; distinguish unknown from unsupported",
+      "Measure anticipation benefit net of router, adapters, prefetch, communication and cache costs"
+    ]
+  },
+  "evolution": {
+    "populations": [
+      "operator/motif discovery",
+      "within-domain specialists",
+      "per-task hyperspecialists",
+      "organizational graphs and routers"
+    ],
+    "mutations": [
+      "rewire compatible regions",
+      "clone and specialize module",
+      "split/merge regional circuit",
+      "replace equivalent operator",
+      "reuse frozen module by content hash",
+      "insert learned interface adapter",
+      "change routing policy or regional capacity",
+      "prune or restore region after utility tests"
+    ],
+    "inheritance_ablation": [
+      "architecture only with fresh weights",
+      "frozen inherited weights",
+      "fine-tuned cloned weights",
+      "distilled module",
+      "joint training with matched budget"
+    ],
+    "selection": "Maintain Pareto archives by domain and global composition. Enforce minimum quality, rare recall and compatibility; compare with equal-budget random and fixed controls. Isolate search, validation and fresh confirmation.",
+    "hyperspecialization": "Branch immutable parent for a narrow prescribed task or recurring instance family; require fresh paraphrases, perturbed inputs, nearby tasks, out-of-distribution rejection and parent retention tests. Exact-instance memorization is explicitly labeled cache/retrieval, not generalization.",
+    "motif_discovery": "Canonicalize typed graph motifs; record recurrence across independent seeds and task families, then perform remove/replace/reinsert interventions at equal budgets. Reuse only validated motifs; correlation alone is insufficient."
+  },
+  "compilation": {
+    "modes": [
+      "orchestrated module graph with isolated runtimes",
+      "statically compiled compatible DAG with shared dependencies",
+      "jointly trained assembly using explicit adapters",
+      "optional distillation into smaller monolithic model"
+    ],
+    "pipeline": [
+      "resolve immutable module DAG and dependency versions",
+      "validate ports, semantics, capabilities, resource limits and cycles",
+      "plan routing and placement",
+      "deduplicate identical weights without counting duplicate references as free storage",
+      "compile/fuse supported operators without changing semantics",
+      "verify module and composed outputs against reference",
+      "benchmark end-to-end and package signed manifest"
+    ],
+    "constraints": [
+      "Separate compiled orchestration from genuine unified neural weights; no claim of arbitrary LLM merging",
+      "Recurrent graphs require explicit bounded state/iteration policy",
+      "Keep isolated parent modules and exact rollback",
+      "Report total unique stored bytes, active parameter count per request, actual compute and residency separately"
+    ]
+  },
+  "lci": {
+    "integration": "Design-only adapter to existing worker orchestration; no live LCI modifications in this milestone.",
+    "workflow": [
+      "Receive explicit task prescription, success criteria, permitted data and budgets",
+      "Resolve current verified specialist or fallback",
+      "If capability gap persists, submit sandboxed evolution job with task-family fixtures",
+      "Allocate workers within compute, concurrency, thermal and storage limits",
+      "Checkpoint population, RNG, training/optimizer state where applicable and immutable artifacts",
+      "Evaluate candidates independently with matched controls and hidden confirmation",
+      "Register accepted candidate in research registry with receipts",
+      "Require configured approval and qualification gates for production activation; atomic rollback to prior verified manifest"
+    ],
+    "security": [
+      "No self-modification of LCI core, credentials, policies or evaluator by candidate",
+      "No autonomous authority escalation, unrestricted generated code or external network",
+      "Separate data/task permissions from model capability",
+      "Use bounded jobs, cancellation, audit trail and resource budgets",
+      "No claim that arbitrary existing closed or frozen LLM weights can be evolved directly; use accessible trainable adapters or modules under compatible licenses"
+    ]
+  },
+  "experiments": [
+    {
+      "id": "0010E2-A",
+      "purpose": "Keep existing cross-graph Pareto control as first dependency"
+    },
+    {
+      "id": "0010E2-B",
+      "purpose": "Implement typed deterministic multimodal fixtures and independent score tests"
+    },
+    {
+      "id": "0010E2-C",
+      "purpose": "Evolve specialists, record recurring motifs, ablate their causal utility"
+    },
+    {
+      "id": "0010E2-C2",
+      "purpose": "Clone hyperspecialists and compare architecture-only, frozen and fine-tuned inheritance; test retention and unseen cases"
+    },
+    {
+      "id": "0010E2-D1",
+      "purpose": "Compile two or more compatible specialists; compare against separate dispatch and matched shared dense baseline, check numerical equivalence where applicable"
+    },
+    {
+      "id": "0010E2-D2",
+      "purpose": "Evaluate regional anticipation against reactive routing, wrong prediction and rare-request stress, net cost"
+    },
+    {
+      "id": "0010E2-D3",
+      "purpose": "Cross-modal transfer, specialist graph evolution and multiobjective organizational search"
+    },
+    {
+      "id": "0010E2-E",
+      "purpose": "Escalate realistic workloads and run LCI adapter mock/isolated worker qualification"
+    },
+    {
+      "id": "0010E2-F",
+      "purpose": "Independent hardware benchmark and separate production review"
+    }
+  ],
+  "qualification": "No stage is complete until executable source, protocol, raw results, comparison controls and verified commit exist; negative results retained. Legacy 0010B remains an independent rare-evidence dependency; 0010C/D identifiers remain reserved."
+}
