@@ -417,23 +417,7 @@ try{
             if($c.IsOffscreen -or -not $c.IsEnabled){continue}
             if($c.ControlType -eq [System.Windows.Automation.ControlType]::Button -or $c.ControlType -eq [System.Windows.Automation.ControlType]::ToolBar){
               if($receipt.pc_pack.controls.Count -lt 128){$receipt.pc_pack.controls+=@{name=$c.Name;help=$c.HelpText;id=$c.AutomationId;type=$c.ControlType.ProgrammaticName}}
-              if($c.ProcessId -eq $epid -and ($c.Name -match '^Pack terrain for pc only
-   }else{$receipt.status='native-title-only'}
- }
-}finally{
- $receipt|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $ReportDir 'central-zone-open.json') -Encoding UTF8
- Write-Host ('PLAMER_E04J_OPEN '+($receipt|ConvertTo-Json -Depth 12 -Compress))
- Write-Host ('PLAMER_E04J_OPEN_HASH '+(Get-FileHash -LiteralPath (Join-Path $ReportDir 'central-zone-open.json') -Algorithm SHA256).Hash)
-}
- -or $c.HelpText -match '^Pack terrain for pc only
-   }else{$receipt.status='native-title-only'}
- }
-}finally{
- $receipt|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $ReportDir 'central-zone-open.json') -Encoding UTF8
- Write-Host ('PLAMER_E04J_OPEN '+($receipt|ConvertTo-Json -Depth 12 -Compress))
- Write-Host ('PLAMER_E04J_OPEN_HASH '+(Get-FileHash -LiteralPath (Join-Path $ReportDir 'central-zone-open.json') -Algorithm SHA256).Hash)
-}
-)){$matches+=,$el}
+              if($c.ProcessId -eq $epid -and (([string]$c.Name).Trim() -ieq 'Pack terrain for pc only' -or ([string]$c.HelpText).Trim() -ieq 'Pack terrain for pc only')){$matches+=,$el}
             }
           }
           if($matches.Count -eq 1){
