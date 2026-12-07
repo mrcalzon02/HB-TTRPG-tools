@@ -1,0 +1,91 @@
+{
+  "schema_version": "RAAN-DERN-1",
+  "date": "2026-12-07",
+  "campaign": "RAAN-0010E2-G",
+  "status": "specified_not_executed",
+  "parent_commit": "8d65963607108c3581849a27401b016c9a52f9be",
+  "modules": [
+    {
+      "id": "DERN-01",
+      "name": "Decision tree",
+      "fitness_id": "D01",
+      "inputs": "Evidence, predicates, state, uncertainty",
+      "outputs": "Conditional branches, unresolved predicates, consequences",
+      "metrics": "Branch accuracy, unknown-vs-false, depth, traversal cost",
+      "controls": "Exact interpreter, shallow tree, random branch"
+    },
+    {
+      "id": "DERN-02",
+      "name": "Choice making",
+      "fitness_id": "D02",
+      "inputs": "Alternatives, constraints, outcome distributions, objective vectors",
+      "outputs": "Feasible choice, Pareto alternatives, abstention",
+      "metrics": "Regret, feasibility, calibration, preference sensitivity",
+      "controls": "Enumeration, greedy, random feasible"
+    },
+    {
+      "id": "DERN-03",
+      "name": "Decision authoring",
+      "fitness_id": "D03",
+      "inputs": "Objectives, evidence, capability catalog, failures",
+      "outputs": "New alternatives, subgoals, predicates, contingencies",
+      "metrics": "Feasible alternative coverage, novelty, plan validity, cost",
+      "controls": "Templates, bounded symbolic search"
+    },
+    {
+      "id": "DERN-04",
+      "name": "Mechanism usage",
+      "fitness_id": "D04",
+      "inputs": "Subgoal, capability registry, preconditions, permissions, budget",
+      "outputs": "Typed invocation proposal, fallback or unsupported",
+      "metrics": "Selection accuracy, schema/precondition validity, task success, net cost",
+      "controls": "Filtered lookup, static dispatch, cheapest eligible"
+    },
+    {
+      "id": "DERN-05",
+      "name": "Logical ordering",
+      "fitness_id": "D05",
+      "inputs": "Dependency graph, durations, resources, constraints",
+      "outputs": "Ordered actions, parallel groups, infeasibility, replan triggers",
+      "metrics": "Dependency errors, cycle detection, makespan, changed-state recovery",
+      "controls": "Topological sort, exact small scheduling, greedy"
+    }
+  ],
+  "interfaces": {
+    "ingress": [
+      "language",
+      "vision",
+      "audio",
+      "code",
+      "associative reasoning",
+      "short-term memory",
+      "long-term memory",
+      "state/evidence",
+      "capability registry",
+      "human objectives/approval"
+    ],
+    "egress": [
+      "typed specialist requests",
+      "conditional plans",
+      "choice receipts",
+      "mechanism proposals",
+      "execution ordering",
+      "clarification requests",
+      "replanning/termination"
+    ],
+    "principle": "Wide logical fan-in/fan-out via typed evidence and selective routing, not mandatory dense physical connectivity."
+  },
+  "constraints": [
+    "Separate neural proposals from deterministic feasibility/permission checks; candidate cannot change authorization or evaluator.",
+    "Unknown evidence is not false; explicitly represent uncertainty and provenance.",
+    "Bound iterative decision graphs and resource use; no arbitrary live tool execution in research fixtures.",
+    "Measure modules individually and in combinations; preserve exact symbolic controls and matched-information baselines."
+  ],
+  "sequence": [
+    "G1 independently validate five task generators and scoring",
+    "G2 train/evolve each module across seeds and unseen task instances",
+    "G3 compose decision graph; compare specialized vs shared and symbolic/hybrid controls",
+    "G4 memory interfaces, cross-modal routing, failed mechanism recovery",
+    "G5 isolated LCI executive qualification; no automatic live deployment"
+  ]
+}
