@@ -26,11 +26,15 @@ Owner requirement: standard neural association baseline first, individually intr
 | 008-F | Gradient routing × adaptive gain | Executed; 110 runs, exact parent replay; strong allocation-dependent interaction and update concentration; full training stronger locally |
 | 008-G | Utility culling × retroactive repopulation | Executed; 100 runs, exact baseline replay, 230 rollback-verified rejected edits; archive benefits mixed, retention stronger locally |
 | 008-H | Context recognition × adaptive hysteresis | Executed; 5 new heads, 750 policy-stream evaluations, fresh streams; adaptive posterior filtering and soft outputs useful, extra margin mixed, IID history bias |
-| 009 | Selected combined models and independent confirmation on new seeds, unseen graphs, context/semantic tasks and hardware benchmarks | In progress; [0009A](experiment-0009a.md), [0009B](experiment-0009b.md), [0009C](experiment-0009c.md) executed: 230 newly fitted learned models/heads plus five emission calibrations; geometric/categorical structure and noise-aware context filtering useful; rare-association and correlated-bias failures retained |
+| 009 | Selected combined models and independent confirmation on new seeds, unseen graphs, context/semantic tasks and hardware benchmarks | In progress; [0009A](experiment-0009a.md)–[0009D](experiment-0009d.md) executed within synthetic/standalone scope; 230 newly fitted learned models/heads plus five emission calibrations; portable typed runtime, five-group replay and standalone CPU measurements. Physical runner and production-scale training evidence remain pending |
 | 009-A | Cross-coordinate features × bidirectional candidate verification, held-out concepts | Executed; prespecified protocol, 90 neural and 90 ridge heads, exact local/shear traversal, no random-graph generalization |
 | 009-B | Composed relations and semantic-like attribute associations, ambiguity/abstention | Executed; 50 learned models, 10 symbolic controls, held-out entities, pair interactions improve set F1; rare recall and composition precision remain weak |
 | 009-C | Context recognition under unfamiliar persistence/noise regimes | Executed; five emission fits, 300 policy evaluations, 46,080 fresh observations, parent replay and causal checks; independent mixture stronger overall than persistent joint |
-| 009-D | Selected conditional architectures and resource/hardware benchmarking | Next; prespecified dispatch and matched resource/accuracy benchmarks; physical runner proof separate |
+| 009-D | Selected conditional architectures and resource/hardware benchmarking | Executed standalone subset; five-group archive replay, FP64/INT16 storage, measured Node CPU startup/RSS/throughput; physical runner, full standalone replay and scaling pending |
+| 010-A | Validation-gated hybrid categorical inference and rare-association support | Next; pair proposals, conditional/symbolic verification, explicit unknown vs confirmed-empty, compositional precision |
+| 010-B | Common-mode observation errors and context abstention | Planned; independently sourced cues, robust likelihoods, adequate rare-context sample |
+| 010-C | Learned mixed-task dispatch and lazy runtime modules | Planned; task-label leakage control, calibrated dispatch and rejection |
+| 010-D | Physical runner, scaling and integration proof | Planned; full archive replay, process startup, storage, cache cost, peak training/inference RSS separately |
 
 ## Experimental contract
 
