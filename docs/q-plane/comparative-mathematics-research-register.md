@@ -260,3 +260,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 30. Engineering E07 — shared mathematical kernel
 
 [Implementation and contract](engineering-e07-kernel.md) · [Internal kernel](../../tools/q-plane/kernel.mjs) · [Regression suite](../../tests/q-plane-kernel.test.mjs). Consolidated rational arithmetic and validation across all six mathematical modules, preserving public contracts and existing limits. 13233 new assertions passed in-session; seven-suite independent Node verification pending. No new mathematical law or verified speed advantage. Next E08 strengthen provenance, identity and adapter contracts; E09 expanded inference backends; E10 calibration; E11 representative matched benchmarks; E12 packaging and acceptance tests.
+
+### E07 independent verification receipt
+
+[Run 47915247847](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/47915247847) passed for 5dc0715f70796fb0b856255ca50ff3dcb6c5a421: 46,228 assertions across seven Node v22.23.5 Linux x64 subprocesses. Summed elapsed 2,743 ms; maximum per-process RSS 106,836 KiB. Original six suites still pass, with 2,640 ms total versus 2,358 ms in the prior hosted run. No controlled performance advantage established. [Full receipt](engineering-e07-kernel.md#independent-node-verification--december-7-2026). E07 kernel consolidation verified; E08 provenance and adapter integrity next. Remaining representative data, complete serialization/resource benchmarking and calibration gates are open.
