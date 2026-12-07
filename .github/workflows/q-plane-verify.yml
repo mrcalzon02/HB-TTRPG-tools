@@ -1,0 +1,25 @@
+name: Q-Plane library verification
+on:
+  push:
+    paths:
+      - 'tools/q-plane/**'
+      - 'tests/q-plane-*.test.mjs'
+      - 'scripts/q-plane-verify.mjs'
+      - '.github/workflows/q-plane-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Q-Plane regression and integration suites
+        run: |
+          set -o pipefail
+          node scripts/q-plane-verify.mjs | tee q-plane-verification.json
+        shell: bash

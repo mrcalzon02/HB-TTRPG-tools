@@ -1,0 +1,14 @@
+import { spawnSync } from "node:child_process";
+import { performance } from "node:perf_hooks";
+import { fileURLToPath } from "node:url";
+const root=fileURLToPath(new URL("../",import.meta.url));
+const suites=["core","transforms","constraints","geometry","succession","integration"],results=[];
+for(const name of suites){
+ const start=performance.now();
+ const r=spawnSync(process.execPath,["--input-type=module","-e",`await import("./tests/q-plane-${name}.test.mjs"); console.log(JSON.stringify({peakRssKiB:process.resourceUsage().maxRSS,heapUsedBytes:process.memoryUsage().heapUsed}));`],{cwd:root,encoding:"utf8",timeout:120000,maxBuffer:4*1024*1024});
+ if(r.error||r.status!==0){console.error(r.error??r.stderr);process.exit(1)}
+ const lines=r.stdout.trimEnd().split("\n"),metrics=JSON.parse(lines.pop()),report=JSON.parse(lines.join("\n"));
+ if(!Number.isSafeInteger(report.assertions)||report.assertions<1)throw Error("Missing test count: "+name);
+ results.push({name,assertions:report.assertions,elapsedMs:Math.round(performance.now()-start),...metrics});
+}
+console.log(JSON.stringify({node:process.version,platform:process.platform,arch:process.arch,totalAssertions:results.reduce((a,r)=>a+r.assertions,0),results},null,2));

@@ -225,7 +225,7 @@ All six integrated first-pass investigations are now executed. Phase I (Q01–Q1
 | E03 | Joint feasible-set backends and independently checkable certificates | [Finite count backend implemented](engineering-e03-constraints.md) |
 | E04 | Continuous geometry envelopes and preferred-model separation | [Exact graph envelopes implemented](engineering-e04-geometry.md) |
 | E05 | Succession alternatives, observation models and calibration | [Finite history engine implemented; calibration pending](engineering-e05-succession.md) |
-| E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | Next |
+| E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | [Integration implemented; independent validation pending](engineering-e06-integration.md) |
 
 Prefer a small modular library with automated tests, explicit assumptions, stable public contracts, and negative tests before building a general engine. Preserve the original four branches, prime progression conventions, nonzero Delta requirement for restricted self-reference, originating plane, Strange Entry and B; do not silently replace these concepts with statistical labels. Prioritize generic abstract examples and established mathematical controls. No physical law or universal performance advantage inferred. The Phase III sequence is a proposed engineering direction, not completed development.
 
@@ -248,3 +248,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 28. Engineering E05 — temporal succession
 
 [API and verification](engineering-e05-succession.md) · [Module](../../tools/q-plane/succession.mjs) · [Tests](../../tests/q-plane-succession.test.mjs). Implemented immutable scoped temporal records, separate state/frame changes and observation violation costs, fixed context, hard/robust inference, all tied optimal predecessors, arbitrary-precision path counts, retrospective alternative nodes, rank-based optimal path extraction and direct audit. 2416 in-session assertions across 240 randomized short sequences and 846 exhaustively enumerated optimal paths. Cost assumptions provisional, no causal attribution, calibrated probability, full integration, independent Node/CI or physical validation. E06 next.
+
+## 29. Engineering E06 — unified entry and explicit adapters
+
+[API and verification](engineering-e06-integration.md) · [Public entry](../../tools/q-plane/index.mjs) · [Integration module](../../tools/q-plane/integration.mjs) · [Regression runner](../../scripts/q-plane-verify.mjs). Exact committed E01–E05 module/test bodies re-executed (32,971 assertions); 24 new integration assertions passed on abstract frame-to-graph-to-integer-peak-to-succession and relation-to-count support adapters. No automatic physical calibration or probability over optimal histories. Local GitHub DNS blocked. Added Node runner and scoped CI workflow; independent execution, actual Node memory/time results, suitable real-data comparisons and broad integration pending. E06 partial. See doc for follow-on work.
