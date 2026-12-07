@@ -21,12 +21,16 @@ def geometry(n):
     return dict(x=x,z=z,dx=dx,dz=dz,height=float(n.get("Height")),length=float(n.get("LengthDiameter")),width=float(n.get("Width")))
 def translated(n,ident,dx,dz):
     n=copy.deepcopy(n);g=geometry(n)
-    n.set("Id",ident);n.set("Org",fmt((g["x"]+dx,g["z"]+dz)));n.set("UiName",ident);n.set("IsVisibleOnMinimap","true")
+    n.set("Id",ident);n.set("Org",fmt((g["x"]+dx,g["z"]+dz)));n.set("UiName","Lab "+ident.replace("_"," "));n.set("IsVisibleOnMinimap","true")
     return n
 def self_test():
     n=ET.fromstring('<Zone Id="a" Org="(1; 2)" Dir="(1; 0)" Height="2" LengthDiameter="10" Width="8"/>')
     assert geometry(translated(n,"b",4,5))["x"]==5 and geometry(n)["x"]==1
-    print("PLAMER_E08A_SELF_TEST_PASS")
+    t=translated(n,"b",20,0)
+    r=relationship({"geometry":geometry(n)},{"geometry":geometry(t)})
+    assert abs(r["center_distance_m"]-20)<1e-9 and abs(r["separating_axis_gap_m"]-10)<1e-9
+    assert t.get("UiName")!=t.get("Id")
+    print("PLAMER_E08B_SELF_TEST_PASS")
 def stage(a):
     s=verified_json(a.prior/"tile-stage.json",PRIOR_SHA);c=verified_json(a.calibration,CAL_SHA)
     if s["fixture"]!=PRIOR or not c["compiled_equivalence_verified"]:raise ValueError("baseline proof")
@@ -52,14 +56,14 @@ def stage(a):
         r1=copy.deepcopy(rows["Lumber barn"]);r1["name"]=fa;r1["props"]["ZonePropertyCargoLoading"]["platformId"]=pl
         r2=copy.deepcopy(rows["lumber_2"]);r2["name"]=pl
         if lane=="control":r2["props"]={}
-        newrows.extend((r1,r2));pairs.append(dict(lane=lane,facility=fa,platform=pl,geometry=relationship(geometry(n1),geometry(n2)),manual_loading_enabled=lane=="repair"))
+        newrows.extend((r1,r2));pairs.append(dict(lane=lane,facility=fa,platform=pl,geometry=relationship({"geometry":geometry(n1)},{"geometry":geometry(n2)}),manual_loading_enabled=lane=="repair"))
     g=geometry(store);n=translated(store,"trailer_test",-g["x"],38-g["z"]);root.append(n)
     r=copy.deepcopy(rows["Trailer store"]);r["name"]="trailer_test";newrows.append(r)
     files[prior+"/_zones.xml"]=ET.tostring(root,encoding="utf-8")
     p=ensure_path(pre/NATIVE/"data/1_1/Truck.xml")
     if digest(p)!=TEMPLATE_SHA:raise ValueError("truck template drift")
     template=xml(p.read_bytes());vehicles=[]
-    for ident,model,org,tile,active in (("lab_truck","international_fleetstar_f2070a",(-15,30,20),"1_2",True),("lab_trailer","scout_trailer_offroad",(15,30,20),"2_2",False)):
+    for ident,model,org,tile,active in (("lab_truck","international_fleetstar_f2070a",(-15,30,20),"1_2",True),("lab_trailer","trailer_generator",(15,30,20),"2_2",False)):
         n=copy.deepcopy(template);n.set("Id",ident);n.set("Type",model);n.set("IsActive",str(active).lower());n.set("IsLocked","false");n.set("DoLand","true")
         pos=n.find("Position");pos.set("Org",fmt(org));pos.set("Dir","(1; 0; 0)");pos.set("Up","(0; 1; 0)")
         rel=prior+"/data/"+tile+"/Truck.xml"
@@ -76,8 +80,8 @@ def stage(a):
     for f in sorted(entries,key=lambda v:v["relative"]==fixture+".xml"):
         rel=f["relative"];write_new(pre/Path(rel),(work/Path(rel)).read_bytes())
     level=media/"levels"/fixture;level.mkdir(exist_ok=False);cfg=write_new(level/"zone_settings.json",raw);write_new(work/"zone_settings.json",raw)
-    out=dict(schema="plamer.e08a.editor-lab-stage.v1",fixture=fixture,zone_ids=[n.get("Id") for n in root],zones={n.get("Id"):geometry(n) for n in root},vehicles=vehicles,pairs=pairs,flat_source_uint16=HEIGHT,config_sha256=cfg["sha256"],files=entries,gameplay_verified=False)
-    emit(a.output,out);print("PLAMER_E08A_STAGE "+json.dumps({k:v for k,v in out.items() if k!="files"},separators=(",",":")))
+    out=dict(schema="plamer.e08b.editor-lab-stage.v1",fixture=fixture,zone_ids=[n.get("Id") for n in root],zones={n.get("Id"):geometry(n) for n in root},vehicles=vehicles,pairs=pairs,flat_source_uint16=HEIGHT,config_sha256=cfg["sha256"],files=entries,gameplay_verified=False)
+    emit(a.output,out);print("PLAMER_E08B_STAGE "+json.dumps({k:v for k,v in out.items() if k!="files"},separators=(",",":")))
 def verify(a):
     s=verified_json(a.staged,a.stage_hash);o=verified_json(a.opened,a.open_hash)
     if s["fixture"]!=o["fixture"] or not o["locators_loaded"] or not o["save_command_sent"] or not o["scene_outputs_stable"] or o["warnings"] or o["save_modal"]:raise ValueError("editor acceptance")
@@ -102,15 +106,15 @@ def verify(a):
         n=nodes[v["id"]];org=vec(n.find("Position").get("Org"))
         if n.get("Type")!=v["model"] or n.get("IsActive")!=str(v["active"]).lower() or n.get("DoLand")!="true":raise ValueError("operating flags drift")
         offs=hits(data,v["id"])
-        if len(offs)!=1 or not close(org,triplet(data,end_of(v["id"],offs[0])+48)):raise ValueError("compiled truck position")
+        if len(offs)!=1 or triplet(data,end_of(v["id"],offs[0])+48) is None or not close(org,triplet(data,end_of(v["id"],offs[0])+48)):raise ValueError("compiled truck position")
         if abs(org[0]-v["origin"][0])>.001 or abs(org[2]-v["origin"][2])>.001:raise ValueError("grounding horizontal drift")
         vehicles.append(dict(id=v["id"],active=v["active"],grounded_origin=org,source_compiled_equal=True))
     cfg=json.loads(ensure_path(level/"zone_settings.json").read_bytes());rows={r["name"]:r for r in cfg["SslValue"]["zoneDesc"]}
     if set(rows)!=set(results):raise ValueError("config locator mismatch")
     for p in s["pairs"]:
         if rows[p["facility"]]["props"]["ZonePropertyCargoLoading"]["platformId"]!=p["platform"] or ("ZonePropertyManualLoading" in rows[p["platform"]]["props"])!=p["manual_loading_enabled"]:raise ValueError("A/B setting drift")
-    out=dict(schema="plamer.e08a.editor-lab-verification.v1",fixture=s["fixture"],flat_height_range=[min(h),max(h)],verified_locators=results,vehicles=vehicles,configuration_ab_verified=True,pc_pack=o.get("pc_pack"),native_warnings=len(o["warnings"]),gameplay_verified=False)
-    emit(a.output,out);print("PLAMER_E08A_VERIFY "+json.dumps(out,separators=(",",":")))
+    out=dict(schema="plamer.e08b.editor-lab-verification.v1",fixture=s["fixture"],flat_height_range=[min(h),max(h)],verified_locators=results,vehicles=vehicles,configuration_ab_verified=True,pc_pack=o.get("pc_pack"),native_warnings=len(o["warnings"]),gameplay_verified=False)
+    emit(a.output,out);print("PLAMER_E08B_VERIFY "+json.dumps(out,separators=(",",":")))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--mode",choices=("stage","verify"))
     for k in ("prior","calibration","port","output","staged","opened"):p.add_argument("--"+k,type=Path)
