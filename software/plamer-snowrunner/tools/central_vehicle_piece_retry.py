@@ -34,7 +34,7 @@ def decode(b,ident,model):
     if org is None or not valid_basis(d,u):raise ValueError("invalid transform "+ident)
     return {"id":ident,"model":model,"origin":org,"direction":d,"up":u}
 FAILED_STAGE="5563f5996b3e77abafc450469f46536b2afc7b153b472b728f61b6ff99c5be4d"
-FAILED_OPEN="94f9ea585f41ff3aa019236f30cf57db2cbbba82d61fe60f6a333ae16c9c0e28a"
+FAILED_OPEN="94f9ea585f41ff3aa019236f30cf57db2cbba82d61fe60f6a333ae16c9c0e28a"
 FAILED_FIXTURE="level_plamer_e04_full_central_47761407359"
 def inspect_saved(folder):
     nodes={};inventory=[];errors=[]
@@ -69,9 +69,9 @@ def diagnose(a):
                 row.update(actual=actual,compiled_transform_verified=all(close(actual[k],r[k]) for k in ("origin","direction","up")))
             except ValueError as exc:row["decode_error"]=str(exc)
         compiled.append(row)
-    report={"schema":"plamer.e04u.failed-same-piece-diagnostic.v1","fixture":FAILED_FIXTURE,"source_inventory":inventory,"source_parse_errors":errors,"compiled":compiled,"terrain_payloads_unchanged":True,"original_islands_modified":False}
+    report={"schema":"plamer.e04v.failed-same-piece-diagnostic.v1","fixture":FAILED_FIXTURE,"source_inventory":inventory,"source_parse_errors":errors,"compiled":compiled,"terrain_payloads_unchanged":True,"original_islands_modified":False}
     emit(a.output.parent/"same-piece-diagnostic.json",report)
-    print("PLAMER_E04U_DIAGNOSTIC "+json.dumps(report,separators=(",",":")))
+    print("PLAMER_E04V_DIAGNOSTIC "+json.dumps(report,separators=(",",":")))
     return report
 def distinct_piece(tile,used):
     # Test whether a separate source piece preserves both world transforms.
@@ -79,12 +79,14 @@ def distinct_piece(tile,used):
     options=sorted(((abs(i-x)+abs(j-z),i,j) for i in range(4) for j in range(4)),key=lambda t:(t[0],t[1],t[2]))
     return next(str(i)+"_"+str(j) for _,i,j in options if str(i)+"_"+str(j) not in used)
 def self_test():
+    for pin in (FAILED_STAGE,FAILED_OPEN,MODEL_SHA,AUDIT_SHA):
+        assert re.fullmatch(r"[a-f0-9]{64}",pin), "invalid receipt hash length or alphabet"
     assert piece(-546,-348,624)=="0_0"
     assert piece(150,-193,216)=="3_0"
     assert valid_basis([1,0,0],[0,1,0]) and not valid_basis([1,0,0],[1,0,0])
     assert distinct_piece("0_0",{"0_0"})=="0_1"
     assert distinct_piece("0_0",set())=="0_0"
-    print("PLAMER_E04U_SELF_TEST_PASS")
+    print("PLAMER_E04V_SELF_TEST_PASS")
 def stage(a):
     if a.map!="central":raise ValueError("retry Central only")
     diagnose(a)
@@ -141,7 +143,7 @@ def stage(a):
         if write_new(pre/Path(rel),(work/Path(rel)).read_bytes())["sha256"]!=f["sha256"]:raise ValueError("source readback")
     # Keep the established E04j verification contract, including every original zone record.
     out={**s,"fixture":fixture,"prior_fixture":prior,"files":entries,"source_files":len(entries),"mission_vehicles":records,"native_ready":True,"piece_assignment_hypothesis":True,"vehicle_flags_recovered":False,"config_changes_applied":False,"original_islands_modified":False}
-    emit(a.output,out);print("PLAMER_E04U_STAGE "+json.dumps({k:out[k] for k in ("map","fixture","source_files","mission_vehicles","piece_assignment_hypothesis","vehicle_flags_recovered")},separators=(",",":")))
+    emit(a.output,out);print("PLAMER_E04V_STAGE "+json.dumps({k:out[k] for k in ("map","fixture","source_files","mission_vehicles","piece_assignment_hypothesis","vehicle_flags_recovered")},separators=(",",":")))
 def verify(a):
     s=verified_json(a.staged,a.stage_hash);o=verified_json(a.opened,a.open_hash)
     zone_out=a.output.parent/"zone-reverification.json"
@@ -150,7 +152,7 @@ def verify(a):
     z=json.loads(zone_out.read_text(encoding="utf8"))
     media=root_media();folder=ensure_path(media/"prebuild"/s["fixture"]);level=ensure_path(media/"levels"/s["fixture"])
     data=read_scene_file(level,o,"data_for_ssl.bin");nodes,inventory,errors=inspect_saved(folder)
-    print("PLAMER_E04U_SAVED_INVENTORY "+json.dumps({"source":inventory,"parse_errors":errors,"compiled_anchor_counts":{r["id"]:len(hits(data,r["id"])) for r in s["mission_vehicles"]}},separators=(",",":")))
+    print("PLAMER_E04V_SAVED_INVENTORY "+json.dumps({"source":inventory,"parse_errors":errors,"compiled_anchor_counts":{r["id"]:len(hits(data,r["id"])) for r in s["mission_vehicles"]}},separators=(",",":")))
     expected={v["id"] for v in s["mission_vehicles"]}
     if set(nodes)!=expected:raise ValueError("native vehicle set mismatch: "+str(sorted(str(x) for x in nodes)))
     results=[]
@@ -161,8 +163,8 @@ def verify(a):
         actual=decode(data,r["id"],r["model"])
         if any(not close(actual[k],r[k]) or not close(source[k],r[k]) for k in ("origin","direction","up")):raise ValueError("original vehicle transform mismatch "+r["id"])
         results.append({**actual,"saved_path":path,"source_and_compiled_transform_verified":True})
-    out={"schema":"plamer.e04u.mission-vehicle-integration.v1","map":a.map,"fixture":s["fixture"],"native_vehicles":results,"native_locators":z["native_locators"],"zone_reverification_sha256":digest(zone_out),"terrain_payloads_unchanged":z["terrain_payloads_unchanged"],"native_warnings":0,"owner_vehicle_transforms_applied":True,"vehicle_flags_recovered":False,"gameplay_verified":False,"config_changes_applied":False,"original_islands_modified":False}
-    emit(a.output,out);print("PLAMER_E04U_VERIFY "+json.dumps(out,separators=(",",":")))
+    out={"schema":"plamer.e04v.mission-vehicle-integration.v1","map":a.map,"fixture":s["fixture"],"native_vehicles":results,"native_locators":z["native_locators"],"zone_reverification_sha256":digest(zone_out),"terrain_payloads_unchanged":z["terrain_payloads_unchanged"],"native_warnings":0,"owner_vehicle_transforms_applied":True,"vehicle_flags_recovered":False,"gameplay_verified":False,"config_changes_applied":False,"original_islands_modified":False}
+    emit(a.output,out);print("PLAMER_E04V_VERIFY "+json.dumps(out,separators=(",",":")))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--mode",choices=("stage","verify"));p.add_argument("--map",choices=tuple(PREVIOUS))
     for n in ("failed","previous","models","record-audit","snapshot","output","staged","opened"):p.add_argument("--"+n,type=Path)
