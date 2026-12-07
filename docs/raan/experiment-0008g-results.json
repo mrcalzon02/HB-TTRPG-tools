@@ -1,0 +1,3698 @@
+{
+  "experiment": "RAAN-0008G",
+  "date": "2026-12-06",
+  "parent_commit": "b02a4218aeb54c8157c25e14339c34b22b3e958c",
+  "fixture": {
+    "size": 7,
+    "concepts": 49,
+    "coordinates": 4,
+    "relations": 4,
+    "seeds": [
+      103,
+      211,
+      307,
+      419,
+      523
+    ],
+    "phases": [
+      "A",
+      "B",
+      "A"
+    ],
+    "epochs_per_phase": 300,
+    "train_edges": 140,
+    "val_edges": 28,
+    "test_edges": 28,
+    "path_probes": 112,
+    "split_seed_offset": 48001,
+    "initialization_seed_offset": 81013,
+    "random_cull_seed_offset": 94003,
+    "learning_rate": 0.015,
+    "precision": "Float64",
+    "active_budget": 11,
+    "bank_size": 15,
+    "edit_epochs": [
+      60,
+      120,
+      180,
+      240
+    ],
+    "archive_keys": "task ID and dormant slot",
+    "gate_tolerance": 1e-12,
+    "archive_cap": 30
+  },
+  "summary": [
+    {
+      "fixture": "local",
+      "mode": "dense11",
+      "activeParameters": 147,
+      "bankParameters": 147,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "candidateHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ablationTerms": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 0,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.004420369934635465,
+        "sd": 0.002964068368588101,
+        "min": 0.001410493001284479,
+        "max": 0.008307140262693654
+      },
+      "one": {
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.9267857142857142,
+        "sd": 0.098522244458098,
+        "min": 0.7410714285714286,
+        "max": 1
+      },
+      "path16": {
+        "mean": 0.7625,
+        "sd": 0.2334168339416567,
+        "min": 0.3392857142857143,
+        "max": 0.9821428571428571
+      },
+      "earlyA": {
+        "mean": 0.030880564334768205,
+        "sd": 0.015290568542486801,
+        "min": 0.012011672178875896,
+        "max": 0.05659165595021003
+      },
+      "forgetA": {
+        "mean": 0.36332020563862716,
+        "sd": 0.006252003892920629,
+        "min": 0.3540589375917704,
+        "max": 0.3707018881419643
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "dense15",
+      "activeParameters": 199,
+      "bankParameters": 199,
+      "weightProductsPerHop": 180,
+      "trainHidden": 1890000,
+      "maintenanceHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "candidateHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ablationTerms": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 0,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.0026559854272001577,
+        "sd": 0.0009524275561120509,
+        "min": 0.0018861634068160756,
+        "max": 0.004510308368498925
+      },
+      "one": {
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.9607142857142857,
+        "sd": 0.06149705484900915,
+        "min": 0.8392857142857143,
+        "max": 1
+      },
+      "path16": {
+        "mean": 0.8714285714285713,
+        "sd": 0.11088696211614302,
+        "min": 0.6607142857142857,
+        "max": 0.9464285714285714
+      },
+      "earlyA": {
+        "mean": 0.02389357152893813,
+        "sd": 0.007359566715956724,
+        "min": 0.013176273622325669,
+        "max": 0.03242177210697343
+      },
+      "forgetA": {
+        "mean": 0.3699143203414415,
+        "sd": 0.0021977416701742885,
+        "min": 0.36650458116933476,
+        "max": 0.3730165534406707
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "random_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 42672,
+        "sd": 0,
+        "min": 42672,
+        "max": 42672
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.015402020558236838,
+        "sd": 0.009096583029752981,
+        "min": 0.005740358759464131,
+        "max": 0.02824437645643482
+      },
+      "one": {
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.5,
+        "sd": 0.16001833440871324,
+        "min": 0.25892857142857145,
+        "max": 0.6785714285714286
+      },
+      "path16": {
+        "mean": 0.2571428571428571,
+        "sd": 0.09337083187429551,
+        "min": 0.16071428571428573,
+        "max": 0.42857142857142855
+      },
+      "earlyA": {
+        "mean": 0.3387239680548028,
+        "sd": 0.13866962806853841,
+        "min": 0.17314425730000313,
+        "max": 0.5634011893103822
+      },
+      "forgetA": {
+        "mean": 0.32293449140828756,
+        "sd": 0.02138500157306259,
+        "min": 0.3004504856986456,
+        "max": 0.36275443529899976
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "random_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 43842.4,
+        "sd": 359.1866367224705,
+        "min": 43288,
+        "max": 44212
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 1144,
+        "sd": 93.02042786399124,
+        "min": 1040,
+        "max": 1248
+      },
+      "peakArchiveBytes": {
+        "mean": 1144,
+        "sd": 93.02042786399124,
+        "min": 1040,
+        "max": 1248
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 19,
+      "warmSelected": 1,
+      "warmCommitted": 1,
+      "warmRejected": 18,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.0179488978247904,
+        "sd": 0.007712329380666578,
+        "min": 0.007584832788846615,
+        "max": 0.02824437645643482
+      },
+      "one": {
+        "mean": 0.9785714285714284,
+        "sd": 0.04285714285714284,
+        "min": 0.8928571428571429,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.4428571428571429,
+        "sd": 0.13512560294566153,
+        "min": 0.25892857142857145,
+        "max": 0.6428571428571429
+      },
+      "path16": {
+        "mean": 0.21071428571428572,
+        "sd": 0.03771198586061228,
+        "min": 0.16071428571428573,
+        "max": 0.2767857142857143
+      },
+      "earlyA": {
+        "mean": 0.3162389077005588,
+        "sd": 0.160923055362853,
+        "min": 0.12301559368030159,
+        "max": 0.5634011893103822
+      },
+      "forgetA": {
+        "mean": 0.3214952079448547,
+        "sd": 0.02145624522056583,
+        "min": 0.3004504856986456,
+        "max": 0.36275443529899976
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "amplitude_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 42672,
+        "sd": 0,
+        "min": 42672,
+        "max": 42672
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.010130830645875446,
+        "sd": 0.00939008438788173,
+        "min": 0.0034265159210079455,
+        "max": 0.02878769899342274
+      },
+      "one": {
+        "mean": 0.9785714285714286,
+        "sd": 0.04285714285714284,
+        "min": 0.8928571428571429,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.7857142857142857,
+        "sd": 0.21331625941454213,
+        "min": 0.375,
+        "max": 0.9732142857142857
+      },
+      "path16": {
+        "mean": 0.5482142857142858,
+        "sd": 0.25092939489922217,
+        "min": 0.11607142857142858,
+        "max": 0.8125
+      },
+      "earlyA": {
+        "mean": 0.1620168644775321,
+        "sd": 0.09490910725700501,
+        "min": 0.08366606818109121,
+        "max": 0.34648952636305036
+      },
+      "forgetA": {
+        "mean": 0.34557646803207553,
+        "sd": 0.019400693739395222,
+        "min": 0.31591358639288164,
+        "max": 0.37376889964022475
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "amplitude_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 44581.6,
+        "sd": 230.4860950252748,
+        "min": 44212,
+        "max": 44828
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 936,
+        "sd": 93.02042786399124,
+        "min": 832,
+        "max": 1040
+      },
+      "peakArchiveBytes": {
+        "mean": 936,
+        "sd": 93.02042786399124,
+        "min": 832,
+        "max": 1040
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 31,
+      "warmSelected": 5,
+      "warmCommitted": 5,
+      "warmRejected": 26,
+      "returnAWarm": 2,
+      "mse": {
+        "mean": 0.011168450949031494,
+        "sd": 0.01147667823703906,
+        "min": 0.0034794266584425543,
+        "max": 0.03402919198983455
+      },
+      "one": {
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.7892857142857144,
+        "sd": 0.26813081257673693,
+        "min": 0.25892857142857145,
+        "max": 0.9821428571428571
+      },
+      "path16": {
+        "mean": 0.5767857142857142,
+        "sd": 0.2501657613728651,
+        "min": 0.09821428571428571,
+        "max": 0.8125
+      },
+      "earlyA": {
+        "mean": 0.17984568237870793,
+        "sd": 0.08916293250764518,
+        "min": 0.08366606818109121,
+        "max": 0.34648952636305036
+      },
+      "forgetA": {
+        "mean": 0.34745367400439653,
+        "sd": 0.01730238798008215,
+        "min": 0.3242763916714405,
+        "max": 0.3747921242232706
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "utility_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 42672,
+        "sd": 0,
+        "min": 42672,
+        "max": 42672
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.00917989195890394,
+        "sd": 0.0034360846899555908,
+        "min": 0.006064915076282424,
+        "max": 0.015754678008980328
+      },
+      "one": {
+        "mean": 0.9928571428571429,
+        "sd": 0.01428571428571428,
+        "min": 0.9642857142857143,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.7303571428571429,
+        "sd": 0.09077332162242023,
+        "min": 0.6160714285714286,
+        "max": 0.8839285714285714
+      },
+      "path16": {
+        "mean": 0.4625,
+        "sd": 0.05960114024385226,
+        "min": 0.35714285714285715,
+        "max": 0.5267857142857143
+      },
+      "earlyA": {
+        "mean": 0.1482517854355731,
+        "sd": 0.03896921840981781,
+        "min": 0.08608782718392681,
+        "max": 0.2019596323820257
+      },
+      "forgetA": {
+        "mean": 0.35949913486264884,
+        "sd": 0.01471697507459383,
+        "min": 0.337810358197062,
+        "max": 0.37621144962839415
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "utility_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 44704.8,
+        "sd": 314.09960203731555,
+        "min": 44212,
+        "max": 45136
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 811.2,
+        "sd": 121.28379941278224,
+        "min": 624,
+        "max": 936
+      },
+      "peakArchiveBytes": {
+        "mean": 811.2,
+        "sd": 121.28379941278224,
+        "min": 624,
+        "max": 936
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 33,
+      "warmSelected": 8,
+      "warmCommitted": 8,
+      "warmRejected": 25,
+      "returnAWarm": 6,
+      "mse": {
+        "mean": 0.009446524953582825,
+        "sd": 0.0029020418820217874,
+        "min": 0.006825084422886804,
+        "max": 0.014750828047065333
+      },
+      "one": {
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.7339285714285715,
+        "sd": 0.08364313163307407,
+        "min": 0.6160714285714286,
+        "max": 0.8303571428571429
+      },
+      "path16": {
+        "mean": 0.4482142857142858,
+        "sd": 0.09738284431739988,
+        "min": 0.3392857142857143,
+        "max": 0.6160714285714286
+      },
+      "earlyA": {
+        "mean": 0.14910813548952867,
+        "sd": 0.030167989083406465,
+        "min": 0.12180663280466415,
+        "max": 0.2019596323820257
+      },
+      "forgetA": {
+        "mean": 0.35981962734153894,
+        "sd": 0.014970387973642843,
+        "min": 0.337810358197062,
+        "max": 0.3772335244901253
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "utility_gated_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 46244.8,
+        "sd": 150.88856815544375,
+        "min": 46060,
+        "max": 46368
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 2,
+      "rejected": 58,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.007553203375870572,
+        "sd": 0.0042777043229450945,
+        "min": 0.001410493001284479,
+        "max": 0.014608818724330574
+      },
+      "one": {
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.8142857142857143,
+        "sd": 0.14783730025585146,
+        "min": 0.5714285714285714,
+        "max": 1
+      },
+      "path16": {
+        "mean": 0.5625,
+        "sd": 0.25889778142056336,
+        "min": 0.26785714285714285,
+        "max": 0.9821428571428571
+      },
+      "earlyA": {
+        "mean": 0.036355098655222504,
+        "sd": 0.018261561803749164,
+        "min": 0.012011672178875896,
+        "max": 0.058135577607961716
+      },
+      "forgetA": {
+        "mean": 0.362218280676461,
+        "sd": 0.004926776257402745,
+        "min": 0.35488433698197347,
+        "max": 0.36736562088615077
+      }
+    },
+    {
+      "fixture": "local",
+      "mode": "utility_gated_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 46429.6,
+        "sd": 301.77713631088756,
+        "min": 46060,
+        "max": 46984
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 41.6,
+        "sd": 50.9493866498901,
+        "min": 0,
+        "max": 104
+      },
+      "peakArchiveBytes": {
+        "mean": 41.6,
+        "sd": 50.9493866498901,
+        "min": 0,
+        "max": 104
+      },
+      "accepted": 2,
+      "rejected": 58,
+      "warmOffered": 3,
+      "warmSelected": 2,
+      "warmCommitted": 0,
+      "warmRejected": 1,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.007553203375870572,
+        "sd": 0.0042777043229450945,
+        "min": 0.001410493001284479,
+        "max": 0.014608818724330574
+      },
+      "one": {
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "path8": {
+        "mean": 0.8142857142857143,
+        "sd": 0.14783730025585146,
+        "min": 0.5714285714285714,
+        "max": 1
+      },
+      "path16": {
+        "mean": 0.5625,
+        "sd": 0.25889778142056336,
+        "min": 0.26785714285714285,
+        "max": 0.9821428571428571
+      },
+      "earlyA": {
+        "mean": 0.036355098655222504,
+        "sd": 0.018261561803749164,
+        "min": 0.012011672178875896,
+        "max": 0.058135577607961716
+      },
+      "forgetA": {
+        "mean": 0.362218280676461,
+        "sd": 0.004926776257402745,
+        "min": 0.35488433698197347,
+        "max": 0.36736562088615077
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "dense11",
+      "activeParameters": 147,
+      "bankParameters": 147,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "candidateHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ablationTerms": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 0,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.1819569675084352,
+        "sd": 0.03335456187428532,
+        "min": 0.13669627277521368,
+        "max": 0.2325580767446476
+      },
+      "one": {
+        "mean": 0.37142857142857144,
+        "sd": 0.09202927661946518,
+        "min": 0.25,
+        "max": 0.5
+      },
+      "path8": {
+        "mean": 0.026785714285714284,
+        "sd": 0.015971914124998498,
+        "min": 0.008928571428571428,
+        "max": 0.05357142857142857
+      },
+      "path16": {
+        "mean": 0.02321428571428571,
+        "sd": 0.012111303541295122,
+        "min": 0.008928571428571428,
+        "max": 0.03571428571428571
+      },
+      "earlyA": {
+        "mean": 0.2629118223599399,
+        "sd": 0.0351652927038946,
+        "min": 0.22573435248262144,
+        "max": 0.31961285557001
+      },
+      "forgetA": {
+        "mean": 0.8731304928419277,
+        "sd": 0.09560388415421378,
+        "min": 0.7285952475976776,
+        "max": 1.0220969980972034
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "dense15",
+      "activeParameters": 199,
+      "bankParameters": 199,
+      "weightProductsPerHop": 180,
+      "trainHidden": 1890000,
+      "maintenanceHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "candidateHidden": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ablationTerms": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 0,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.09318561431138157,
+        "sd": 0.017783545560748744,
+        "min": 0.07454260024985972,
+        "max": 0.12272429604393899
+      },
+      "one": {
+        "mean": 0.6642857142857144,
+        "sd": 0.1,
+        "min": 0.5,
+        "max": 0.7857142857142857
+      },
+      "path8": {
+        "mean": 0.030357142857142853,
+        "sd": 0.0165600330276709,
+        "min": 0.008928571428571428,
+        "max": 0.05357142857142857
+      },
+      "path16": {
+        "mean": 0.024999999999999994,
+        "sd": 0.013122266479195599,
+        "min": 0.008928571428571428,
+        "max": 0.044642857142857144
+      },
+      "earlyA": {
+        "mean": 0.20749569489817782,
+        "sd": 0.02453196570998537,
+        "min": 0.18321279260647585,
+        "max": 0.2416925367817451
+      },
+      "forgetA": {
+        "mean": 0.9016587591377172,
+        "sd": 0.08476989502082523,
+        "min": 0.780394297002088,
+        "max": 1.0363602180624796
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "random_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 42672,
+        "sd": 0,
+        "min": 42672,
+        "max": 42672
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.20376705038372406,
+        "sd": 0.024687989248352946,
+        "min": 0.16980271887231116,
+        "max": 0.23661934099010226
+      },
+      "one": {
+        "mean": 0.30714285714285716,
+        "sd": 0.11203133672398659,
+        "min": 0.17857142857142858,
+        "max": 0.5
+      },
+      "path8": {
+        "mean": 0.017857142857142856,
+        "sd": 0.013832083379312203,
+        "min": 0.008928571428571428,
+        "max": 0.044642857142857144
+      },
+      "path16": {
+        "mean": 0.010714285714285713,
+        "sd": 0.006681531047810609,
+        "min": 0,
+        "max": 0.017857142857142856
+      },
+      "earlyA": {
+        "mean": 0.4643607545012943,
+        "sd": 0.09566283799395478,
+        "min": 0.35669627626157124,
+        "max": 0.6254532672865115
+      },
+      "forgetA": {
+        "mean": 0.7286589815689848,
+        "sd": 0.09283881820347045,
+        "min": 0.5894837744207523,
+        "max": 0.8299494335324147
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "random_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 43842.4,
+        "sd": 359.1866367224705,
+        "min": 43288,
+        "max": 44212
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 1081.6,
+        "sd": 106.05960588272993,
+        "min": 936,
+        "max": 1248
+      },
+      "peakArchiveBytes": {
+        "mean": 1081.6,
+        "sd": 106.05960588272993,
+        "min": 936,
+        "max": 1248
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 19,
+      "warmSelected": 2,
+      "warmCommitted": 2,
+      "warmRejected": 17,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.21507520931017962,
+        "sd": 0.02460557167277007,
+        "min": 0.16980271887231116,
+        "max": 0.23751189333368547
+      },
+      "one": {
+        "mean": 0.3,
+        "sd": 0.11203133672398659,
+        "min": 0.17857142857142858,
+        "max": 0.5
+      },
+      "path8": {
+        "mean": 0.017857142857142856,
+        "sd": 0.013832083379312203,
+        "min": 0.008928571428571428,
+        "max": 0.044642857142857144
+      },
+      "path16": {
+        "mean": 0.023214285714285708,
+        "sd": 0.02004459314343183,
+        "min": 0.008928571428571428,
+        "max": 0.0625
+      },
+      "earlyA": {
+        "mean": 0.46335543528494433,
+        "sd": 0.09628565451051509,
+        "min": 0.35669627626157124,
+        "max": 0.6254532672865115
+      },
+      "forgetA": {
+        "mean": 0.7466137090075955,
+        "sd": 0.11638651137168096,
+        "min": 0.5894837744207523,
+        "max": 0.9197230707254688
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "amplitude_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 42672,
+        "sd": 0,
+        "min": 42672,
+        "max": 42672
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.2066345577061978,
+        "sd": 0.025044231484620844,
+        "min": 0.1811877808624129,
+        "max": 0.23677253535840626
+      },
+      "one": {
+        "mean": 0.32142857142857145,
+        "sd": 0.09313146293146642,
+        "min": 0.17857142857142858,
+        "max": 0.4642857142857143
+      },
+      "path8": {
+        "mean": 0.025,
+        "sd": 0.015361295119718977,
+        "min": 0,
+        "max": 0.044642857142857144
+      },
+      "path16": {
+        "mean": 0.010714285714285713,
+        "sd": 0.008748177652797062,
+        "min": 0,
+        "max": 0.026785714285714284
+      },
+      "earlyA": {
+        "mean": 0.3638627648825268,
+        "sd": 0.034986447017322925,
+        "min": 0.3145167729090353,
+        "max": 0.41528135992025367
+      },
+      "forgetA": {
+        "mean": 0.8313667583256207,
+        "sd": 0.11981557717773811,
+        "min": 0.7163671959441212,
+        "max": 1.0442374322882695
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "amplitude_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 44458.4,
+        "sd": 230.4860950252748,
+        "min": 44212,
+        "max": 44828
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 977.6,
+        "sd": 83.2,
+        "min": 832,
+        "max": 1040
+      },
+      "peakArchiveBytes": {
+        "mean": 977.6,
+        "sd": 83.2,
+        "min": 832,
+        "max": 1040
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 29,
+      "warmSelected": 7,
+      "warmCommitted": 7,
+      "warmRejected": 22,
+      "returnAWarm": 4,
+      "mse": {
+        "mean": 0.21148787668536806,
+        "sd": 0.02415584548448095,
+        "min": 0.1821462540264121,
+        "max": 0.24252503470204737
+      },
+      "one": {
+        "mean": 0.3071428571428571,
+        "sd": 0.08017837257372731,
+        "min": 0.25,
+        "max": 0.4642857142857143
+      },
+      "path8": {
+        "mean": 0.023214285714285715,
+        "sd": 0.01336306209562122,
+        "min": 0.008928571428571428,
+        "max": 0.044642857142857144
+      },
+      "path16": {
+        "mean": 0.01964285714285714,
+        "sd": 0.013122266479195597,
+        "min": 0.008928571428571428,
+        "max": 0.03571428571428571
+      },
+      "earlyA": {
+        "mean": 0.389821170138806,
+        "sd": 0.05912121142055497,
+        "min": 0.327040963361607,
+        "max": 0.48978360720336916
+      },
+      "forgetA": {
+        "mean": 0.82470684332819,
+        "sd": 0.11780950012684459,
+        "min": 0.7260412684144049,
+        "max": 1.0329101657549375
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "utility_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 42672,
+        "sd": 0,
+        "min": 42672,
+        "max": 42672
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.21248619297408275,
+        "sd": 0.02767181782289286,
+        "min": 0.17099341902513854,
+        "max": 0.2508637530998653
+      },
+      "one": {
+        "mean": 0.3571428571428571,
+        "sd": 0.06388765649999399,
+        "min": 0.2857142857142857,
+        "max": 0.4642857142857143
+      },
+      "path8": {
+        "mean": 0.01964285714285714,
+        "sd": 0.008748177652797064,
+        "min": 0.008928571428571428,
+        "max": 0.026785714285714284
+      },
+      "path16": {
+        "mean": 0.017857142857142856,
+        "sd": 0.016940773179473463,
+        "min": 0,
+        "max": 0.044642857142857144
+      },
+      "earlyA": {
+        "mean": 0.3522794757444201,
+        "sd": 0.08189676003930817,
+        "min": 0.257406977772603,
+        "max": 0.4985884390893989
+      },
+      "forgetA": {
+        "mean": 0.8011709500735241,
+        "sd": 0.15033955730033088,
+        "min": 0.6697066178956658,
+        "max": 1.0549876716858198
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "utility_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 44581.6,
+        "sd": 452.6657044663313,
+        "min": 43904,
+        "max": 45136
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 790.4,
+        "sd": 83.2,
+        "min": 728,
+        "max": 936
+      },
+      "peakArchiveBytes": {
+        "mean": 790.4,
+        "sd": 83.2,
+        "min": 728,
+        "max": 936
+      },
+      "accepted": 60,
+      "rejected": 0,
+      "warmOffered": 31,
+      "warmSelected": 17,
+      "warmCommitted": 17,
+      "warmRejected": 14,
+      "returnAWarm": 9,
+      "mse": {
+        "mean": 0.19582119954852475,
+        "sd": 0.038188001811069086,
+        "min": 0.15396891762010403,
+        "max": 0.2498458279352202
+      },
+      "one": {
+        "mean": 0.37857142857142856,
+        "sd": 0.03642156795423416,
+        "min": 0.32142857142857145,
+        "max": 0.42857142857142855
+      },
+      "path8": {
+        "mean": 0.01607142857142857,
+        "sd": 0.00668153104781061,
+        "min": 0.008928571428571428,
+        "max": 0.026785714285714284
+      },
+      "path16": {
+        "mean": 0.017857142857142856,
+        "sd": 0.012626906806902635,
+        "min": 0,
+        "max": 0.03571428571428571
+      },
+      "earlyA": {
+        "mean": 0.37988540313243463,
+        "sd": 0.07009842985292271,
+        "min": 0.29711429577333853,
+        "max": 0.4985884390893989
+      },
+      "forgetA": {
+        "mean": 0.7855558173207743,
+        "sd": 0.10283768996264457,
+        "min": 0.6697066178956658,
+        "max": 0.9153377702066355
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "utility_gated_cold",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 46183.2,
+        "sd": 150.88856815544378,
+        "min": 46060,
+        "max": 46368
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakArchiveBytes": {
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "accepted": 3,
+      "rejected": 57,
+      "warmOffered": 0,
+      "warmSelected": 0,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.1504382107871714,
+        "sd": 0.01659471160638333,
+        "min": 0.12674248605409608,
+        "max": 0.1750755033058317
+      },
+      "one": {
+        "mean": 0.45714285714285713,
+        "sd": 0.09948848769417228,
+        "min": 0.2857142857142857,
+        "max": 0.5714285714285714
+      },
+      "path8": {
+        "mean": 0.02142857142857143,
+        "sd": 0.009105391988558543,
+        "min": 0.008928571428571428,
+        "max": 0.03571428571428571
+      },
+      "path16": {
+        "mean": 0.03214285714285714,
+        "sd": 0.004374088826398532,
+        "min": 0.026785714285714284,
+        "max": 0.03571428571428571
+      },
+      "earlyA": {
+        "mean": 0.23477598220294604,
+        "sd": 0.03591666258770846,
+        "min": 0.16956551667508363,
+        "max": 0.27258681117919503
+      },
+      "forgetA": {
+        "mean": 0.8483530639799192,
+        "sd": 0.08499439999984774,
+        "min": 0.7560779274061614,
+        "max": 0.9905677098479387
+      }
+    },
+    {
+      "fixture": "coupled",
+      "mode": "utility_gated_warm",
+      "activeParameters": 147,
+      "bankParameters": 199,
+      "weightProductsPerHop": 132,
+      "trainHidden": 1386000,
+      "maintenanceHidden": {
+        "mean": 46306.4,
+        "sd": 123.2,
+        "min": 46060,
+        "max": 46368
+      },
+      "candidateHidden": {
+        "mean": 6720,
+        "sd": 0,
+        "min": 6720,
+        "max": 6720
+      },
+      "ablationTerms": {
+        "mean": 73920,
+        "sd": 0,
+        "min": 73920,
+        "max": 73920
+      },
+      "archiveBytes": {
+        "mean": 62.4,
+        "sd": 50.9493866498901,
+        "min": 0,
+        "max": 104
+      },
+      "peakArchiveBytes": {
+        "mean": 62.4,
+        "sd": 50.9493866498901,
+        "min": 0,
+        "max": 104
+      },
+      "accepted": 3,
+      "rejected": 57,
+      "warmOffered": 2,
+      "warmSelected": 2,
+      "warmCommitted": 0,
+      "warmRejected": 0,
+      "returnAWarm": 0,
+      "mse": {
+        "mean": 0.1504382107871714,
+        "sd": 0.01659471160638333,
+        "min": 0.12674248605409608,
+        "max": 0.1750755033058317
+      },
+      "one": {
+        "mean": 0.45714285714285713,
+        "sd": 0.09948848769417228,
+        "min": 0.2857142857142857,
+        "max": 0.5714285714285714
+      },
+      "path8": {
+        "mean": 0.02142857142857143,
+        "sd": 0.009105391988558543,
+        "min": 0.008928571428571428,
+        "max": 0.03571428571428571
+      },
+      "path16": {
+        "mean": 0.03214285714285714,
+        "sd": 0.004374088826398532,
+        "min": 0.026785714285714284,
+        "max": 0.03571428571428571
+      },
+      "earlyA": {
+        "mean": 0.23477598220294604,
+        "sd": 0.03591666258770846,
+        "min": 0.16956551667508363,
+        "max": 0.27258681117919503
+      },
+      "forgetA": {
+        "mean": 0.8483530639799192,
+        "sd": 0.08499439999984774,
+        "min": 0.7560779274061614,
+        "max": 0.9905677098479387
+      }
+    }
+  ],
+  "factorial": [
+    {
+      "fixture": "local",
+      "control": "random",
+      "effects": {
+        "mse": {
+          "utilityEffect": {
+            "mean": -0.006222128599332897,
+            "sd": 0.011406785070204468,
+            "min": -0.022179461380152393,
+            "max": 0.010014319249516197
+          },
+          "archiveControlEffect": {
+            "mean": 0.0025468772665535634,
+            "sd": 0.005093754533107127,
+            "min": 0,
+            "max": 0.012734386332767817
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.00026663299467888715,
+            "sd": 0.0008246469042247587,
+            "min": -0.001003849961914995,
+            "max": 0.0014691889677305777
+          },
+          "interaction": {
+            "mean": -0.002280244271874677,
+            "sd": 0.005753077965713859,
+            "min": -0.013738236294682814,
+            "max": 0.001469188967730576
+          },
+          "combinedBeatsBoth": 1
+        },
+        "one": {
+          "utilityEffect": {
+            "mean": -0.00714285714285714,
+            "sd": 0.01428571428571428,
+            "min": -0.0357142857142857,
+            "max": 0
+          },
+          "archiveControlEffect": {
+            "mean": -0.02142857142857142,
+            "sd": 0.04285714285714284,
+            "min": -0.1071428571428571,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.00714285714285714,
+            "sd": 0.01428571428571428,
+            "min": 0,
+            "max": 0.0357142857142857
+          },
+          "interaction": {
+            "mean": 0.02857142857142856,
+            "sd": 0.04164965639175213,
+            "min": 0,
+            "max": 0.1071428571428571
+          },
+          "combinedBeatsBoth": 0
+        },
+        "path8": {
+          "utilityEffect": {
+            "mean": 0.2303571428571428,
+            "sd": 0.22011418650791412,
+            "min": -0.0625,
+            "max": 0.5089285714285714
+          },
+          "archiveControlEffect": {
+            "mean": -0.05714285714285715,
+            "sd": 0.11428571428571428,
+            "min": -0.28571428571428575,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.003571428571428581,
+            "sd": 0.042483490190608306,
+            "min": -0.0625,
+            "max": 0.07142857142857151
+          },
+          "interaction": {
+            "mean": 0.060714285714285735,
+            "sd": 0.12024104192523162,
+            "min": -0.0625,
+            "max": 0.28571428571428575
+          },
+          "combinedBeatsBoth": 2
+        },
+        "path16": {
+          "utilityEffect": {
+            "mean": 0.20535714285714288,
+            "sd": 0.14363626822993003,
+            "min": -0.0714285714285714,
+            "max": 0.3482142857142857
+          },
+          "archiveControlEffect": {
+            "mean": -0.04642857142857142,
+            "sd": 0.09285714285714283,
+            "min": -0.23214285714285712,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.01428571428571428,
+            "sd": 0.07440238091428449,
+            "min": -0.14285714285714285,
+            "max": 0.0892857142857143
+          },
+          "interaction": {
+            "mean": 0.03214285714285714,
+            "sd": 0.1175862688082452,
+            "min": -0.14285714285714288,
+            "max": 0.21428571428571427
+          },
+          "combinedBeatsBoth": 1
+        },
+        "earlyA": {
+          "utilityEffect": {
+            "mean": -0.1904721826192297,
+            "sd": 0.10325819312176604,
+            "min": -0.3614415569283565,
+            "max": -0.08705643011607632
+          },
+          "archiveControlEffect": {
+            "mean": -0.022485060354244038,
+            "sd": 0.04497012070848807,
+            "min": -0.11242530177122019,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.0008563500539555569,
+            "sd": 0.02126243093833235,
+            "min": -0.03143705535095956,
+            "max": 0.03571880562073734
+          },
+          "interaction": {
+            "mean": 0.023341410408199592,
+            "sd": 0.04935476228945125,
+            "min": -0.031437055350959586,
+            "max": 0.11242530177122019
+          },
+          "combinedBeatsBoth": 1
+        },
+        "forgetA": {
+          "utilityEffect": {
+            "mean": 0.03656464345436128,
+            "sd": 0.03536150468049412,
+            "min": -0.024944077101937745,
+            "max": 0.07576096392974857
+          },
+          "archiveControlEffect": {
+            "mean": -0.00143928346343285,
+            "sd": 0.0028785669268657,
+            "min": -0.00719641731716425,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.0003204924788901331,
+            "sd": 0.00041663162769845066,
+            "min": 0,
+            "max": 0.0010220748617311703
+          },
+          "interaction": {
+            "mean": 0.001759775942322983,
+            "sd": 0.002745390758271281,
+            "min": 0,
+            "max": 0.00719641731716425
+          },
+          "combinedBeatsBoth": 0
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "control": "amplitude",
+      "effects": {
+        "mse": {
+          "utilityEffect": {
+            "mean": -0.0009509386869715059,
+            "sd": 0.010824845929241253,
+            "min": -0.021944190399536927,
+            "max": 0.00940101106259271
+          },
+          "archiveControlEffect": {
+            "mean": 0.001037620303156049,
+            "sd": 0.01598348290695583,
+            "min": -0.022695322168117087,
+            "max": 0.02770642639024668
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.00026663299467888715,
+            "sd": 0.0008246469042247587,
+            "min": -0.001003849961914995,
+            "max": 0.0014691889677305777
+          },
+          "interaction": {
+            "mean": -0.0007709873084771612,
+            "sd": 0.015536535579284012,
+            "min": -0.026237237422516102,
+            "max": 0.02280297878909156
+          },
+          "combinedBeatsBoth": 0
+        },
+        "one": {
+          "utilityEffect": {
+            "mean": 0.01428571428571428,
+            "sd": 0.04844521416518047,
+            "min": -0.0357142857142857,
+            "max": 0.1071428571428571
+          },
+          "archiveControlEffect": {
+            "mean": 0.02142857142857142,
+            "sd": 0.04285714285714284,
+            "min": 0,
+            "max": 0.1071428571428571
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.00714285714285714,
+            "sd": 0.01428571428571428,
+            "min": 0,
+            "max": 0.0357142857142857
+          },
+          "interaction": {
+            "mean": -0.01428571428571428,
+            "sd": 0.04844521416518047,
+            "min": -0.1071428571428571,
+            "max": 0.0357142857142857
+          },
+          "combinedBeatsBoth": 0
+        },
+        "path8": {
+          "utilityEffect": {
+            "mean": -0.05535714285714286,
+            "sd": 0.23251344047172842,
+            "min": -0.2589285714285714,
+            "max": 0.3839285714285714
+          },
+          "archiveControlEffect": {
+            "mean": 0.003571428571428581,
+            "sd": 0.33084423549952513,
+            "min": -0.5357142857142856,
+            "max": 0.5089285714285714
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.003571428571428581,
+            "sd": 0.042483490190608306,
+            "min": -0.0625,
+            "max": 0.07142857142857151
+          },
+          "interaction": {
+            "mean": -2.2204460492503132e-17,
+            "sd": 0.3144581507473268,
+            "min": -0.4374999999999999,
+            "max": 0.544642857142857
+          },
+          "combinedBeatsBoth": 1
+        },
+        "path16": {
+          "utilityEffect": {
+            "mean": -0.0857142857142857,
+            "sd": 0.2877494481279837,
+            "min": -0.36607142857142855,
+            "max": 0.4107142857142857
+          },
+          "archiveControlEffect": {
+            "mean": 0.028571428571428546,
+            "sd": 0.277872291177227,
+            "min": -0.34821428571428575,
+            "max": 0.5178571428571428
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.01428571428571428,
+            "sd": 0.07440238091428449,
+            "min": -0.14285714285714285,
+            "max": 0.0892857142857143
+          },
+          "interaction": {
+            "mean": -0.04285714285714284,
+            "sd": 0.20866130646654768,
+            "min": -0.4285714285714285,
+            "max": 0.2053571428571429
+          },
+          "combinedBeatsBoth": 0
+        },
+        "earlyA": {
+          "utilityEffect": {
+            "mean": -0.013765079041958986,
+            "sd": 0.08952626297279878,
+            "min": -0.18294445511829593,
+            "max": 0.07205863382535171
+          },
+          "archiveControlEffect": {
+            "mean": 0.017828817901175797,
+            "sd": 0.027699370915723928,
+            "min": 0,
+            "max": 0.07151898463008152
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.0008563500539555569,
+            "sd": 0.02126243093833235,
+            "min": -0.03143705535095956,
+            "max": 0.03571880562073734
+          },
+          "interaction": {
+            "mean": -0.01697246784722024,
+            "sd": 0.021205777793292288,
+            "min": -0.04906216022675702,
+            "max": 0
+          },
+          "combinedBeatsBoth": 1
+        },
+        "forgetA": {
+          "utilityEffect": {
+            "mean": 0.013922666830573272,
+            "sd": 0.01777824351715343,
+            "min": -0.0064996512612283674,
+            "max": 0.04581287104073073
+          },
+          "archiveControlEffect": {
+            "mean": 0.0018772059723209389,
+            "sd": 0.003266924834208905,
+            "min": 0,
+            "max": 0.008362805278558871
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.0003204924788901331,
+            "sd": 0.00041663162769845066,
+            "min": 0,
+            "max": 0.0010220748617311703
+          },
+          "interaction": {
+            "mean": -0.0015567134934308057,
+            "sd": 0.0031128521580527082,
+            "min": -0.007782417745839376,
+            "max": 0
+          },
+          "combinedBeatsBoth": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "control": "random",
+      "effects": {
+        "mse": {
+          "utilityEffect": {
+            "mean": 0.008719142590358702,
+            "sd": 0.038450018980220955,
+            "min": -0.06562592196496372,
+            "max": 0.039203965274200975
+          },
+          "archiveControlEffect": {
+            "mean": 0.011308158926455564,
+            "sd": 0.022616317852911124,
+            "min": 0,
+            "max": 0.05654079463227782
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.016664993425558043,
+            "sd": 0.034225308029426804,
+            "min": -0.07256240653108054,
+            "max": 0.03247392067731916
+          },
+          "interaction": {
+            "mean": -0.027973152352013607,
+            "sd": 0.023906656868652405,
+            "min": -0.07256240653108054,
+            "max": -0.001017925164645106
+          },
+          "combinedBeatsBoth": 2
+        },
+        "one": {
+          "utilityEffect": {
+            "mean": 0.04999999999999999,
+            "sd": 0.13665090335506422,
+            "min": -0.10714285714285715,
+            "max": 0.2857142857142857
+          },
+          "archiveControlEffect": {
+            "mean": -0.0071428571428571504,
+            "sd": 0.014285714285714301,
+            "min": -0.035714285714285754,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.02142857142857142,
+            "sd": 0.03642156795423419,
+            "min": -0.035714285714285754,
+            "max": 0.0714285714285714
+          },
+          "interaction": {
+            "mean": 0.02857142857142857,
+            "sd": 0.041649656391752166,
+            "min": -0.035714285714285754,
+            "max": 0.07142857142857151
+          },
+          "combinedBeatsBoth": 3
+        },
+        "path8": {
+          "utilityEffect": {
+            "mean": 0.001785714285714285,
+            "sd": 0.014285714285714285,
+            "min": -0.01785714285714286,
+            "max": 0.017857142857142856
+          },
+          "archiveControlEffect": {
+            "mean": 0,
+            "sd": 0,
+            "min": 0,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.0035714285714285713,
+            "sd": 0.009105391988558543,
+            "min": -0.017857142857142856,
+            "max": 0.008928571428571428
+          },
+          "interaction": {
+            "mean": -0.0035714285714285718,
+            "sd": 0.009105391988558543,
+            "min": -0.017857142857142856,
+            "max": 0.008928571428571428
+          },
+          "combinedBeatsBoth": 1
+        },
+        "path16": {
+          "utilityEffect": {
+            "mean": 0.007142857142857143,
+            "sd": 0.019066211164341623,
+            "min": -0.017857142857142856,
+            "max": 0.03571428571428571
+          },
+          "archiveControlEffect": {
+            "mean": 0.0125,
+            "sd": 0.025000000000000005,
+            "min": 0,
+            "max": 0.0625
+          },
+          "archiveUtilityEffect": {
+            "mean": 0,
+            "sd": 0.018728729431609848,
+            "min": -0.03571428571428571,
+            "max": 0.017857142857142856
+          },
+          "interaction": {
+            "mean": -0.0125,
+            "sd": 0.027432663385245033,
+            "min": -0.053571428571428575,
+            "max": 0.017857142857142856
+          },
+          "combinedBeatsBoth": 1
+        },
+        "earlyA": {
+          "utilityEffect": {
+            "mean": -0.11208127875687415,
+            "sd": 0.16570179541280436,
+            "min": -0.3241773873429212,
+            "max": 0.14189216282782768
+          },
+          "archiveControlEffect": {
+            "mean": -0.001005319216349998,
+            "sd": 0.002010638432699996,
+            "min": -0.00502659608174999,
+            "max": 0
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.027605927388014494,
+            "sd": 0.02681464098606502,
+            "min": -0.004161584170251809,
+            "max": 0.06496559539512797
+          },
+          "interaction": {
+            "mean": 0.028611246604364492,
+            "sd": 0.0269410143831171,
+            "min": -0.004161584170251809,
+            "max": 0.06496559539512797
+          },
+          "combinedBeatsBoth": 1
+        },
+        "forgetA": {
+          "utilityEffect": {
+            "mean": 0.07251196850453938,
+            "sd": 0.08916943792077218,
+            "min": -0.03998086285319835,
+            "max": 0.23072613156266208
+          },
+          "archiveControlEffect": {
+            "mean": 0.017954727438610818,
+            "sd": 0.035909454877221636,
+            "min": 0,
+            "max": 0.08977363719305409
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.015615132752749838,
+            "sd": 0.07263045482599262,
+            "min": -0.1551061654877679,
+            "max": 0.05504100099164577
+          },
+          "interaction": {
+            "mean": -0.033569860191360656,
+            "sd": 0.07207701543381138,
+            "min": -0.1551061654877679,
+            "max": 0.05504100099164577
+          },
+          "combinedBeatsBoth": 1
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "control": "amplitude",
+      "effects": {
+        "mse": {
+          "utilityEffect": {
+            "mean": 0.005851635267884997,
+            "sd": 0.03948369199109622,
+            "min": -0.03831393317764195,
+            "max": 0.05413710561082741
+          },
+          "archiveControlEffect": {
+            "mean": 0.004853318979170257,
+            "sd": 0.02306166939060577,
+            "min": -0.01726493776281024,
+            "max": 0.0479372916487214
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.016664993425558043,
+            "sd": 0.034225308029426804,
+            "min": -0.07256240653108054,
+            "max": 0.03247392067731916
+          },
+          "interaction": {
+            "mean": -0.021518312404728297,
+            "sd": 0.051760669127162706,
+            "min": -0.12049969817980191,
+            "max": 0.026721421333678053
+          },
+          "combinedBeatsBoth": 3
+        },
+        "one": {
+          "utilityEffect": {
+            "mean": 0.03571428571428571,
+            "sd": 0.059761430466719674,
+            "min": -0.0357142857142857,
+            "max": 0.10714285714285715
+          },
+          "archiveControlEffect": {
+            "mean": -0.014285714285714296,
+            "sd": 0.053452248382484885,
+            "min": -0.07142857142857145,
+            "max": 0.07142857142857142
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.02142857142857142,
+            "sd": 0.03642156795423419,
+            "min": -0.035714285714285754,
+            "max": 0.0714285714285714
+          },
+          "interaction": {
+            "mean": 0.035714285714285726,
+            "sd": 0.07491491772643938,
+            "min": -0.0357142857142857,
+            "max": 0.14285714285714285
+          },
+          "combinedBeatsBoth": 3
+        },
+        "path8": {
+          "utilityEffect": {
+            "mean": -0.005357142857142857,
+            "sd": 0.0165600330276709,
+            "min": -0.03571428571428571,
+            "max": 0.008928571428571428
+          },
+          "archiveControlEffect": {
+            "mean": -0.0017857142857142857,
+            "sd": 0.00668153104781061,
+            "min": -0.008928571428571428,
+            "max": 0.008928571428571428
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.0035714285714285713,
+            "sd": 0.009105391988558543,
+            "min": -0.017857142857142856,
+            "max": 0.008928571428571428
+          },
+          "interaction": {
+            "mean": -0.001785714285714285,
+            "sd": 0.008748177652797066,
+            "min": -0.008928571428571428,
+            "max": 0.008928571428571432
+          },
+          "combinedBeatsBoth": 0
+        },
+        "path16": {
+          "utilityEffect": {
+            "mean": 0.007142857142857145,
+            "sd": 0.024222607082590244,
+            "min": -0.026785714285714284,
+            "max": 0.044642857142857144
+          },
+          "archiveControlEffect": {
+            "mean": 0.008928571428571428,
+            "sd": 0.013832083379312202,
+            "min": 0,
+            "max": 0.03571428571428571
+          },
+          "archiveUtilityEffect": {
+            "mean": 0,
+            "sd": 0.018728729431609848,
+            "min": -0.03571428571428571,
+            "max": 0.017857142857142856
+          },
+          "interaction": {
+            "mean": -0.00892857142857143,
+            "sd": 0.03144074439581966,
+            "min": -0.07142857142857142,
+            "max": 0.008928571428571428
+          },
+          "combinedBeatsBoth": 2
+        },
+        "earlyA": {
+          "utilityEffect": {
+            "mean": -0.011583289138106656,
+            "sd": 0.06157635422552503,
+            "min": -0.07950030588179308,
+            "max": 0.08330707916914526
+          },
+          "archiveControlEffect": {
+            "mean": 0.025958405256279227,
+            "sd": 0.0432010385912515,
+            "min": 0,
+            "max": 0.1118697831162655
+          },
+          "archiveUtilityEffect": {
+            "mean": 0.027605927388014494,
+            "sd": 0.02681464098606502,
+            "min": -0.004161584170251809,
+            "max": 0.06496559539512797
+          },
+          "interaction": {
+            "mean": 0.0016475221317352683,
+            "sd": 0.062454000735901856,
+            "min": -0.1160313672865173,
+            "max": 0.06496559539512797
+          },
+          "combinedBeatsBoth": 1
+        },
+        "forgetA": {
+          "utilityEffect": {
+            "mean": -0.030195808252096425,
+            "sd": 0.11132355800179436,
+            "min": -0.15142422731780136,
+            "max": 0.1762020557889863
+          },
+          "archiveControlEffect": {
+            "mean": -0.006659914997430549,
+            "sd": 0.01415355596312079,
+            "min": -0.031646380924104434,
+            "max": 0.009674072470283623
+          },
+          "archiveUtilityEffect": {
+            "mean": -0.015615132752749838,
+            "sd": 0.07263045482599262,
+            "min": -0.1551061654877679,
+            "max": 0.05504100099164577
+          },
+          "interaction": {
+            "mean": -0.00895521775531929,
+            "sd": 0.08052554640908191,
+            "min": -0.1551061654877679,
+            "max": 0.0866873819157502
+          },
+          "combinedBeatsBoth": 1
+        }
+      }
+    }
+  ],
+  "paired": [
+    {
+      "fixture": "local",
+      "variant": "random_warm",
+      "control": "random_cold",
+      "effects": {
+        "mse": {
+          "mean": 0.0025468772665535634,
+          "sd": 0.005093754533107127,
+          "min": 0,
+          "max": 0.012734386332767817,
+          "wins": 0,
+          "ties": 4
+        },
+        "one": {
+          "mean": -0.02142857142857142,
+          "sd": 0.04285714285714284,
+          "min": -0.1071428571428571,
+          "max": 0,
+          "wins": 0,
+          "ties": 4
+        },
+        "path8": {
+          "mean": -0.05714285714285715,
+          "sd": 0.11428571428571428,
+          "min": -0.28571428571428575,
+          "max": 0,
+          "wins": 0,
+          "ties": 4
+        },
+        "path16": {
+          "mean": -0.04642857142857142,
+          "sd": 0.09285714285714283,
+          "min": -0.23214285714285712,
+          "max": 0,
+          "wins": 0,
+          "ties": 4
+        },
+        "earlyA": {
+          "mean": -0.022485060354244038,
+          "sd": 0.04497012070848807,
+          "min": -0.11242530177122019,
+          "max": 0,
+          "wins": 1,
+          "ties": 4
+        },
+        "forgetA": {
+          "mean": -0.00143928346343285,
+          "sd": 0.0028785669268657,
+          "min": -0.00719641731716425,
+          "max": 0,
+          "wins": 1,
+          "ties": 4
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "amplitude_warm",
+      "control": "amplitude_cold",
+      "effects": {
+        "mse": {
+          "mean": 0.001037620303156049,
+          "sd": 0.01598348290695583,
+          "min": -0.022695322168117087,
+          "max": 0.02770642639024668,
+          "wins": 1,
+          "ties": 1
+        },
+        "one": {
+          "mean": 0.02142857142857142,
+          "sd": 0.04285714285714284,
+          "min": 0,
+          "max": 0.1071428571428571,
+          "wins": 1,
+          "ties": 4
+        },
+        "path8": {
+          "mean": 0.003571428571428581,
+          "sd": 0.33084423549952513,
+          "min": -0.5357142857142856,
+          "max": 0.5089285714285714,
+          "wins": 3,
+          "ties": 1
+        },
+        "path16": {
+          "mean": 0.028571428571428546,
+          "sd": 0.277872291177227,
+          "min": -0.34821428571428575,
+          "max": 0.5178571428571428,
+          "wins": 1,
+          "ties": 2
+        },
+        "earlyA": {
+          "mean": 0.017828817901175797,
+          "sd": 0.027699370915723928,
+          "min": 0,
+          "max": 0.07151898463008152,
+          "wins": 0,
+          "ties": 3
+        },
+        "forgetA": {
+          "mean": 0.0018772059723209389,
+          "sd": 0.003266924834208905,
+          "min": 0,
+          "max": 0.008362805278558871,
+          "wins": 0,
+          "ties": 3
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_warm",
+      "control": "utility_cold",
+      "effects": {
+        "mse": {
+          "mean": 0.00026663299467888715,
+          "sd": 0.0008246469042247587,
+          "min": -0.001003849961914995,
+          "max": 0.0014691889677305777,
+          "wins": 1,
+          "ties": 1
+        },
+        "one": {
+          "mean": 0.00714285714285714,
+          "sd": 0.01428571428571428,
+          "min": 0,
+          "max": 0.0357142857142857,
+          "wins": 1,
+          "ties": 4
+        },
+        "path8": {
+          "mean": 0.003571428571428581,
+          "sd": 0.042483490190608306,
+          "min": -0.0625,
+          "max": 0.07142857142857151,
+          "wins": 2,
+          "ties": 2
+        },
+        "path16": {
+          "mean": -0.01428571428571428,
+          "sd": 0.07440238091428449,
+          "min": -0.14285714285714285,
+          "max": 0.0892857142857143,
+          "wins": 1,
+          "ties": 2
+        },
+        "earlyA": {
+          "mean": 0.0008563500539555569,
+          "sd": 0.02126243093833235,
+          "min": -0.03143705535095956,
+          "max": 0.03571880562073734,
+          "wins": 1,
+          "ties": 3
+        },
+        "forgetA": {
+          "mean": 0.0003204924788901331,
+          "sd": 0.00041663162769845066,
+          "min": 0,
+          "max": 0.0010220748617311703,
+          "wins": 0,
+          "ties": 3
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_gated_warm",
+      "control": "utility_gated_cold",
+      "effects": {
+        "mse": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "one": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path8": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path16": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "earlyA": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "forgetA": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_gated_cold",
+      "control": "utility_cold",
+      "effects": {
+        "mse": {
+          "mean": -0.0016266885830333664,
+          "sd": 0.006182110649252931,
+          "min": -0.010040273839940632,
+          "max": 0.00854390364804815,
+          "wins": 4,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.00714285714285714,
+          "sd": 0.01428571428571428,
+          "min": 0,
+          "max": 0.0357142857142857,
+          "wins": 1,
+          "ties": 4
+        },
+        "path8": {
+          "mean": 0.08392857142857144,
+          "sd": 0.2072198132911237,
+          "min": -0.3125,
+          "max": 0.2410714285714286,
+          "wins": 4,
+          "ties": 0
+        },
+        "path16": {
+          "mean": 0.1,
+          "sd": 0.23306136968793506,
+          "min": -0.1785714285714286,
+          "max": 0.4553571428571428,
+          "wins": 3,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.11189668678035063,
+          "sd": 0.03421835325607435,
+          "min": -0.14995119791901818,
+          "max": -0.05440209839918906,
+          "wins": 5,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.0027191458138121514,
+          "sd": 0.013089459467169167,
+          "min": -0.008845828742243378,
+          "max": 0.02655650574386842,
+          "wins": 3,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_gated_warm",
+      "control": "utility_warm",
+      "effects": {
+        "mse": {
+          "mean": -0.0018933215777122536,
+          "sd": 0.0056366103141217636,
+          "min": -0.009036423878025637,
+          "max": 0.00778373430144377,
+          "wins": 4,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path8": {
+          "mean": 0.08035714285714286,
+          "sd": 0.17313142347915458,
+          "min": -0.25,
+          "max": 0.2321428571428571,
+          "wins": 4,
+          "ties": 0
+        },
+        "path16": {
+          "mean": 0.11428571428571428,
+          "sd": 0.2304471031428661,
+          "min": -0.1785714285714286,
+          "max": 0.3660714285714285,
+          "wins": 3,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.11275303683430618,
+          "sd": 0.017972277237580162,
+          "min": -0.14382405477406396,
+          "max": -0.0901209040199264,
+          "wins": 5,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.0023986533349220187,
+          "sd": 0.013331902459686988,
+          "min": -0.009867903603974548,
+          "max": 0.02655650574386842,
+          "wins": 3,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_cold",
+      "control": "random_cold",
+      "effects": {
+        "mse": {
+          "mean": -0.006222128599332897,
+          "sd": 0.011406785070204468,
+          "min": -0.022179461380152393,
+          "max": 0.010014319249516197,
+          "wins": 4,
+          "ties": 0
+        },
+        "one": {
+          "mean": -0.00714285714285714,
+          "sd": 0.01428571428571428,
+          "min": -0.0357142857142857,
+          "max": 0,
+          "wins": 0,
+          "ties": 4
+        },
+        "path8": {
+          "mean": 0.2303571428571428,
+          "sd": 0.22011418650791412,
+          "min": -0.0625,
+          "max": 0.5089285714285714,
+          "wins": 4,
+          "ties": 0
+        },
+        "path16": {
+          "mean": 0.20535714285714288,
+          "sd": 0.14363626822993003,
+          "min": -0.0714285714285714,
+          "max": 0.3482142857142857,
+          "wins": 4,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.1904721826192297,
+          "sd": 0.10325819312176604,
+          "min": -0.3614415569283565,
+          "max": -0.08705643011607632,
+          "wins": 5,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.03656464345436128,
+          "sd": 0.03536150468049412,
+          "min": -0.024944077101937745,
+          "max": 0.07576096392974857,
+          "wins": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_cold",
+      "control": "amplitude_cold",
+      "effects": {
+        "mse": {
+          "mean": -0.0009509386869715059,
+          "sd": 0.010824845929241253,
+          "min": -0.021944190399536927,
+          "max": 0.00940101106259271,
+          "wins": 1,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.01428571428571428,
+          "sd": 0.04844521416518047,
+          "min": -0.0357142857142857,
+          "max": 0.1071428571428571,
+          "wins": 1,
+          "ties": 3
+        },
+        "path8": {
+          "mean": -0.05535714285714286,
+          "sd": 0.23251344047172842,
+          "min": -0.2589285714285714,
+          "max": 0.3839285714285714,
+          "wins": 1,
+          "ties": 0
+        },
+        "path16": {
+          "mean": -0.0857142857142857,
+          "sd": 0.2877494481279837,
+          "min": -0.36607142857142855,
+          "max": 0.4107142857142857,
+          "wins": 2,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.013765079041958986,
+          "sd": 0.08952626297279878,
+          "min": -0.18294445511829593,
+          "max": 0.07205863382535171,
+          "wins": 2,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.013922666830573272,
+          "sd": 0.01777824351715343,
+          "min": -0.0064996512612283674,
+          "max": 0.04581287104073073,
+          "wins": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_warm",
+      "control": "random_warm",
+      "effects": {
+        "mse": {
+          "mean": -0.008502372871207574,
+          "sd": 0.007989579263861199,
+          "min": -0.021419292033548015,
+          "max": -0.0006336675739863299,
+          "wins": 5,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.02142857142857142,
+          "sd": 0.04285714285714284,
+          "min": 0,
+          "max": 0.1071428571428571,
+          "wins": 1,
+          "ties": 4
+        },
+        "path8": {
+          "mean": 0.29107142857142854,
+          "sd": 0.14157910459224854,
+          "min": 0.125,
+          "max": 0.47321428571428564,
+          "wins": 5,
+          "ties": 0
+        },
+        "path16": {
+          "mean": 0.2375,
+          "sd": 0.06453325356997376,
+          "min": 0.14285714285714288,
+          "max": 0.3392857142857143,
+          "wins": 5,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.1671307722110301,
+          "sd": 0.13296233964657983,
+          "min": -0.3614415569283565,
+          "max": 0.004687932588963092,
+          "wins": 4,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.03832441939668426,
+          "sd": 0.03518963935461108,
+          "min": -0.024944077101937745,
+          "max": 0.07678303879147974,
+          "wins": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_warm",
+      "control": "amplitude_warm",
+      "effects": {
+        "mse": {
+          "mean": -0.0017219259954486684,
+          "sd": 0.011424185456560786,
+          "min": -0.024021722037194763,
+          "max": 0.008397161100677713,
+          "wins": 1,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path8": {
+          "mean": -0.05535714285714285,
+          "sd": 0.276030074522354,
+          "min": -0.2767857142857143,
+          "max": 0.47321428571428564,
+          "wins": 1,
+          "ties": 0
+        },
+        "path16": {
+          "mean": -0.12857142857142856,
+          "sd": 0.22900349787899818,
+          "min": -0.36607142857142855,
+          "max": 0.26785714285714285,
+          "wins": 1,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.030737546889179224,
+          "sd": 0.08918567237186109,
+          "min": -0.18294445511829593,
+          "max": 0.07205863382535171,
+          "wins": 3,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.012365953337142466,
+          "sd": 0.0150495154148459,
+          "min": -0.0064996512612283674,
+          "max": 0.03803045329489135,
+          "wins": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_gated_warm",
+      "control": "dense11",
+      "effects": {
+        "mse": {
+          "mean": 0.003132833441235107,
+          "sd": 0.004841191275462307,
+          "min": 0,
+          "max": 0.01249983598240023,
+          "wins": 0,
+          "ties": 3
+        },
+        "one": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path8": {
+          "mean": -0.1125,
+          "sd": 0.16633044317421455,
+          "min": -0.4285714285714286,
+          "max": 0,
+          "wins": 0,
+          "ties": 3
+        },
+        "path16": {
+          "mean": -0.2,
+          "sd": 0.2721442632134655,
+          "min": -0.6875,
+          "max": 0,
+          "wins": 0,
+          "ties": 3
+        },
+        "earlyA": {
+          "mean": 0.005474534320454296,
+          "sd": 0.009037529683029014,
+          "min": 0,
+          "max": 0.023267717973463824,
+          "wins": 0,
+          "ties": 3
+        },
+        "forgetA": {
+          "mean": -0.0011019249621661564,
+          "sd": 0.0026360054123543888,
+          "min": -0.006335024201033879,
+          "max": 0.0008253993902030965,
+          "wins": 1,
+          "ties": 3
+        }
+      }
+    },
+    {
+      "fixture": "local",
+      "variant": "utility_warm",
+      "control": "dense11",
+      "effects": {
+        "mse": {
+          "mean": 0.00502615501894736,
+          "sd": 0.0039831044354232655,
+          "min": 0.000972916408457463,
+          "max": 0.012200755101800942,
+          "wins": 0,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path8": {
+          "mean": -0.19285714285714287,
+          "sd": 0.09559827724517263,
+          "min": -0.3660714285714285,
+          "max": -0.07142857142857151,
+          "wins": 0,
+          "ties": 0
+        },
+        "path16": {
+          "mean": -0.31428571428571433,
+          "sd": 0.23381267576189868,
+          "min": -0.5089285714285714,
+          "max": 0.1339285714285714,
+          "wins": 1,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": 0.11822757115476049,
+          "sd": 0.02607809644694209,
+          "min": 0.0901209040199264,
+          "max": 0.1670917727475278,
+          "wins": 0,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": -0.003500578297088175,
+          "sd": 0.015635480865924468,
+          "min": -0.0328915299449023,
+          "max": 0.009867903603974548,
+          "wins": 2,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "random_warm",
+      "control": "random_cold",
+      "effects": {
+        "mse": {
+          "mean": 0.011308158926455564,
+          "sd": 0.022616317852911124,
+          "min": 0,
+          "max": 0.05654079463227782,
+          "wins": 0,
+          "ties": 4
+        },
+        "one": {
+          "mean": -0.0071428571428571504,
+          "sd": 0.014285714285714301,
+          "min": -0.035714285714285754,
+          "max": 0,
+          "wins": 0,
+          "ties": 4
+        },
+        "path8": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path16": {
+          "mean": 0.0125,
+          "sd": 0.025000000000000005,
+          "min": 0,
+          "max": 0.0625,
+          "wins": 1,
+          "ties": 4
+        },
+        "earlyA": {
+          "mean": -0.001005319216349998,
+          "sd": 0.002010638432699996,
+          "min": -0.00502659608174999,
+          "max": 0,
+          "wins": 1,
+          "ties": 4
+        },
+        "forgetA": {
+          "mean": 0.017954727438610818,
+          "sd": 0.035909454877221636,
+          "min": 0,
+          "max": 0.08977363719305409,
+          "wins": 0,
+          "ties": 4
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "amplitude_warm",
+      "control": "amplitude_cold",
+      "effects": {
+        "mse": {
+          "mean": 0.004853318979170257,
+          "sd": 0.02306166939060577,
+          "min": -0.01726493776281024,
+          "max": 0.0479372916487214,
+          "wins": 2,
+          "ties": 1
+        },
+        "one": {
+          "mean": -0.014285714285714296,
+          "sd": 0.053452248382484885,
+          "min": -0.07142857142857145,
+          "max": 0.07142857142857142,
+          "wins": 1,
+          "ties": 2
+        },
+        "path8": {
+          "mean": -0.0017857142857142857,
+          "sd": 0.00668153104781061,
+          "min": -0.008928571428571428,
+          "max": 0.008928571428571428,
+          "wins": 1,
+          "ties": 2
+        },
+        "path16": {
+          "mean": 0.008928571428571428,
+          "sd": 0.013832083379312202,
+          "min": 0,
+          "max": 0.03571428571428571,
+          "wins": 2,
+          "ties": 3
+        },
+        "earlyA": {
+          "mean": 0.025958405256279227,
+          "sd": 0.0432010385912515,
+          "min": 0,
+          "max": 0.1118697831162655,
+          "wins": 0,
+          "ties": 2
+        },
+        "forgetA": {
+          "mean": -0.006659914997430549,
+          "sd": 0.01415355596312079,
+          "min": -0.031646380924104434,
+          "max": 0.009674072470283623,
+          "wins": 2,
+          "ties": 2
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_warm",
+      "control": "utility_cold",
+      "effects": {
+        "mse": {
+          "mean": -0.016664993425558043,
+          "sd": 0.034225308029426804,
+          "min": -0.07256240653108054,
+          "max": 0.03247392067731916,
+          "wins": 4,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.02142857142857142,
+          "sd": 0.03642156795423419,
+          "min": -0.035714285714285754,
+          "max": 0.0714285714285714,
+          "wins": 3,
+          "ties": 1
+        },
+        "path8": {
+          "mean": -0.0035714285714285713,
+          "sd": 0.009105391988558543,
+          "min": -0.017857142857142856,
+          "max": 0.008928571428571428,
+          "wins": 1,
+          "ties": 2
+        },
+        "path16": {
+          "mean": 0,
+          "sd": 0.018728729431609848,
+          "min": -0.03571428571428571,
+          "max": 0.017857142857142856,
+          "wins": 3,
+          "ties": 1
+        },
+        "earlyA": {
+          "mean": 0.027605927388014494,
+          "sd": 0.02681464098606502,
+          "min": -0.004161584170251809,
+          "max": 0.06496559539512797,
+          "wins": 1,
+          "ties": 1
+        },
+        "forgetA": {
+          "mean": -0.015615132752749838,
+          "sd": 0.07263045482599262,
+          "min": -0.1551061654877679,
+          "max": 0.05504100099164577,
+          "wins": 2,
+          "ties": 1
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_gated_warm",
+      "control": "utility_gated_cold",
+      "effects": {
+        "mse": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "one": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path8": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "path16": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "earlyA": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        },
+        "forgetA": {
+          "mean": 0,
+          "sd": 0,
+          "min": 0,
+          "max": 0,
+          "wins": 0,
+          "ties": 5
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_gated_cold",
+      "control": "utility_cold",
+      "effects": {
+        "mse": {
+          "mean": -0.0620479821869114,
+          "sd": 0.03680194883874779,
+          "min": -0.12412126704576923,
+          "max": -0.009539023277388675,
+          "wins": 5,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.09999999999999998,
+          "sd": 0.11605769149479943,
+          "min": -0.035714285714285754,
+          "max": 0.24999999999999994,
+          "wins": 3,
+          "ties": 0
+        },
+        "path8": {
+          "mean": 0.0017857142857142857,
+          "sd": 0.015361295119718975,
+          "min": -0.017857142857142856,
+          "max": 0.026785714285714284,
+          "wins": 2,
+          "ties": 1
+        },
+        "path16": {
+          "mean": 0.014285714285714285,
+          "sd": 0.0165600330276709,
+          "min": -0.008928571428571432,
+          "max": 0.03571428571428571,
+          "wins": 3,
+          "ties": 1
+        },
+        "earlyA": {
+          "mean": -0.11750349354147409,
+          "sd": 0.07762088710433433,
+          "min": -0.24225748399468516,
+          "max": -0.031672625289981576,
+          "wins": 5,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.04718211390639506,
+          "sd": 0.10814477982508286,
+          "min": -0.1652408392223429,
+          "max": 0.13798049812949043,
+          "wins": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_gated_warm",
+      "control": "utility_warm",
+      "effects": {
+        "mse": {
+          "mean": -0.045382988761353354,
+          "sd": 0.052730016089229295,
+          "min": -0.12310334188112412,
+          "max": 0.01452940341877862,
+          "wins": 3,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.07857142857142856,
+          "sd": 0.09689042833036098,
+          "min": -0.07142857142857145,
+          "max": 0.17857142857142855,
+          "wins": 3,
+          "ties": 1
+        },
+        "path8": {
+          "mean": 0.005357142857142857,
+          "sd": 0.014507211436849929,
+          "min": -0.008928571428571428,
+          "max": 0.026785714285714284,
+          "wins": 2,
+          "ties": 1
+        },
+        "path16": {
+          "mean": 0.014285714285714285,
+          "sd": 0.015567496226930978,
+          "min": -0.008928571428571428,
+          "max": 0.03571428571428571,
+          "wins": 4,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.1451094209294886,
+          "sd": 0.07288240201292655,
+          "min": -0.24225748399468516,
+          "max": -0.04745202019022218,
+          "wins": 5,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.0627972466591449,
+          "sd": 0.03665173874685348,
+          "min": -0.010134673734574995,
+          "max": 0.08637130951049565,
+          "wins": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_cold",
+      "control": "random_cold",
+      "effects": {
+        "mse": {
+          "mean": 0.008719142590358702,
+          "sd": 0.038450018980220955,
+          "min": -0.06562592196496372,
+          "max": 0.039203965274200975,
+          "wins": 1,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.04999999999999999,
+          "sd": 0.13665090335506422,
+          "min": -0.10714285714285715,
+          "max": 0.2857142857142857,
+          "wins": 2,
+          "ties": 1
+        },
+        "path8": {
+          "mean": 0.001785714285714285,
+          "sd": 0.014285714285714285,
+          "min": -0.01785714285714286,
+          "max": 0.017857142857142856,
+          "wins": 2,
+          "ties": 1
+        },
+        "path16": {
+          "mean": 0.007142857142857143,
+          "sd": 0.019066211164341623,
+          "min": -0.017857142857142856,
+          "max": 0.03571428571428571,
+          "wins": 3,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.11208127875687415,
+          "sd": 0.16570179541280436,
+          "min": -0.3241773873429212,
+          "max": 0.14189216282782768,
+          "wins": 4,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.07251196850453938,
+          "sd": 0.08916943792077218,
+          "min": -0.03998086285319835,
+          "max": 0.23072613156266208,
+          "wins": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_cold",
+      "control": "amplitude_cold",
+      "effects": {
+        "mse": {
+          "mean": 0.005851635267884997,
+          "sd": 0.03948369199109622,
+          "min": -0.03831393317764195,
+          "max": 0.05413710561082741,
+          "wins": 3,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.03571428571428571,
+          "sd": 0.059761430466719674,
+          "min": -0.0357142857142857,
+          "max": 0.10714285714285715,
+          "wins": 2,
+          "ties": 2
+        },
+        "path8": {
+          "mean": -0.005357142857142857,
+          "sd": 0.0165600330276709,
+          "min": -0.03571428571428571,
+          "max": 0.008928571428571428,
+          "wins": 2,
+          "ties": 1
+        },
+        "path16": {
+          "mean": 0.007142857142857145,
+          "sd": 0.024222607082590244,
+          "min": -0.026785714285714284,
+          "max": 0.044642857142857144,
+          "wins": 3,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.011583289138106656,
+          "sd": 0.06157635422552503,
+          "min": -0.07950030588179308,
+          "max": 0.08330707916914526,
+          "wins": 3,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": -0.030195808252096425,
+          "sd": 0.11132355800179436,
+          "min": -0.15142422731780136,
+          "max": 0.1762020557889863,
+          "wins": 4,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_warm",
+      "control": "random_warm",
+      "effects": {
+        "mse": {
+          "mean": -0.019254009761654905,
+          "sd": 0.04431195866681405,
+          "min": -0.08265042336999823,
+          "max": 0.036267651371703874,
+          "wins": 3,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.07857142857142857,
+          "sd": 0.11823532398033464,
+          "min": -0.10714285714285715,
+          "max": 0.24999999999999997,
+          "wins": 4,
+          "ties": 0
+        },
+        "path8": {
+          "mean": -0.0017857142857142863,
+          "sd": 0.015361295119718977,
+          "min": -0.026785714285714288,
+          "max": 0.017857142857142856,
+          "wins": 2,
+          "ties": 1
+        },
+        "path16": {
+          "mean": -0.005357142857142857,
+          "sd": 0.017496355305594128,
+          "min": -0.03571428571428571,
+          "max": 0.017857142857142856,
+          "wins": 1,
+          "ties": 2
+        },
+        "earlyA": {
+          "mean": -0.08347003215250966,
+          "sd": 0.16226553593516696,
+          "min": -0.328338971513173,
+          "max": 0.14189216282782768,
+          "wins": 4,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": 0.03894210831317872,
+          "sd": 0.051477480040503655,
+          "min": -0.04051592735699283,
+          "max": 0.08376895989191202,
+          "wins": 2,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_warm",
+      "control": "amplitude_warm",
+      "effects": {
+        "mse": {
+          "mean": -0.015666677136843304,
+          "sd": 0.04451685782320098,
+          "min": -0.06857897262408125,
+          "max": 0.06527743877988329,
+          "wins": 4,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.07142857142857142,
+          "sd": 0.0597614304667197,
+          "min": -0.035714285714285754,
+          "max": 0.14285714285714285,
+          "wins": 4,
+          "ties": 0
+        },
+        "path8": {
+          "mean": -0.007142857142857143,
+          "sd": 0.010412414097938038,
+          "min": -0.026785714285714288,
+          "max": 0,
+          "wins": 0,
+          "ties": 3
+        },
+        "path16": {
+          "mean": -0.0017857142857142857,
+          "sd": 0.020671137326411116,
+          "min": -0.026785714285714284,
+          "max": 0.026785714285714284,
+          "wins": 2,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": -0.009935767006371388,
+          "sd": 0.09729145166352123,
+          "min": -0.19266931143003063,
+          "max": 0.08330707916914526,
+          "wins": 2,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": -0.03915102600741571,
+          "sd": 0.05110751343054139,
+          "min": -0.11757239554830201,
+          "max": 0.02109589030121839,
+          "wins": 3,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_gated_warm",
+      "control": "dense11",
+      "effects": {
+        "mse": {
+          "mean": -0.03151875672126382,
+          "sd": 0.04075202956389904,
+          "min": -0.08530692779834148,
+          "max": 0.004971247106659471,
+          "wins": 2,
+          "ties": 2
+        },
+        "one": {
+          "mean": 0.08571428571428572,
+          "sd": 0.09202927661946518,
+          "min": 0,
+          "max": 0.2142857142857143,
+          "wins": 3,
+          "ties": 2
+        },
+        "path8": {
+          "mean": -0.005357142857142857,
+          "sd": 0.010714285714285714,
+          "min": -0.017857142857142856,
+          "max": 0.008928571428571428,
+          "wins": 1,
+          "ties": 2
+        },
+        "path16": {
+          "mean": 0.008928571428571428,
+          "sd": 0.01494035761667992,
+          "min": -0.008928571428571428,
+          "max": 0.026785714285714284,
+          "wins": 2,
+          "ties": 2
+        },
+        "earlyA": {
+          "mean": -0.028135840156993802,
+          "sd": 0.05508527172778783,
+          "min": -0.11657770169612858,
+          "max": 0.039180401386455815,
+          "wins": 2,
+          "ties": 2
+        },
+        "forgetA": {
+          "mean": -0.02477742886200851,
+          "sd": 0.051071602362434645,
+          "min": -0.11984053586926169,
+          "max": 0.027482679808483845,
+          "wins": 2,
+          "ties": 2
+        }
+      }
+    },
+    {
+      "fixture": "coupled",
+      "variant": "utility_warm",
+      "control": "dense11",
+      "effects": {
+        "mse": {
+          "mean": 0.013864232040089536,
+          "sd": 0.026945985686545035,
+          "min": -0.01452940341877862,
+          "max": 0.047116356666949216,
+          "wins": 3,
+          "ties": 0
+        },
+        "one": {
+          "mean": 0.0071428571428571504,
+          "sd": 0.06546536707079773,
+          "min": -0.10714285714285715,
+          "max": 0.07142857142857145,
+          "wins": 2,
+          "ties": 2
+        },
+        "path8": {
+          "mean": -0.010714285714285713,
+          "sd": 0.018210783977117086,
+          "min": -0.04464285714285714,
+          "max": 0.008928571428571428,
+          "wins": 1,
+          "ties": 1
+        },
+        "path16": {
+          "mean": -0.005357142857142857,
+          "sd": 0.0165600330276709,
+          "min": -0.026785714285714284,
+          "max": 0.017857142857142856,
+          "wins": 2,
+          "ties": 0
+        },
+        "earlyA": {
+          "mean": 0.1169735807724948,
+          "sd": 0.04827348811148586,
+          "min": 0.04745202019022218,
+          "max": 0.17897558351938891,
+          "wins": 0,
+          "ties": 0
+        },
+        "forgetA": {
+          "mean": -0.08757467552115342,
+          "sd": 0.06821886911751616,
+          "min": -0.19942069660991768,
+          "max": 0.010134673734574995,
+          "wins": 4,
+          "ties": 0
+        }
+      }
+    }
+  ],
+  "replay": [
+    {
+      "fixture": "local",
+      "maxAggregateDelta": 0
+    },
+    {
+      "fixture": "coupled",
+      "maxAggregateDelta": 0
+    }
+  ],
+  "checks": {
+    "runs": 100,
+    "optimizer_steps": 90000,
+    "attempted_edits": 960,
+    "committed_edits": 730,
+    "rejected_rollback_edits": 230,
+    "warm_offered": 167,
+    "warm_committed": 40,
+    "max_initial_gradient_error": 2.3659824099908633e-11,
+    "max_final_gradient_error": 2.767295004257875e-10,
+    "disjoint": true,
+    "active_budget": true,
+    "archive_cap": true,
+    "rollback_exact": true,
+    "finite": true
+  },
+  "limits": [
+    "Reused synthetic local/coupled fixtures, five seeds, fixed coordinate codebook; not fresh confirmation or natural language.",
+    "Fixed 15-slot candidate bank, 11 active; dormant bank memory is not freed. Slot reuse is not creation of new persistent identity. Archive retains 13 weights per key, no moments. Task identity supplied; no automatic context recognition.",
+    "All replacement policies use same cold-feature normalized gradient ranking and forced cadence; rank may differ because removal/weights differ. Warm gate compares validation to cold replacement; whole-edit gate compares chosen replacement to original active model. Rejected edits restore exact live weight/moment/age snapshots and active list; archive updated only on commit. Validation is repeatedly used for structural selection; test never selects edits.",
+    "Raw numeric storage and operation counters only; extra immutable initial bank, optimizer states, archive metadata and temporary snapshots not included in model weight bytes. No measured timing/RSS, standalone Node/physical hardware verification, equal total compute or bytes. Dense15 width control uses different initialization scale. Final weights/ages and archive not full optimizer checkpoint."
+  ],
+  "raw_files": [
+    "experiment-0008g-runs-local.json",
+    "experiment-0008g-runs-coupled.json"
+  ]
+}
