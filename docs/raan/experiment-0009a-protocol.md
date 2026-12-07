@@ -1,0 +1,20 @@
+# RAAN-0009A — Prespecified fresh-graph combined architecture protocol
+
+Date: 2026-12-07 Alaska. Parent research checkpoint 5b2be96a50f235e3d34f677607b68d14f2976a7f (0008H). This protocol is committed before executing the campaign. Research only, no LCI deployment.
+
+## Question
+Do compact cross-coordinate interactions plus bidirectional candidate verification generalize beyond the original 6×6 and 7×7 fixtures? Compare them to ordinary neural predictors, multiplicative gates, matched duplicate features, relation-conditioned affine maps and observed-edge lookup. Avoid compulsory pruning, masked updates, nested fixed-anchor features, unproven shared-core compression or hysteresis in this first graph candidate.
+
+## Fresh design
+Five new seeds [601,727,839,947,1061]; 9×9 torus (81 known concept coordinates, four relation IDs). Three separately generated graph families per seed: local random signed axis translations; coupled coordinate shears with signed other-axis dependence and random offset; independent random permutations per relation (non-geometric negative control). The bilinear features are deliberately motivated by the geometric families, not a claim of architecture-agnostic generalization.
+
+Split source concept IDs into 60 training-eligible, 10 validation, 11 test by deterministic shuffle; train only on edges with both endpoints training-eligible, validation on edges incident to validation but no test node, test on edges incident to test nodes. Both forward and backward heads train on exactly the same training edges in opposite directions. No test node appears at either end of any training edge. The complete coordinate codebook is supplied for decoding (transductive features, not target adjacency). Report edges and separate one-hop strata where query input is unseen vs seen and target unseen vs seen. Test path probes start with a held-out edge; extend with independently seeded relation IDs. Reverse uses original relation IDs and ground-truth predecessor only for scoring. No supplied inverse IDs.
+
+## Prespecified models
+- Dense additive tanh11 (147 weights/head) and multiplicative tanh11 (147/head), both fully trained with 450 full-batch Adam iterations at 0.015; gate tanh(u(x)*v(r)+b) vs tanh(u(x)+v(r)+b).
+- Dense additive24 (316/head), capacity control.
+- Relation-conditioned affine map of 4 raw coordinates (80 weights/head); duplicate 4 raw coordinates (144/head), and four cross-products x0*x2, x0*x3, x1*x2, x1*x3 appended to raw (144/head). Fit per relation and direction by ridge regression, lambda 1e-5 (fixed); no use of targets outside train. Different optimizer/inductive bias, not equal compute. Cross-products enable learned mixtures of coordinate interaction terms; no supplied teacher relation parameters or exact transition matrices.
+- Observed-edge lookup and nearest training-input neighbor (no training) as graph/retrieval controls. Exact full-graph oracle only as diagnostic. Lookup abstains on unknown edges; never turn its missing coverage into fabricated answers.
+
+## Inference and evidence
+Train both heads for every learned architecture. Evaluate continuous direct, nearest-codebook snap, top-4 opposite-head replay, top-4 cross-match (equal prior distance and opposite-head residual), all-81 replay and all-81 cross-match under identical score. Fixed K and score weight; no tuning on test. Evaluate both forward and reverse paths to depths 1,4,8,16; report paired seed variability and one-hop MSE/accuracy, shortlist coverage, resource counts. Discrete modes may precompute prediction-derived tables, explicitly count codebook and table storage; no ground-truth test edges in these tables. Continuous mode does not snap until endpoint. Include per-model parameter bytes, logical prediction/score costs; raw counts not hardware benchmarks. Preserve executable source, raw records, weights, split definitions and report. Five seeds per family, no significance claim. Fresh graph/seed tests remain synthetic and known coordinate codebook; future 0009B should test non-geometric semantic associations/context separately. No model promotion based on test selection.
