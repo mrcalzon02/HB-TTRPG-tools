@@ -221,8 +221,8 @@ All six integrated first-pass investigations are now executed. Phase I (Q01–Q1
 | Track | Engineering objective | Status |
 |---|---|---|
 | E01 | Reusable typed library, validation and explicit unsupported/undefined outcomes | [Core v0.1 implemented](engineering-e01-core-library.md) |
-| E02 | Exact arithmetic and source-preserving transformations, progression bridges | Next |
-| E03 | Joint feasible-set backends and independently checkable certificates | Staged |
+| E02 | Exact arithmetic and source-preserving transformations, progression bridges | [Implemented restricted bridges](engineering-e02-transformations.md) |
+| E03 | Joint feasible-set backends and independently checkable certificates | Next |
 | E04 | Continuous geometry envelopes and preferred-model separation | Staged |
 | E05 | Succession alternatives, observation models and calibration | Staged |
 | E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | Staged |
@@ -232,3 +232,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 24. Engineering E01 — core library v0.1
 
 [Public API and verification](engineering-e01-core-library.md) · [Core ES module](../../tools/q-plane/core.mjs) · [Tests](../../tests/q-plane-core.test.mjs). Implemented immutable typed finite relations, canonical tuples, explicit statuses, shared-context composition, neutral identity, converse, queries and separate restricted geometric-link gate. 7,264 in-session assertions passed across 600 randomized networks and negative tests. Conventional exact relational algebra; no full geometry, authenticated provenance, probability engine, independent Node/CI execution, physical validation or exclusive mathematical advantage. E02 next: exact progression bridges and source-preserving transformations.
+
+## 25. Engineering E02 — exact transformations
+
+[API and tests](engineering-e02-transformations.md) · [Module](../../tools/q-plane/transforms.mjs) · [Regression tests](../../tests/q-plane-transforms.test.mjs). Implemented exact BigInt rational progression interpolation and conversion, explicitly scoped proper signed-permutation 3D frame bridges and immutable source/plane replay with shared context. 7021 in-session assertions passed across 1000 fixtures. Original E01 module unchanged. No general rotations, physical model, probability inference, authenticated lineage, standalone Node/CI or runtime/RAM validation. E03 next.
