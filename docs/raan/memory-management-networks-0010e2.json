@@ -1,0 +1,265 @@
+{
+  "schema_version": "RAAN-MEMORY-MANAGEMENT-1",
+  "date": "2026-12-07",
+  "campaign": "RAAN-0010E2-H",
+  "status": "specified_not_executed",
+  "depends_on": [
+    "RAAN-0010E2-A/B",
+    "DERN interface contract"
+  ],
+  "modules": [
+    {
+      "id": "STMM",
+      "name": "Short-Term Memory Management",
+      "capacity": "Bounded active working set, context and session-scoped state; explicit budget in bytes/tokens and update operations.",
+      "regions": [
+        {
+          "id": "STMM-01",
+          "name": "Working memory",
+          "role": "Retain active task facts, intermediate results and open obligations"
+        },
+        {
+          "id": "STMM-02",
+          "name": "Attention retention",
+          "role": "Keep useful information despite distraction"
+        },
+        {
+          "id": "STMM-03",
+          "name": "Temporal ordering",
+          "role": "Maintain order, timestamps and state versions"
+        },
+        {
+          "id": "STMM-04",
+          "name": "Context compression",
+          "role": "Compact context preserving rare facts, constraints and provenance"
+        },
+        {
+          "id": "STMM-05",
+          "name": "Context switching",
+          "role": "Suspend/resume multiple task states without cross-contamination"
+        },
+        {
+          "id": "STMM-06",
+          "name": "Memory prioritization",
+          "role": "Allocate working set under capacity/latency constraints"
+        },
+        {
+          "id": "STMM-07",
+          "name": "Consolidation selection",
+          "role": "Propose durable memories based on utility, permission and evidence"
+        },
+        {
+          "id": "STMM-08",
+          "name": "Temporary association",
+          "role": "Construct provisional context-scoped associations"
+        }
+      ]
+    },
+    {
+      "id": "LTMM",
+      "name": "Long-Term Memory Management",
+      "capacity": "Persistent versioned storage and optional separately qualified learned weight associations; explicit storage, retrieval and write budgets.",
+      "regions": [
+        {
+          "id": "LTMM-01",
+          "name": "Episodic memory",
+          "role": "Record events and contexts"
+        },
+        {
+          "id": "LTMM-02",
+          "name": "Semantic memory",
+          "role": "Manage concepts, facts and associative relationships"
+        },
+        {
+          "id": "LTMM-03",
+          "name": "Procedural memory",
+          "role": "Store verified methods, skills and module references"
+        },
+        {
+          "id": "LTMM-04",
+          "name": "Associative indexing",
+          "role": "Create and update graph, vector and exact-key retrieval indexes"
+        },
+        {
+          "id": "LTMM-05",
+          "name": "Consolidation",
+          "role": "Commit approved durable records with provenance"
+        },
+        {
+          "id": "LTMM-06",
+          "name": "Reconsolidation",
+          "role": "Revise/supersede records under new evidence without silently merging contradictions"
+        },
+        {
+          "id": "LTMM-07",
+          "name": "Memory retrieval",
+          "role": "Recover relevant records from exact, incomplete and associative cues"
+        },
+        {
+          "id": "LTMM-08",
+          "name": "Decay and removal",
+          "role": "Prioritize, archive or delete as authorized; distinguish forgetting, eviction and deletion"
+        },
+        {
+          "id": "LTMM-09",
+          "name": "Provenance and conflict",
+          "role": "Maintain evidence, versions, uncertainty, contradiction and access metadata"
+        },
+        {
+          "id": "LTMM-10",
+          "name": "Memory restoration",
+          "role": "Restore permitted archived records and versioned snapshots; deletion tombstones prevent resurrection"
+        }
+      ]
+    }
+  ],
+  "consolidation_interface": {
+    "flow": [
+      "observe",
+      "encode with evidence and scope",
+      "retain in working memory",
+      "propose consolidation",
+      "validate permission, evidence, duplication and conflicts",
+      "commit versioned durable record or reject",
+      "retrieve with provenance into working set",
+      "re-evaluate on new evidence"
+    ],
+    "record_fields": [
+      "record_id",
+      "schema_version",
+      "content_ref or payload",
+      "scope/owner",
+      "source/provenance",
+      "observed_at",
+      "validity interval",
+      "confidence/status",
+      "task associations",
+      "access policy",
+      "retention policy",
+      "parent/version",
+      "tombstone status"
+    ],
+    "retrieval_rule": "Retrieve by context and explicit cues, return evidence references, uncertainty and conflict status; retrieval is not proof of truth.",
+    "weight_rule": "External record deletion is not neural unlearning. Do not automatically encode private facts into weights; weight changes require separately authorized offline candidate and independent retention/deletion assessment."
+  },
+  "interfaces": {
+    "ingress": [
+      "all modality adapters",
+      "decision modules",
+      "tool/execution receipts",
+      "task state",
+      "verified evidence",
+      "human corrections"
+    ],
+    "egress": [
+      "working state to DERN",
+      "retrieved evidence to specialists",
+      "consolidation candidates",
+      "recall/uncertainty signals",
+      "conflict/expiry signals",
+      "procedural module references"
+    ],
+    "routing": "Broad logical interfaces with selective retrieval and namespace isolation; measure total index, adapter and working-state overhead."
+  },
+  "fitness_tasks": [
+    {
+      "id": "M01",
+      "name": "Working-memory recall",
+      "fixture": "Delayed recall with distractors and rare critical details",
+      "metrics": "exact recall, rare recall, intrusion rate, bytes, latency",
+      "controls": "FIFO, LRU, exact state"
+    },
+    {
+      "id": "M02",
+      "name": "Context compression",
+      "fixture": "Preserve constraints, facts, negation and provenance at fixed budgets",
+      "metrics": "fact/constraint retention, hallucination, compression, cost",
+      "controls": "truncation, extractive, fixed summaries"
+    },
+    {
+      "id": "M03",
+      "name": "Task suspension/resumption",
+      "fixture": "Interleave multiple tasks with state mutations",
+      "metrics": "state fidelity, cross-task leakage, resume cost",
+      "controls": "separate exact task buffers"
+    },
+    {
+      "id": "M04",
+      "name": "Consolidation",
+      "fixture": "Mixed useful, irrelevant, false and duplicate events",
+      "metrics": "precision/recall, duplicate rate, false persistence, write cost",
+      "controls": "persist all, fixed heuristic"
+    },
+    {
+      "id": "M05",
+      "name": "Associative retrieval",
+      "fixture": "Partial cues, multi-hop relationships, paraphrases and ambiguous evidence",
+      "metrics": "recall@k, precision, MRR, calibration, retrieval latency",
+      "controls": "exact key, BM25, vector, graph"
+    },
+    {
+      "id": "M06",
+      "name": "Revision and conflicts",
+      "fixture": "Corrections, time-dependent facts, contradictory sources",
+      "metrics": "latest valid recall, historical recall, false overwrite, provenance correctness",
+      "controls": "versioned key-value, append-only ledger"
+    },
+    {
+      "id": "M07",
+      "name": "Long-horizon retention",
+      "fixture": "Repeated learning, changing tasks, rare facts, continual interference",
+      "metrics": "retention curve, rare recall, backward transfer, total bytes",
+      "controls": "replay, frozen memory, independent archives"
+    },
+    {
+      "id": "M08",
+      "name": "Removal and restoration",
+      "fixture": "Eviction, authorized deletion, archive restore and adversarial cross-scope queries",
+      "metrics": "deletion compliance, no resurrection, isolation, restore fidelity, audit coverage",
+      "controls": "exact versioned store with tombstones"
+    },
+    {
+      "id": "M09",
+      "name": "Decision-memory coordination",
+      "fixture": "Multi-step multimodal tasks with stale, missing or contradictory memory",
+      "metrics": "task completion, decision regret, source grounding, latency and retrieval cost",
+      "controls": "DERN without memory, exact oracle memory, static retrieval"
+    }
+  ],
+  "evolution": {
+    "operators": [
+      "memory selection, retention and decay policies",
+      "regional associative link addition/removal/reweighting",
+      "index and routing mutation",
+      "bounded compression",
+      "consolidation thresholds",
+      "archive retrieval/restore",
+      "specialized episodic, semantic or procedural circuits"
+    ],
+    "rules": [
+      "Pareto selection on retrieval quality, retention, latency, full storage cost and write cost",
+      "Hard constraints for access isolation, deletion, provenance and protected facts; do not average them away",
+      "Compare fixed policies, equal-budget random mutation, specialist evolution and shared architecture",
+      "Use independent discovery and held-out sessions, separate long-horizon tests and fresh task families"
+    ]
+  },
+  "lci": {
+    "scope": "Research-only interface design, not live deployment",
+    "requirements": [
+      "Explicit permission and retention rules for records",
+      "Checkpoint/resume with exact state and provenance",
+      "Immutable candidate weights, versioned memory records and independently tested rollback; deletion tombstones supersede rollback",
+      "Separate per-user and per-task namespaces; no unauthorized transfer",
+      "Candidate cannot rewrite permissions, retention policy or evaluator",
+      "Compare external retrieval, learned associative store and hybrid methods under equal information and budgets"
+    ]
+  },
+  "sequence": [
+    "H1 implement typed memory contracts and deterministic fixture/scoring checks",
+    "H2 independent STMM experiments M01-M03",
+    "H3 independent LTMM experiments M04-M08",
+    "H4 evolve consolidation, recall and association policies; test additive/subtractive edits and rare retention",
+    "H5 DERN plus memory end-to-end M09 and cross-modal integration",
+    "H6 isolated LCI storage and worker integration, hardware/resource measurement, independent qualification"
+  ]
+}
