@@ -1,13 +1,7 @@
+import {exact,arr,label,labels,R as result,eq as equal} from './kernel.mjs';
 // Q-Plane experimental core v0.1 — pure ES module, JSON-compatible inputs.
 function createCore(){
  const SCHEMA="q-plane/relation@0.1",BRANCHES=Object.freeze(["VT+","VT-","VR+","VR-"]);
- const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),plain=o=>o!==null&&typeof o==="object"&&(Object.getPrototypeOf(o)===Object.prototype||Object.getPrototypeOf(o)===null);
- const label=x=>typeof x==="string"&&x.length>0&&x.length<=256&&x.trim()===x;
- const exact=(o,fields)=>plain(o)&&Object.keys(o).length===fields.length&&fields.every(k=>own(o,k));
- const arr=a=>Array.isArray(a)&&Object.keys(a).length===a.length&&Array.from({length:a.length},(_,i)=>own(a,i)).every(Boolean);
- const labels=a=>arr(a)&&a.length>0&&a.every(label)&&new Set(a).size===a.length;
- const deepFreeze=x=>{if(x&&typeof x==="object"){Object.values(x).forEach(deepFreeze);Object.freeze(x)}return x};
- const result=(status,body={})=>deepFreeze({status,...body});
  const fail=(status,code,detail)=>result(status,{code,detail});
  const boundaryFields=["attachment","branch","progression","frame","epoch","quantity","unit","context","domain"];
  function boundary(b){
@@ -16,7 +10,7 @@ function createCore(){
   if(!BRANCHES.includes(b.branch)||!Number.isSafeInteger(b.epoch)||!labels(b.domain))return fail("invalid","boundary-value","Invalid branch, epoch or domain.");
   return result("ok",{value:{...Object.fromEntries(boundaryFields.filter(k=>k!=="domain").map(k=>[k,b[k]])),domain:b.domain.slice()}});
  }
- const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=a=>JSON.stringify(a),finite=x=>typeof x==="number"&&Number.isFinite(x);
+ const key=a=>JSON.stringify(a),finite=x=>typeof x==="number"&&Number.isFinite(x);
  function normalize(input,lineage){
   if(!exact(input,["id","from","to","contexts","tuples"])||!label(input.id))return fail("invalid","relation-fields","Invalid relation record.");
   const a=boundary(input.from),b=boundary(input.to);

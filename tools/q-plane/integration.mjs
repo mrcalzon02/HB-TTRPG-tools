@@ -1,3 +1,4 @@
+import {plain,exact,arr,label,eq,R,bad,parseRational,floor,ceil} from './kernel.mjs';
 // E06: explicit adapters; caller-declared binding semantics, not automatic calibration.
 import * as core from "./core.mjs";
 import * as transforms from "./transforms.mjs";
@@ -5,9 +6,6 @@ import * as constraints from "./constraints.mjs";
 import * as geometry from "./geometry.mjs";
 import * as succession from "./succession.mjs";
 function createIntegration(core,transforms,constraints,geometry,succession){
- const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),plain=x=>x!==null&&typeof x==="object"&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null),exact=(x,k)=>plain(x)&&Object.keys(x).length===k.length&&k.every(y=>own(x,y)),arr=x=>Array.isArray(x)&&Object.keys(x).length===x.length&&Array.from({length:x.length},(_,i)=>own(x,i)).every(Boolean),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),label=x=>typeof x==="string"&&x.length>0&&x.length<=256&&x.trim()===x;
- function freeze(x){if(x&&typeof x==="object"){Object.values(x).forEach(freeze);Object.freeze(x)}return x}
- const R=(status,body={})=>freeze({status,...body}),bad=(code,status="invalid")=>R(status,{code});
  // A declared same-point and plane binding, not automatic geometric calibration.
  function appendViewSample(graph,view,binding){
   const a=geometry.record(graph);if(a.status!=="ok")return a;
@@ -40,7 +38,7 @@ function createIntegration(core,transforms,constraints,geometry,succession){
  }
  function integerPeakBounds(graph,N=32){
   const e=geometry.envelope(graph,N);if(e.status!=="ok")return e;
-  const parse=s=>{const [n,d="1"]=s.split("/");return [BigInt(n),BigInt(d)]},[l,d]=parse(e.maximumMagnitude[0]),[u,f]=parse(e.maximumMagnitude[1]),lo=(l+d-1n)/d,hi=u/f;
+  const lo=ceil(parseRational(e.maximumMagnitude[0])),hi=floor(parseRational(e.maximumMagnitude[1]));
   if(lo>hi)return R("contradictory",{code:"no-integer-peak",envelope:e});
   return R("ok",{lower:String(lo),upper:String(hi),envelope:e,assumption:"peak magnitude is an integer in declared units"})
  }

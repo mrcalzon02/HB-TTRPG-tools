@@ -1,8 +1,7 @@
+import {exact,arr,label,integer,eq,R,bad} from './kernel.mjs';
 // E05: finite temporal alternatives with all optimal predecessor ties.
 function createSuccession(){
- const SCHEMA="q-plane/succession@0.1",own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k),plain=x=>x!==null&&typeof x==="object"&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null),exact=(x,k)=>plain(x)&&Object.keys(x).length===k.length&&k.every(y=>own(x,y)),arr=x=>Array.isArray(x)&&Object.keys(x).length===x.length&&Array.from({length:x.length},(_,i)=>own(x,i)).every(Boolean),label=x=>typeof x==="string"&&x.length>0&&x.length<=256&&x.trim()===x,integer=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- function freeze(x){if(x&&typeof x==="object"){Object.values(x).forEach(freeze);Object.freeze(x)}return x}
- const R=(status,body={})=>freeze({status,...body}),bad=(code,status="invalid")=>R(status,{code});
+ const SCHEMA="q-plane/succession@0.1";
  const domain=(x,n)=>arr(x)&&x.length>0&&x.length<=n&&x.every(v=>integer(v,-1000000,1000000))&&new Set(x).size===x.length;
  function scope(x){return exact(x,["series","frame","unit","context"])&&Object.values(x).every(label)?{series:x.series,frame:x.frame,unit:x.unit,context:x.context}:null}
  function record(x){

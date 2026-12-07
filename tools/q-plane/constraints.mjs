@@ -1,9 +1,8 @@
+import {exact,arr,label,integer,eq,R,bad,rat,fmt} from './kernel.mjs';
 // E03: exact finite-population constraints, bounded search and conflict replay.
 function createConstraints(){
  const SCHEMA="q-plane/count-network@0.1",MAX_STATES=16,MAX_TOTAL=128,MAX_OBS=128,MAX_QUERIES=32,MAX_BUDGET=2000000;
- const plain=x=>x!==null&&typeof x==="object"&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null),exact=(x,k)=>plain(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y)),arr=x=>Array.isArray(x)&&Object.keys(x).length===x.length&&Array.from({length:x.length},(_,i)=>Object.prototype.hasOwnProperty.call(x,i)).every(Boolean),label=x=>typeof x==="string"&&x.length>0&&x.length<=256&&x.trim()===x,integer=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),sum=x=>x.reduce((a,b)=>a+b,0);
- function freeze(x){if(x&&typeof x==="object"){Object.values(x).forEach(freeze);Object.freeze(x)}return x}
- const R=(status,body={})=>freeze({status,...body}),bad=(code,status="invalid")=>R(status,{code});
+ const sum=x=>x.reduce((a,b)=>a+b,0);
  function scope(s){return exact(s,["population","frame","epoch","context","unit"])&&["population","frame","context","unit"].every(k=>label(s[k]))&&Number.isSafeInteger(s.epoch)?{population:s.population,frame:s.frame,epoch:s.epoch,context:s.context,unit:s.unit}:null}
  function event(e,states){if(!arr(e)||e.length>states.length||new Set(e).size!==e.length||e.some(x=>!states.includes(x)))return null;return states.filter(x=>e.includes(x))}
  function network(n){
@@ -50,7 +49,7 @@ function createConstraints(){
   }
   visit(0,N);return {count,first,bounds};
  }
- function fraction(n,d){let a=n,b=d;while(b){[a,b]=[b,a%b]}return d/a===1?String(n/a):`${n/a}/${d/a}`}
+ function fraction(n,d){return fmt(rat(BigInt(n),BigInt(d)))}
  function solve(input,q=[],maxNodes=200000){
   const a=network(input);if(a.status!=="ok")return a;const n=a.value,Q=queries(q,n),b=budget(maxNodes);if(!Q)return bad("queries");if(!b)return bad("budget");
   const s=search(n,Q,b);if(b.exhausted)return R("incomplete",{code:"search-limit",visited:b.used,source:n});

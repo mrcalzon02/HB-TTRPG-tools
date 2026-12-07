@@ -1,15 +1,9 @@
+import {exact,arr,label,R,bad,rat,parseRational,fmt,add,neg,sub,mul,div,cmp,min,max,sq} from './kernel.mjs';
 // E04: exact rational graph envelopes and separate approximate eccentric model.
 function createGeometry(){
  const SCHEMA="q-plane/graph-envelope@0.1", MAX_GRID=256, MAX_SAMPLES=32;
- const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k),plain=x=>x!==null&&typeof x==="object"&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null),exact=(x,k)=>plain(x)&&Object.keys(x).length===k.length&&k.every(y=>own(x,y)),arr=x=>Array.isArray(x)&&Object.keys(x).length===x.length&&Array.from({length:x.length},(_,i)=>own(x,i)).every(Boolean),label=x=>typeof x==="string"&&x.length>0&&x.length<=256&&x.trim()===x;
- function freeze(x){if(x&&typeof x==="object"){Object.values(x).forEach(freeze);Object.freeze(x)}return x}
- const R=(status,body={})=>freeze({status,...body}),bad=(code,status="invalid")=>R(status,{code});
- const abs=a=>a<0n?-a:a;
- function gcd(a,b){a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a}
- function rat(n,d=1n){if(!d)throw Error("zero denominator");if(d<0n){n=-n;d=-d}const g=gcd(n,d);return [n/g,d/g]}
  const Z=rat(0n),O=rat(1n),T=rat(2n);
- function parse(s){if(typeof s!=="string"||s.length>96||! /^-?\d+(?:\/-?\d+)?$/.test(s))return null;const [a,b="1"]=s.split("/");return BigInt(b)===0n?null:rat(BigInt(a),BigInt(b))}
- const fmt=([n,d])=>d===1n?String(n):`${n}/${d}`,add=(a,b)=>rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>rat(a[0]*b[0],a[1]*b[1]),div=(a,b)=>rat(a[0]*b[1],a[1]*b[0]),cmp=(a,b)=>{const x=a[0]*b[1]-b[0]*a[1];return x<0n?-1:x>0n?1:0},min=(a,b)=>cmp(a,b)<=0?a:b,max=(a,b)=>cmp(a,b)>=0?a:b,sq=a=>mul(a,a),scale=(a,s)=>s===1?a:neg(a),minAll=a=>a.reduce(min),maxAll=a=>a.reduce(max);
+ const parse=s=>parseRational(s,96),minAll=a=>a.reduce(min),maxAll=a=>a.reduce(max);
  const interval=x=>{if(!arr(x)||x.length!==2)return null;const a=x.map(parse);return a.every(Boolean)&&cmp(a[0],a[1])<=0?a:null};
  const print=x=>x.map(fmt),orient=(x,s)=>s===1?x:[neg(x[1]),neg(x[0])],intersect=(a,b)=>[max(a[0],b[0]),min(a[1],b[1])],zero=x=>cmp(x[0],Z)===0&&cmp(x[1],Z)===0;
  function normalized(x){
@@ -90,7 +84,7 @@ function createGeometry(){
   const upper=maxAll(all);
   // Ratio is exact; heading is atan(ratio) in the actual chord-aligned inherited plane.
   // Use internal rational values for extrema (output fractions may exceed input string limits).
-  const parseOutput=s=>{const [n,d="1"]=s.split("/");return rat(BigInt(n),BigInt(d))};
+  const parseOutput=s=>parseRational(s);
   const ratio=[minAll(cells.map(c=>parseOutput(c.tangentRatio[0]))),maxAll(cells.map(c=>parseOutput(c.tangentRatio[1])))];
   return R("ok",{source:a.value,grid:N,points:grid.map((q,i)=>({q:fmt(q),orientedDelta:print(zs[i]),signedDelta:print(orient(zs[i],a.value.sign)),lateral:print(ys[i])})),maximumMagnitude:print([lower,upper]),signedExcursion:print(orient([lower,upper],a.value.sign)),peakCells:cells,tangentRatio:print(ratio),headingRule:"B=atan(tangentRatio), at interior stationary maximum",cellCorrection:fmt(correction),globallyFeasible:null})
  }

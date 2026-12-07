@@ -1,13 +1,7 @@
+import {exact as fields,arr,label,labels,eq,R,bad,rat as make,parseRational,fmt,add,neg,sub,mul,div,cmp} from './kernel.mjs';
 // Exact rational progression and restricted rigid-frame bridges, E02.
 function createTransforms(){
- const R=(status,body={})=>freeze({status,...body}),bad=(code,status="invalid")=>R(status,{code});
- function freeze(x){if(x&&typeof x==="object"){Object.values(x).forEach(freeze);Object.freeze(x)}return x}
- const plain=x=>x!==null&&typeof x==="object"&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null),fields=(x,k)=>plain(x)&&Object.keys(x).length===k.length&&k.every(s=>Object.prototype.hasOwnProperty.call(x,s)),arr=x=>Array.isArray(x)&&Object.keys(x).length===x.length&&Array.from({length:x.length},(_,i)=>Object.prototype.hasOwnProperty.call(x,i)).every(Boolean),label=x=>typeof x==="string"&&x.length>0&&x.length<=256&&x.trim()===x,labels=x=>arr(x)&&x.length>0&&x.every(label)&&new Set(x).size===x.length;
- const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),abs=n=>n<0n?-n:n;
- function gcd(a,b){a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a}
- function make(n,d=1n){if(d===0n)throw Error("zero denominator");if(d<0n){n=-n;d=-d}const g=gcd(n,d);return [n/g,d/g]}
- function parse(s){if(typeof s!=="string"||! /^-?\d+(?:\/-?\d+)?$/.test(s))return null;const [a,b="1"]=s.split("/");if(BigInt(b)===0n)return null;return make(BigInt(a),BigInt(b))}
- const fmt=([n,d])=>d===1n?String(n):`${n}/${d}`,add=(a,b)=>make(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>make(a[0]*b[0],a[1]*b[1]),div=(a,b)=>make(a[0]*b[1],a[1]*b[0]),cmp=(a,b)=>{const z=a[0]*b[1]-b[0]*a[1];return z<0n?-1:z>0n?1:0};
+ const parse=s=>parseRational(s);
  function rational(s){const a=parse(s);return a?R("ok",{value:fmt(a)}):bad("rational")}
  function arithmetic(op,x,y){const a=parse(x),b=parse(y);if(!a||!b)return bad("rational");if(op==="div"&&b[0]===0n)return bad("zero-divisor","undefined");const f={add,sub,mul,div};if(!Object.prototype.hasOwnProperty.call(f,op))return bad("operator","unsupported");return R("ok",{value:fmt(f[op](a,b))})}
  const modes=["prime-radius","cumulative","power","reciprocal","declared"];
