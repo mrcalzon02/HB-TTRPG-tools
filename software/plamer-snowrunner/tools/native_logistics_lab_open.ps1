@@ -225,6 +225,66 @@ public static class FixtureUI {
      return result;
    }finally{if(mem!=IntPtr.Zero)VirtualFreeEx(proc,mem,UIntPtr.Zero,0x8000);CloseHandle(proc);}
  }
+
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern IntPtr LoadLibraryEx(string file,IntPtr reserved,uint flags);
+ [DllImport("kernel32.dll")] static extern bool FreeLibrary(IntPtr module);
+ public delegate bool ResourceNameCallback(IntPtr module,IntPtr type,IntPtr name,IntPtr param);
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode)] static extern bool EnumResourceNames(IntPtr module,IntPtr type,ResourceNameCallback cb,IntPtr param);
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode)] static extern IntPtr FindResource(IntPtr module,IntPtr name,IntPtr type);
+ [DllImport("kernel32.dll")] static extern uint SizeofResource(IntPtr module,IntPtr res);
+ [DllImport("kernel32.dll")] static extern IntPtr LoadResource(IntPtr module,IntPtr res);
+ [DllImport("kernel32.dll")] static extern IntPtr LockResource(IntPtr res);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int LoadString(IntPtr module,uint id,StringBuilder buf,int max);
+ public class PackCommand {public uint Id;public string Text;public bool ToolbarResource;public bool LiveEnabled;}
+ public static PackCommand[] FindPackCommands(string exe,IntPtr main,uint pid){
+   if(Pid(main)!=pid||!IsWindowEnabled(main))throw new Exception("invalid editor identity");
+   IntPtr module=LoadLibraryEx(exe,IntPtr.Zero,0x22);
+   if(module==IntPtr.Zero)throw new Exception("could not read installed editor resources");
+   try{
+     var toolbarIds=new HashSet<uint>();var ids=new HashSet<uint>();
+     EnumResourceNames(module,new IntPtr(241),(m,t,n,l)=>{
+       IntPtr r=FindResource(m,n,t);uint size=SizeofResource(m,r);
+       if(size>=8&&size<=2048){
+         IntPtr data=LockResource(LoadResource(m,r));
+         if(data!=IntPtr.Zero){
+           var b=new byte[size];Marshal.Copy(data,b,0,(int)size);
+           int count=BitConverter.ToUInt16(b,6);
+           if(BitConverter.ToUInt16(b,0)==1&&count<=512&&8+2*count<=size)
+             for(int k=0;k<count;k++){uint id=BitConverter.ToUInt16(b,8+2*k);if(id!=0)toolbarIds.Add(id);}
+         }
+       }
+       return true;
+     },IntPtr.Zero);
+     EnumResourceNames(module,new IntPtr(6),(m,t,n,l)=>{
+       long block=n.ToInt64();if(block>0&&block<=4096)
+         for(int k=0;k<16;k++)ids.Add((uint)((block-1)*16+k));
+       return true;
+     },IntPtr.Zero);
+     var rows=new List<PackCommand>();
+     foreach(uint id in ids){
+       var buf=new StringBuilder(1024);if(LoadString(module,id,buf,buf.Capacity)==0)continue;
+       string text=buf.ToString();
+       bool match=false;foreach(string line in text.Split('\n'))if(line.Replace("&","").Trim().Equals("Pack terrain for pc only",StringComparison.OrdinalIgnoreCase))match=true;
+       if(!match)continue;
+       bool enabled=false;
+       foreach(var w in Children(main)){
+         if(!w.Visible||!w.Enabled||w.ClassName!="ToolbarWindow32"||Pid(new IntPtr(w.Hwnd))!=pid)continue;
+         try{IntPtr h=new IntPtr(w.Hwnd);long index=Msg(h,0x419,new IntPtr(id),IntPtr.Zero).ToInt64();
+           long state=Msg(h,0x412,new IntPtr(id),IntPtr.Zero).ToInt64();
+           if(index>=0&&state>=0&&(state&4)!=0&&(state&8)==0)enabled=true;
+         }catch{}
+       }
+       rows.Add(new PackCommand{Id=id,Text=text,ToolbarResource=toolbarIds.Contains(id),LiveEnabled=enabled});
+     }
+     return rows.ToArray();
+   }finally{FreeLibrary(module);}
+ }
+ public static bool SendQualifiedPack(IntPtr main,uint pid,string fixture,string exe,uint id){
+   if(Pid(main)!=pid||Pid(GetForegroundWindow())!=pid||!IsWindowEnabled(main)||Title(main).IndexOf(fixture,StringComparison.OrdinalIgnoreCase)<0)return false;
+   var rows=FindPackCommands(exe,main,pid);int count=0;
+   foreach(var r in rows)if(r.Id==id&&(r.ToolbarResource||r.LiveEnabled))count++;
+   return count==1&&PostMessage(main,0x0111,new IntPtr(id),IntPtr.Zero);
+ }
  public static bool SendSave(IntPtr main,uint pid,string fixture){
    if(Pid(main)!=pid||!IsWindowEnabled(main)||Title(main).IndexOf(fixture,StringComparison.OrdinalIgnoreCase)<0)return false;
    return PostMessage(main,0x0111,new IntPtr(0xE103),IntPtr.Zero);
@@ -420,27 +480,44 @@ try{
               if($c.ProcessId -eq $epid -and (([string]$c.Name).Trim() -ieq 'Pack terrain for pc only' -or ([string]$c.HelpText).Trim() -ieq 'Pack terrain for pc only')){$matches+=,$el}
             }
           }
+          $mods=Join-Path $media 'Mods';$levels=Join-Path $media 'levels'
+          function LabPackFiles {
+            @(foreach($folder in @($mods,$levels)){
+              if(Test-Path -LiteralPath $folder -PathType Container){
+                Get-ChildItem -LiteralPath $folder -File|Where-Object {$_.BaseName -match ('^'+[regex]::Escape($Fixture)+'(?:_pc)?$') -and $_.Extension -in '.pak','.zip'}
+              }
+            })
+          }
+          if(@(LabPackFiles).Count){throw 'Existing lab package collision; no overwrite'}
+          $p.Refresh()
+          if(-not $p.MainWindowTitle.Contains($Fixture)){throw 'Wrong active editor fixture'}
           if($matches.Count -eq 1){
             $pattern=$null
             if($matches[0].TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$pattern)){
-              $mods=Join-Path $media 'Mods'
-              $expected=@((Join-Path $mods ($Fixture+'.pak')),(Join-Path (Join-Path $media 'levels') ($Fixture+'.zip')))
-              if(@($expected|Where-Object {Test-Path -LiteralPath $_}).Count){throw 'Pack output collision'}
-              if(-not $p.MainWindowTitle.Contains($Fixture)){throw 'Wrong active editor fixture'}
-              $pattern.Invoke();$receipt.pc_pack.invoked=$true
-              $deadline=[DateTime]::UtcNow.AddSeconds(100);$last='';$stable=0
-              do{
-                Start-Sleep -Seconds 2
-                $receipt.pc_pack.modal=@([FixtureUI]::Tops($epid)|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -cne 'Snapping'})
-                $files=@($expected|Where-Object {Test-Path -LiteralPath $_ -PathType Leaf}|ForEach-Object {Get-Item -LiteralPath $_})
-                $sig=($files|ForEach-Object {$_.FullName+':'+$_.Length+':'+$_.LastWriteTimeUtc.Ticks}) -join '|'
-                if($files.Count -eq 2 -and $sig -ceq $last){$stable++}else{$stable=0};$last=$sig
-                if($stable -ge 2){break}
-              }while([DateTime]::UtcNow -lt $deadline)
-              $receipt.pc_pack.packages=@($files|ForEach-Object {@{path=$_.FullName;bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}})
-              $receipt.pc_pack.status=if($stable -ge 2){'native-pack-files-observed'}else{'pack-incomplete'}
-            }else{$receipt.pc_pack.status='exact-control-not-invokable'}
-          }else{$receipt.pc_pack.status='exact-control-not-exposed'}
+              $pattern.Invoke();$receipt.pc_pack.invoked=$true;$receipt.pc_pack.method='uia'
+            }
+          }
+          if(-not $receipt.pc_pack.invoked){
+            $receipt.pc_pack.resource_commands=@([FixtureUI]::FindPackCommands($exe,$h,$epid))
+            $qualified=@($receipt.pc_pack.resource_commands|Where-Object {$_.ToolbarResource -or $_.LiveEnabled})
+            if($qualified.Count -eq 1){
+              $receipt.pc_pack.invoked=[FixtureUI]::SendQualifiedPack($h,$epid,$Fixture,$exe,[uint32]$qualified[0].Id)
+              $receipt.pc_pack.method='native-resource-qualified-command'
+            }
+          }
+          if($receipt.pc_pack.invoked){
+            $deadline=[DateTime]::UtcNow.AddSeconds(150);$last='';$stable=0
+            do{
+              Start-Sleep -Seconds 2
+              $receipt.pc_pack.modal=@([FixtureUI]::Tops($epid)|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -cne 'Snapping'})
+              $files=@(LabPackFiles)
+              $sig=($files|Sort-Object FullName|ForEach-Object {$_.FullName+':'+$_.Length+':'+$_.LastWriteTimeUtc.Ticks}) -join '|'
+              if(@($files|Where-Object {$_.Extension -eq '.pak'}).Count -eq 1 -and @($files|Where-Object {$_.Extension -eq '.zip'}).Count -eq 1 -and $sig -ceq $last){$stable++}else{$stable=0};$last=$sig
+              if($stable -ge 2){break}
+            }while([DateTime]::UtcNow -lt $deadline)
+            $receipt.pc_pack.packages=@($files|ForEach-Object {@{path=$_.FullName;bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}})
+            $receipt.pc_pack.status=if($stable -ge 2){'native-pack-files-observed'}else{'pack-incomplete'}
+          }else{$receipt.pc_pack.status='exact-command-not-qualified'}
           $receipt.pc_pack.capture=Shot $h 'lab-pc-pack' $true
         }catch{$receipt.pc_pack.status='pack-blocked';$receipt.pc_pack.error=$_.Exception.Message}
       }
