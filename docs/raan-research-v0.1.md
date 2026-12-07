@@ -184,6 +184,8 @@ Open questions: optimal anchors, residual transport and compact neural operators
 
 - [RAAN-0009B — categorical and compositional associations](raan/experiment-0009b.md). Prespecified protocol; 50 new learned models and 10 symbolic models across 10 fresh graph instances. Pairwise attribute interactions improve held-out set F1 and composition relative to dense controls with fewer weights; rare-positive recall weak, symbolic conditional mapping strong but source-gate failures; arbitrary destinations unresolved. [Protocol](raan/experiment-0009b-protocol.md) · [Summary and raw manifest](raan/experiment-0009b-results.json) · [Source](../scripts/raan/experiment-0009b.mjs).
 
+- [RAAN-0009C — context regulation under unfamiliar dwell/noise conditions](raan/experiment-0009c.md). Prespecified; five emission calibrations, 300 policy-stream evaluations, 46,080 fresh rows. Adaptive independent noise mixture improves aggregate MSE over inherited filter and persistent joint; noise/volatility confounding reduced, common-mode bias and rare short contexts remain difficult. Parent replay and 300 causal prefix checks passed. [Protocol](raan/experiment-0009c-protocol.md) · [Summary and raw manifest](raan/experiment-0009c-results.json) · [Source](../scripts/raan/experiment-0009c.mjs).
+
 ## Architecture literature and design notes
 
 - [Architecture precedents and gradient preferential diversion (2026-12-06)](raan/architecture-precedents-2026-12-06.md). Maps owner-proposed multipliers, inversion nodes, gradient diversions and synthetic width to existing literature; distinguishes inference routing, training-gradient masks and sparse rewiring. Proposed experiment only.
