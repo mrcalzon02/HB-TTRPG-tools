@@ -1,0 +1,210 @@
+{
+  "schema_version": "RAAN-FITNESS-ARRAY-1",
+  "date": "2026-12-07",
+  "parent_commit": "357b6888cb30f857f6afe454e843928bfe9c5433",
+  "campaign": "RAAN-0010E2",
+  "status": "research_specification_not_executed",
+  "task_array": [
+    {
+      "id": "R01",
+      "domain": "relational",
+      "scope": "Local, shear, composed, random-negative-control graphs",
+      "metrics": "held-out one-hop and snapped/direct 4/8/16-hop accuracy; set precision/recall; MSE",
+      "controls": "dense8, product8, bilinear, exact graph where applicable",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "R02",
+      "domain": "relational",
+      "scope": "Rare evidence, ambiguous reverse traversal, missing and contradictory observations",
+      "metrics": "rare-positive recall; false-empty rate; calibration; candidate recall; abstention coverage",
+      "controls": "pair600, nested verifier, bounded replay",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "C01",
+      "domain": "conversation",
+      "scope": "Streaming short-turn response, structured commands, multi-turn reference resolution and interruption recovery",
+      "metrics": "task correctness; first-token and completion latency; tokens/s; state consistency",
+      "controls": "small recurrent/attention baseline with same tokenizer",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "C02",
+      "domain": "conversation",
+      "scope": "Long-context recall, instruction retention, topic switching and distractor resistance",
+      "metrics": "held-out facts recovered; instruction adherence; contradiction rate; latency vs context length",
+      "controls": "same-token-budget attention/retrieval controls",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "L01",
+      "domain": "language",
+      "scope": "Symbol sequences, grammar, morphology, compositional semantics, paraphrase, ambiguity",
+      "metrics": "exact match; held-out composition accuracy; token NLL/perplexity with shared tokenizer",
+      "controls": "n-gram, recurrent and small transformer",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "L02",
+      "domain": "language",
+      "scope": "Long-form coherent generation, multilingual transfer, nuanced interpretation, factual grounding",
+      "metrics": "blinded rubric; semantic consistency; supported factual claims; diversity; NLL",
+      "controls": "matched language baselines",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "V01",
+      "domain": "vision_recognition",
+      "scope": "Generated shapes, counts, colors, transforms, occlusions; then licensed natural images",
+      "metrics": "macro-F1; rare-class recall; localization IoU; robustness",
+      "controls": "linear, CNN and compact vision baseline",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "V02",
+      "domain": "vision_generation",
+      "scope": "Reconstruct shapes and conditional raster scenes; then held-out prompt-to-image compositions",
+      "metrics": "pixel error where deterministic; object/count/spatial agreement; diversity; blinded quality",
+      "controls": "procedural renderer and small autoencoder/generator",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "A01",
+      "domain": "audio_recognition",
+      "scope": "Tone/frequency, timing, mixtures, noise, environmental sounds and speech",
+      "metrics": "event F1; onset/pitch error; word error rate where speech; SNR robustness",
+      "controls": "FFT/template, convolutional audio baseline",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "A02",
+      "domain": "audio_generation",
+      "scope": "Conditional waveforms, rhythms, timbres, sound events and intelligible speech",
+      "metrics": "spectral error; pitch/timing accuracy; clipping; intelligibility; blinded preference",
+      "controls": "procedural synthesis and small learned decoder",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "P01",
+      "domain": "programming",
+      "scope": "Generate expressions, algorithms, functions and repairs from specifications",
+      "metrics": "hidden unit-test pass@1; compile rate; resource and side-effect checks",
+      "controls": "template solver and small code baseline",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "P02",
+      "domain": "programming",
+      "scope": "Multi-file changes, debugging, refactoring and unseen API contracts in isolated fixtures",
+      "metrics": "hidden integration tests; regression rate; patch minimality; task completion latency",
+      "controls": "same-tool-access code baseline",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "X01",
+      "domain": "multimodal",
+      "scope": "Image/audio/text/code shared concept alignment, cross-modal retrieval, conditional generation",
+      "metrics": "retrieval recall@k; paired consistency; held-out transfer; per-domain degradation",
+      "controls": "separate specialist models and shared-core controls",
+      "status": "specified_not_executed"
+    },
+    {
+      "id": "X02",
+      "domain": "continual",
+      "scope": "Domain switching, rare knowledge retention, new tasks without catastrophic forgetting",
+      "metrics": "backward transfer; retention; adaptation samples/time; archive footprint",
+      "controls": "static multi-task, independent specialists, replay baseline",
+      "status": "specified_not_executed"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "T0",
+      "scope": "deterministic toy fixtures, 8-node legacy relation reproduction; separate modality adapters counted"
+    },
+    {
+      "id": "T1",
+      "scope": "learned tiny domain specialists, held-out instances and compositions; escalate capacity only explicitly"
+    },
+    {
+      "id": "T2",
+      "scope": "multi-task shared cores vs specialists; fresh datasets, unseen task families, domain-switch testing"
+    },
+    {
+      "id": "T3",
+      "scope": "realistic text, images, audio and sandboxed code, licensed/provenance-tracked inputs, physical runner benchmarks"
+    }
+  ],
+  "objectives": {
+    "maximize": [
+      "per-domain quality vectors",
+      "worst-domain normalized quality",
+      "rare recall",
+      "robustness",
+      "transfer and retention"
+    ],
+    "minimize": [
+      "p50/p95 first-output and completion latency at fixed quality",
+      "peak RSS/VRAM",
+      "total serialized model, adapter, tokenizer, archive and index bytes",
+      "measured energy where available",
+      "training wall time and inference arithmetic/operation counts"
+    ],
+    "constraints": [
+      "No weighted sum as sole selection criterion",
+      "Validity and minimum quality per required task; unsupported modality is not a pass",
+      "Compare Pareto rank and diversity; keep domain specialists separately",
+      "No test-based selection; freeze held-out confirmation after protocol",
+      "Distinguish logical operation counts from measured time; do not claim hardware savings from parameter counts",
+      "Same information, tool access, input/output budgets and precision across comparable controls; count adapter overhead",
+      "Keep random search, fixed neural and exact/heuristic controls; match evaluations and report actual cost",
+      "Report seed-level uncertainty and failures; fresh final evaluation only after freeze",
+      "No inherited weights in first replication; separately ablate inheritance",
+      "Sandbox generated code, bounded execution, no external network or host mutation"
+    ]
+  },
+  "sequence": [
+    {
+      "id": "0010E2-A",
+      "task": "Freeze fixture schema, split/seeds, metrics, budget and controls; reproduce 0010E and cross-graph Pareto selection on R01/R02"
+    },
+    {
+      "id": "0010E2-B",
+      "task": "Implement typed adapters and deterministic micro-fixtures for C01/L01/V01/V02/A01/A02/P01; test scoring independently against known solutions"
+    },
+    {
+      "id": "0010E2-C",
+      "task": "Evolve each specialist independently against fresh instances; random-search and fixed matched baselines"
+    },
+    {
+      "id": "0010B",
+      "task": "Retained legacy follow-up: common-mode context bias and rare-evidence constraints; integrate R02 before strict verification promotion"
+    },
+    {
+      "id": "0010E2-D",
+      "task": "Cross-domain shared-core vs specialist comparisons and Pareto evolution on X01/X02; no forced monolithic architecture"
+    },
+    {
+      "id": "0010E2-E",
+      "task": "Escalate language/conversation/code depth and realistic visual/audio workloads; hardware profiling and fresh confirmation"
+    },
+    {
+      "id": "0010E2-F",
+      "task": "Freeze finalists, audit all artifacts, compare costs at matched quality, document negative results; separate production decision"
+    }
+  ],
+  "legacy_open": [
+    "0010C and 0010D exact original assignments not recovered; preserve identifiers pending source recovery; do not overwrite"
+  ],
+  "report_contract": [
+    "protocol version and commit",
+    "genome and lineage",
+    "fixture hash and split",
+    "seed and environment",
+    "per-task raw metrics with failure flags",
+    "training and inference resource costs including adapters",
+    "Pareto front and comparison controls",
+    "reproduction command and raw artifact manifest"
+  ]
+}
