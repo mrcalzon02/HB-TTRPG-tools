@@ -178,6 +178,8 @@ Open questions: optimal anchors, residual transport and compact neural operators
 
 - [RAAN-0008G — utility culling × retroactive repopulation](raan/experiment-0008g.md). 100 new runs, exact baseline replay; 960 edit attempts, 230 exact rollbacks, 40 committed warm restorations. Conservative gates help versus compulsory swaps, but local dense retention remains stronger; no reliable coupled deep accuracy. [Summary and raw-run manifest](raan/experiment-0008g-results.json) · [Source](../scripts/raan/experiment-0008g.mjs).
 
+- [RAAN-0008H — context recognition × adaptive hysteresis](raan/experiment-0008h.md). Five new heads, 750 policy-stream evaluations, 38,400 fresh observations, exact parent replay and causal prefix checks. Adaptive posterior filtering and soft output mixing improve aggregate error; additional switching margin mixed; independent contexts favor memoryless soft inference. Pairwise campaign complete: 675 newly trained models/heads. [Summary and raw manifest](raan/experiment-0008h-results.json) · [Source](../scripts/raan/experiment-0008h.mjs).
+
 ## Architecture literature and design notes
 
 - [Architecture precedents and gradient preferential diversion (2026-12-06)](raan/architecture-precedents-2026-12-06.md). Maps owner-proposed multipliers, inversion nodes, gradient diversions and synthetic width to existing literature; distinguishes inference routing, training-gradient masks and sparse rewiring. Proposed experiment only.
