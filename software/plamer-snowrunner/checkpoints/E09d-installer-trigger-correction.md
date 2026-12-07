@@ -1,0 +1,3 @@
+# E09d installer trigger correction
+
+Initial installer workflow 12d5f2553244139b2258f9c25ab71edf702dd7c1 run 47945520113 failed before creating any jobs. Trigger condition used a YAML plain scalar containing colon-space in commit-message expression; corrected to folded block scalar in controller 57af8f38234cdaef88314a0407ddb283f9371e42 (exact readback). No change to installer authority, package hashes, local paths, or overwrite protections. E09c region artifact 16115909112 remains verified and downloadable. Installation not yet verified. Continue actual-map acceptance, no laboratory expansion.
