@@ -225,7 +225,7 @@ All six integrated first-pass investigations are now executed. Phase I (Q01–Q1
 | E03 | Joint feasible-set backends and independently checkable certificates | [Finite count backend implemented](engineering-e03-constraints.md) |
 | E04 | Continuous geometry envelopes and preferred-model separation | [Exact graph envelopes implemented](engineering-e04-geometry.md) |
 | E05 | Succession alternatives, observation models and calibration | [Finite history engine implemented; calibration pending](engineering-e05-succession.md) |
-| E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | [Integration implemented; independent validation pending](engineering-e06-integration.md) |
+| E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | [Integration and Node CI verified; broader benchmarks pending](engineering-e06-integration.md) |
 
 Prefer a small modular library with automated tests, explicit assumptions, stable public contracts, and negative tests before building a general engine. Preserve the original four branches, prime progression conventions, nonzero Delta requirement for restricted self-reference, originating plane, Strange Entry and B; do not silently replace these concepts with statistical labels. Prioritize generic abstract examples and established mathematical controls. No physical law or universal performance advantage inferred. The Phase III sequence is a proposed engineering direction, not completed development.
 
@@ -252,3 +252,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 29. Engineering E06 — unified entry and explicit adapters
 
 [API and verification](engineering-e06-integration.md) · [Public entry](../../tools/q-plane/index.mjs) · [Integration module](../../tools/q-plane/integration.mjs) · [Regression runner](../../scripts/q-plane-verify.mjs). Exact committed E01–E05 module/test bodies re-executed (32,971 assertions); 24 new integration assertions passed on abstract frame-to-graph-to-integer-peak-to-succession and relation-to-count support adapters. No automatic physical calibration or probability over optimal histories. Local GitHub DNS blocked. Added Node runner and scoped CI workflow; independent execution, actual Node memory/time results, suitable real-data comparisons and broad integration pending. E06 partial. See doc for follow-on work.
+
+### E06 independent verification receipt
+
+[Run 47914139395](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/47914139395) completed successfully for code commit dde806086346a39c671922d1034953a6fb73de05: Node v22.23.5, Linux x64, 32,995 assertions across six standalone ES-module subprocesses, summed elapsed 2,358 ms, maximum per-process RSS 103,756 KiB. See [E06 measured results](engineering-e06-integration.md#independent-node-verification--december-7-2026). This verifies the restricted library and its integration suite, not general geometric closure or novel mathematics. E06 broader real-data, full-record serialization and matched end-to-end performance comparisons remain open. Next engineering work: shared exact arithmetic and validation, cross-module provenance integrity and expanded adapters; then suitable representative benchmarks and release gates.
