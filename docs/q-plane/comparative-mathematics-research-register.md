@@ -220,11 +220,15 @@ All six integrated first-pass investigations are now executed. Phase I (Q01–Q1
 
 | Track | Engineering objective | Status |
 |---|---|---|
-| E01 | Reusable typed library, validation and explicit unsupported/undefined outcomes | Next |
-| E02 | Exact arithmetic and source-preserving transformations, progression bridges | Staged |
+| E01 | Reusable typed library, validation and explicit unsupported/undefined outcomes | [Core v0.1 implemented](engineering-e01-core-library.md) |
+| E02 | Exact arithmetic and source-preserving transformations, progression bridges | Next |
 | E03 | Joint feasible-set backends and independently checkable certificates | Staged |
 | E04 | Continuous geometry envelopes and preferred-model separation | Staged |
 | E05 | Succession alternatives, observation models and calibration | Staged |
 | E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | Staged |
 
 Prefer a small modular library with automated tests, explicit assumptions, stable public contracts, and negative tests before building a general engine. Preserve the original four branches, prime progression conventions, nonzero Delta requirement for restricted self-reference, originating plane, Strange Entry and B; do not silently replace these concepts with statistical labels. Prioritize generic abstract examples and established mathematical controls. No physical law or universal performance advantage inferred. The Phase III sequence is a proposed engineering direction, not completed development.
+
+## 24. Engineering E01 — core library v0.1
+
+[Public API and verification](engineering-e01-core-library.md) · [Core ES module](../../tools/q-plane/core.mjs) · [Tests](../../tests/q-plane-core.test.mjs). Implemented immutable typed finite relations, canonical tuples, explicit statuses, shared-context composition, neutral identity, converse, queries and separate restricted geometric-link gate. 7,264 in-session assertions passed across 600 randomized networks and negative tests. Conventional exact relational algebra; no full geometry, authenticated provenance, probability engine, independent Node/CI execution, physical validation or exclusive mathematical advantage. E02 next: exact progression bridges and source-preserving transformations.
