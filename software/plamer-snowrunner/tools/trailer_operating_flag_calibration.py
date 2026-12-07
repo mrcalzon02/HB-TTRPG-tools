@@ -139,7 +139,7 @@ def self_test():
     try:prepare_trucks(root,stock,{})
     except ValueError:pass
     else:raise AssertionError("occupied vehicle container must be rejected")
-    print("PLAMER_E04Z_SELF_TEST_PASS")
+    print("PLAMER_E04ZA_SELF_TEST_PASS")
 NATIVE_SHA="5399c93e7c77302485039f8c4a39272becb564d303e298df02c5ef07d4ced50f"
 TEMPLATE_SHA="5517a52213ddcf5a6ba127b99c5cd5fc1b681b2e6a2d1c42de3de5bf49faaa7b"
 NATIVE="level_plamer_e04_vehicle_ui_47746668766"
@@ -187,7 +187,7 @@ def stage(a):
             if len(models)==1:candidates[rec["id"]]=models[0]
     if candidates!={"testtuz":"tuz_166","power1":"trailer_generator","power2":"trailer_generator"}:raise ValueError("original model anchors changed")
     catalog=model_catalog()
-    print("PLAMER_E04Z_CATALOG "+json.dumps(catalog,separators=(",",":")))
+    print("PLAMER_E04ZA_CATALOG "+json.dumps(catalog,separators=(",",":")))
     # Native round trip, rather than a filename alone, is the decisive test.
     q=verified_json(a.native,NATIVE_SHA)
     if q["fixture"]!=NATIVE or not q["source_layout_verified"] or not q["native_height_exact"] or len(q["native_vehicle_records"])!=1:raise ValueError("native source proof")
@@ -222,8 +222,8 @@ def stage(a):
     for f in sorted(entries,key=lambda v:v["relative"]==name+".xml"):
         rel=f["relative"]
         if write_new(pre/Path(rel),(work/Path(rel)).read_bytes())["sha256"]!=f["sha256"]:raise ValueError("source readback")
-    result={"schema":"plamer.e04z.vehicle-stage.v1","fixture":name,"native_ready":True,"source_files":len(entries),"files":entries,"probes":probes,"catalog":catalog,"owner_model_anchors":candidates,"original_islands_modified":False}
-    emit(a.output,result);print("PLAMER_E04Z_STAGE "+json.dumps({k:v for k,v in result.items() if k!="files"},separators=(",",":")))
+    result={"schema":"plamer.e04za.vehicle-stage.v1","fixture":name,"native_ready":True,"source_files":len(entries),"files":entries,"probes":probes,"catalog":catalog,"owner_model_anchors":candidates,"original_islands_modified":False}
+    emit(a.output,result);print("PLAMER_E04ZA_STAGE "+json.dumps({k:v for k,v in result.items() if k!="files"},separators=(",",":")))
 def verify(a):
     from vehicle_record_audit import nearby_strings,triplet,close,end_of
     from central_vehicle_fragment_audit import parse_records
@@ -271,13 +271,13 @@ def verify(a):
             e=end_of(ident,hs[0])
             if e+140>len(data):raise ValueError("owner bounds")
             candidate={}
-            for k,items in common.items()
+            for k,items in common.items():
                 candidate[k]=[{"offset":w["offset"],"original_byte":data[e+w["offset"]],"matches_false":data[e+w["offset"]]==w["false_byte"],"matches_true":data[e+w["offset"]]==w["true_byte"]} for w in items]
             rows.append({"id":ident,"flag_byte_hypotheses":candidate})
         owner[name]=rows
     qualified={k:items[0] for k,items in common.items() if all_source and len(items)==1 and items[0]["false_byte"]==0 and items[0]["true_byte"]==1}
-    result={"schema":"plamer.e04z.vehicle-operating-flag-calibration.v1","fixture":s["fixture"],"native_probes":observed,"isolated_flag_byte_candidates":sig,"cross_model_common_candidates":common,"qualified_flag_offsets":qualified,"all_source_flags_preserved":all_source,"original_flag_hypotheses":owner,"native_height_exact":True,"native_warnings":0,"original_flags_qualified":False,"original_islands_modified":False,"gameplay_verified":False,"limits":"Cross-model offsets qualify tested byte mappings only; original values and flag combinations require native integrated verification. DoLand can alter transforms, so no owner position or flag changes are applied. IsActive may reside outside the local record."}
-    emit(a.output,result);print("PLAMER_E04Z_VERIFY "+json.dumps(result,separators=(",",":"),allow_nan=False))
+    result={"schema":"plamer.e04za.vehicle-operating-flag-calibration.v1","fixture":s["fixture"],"native_probes":observed,"isolated_flag_byte_candidates":sig,"cross_model_common_candidates":common,"qualified_flag_offsets":qualified,"all_source_flags_preserved":all_source,"original_flag_hypotheses":owner,"native_height_exact":True,"native_warnings":0,"original_flags_qualified":False,"original_islands_modified":False,"gameplay_verified":False,"limits":"Cross-model offsets qualify tested byte mappings only; original values and flag combinations require native integrated verification. DoLand can alter transforms, so no owner position or flag changes are applied. IsActive may reside outside the local record."}
+    emit(a.output,result);print("PLAMER_E04ZA_VERIFY "+json.dumps(result,separators=(",",":"),allow_nan=False))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--mode",choices=("stage","verify"));p.add_argument("--self-test",action="store_true")
     for n in ("previous-flags","accepted","record-audit","native","port","logistics","prior","calibration","snapshot","output","staged","opened"):p.add_argument("--"+n,type=Path)
