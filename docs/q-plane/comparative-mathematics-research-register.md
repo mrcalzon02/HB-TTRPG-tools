@@ -222,8 +222,8 @@ All six integrated first-pass investigations are now executed. Phase I (Q01–Q1
 |---|---|---|
 | E01 | Reusable typed library, validation and explicit unsupported/undefined outcomes | [Core v0.1 implemented](engineering-e01-core-library.md) |
 | E02 | Exact arithmetic and source-preserving transformations, progression bridges | [Implemented restricted bridges](engineering-e02-transformations.md) |
-| E03 | Joint feasible-set backends and independently checkable certificates | Next |
-| E04 | Continuous geometry envelopes and preferred-model separation | Staged |
+| E03 | Joint feasible-set backends and independently checkable certificates | [Finite count backend implemented](engineering-e03-constraints.md) |
+| E04 | Continuous geometry envelopes and preferred-model separation | Next |
 | E05 | Succession alternatives, observation models and calibration | Staged |
 | E06 | Independent engineering and suitable real-data comparison, full serialized metadata, runtime and peak RAM | Staged |
 
@@ -236,3 +236,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 25. Engineering E02 — exact transformations
 
 [API and tests](engineering-e02-transformations.md) · [Module](../../tools/q-plane/transforms.mjs) · [Regression tests](../../tests/q-plane-transforms.test.mjs). Implemented exact BigInt rational progression interpolation and conversion, explicitly scoped proper signed-permutation 3D frame bridges and immutable source/plane replay with shared context. 7021 in-session assertions passed across 1000 fixtures. Original E01 module unchanged. No general rotations, physical model, probability inference, authenticated lineage, standalone Node/CI or runtime/RAM validation. E03 next.
+
+## 26. Engineering E03 — compound count constraints
+
+[API and verification](engineering-e03-constraints.md) · [Module](../../tools/q-plane/constraints.mjs) · [Regression tests](../../tests/q-plane-constraints.test.mjs). Implemented immutable scoped finite count networks, exact pruned feasibility/count and event bounds, rational proportions, attaining witnesses, inclusion-minimal conflict cores and independent unpruned replay with bounded search. 4574 in-session assertions passed across 360 fixtures, 960 query extrema and 120 planted random contradictions. Budget exhaustion explicit, not contradiction. Conventional finite integer constraint mathematics; no continuous solver, full module integration, physical validation, standalone Node/CI or actual RAM/runtime measurement. E04 next.
