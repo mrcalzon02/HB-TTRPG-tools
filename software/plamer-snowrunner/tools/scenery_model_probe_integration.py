@@ -34,30 +34,44 @@ def owner_asset_names(a,mapname):
             b=z.read(item)
             for _,v,_ in tokens(b):names.add(v.lower())
     return names
+def asset_identity(n):
+    # XML values are not paths and must not be restricted to filename syntax.
+    # Brand and Name are preserved verbatim from the installed stock specimen.
+    brand=n.get("Brand","");name=n.get("Name","")
+    if not (brand or name) or any(len(v)>240 or any(ord(c)<32 for c in v) for v in (brand,name)):return None
+    return (brand,name)
 def stock_models(a,mapname):
+    import collections
     originals=owner_asset_names(a,mapname)
     games=list(game_locations())
     if len(games)!=1 or games[0][1]!="26218478":raise ValueError("game build")
     p=ensure_path(games[0][0]/"preload"/"paks"/"client"/"editor.pak")
-    found={};controls={}
+    found={};controls={};counts=collections.Counter();examples=[]
     with zipfile.ZipFile(p) as z:
-        entries=[i for i in z.infolist() if i.filename.lower().startswith("[prebuild]/") and i.filename.lower().endswith(".xml") and 0<i.file_size<=2*1024**2 and not i.flag_bits&1]
+        entries=[i for i in z.infolist() if i.filename.replace(chr(92),"/").lower().startswith("[prebuild]/") and i.filename.lower().endswith(".xml") and 0<i.file_size<=2*1024**2 and not i.flag_bits&1]
+        counts["eligible_xml_files"]=len(entries)
         if len(entries)>5000:raise ValueError("stock source count")
-        for item in sorted(entries,key=lambda i:i.filename):
+        # Prefer confirmed nonempty stock model subgroups, then root references.
+        for item in sorted(entries,key=lambda i:(not bool(re.search(r"/model[^/]*\.xml$",i.filename.replace(chr(92),"/"),re.I)),i.filename)):
             try:r=xml(z.read(item))
-            except (ValueError,ET.ParseError,UnicodeError):continue
+            except (ValueError,ET.ParseError,UnicodeError):counts["xml_parse_errors"]+=1;continue
             for n in r.iter("Model"):
-                name=n.get("Name","");pos=n.find("Position")
-                if not re.fullmatch(r"[A-Za-z0-9_./-]{3,120}",name) or pos is None or len(n)!=1:continue
+                counts["model_elements"]+=1
+                pos=n.find("Position");ident=asset_identity(n)
+                if len(examples)<8:examples.append({"member":item.filename,"attrs":dict(n.attrib),"position":dict(pos.attrib) if pos is not None else None,"children":[c.tag for c in n]})
+                if ident is None:counts["missing_or_invalid_identity"]+=1;continue
+                if pos is None or len(n)!=1:counts["complex_or_missing_position"]+=1;continue
                 try:vec(pos.get("Org"))
-                except ValueError:continue
-                key=name.lower()
-                if key in originals:found.setdefault(key,(item.filename,copy.deepcopy(n),True))
+                except ValueError:counts["invalid_position"]+=1;continue
+                counts["eligible_models"]+=1
+                key=tuple(v.casefold() for v in ident)
+                matched=any(v and v.lower() in originals for v in ident)
+                if matched:found.setdefault(key,(item.filename,copy.deepcopy(n),True))
                 elif len(controls)<64:controls.setdefault(key,(item.filename,copy.deepcopy(n),False))
     selected=list(found.values())[:4]
     selected.extend(v for k,v in controls.items() if k not in found and len(selected)<4)
+    print("PLAMER_E06D_MODEL_SELECTION "+json.dumps({"original_token_count":len(originals),"stock_original_matches":len(found),"counts":dict(counts),"examples":examples,"selected":[{"name":n.get("Name"),"brand":n.get("Brand"),"source":m,"exact_original_token":verified} for m,n,verified in selected]},separators=(",",":")))
     if len(selected)!=4:raise ValueError("fewer than four valid stock model specimens")
-    print("PLAMER_E06C_MODEL_SELECTION "+json.dumps({"original_token_count":len(originals),"stock_original_matches":len(found),"selected":[{"name":n.get("Name"),"source":m,"exact_original_token":verified} for m,n,verified in selected]},separators=(",",":")))
     return selected
 def parse_models(b):
     if len(b)>2*1024**2 or re.search(br"<!\s*(DOCTYPE|ENTITY)",b.replace(b"\0",b""),re.I):raise ValueError("unsafe model XML")
@@ -108,7 +122,7 @@ def verify_models(a,s,o,folder,level):
         data=read_scene_file(level,o,member)
         rows=[]
         for q in s["scenery_probes"]:
-            n,offs=candidate_offsets(data,q["name"],q["requested_origin"])
+            n,offs=candidate_offsets(data,q["name"] or q["brand"],q["requested_origin"])
             rows.append({"name":q["name"],"occurrences":n,"origin_offsets":offs})
         common=sorted(set.intersection(*(set(x["origin_offsets"]) for x in rows)))
         # A native model may compile to a numeric asset ID rather than a name.
@@ -124,8 +138,8 @@ def verify_models(a,s,o,folder,level):
                 locations.append({"offset":i,"before_48_hex":data[max(0,i-48):i].hex(),"after_48_hex":data[i+12:i+60].hex()})
             row["exact_position_windows"]=locations
         layouts[member]={"probes":rows,"common_origin_offsets":common}
-    proof={"schema":"plamer.e06c.scenery-probe.v1","fixture":s["fixture"],"native_models":result,"compiled_layout_candidates":layouts,"all_source_models_verified":len(records)==4 and all(r["source_verified"] for r in result),"original_scenery_placement_verified":False,"gameplay_verified":False}
-    emit(a.output.parent/"scenery-probe-verification.json",proof);print("PLAMER_E06C_SCENERY "+json.dumps(proof,separators=(",",":")))
+    proof={"schema":"plamer.e06d.scenery-probe.v1","fixture":s["fixture"],"native_models":result,"compiled_layout_candidates":layouts,"all_source_models_verified":len(records)==4 and all(r["source_verified"] for r in result),"original_scenery_placement_verified":False,"gameplay_verified":False}
+    emit(a.output.parent/"scenery-probe-verification.json",proof);print("PLAMER_E06D_SCENERY "+json.dumps(proof,separators=(",",":")))
     if not proof["all_source_models_verified"]:raise ValueError("native model source round trip incomplete")
 def match_transform(a,b):
     return a["id"]==b["id"] and a["model"]==b["model"] and all(close(a[k],b[k]) for k in ("origin","direction","up"))
@@ -158,7 +172,9 @@ def self_test():
     assert valid_basis([1,0,0],[0,1,0]) and not valid_basis([1,0,0],[1,0,0])
     a=ET.fromstring('<Truck Type="a"/>');b=ET.fromstring('<Truck Type="b" Id="named"/>')
     assert [x.get("Id") for x in parse_records(fragment_bytes([a,b]))[1]]==[None,"named"]
-    print("PLAMER_E06C_SELF_TEST_PASS")
+    assert asset_identity(ET.fromstring('<Model Brand="stock asset" Name=""/>'))==("stock asset","")
+    assert asset_identity(ET.fromstring('<Model/>')) is None
+    print("PLAMER_E06D_SELF_TEST_PASS")
 def stage(a):
     name,count,oldcount,size,half=zones.MAPS[a.map];ss,oo,vv,expected=PREVIOUS[a.map]
     s=verified_json(a.previous/"central-zone-stage.json",ss);o=verified_json(a.previous/"central-zone-open.json",oo);v=verified_json(a.previous/"central-zone-verification.json",vv)
@@ -217,7 +233,7 @@ def stage(a):
         if write_new(pre/Path(rel),(work/Path(rel)).read_bytes())["sha256"]!=f["sha256"]:raise ValueError("source readback")
     # Keep the established E04j verification contract, including every original zone record.
     out={**s,"fixture":fixture,"prior_fixture":prior,"files":entries,"source_files":len(entries),"mission_vehicles":records,"scenery_probes":scenery,"native_ready":True,"piece_assignment_hypothesis":True,"locking_recovered":True,"grounding_applied":False,"activation_recovered":False,"config_changes_applied":False,"original_islands_modified":False}
-    emit(a.output,out);print("PLAMER_E06C_STAGE "+json.dumps({k:out[k] for k in ("map","fixture","source_files","mission_vehicles","scenery_probes","piece_assignment_hypothesis","locking_recovered")},separators=(",",":")))
+    emit(a.output,out);print("PLAMER_E06D_STAGE "+json.dumps({k:out[k] for k in ("map","fixture","source_files","mission_vehicles","scenery_probes","piece_assignment_hypothesis","locking_recovered")},separators=(",",":")))
 def verify(a):
     s=verified_json(a.staged,a.stage_hash);o=verified_json(a.opened,a.open_hash)
     zone_out=a.output.parent/"zone-reverification.json"
@@ -248,11 +264,11 @@ def verify(a):
         actual=[n for n in compiled if match_transform(n,r)]
         passed=len(source)==len(actual)==1 and source[0]["lock"]==("true" if r["lock_byte_hypothesis"] else "false") and actual[0]["lock_byte_hypothesis"]==r["lock_byte_hypothesis"]
         results.append({"id":r["id"],"model":r["model"],"source_match_count":len(source),"compiled_match_count":len(actual),"saved_path":source[0]["path"] if len(source)==1 else None,"source_and_compiled_transform_and_lock_verified":passed})
-    print("PLAMER_E06C_MATCHES "+json.dumps({"expected":len(expected),"source":len(nodes),"compiled":len(compiled),"rejected":rejected,"results":results},separators=(",",":")))
+    print("PLAMER_E06D_MATCHES "+json.dumps({"expected":len(expected),"source":len(nodes),"compiled":len(compiled),"rejected":rejected,"results":results},separators=(",",":")))
     if len(nodes)!=len(expected) or len(compiled)!=len(expected) or not all(r["source_and_compiled_transform_and_lock_verified"] for r in results):raise ValueError("full vehicle inventory round trip incomplete")
     verify_models(a,s,o,folder,level)
-    out={"schema":"plamer.e06c.mission-vehicle-integration.v1","map":a.map,"fixture":s["fixture"],"native_vehicles":results,"native_locators":z["native_locators"],"zone_reverification_sha256":digest(zone_out),"terrain_payloads_unchanged":z["terrain_payloads_unchanged"],"native_warnings":0,"owner_vehicle_transforms_applied":True,"vehicle_flags_recovered":False,"gameplay_verified":False,"config_changes_applied":False,"original_islands_modified":False}
-    emit(a.output,out);print("PLAMER_E06C_VERIFY "+json.dumps(out,separators=(",",":")))
+    out={"schema":"plamer.e06d.mission-vehicle-integration.v1","map":a.map,"fixture":s["fixture"],"native_vehicles":results,"native_locators":z["native_locators"],"zone_reverification_sha256":digest(zone_out),"terrain_payloads_unchanged":z["terrain_payloads_unchanged"],"native_warnings":0,"owner_vehicle_transforms_applied":True,"vehicle_flags_recovered":False,"gameplay_verified":False,"config_changes_applied":False,"original_islands_modified":False}
+    emit(a.output,out);print("PLAMER_E06D_VERIFY "+json.dumps(out,separators=(",",":")))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--mode",choices=("stage","verify"));p.add_argument("--map",choices=tuple(PREVIOUS))
     for n in ("inventory","flags","previous","models","record-audit","snapshot","output","staged","opened"):p.add_argument("--"+n,type=Path)
