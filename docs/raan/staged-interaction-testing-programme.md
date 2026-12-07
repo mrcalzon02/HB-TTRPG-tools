@@ -26,10 +26,10 @@ Owner requirement: standard neural association baseline first, individually intr
 | 008-F | Gradient routing × adaptive gain | Executed; 110 runs, exact parent replay; strong allocation-dependent interaction and update concentration; full training stronger locally |
 | 008-G | Utility culling × retroactive repopulation | Executed; 100 runs, exact baseline replay, 230 rollback-verified rejected edits; archive benefits mixed, retention stronger locally |
 | 008-H | Context recognition × adaptive hysteresis | Executed; 5 new heads, 750 policy-stream evaluations, fresh streams; adaptive posterior filtering and soft outputs useful, extra margin mixed, IID history bias |
-| 009 | Selected combined models and independent confirmation on new seeds, unseen graphs, context/semantic tasks and hardware benchmarks | In progress; [0009A](experiment-0009a.md) executed: 180 new heads, 15 new graph instances; geometric success, arbitrary-graph failure |
+| 009 | Selected combined models and independent confirmation on new seeds, unseen graphs, context/semantic tasks and hardware benchmarks | In progress; [0009A](experiment-0009a.md) and [0009B](experiment-0009b.md) executed: 230 newly fitted learned models/heads; geometric and categorical structure useful, arbitrary-graph and rare-association failures retained |
 | 009-A | Cross-coordinate features × bidirectional candidate verification, held-out concepts | Executed; prespecified protocol, 90 neural and 90 ridge heads, exact local/shear traversal, no random-graph generalization |
-| 009-B | Composed relations and semantic-like attribute associations, ambiguity/abstention | Next; fresh held-out combinations/entities and simple symbolic/graph controls |
-| 009-C | Context recognition under unfamiliar persistence/noise regimes | Planned |
+| 009-B | Composed relations and semantic-like attribute associations, ambiguity/abstention | Executed; 50 learned models, 10 symbolic controls, held-out entities, pair interactions improve set F1; rare recall and composition precision remain weak |
+| 009-C | Context recognition under unfamiliar persistence/noise regimes | Next; mismatched dwell distributions, separate cue reliability and volatility, causal checks |
 | 009-D | Selected conditional architectures and resource/hardware benchmarking | Planned |
 
 ## Experimental contract
