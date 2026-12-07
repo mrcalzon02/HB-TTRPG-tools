@@ -83,14 +83,20 @@
     "fixtures": 15,
     "fitted_parameter_records": 75,
     "training_phases": 75,
-    "optimizer_steps": 72000,
-    "sampled_training_pairs": 2304000,
+    "optimizer_steps": 63000,
+    "sampled_training_pairs": 2016000,
     "existence_gate_labels": 17280,
     "unique_graph_instances": 10,
     "gradient_error": 1.4715589857772216e-11,
     "summary_cells": 84,
     "split_disjoint": true,
-    "finite": true
+    "finite": true,
+    "independent_root_training_runs": 45,
+    "continuation_phases": 15,
+    "residual_phases": 15,
+    "raw_readback_verified": 15,
+    "raw_summary_mean_comparisons": 4620,
+    "raw_summary_max_delta": 0
   },
   "summary": [
     {
@@ -72560,5 +72566,6 @@
     "experiment-0010a-permuted_full-2671.json",
     "experiment-0010a-permuted_full-2801.json",
     "experiment-0010a-permuted_full-2953.json"
-  ]
+  ],
+  "audit_note": "Corrected initial hardcoded training total after summing actual phase counts in all 15 committed raw files: 600+600+1200+1200+600=4200 per fixture; 63000 total. Source now derives totals from records. Readback audit matched original file lengths/identities and recomputed 4620 summary metric means exactly; not a new standalone rerun."
 }
