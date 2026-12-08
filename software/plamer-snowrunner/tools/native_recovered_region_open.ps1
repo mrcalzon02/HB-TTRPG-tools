@@ -164,6 +164,18 @@ public static class FixtureUI {
    if(Pid(dialog)!=pid||Pid(button)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="Create New Terrain"||GetParent(button)!=dialog||ClassName(button)!="Button"||GetDlgCtrlID(button)!=1||ControlText(button,pid)!="OK"||!IsWindowEnabled(button))return false;
    return PostMessage(dialog,0x0111,new IntPtr(1),button);
  }
+ public static bool ConfirmPack(IntPtr dialog,uint pid){
+   if(Pid(dialog)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="SnowRunner Editor"||!IsWindowEnabled(dialog))return false;
+   var prompts=new List<Win>();var yes=new List<Win>();var no=new List<Win>();
+   foreach(var w in Children(dialog)){
+     if(!w.Visible||!w.Enabled||Pid(new IntPtr(w.Hwnd))!=pid)continue;
+     string t=System.Text.RegularExpressions.Regex.Replace(ControlText(new IntPtr(w.Hwnd),pid).Trim(),@"\s+"," ");
+     if(w.ClassName=="Static"&&t=="Are you sure you want to pack the level, this may take some time?")prompts.Add(w);
+     if(w.ClassName=="Button"&&w.Id==6&&t.Replace("&","")=="Yes")yes.Add(w);
+     if(w.ClassName=="Button"&&w.Id==7&&t.Replace("&","")=="No")no.Add(w);
+   }
+   return prompts.Count==1&&yes.Count==1&&no.Count==1&&PostMessage(dialog,0x0111,new IntPtr(6),new IntPtr(yes[0].Hwnd));
+ }
  public static bool ConfirmNewScene(IntPtr dialog,uint pid){
    if(Pid(dialog)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="SnowRunner Editor")return false;
    var controls=Children(dialog);var prompts=new List<Win>();var yes=new List<Win>();var no=new List<Win>();
@@ -516,6 +528,16 @@ try{
             do{
               Start-Sleep -Seconds 2
               $receipt.pc_pack.modal=@([FixtureUI]::Tops($epid)|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -cne 'Snapping'})
+              if(-not $receipt.pc_pack.confirmed -and $receipt.pc_pack.modal.Count -eq 1){
+                $dlg=[IntPtr]$receipt.pc_pack.modal[0].Hwnd
+                $receipt.pc_pack.confirmation=Shot $dlg 'pack-confirmation'
+                $receipt.pc_pack.confirmed=[FixtureUI]::ConfirmPack($dlg,$epid)
+                if($receipt.pc_pack.confirmed){Start-Sleep -Seconds 2;continue}
+              }
+              if($receipt.pc_pack.modal.Count -and -not $receipt.pc_pack.confirmed){
+                $receipt.pc_pack.dialog_controls=@(foreach($dlg in $receipt.pc_pack.modal){[FixtureUI]::Children([IntPtr]$dlg.Hwnd)})
+              }
+
               $files=@(LabPackFiles)
               $sig=($files|Sort-Object FullName|ForEach-Object {$_.FullName+':'+$_.Length+':'+$_.LastWriteTimeUtc.Ticks}) -join '|'
               if(@($files|Where-Object {$_.Extension -eq '.pak'}).Count -eq 1 -and @($files|Where-Object {$_.Extension -eq '.zip'}).Count -eq 1 -and $sig -ceq $last){$stable++}else{$stable=0};$last=$sig
