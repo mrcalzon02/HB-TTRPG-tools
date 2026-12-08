@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$ReportDir,[Parameter(Mandatory=$true)][string]$Fixture)
+param([Parameter(Mandatory=$true)][string]$ReportDir,[Parameter(Mandatory=$true)][string]$Fixture,[switch]$OpenOnly)
 $ErrorActionPreference='Stop'
 if($Fixture -notmatch '^level_plamer_e04_full_(central|lagner)_[0-9]{5,15}$'){throw 'Invalid isolated fixture name'}
 if($env:RUNNER_NAME -cne 'OLD-CORE30-homebrew' -or $env:COMPUTERNAME -cne 'OLD-CORE30' -or $env:GITHUB_REPOSITORY -cne 'mrcalzon02/Dens-Mortis' -or $env:GITHUB_REF -cne 'refs/heads/main' -or [Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0){throw 'Unauthorized host or session'}
@@ -304,13 +304,17 @@ public static class FixtureUI {
    }finally{FreeLibrary(module);}
  }
  public static bool SendQualifiedPack(IntPtr main,uint pid,string fixture,string exe,uint id){
-   if(Pid(main)!=pid||Pid(GetForegroundWindow())!=pid||!IsWindowEnabled(main)||Title(main).IndexOf(fixture,StringComparison.OrdinalIgnoreCase)<0)return false;
+   if(Pid(main)!=pid||!IsWindowVisible(main)||!IsWindowEnabled(main)||Title(main).IndexOf(fixture+".xml",StringComparison.OrdinalIgnoreCase)<0)return false;
+   // WM_COMMAND is addressed to the verified editor window, not global input.
+   if(Array.Exists(Tops(pid),w=>w.ClassName=="#32770"&&w.Enabled&&w.Title!="Snapping"))return false;
    var rows=FindPackCommands(exe,main,pid);int count=0;
    foreach(var r in rows)if(r.Id==id&&(r.ToolbarResource||r.LiveEnabled))count++;
    return count==1&&PostMessage(main,0x0111,new IntPtr(id),IntPtr.Zero);
  }
  public static bool SendQualifiedRegion(IntPtr main,uint pid,string fixture,string exe,uint id){
-   if(Pid(main)!=pid||Pid(GetForegroundWindow())!=pid||!IsWindowEnabled(main)||Title(main).IndexOf(fixture,StringComparison.OrdinalIgnoreCase)<0)return false;
+   if(Pid(main)!=pid||!IsWindowVisible(main)||!IsWindowEnabled(main)||Title(main).IndexOf(fixture+".xml",StringComparison.OrdinalIgnoreCase)<0)return false;
+   // WM_COMMAND is addressed to the verified editor window, not global input.
+   if(Array.Exists(Tops(pid),w=>w.ClassName=="#32770"&&w.Enabled&&w.Title!="Snapping"))return false;
    var rows=FindPackCommands(exe,main,pid,"Region settings");int count=0;
    foreach(var r in rows)if(r.Id==id&&(r.ToolbarResource||r.LiveEnabled))count++;
    return count==1&&PostMessage(main,0x0111,new IntPtr(id),IntPtr.Zero);
@@ -505,7 +509,7 @@ try{
       # Discover the actual native PC-only packing control. No guessed
       # toolbar position or command ID; preserve the saved fixture if absent.
       $receipt.pc_pack=@{status='not-attempted';controls=@();invoked=$false;packages=@()}
-      if($receipt.save_and_compiled_files_observed -and $receipt.scene_outputs_stable){
+      if(-not $OpenOnly -and $receipt.save_and_compiled_files_observed -and $receipt.scene_outputs_stable){
         try{
           $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
           $all=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
@@ -539,6 +543,7 @@ try{
             $receipt.pc_pack.resource_commands=@([FixtureUI]::FindPackCommands($exe,$h,$epid))
             $qualified=@($receipt.pc_pack.resource_commands|Where-Object {$_.ToolbarResource -or $_.LiveEnabled})
             if($qualified.Count -eq 1){
+              $receipt.pc_pack.target=@{hwnd=$h.ToInt64();title=$p.MainWindowTitle;foreground=[FixtureUI]::GetForegroundWindow().ToInt64();enabled=[FixtureUI]::IsWindowEnabled($h)}
               $receipt.pc_pack.invoked=[FixtureUI]::SendQualifiedPack($h,$epid,$Fixture,$exe,[uint32]$qualified[0].Id)
               $receipt.pc_pack.method='native-resource-qualified-command'
             }
@@ -573,7 +578,7 @@ try{
    }else{$receipt.status='native-title-only'}
  }
   # Observe the actual native Region Settings dialog after the second map is packed.
- if($Fixture -match '_central_' -and $receipt.pc_pack.status -eq 'native-pack-files-observed' -and @($receipt.pc_pack.modal).Count -eq 0){
+ if($Fixture -match '_central_' -and $receipt.locators_loaded -and $receipt.scene_outputs_stable -and @($receipt.save_modal).Count -eq 0 -and ($OpenOnly -or $receipt.pc_pack.status -eq 'native-pack-files-observed')){
    $receipt.region_probe=@{status='not-qualified';controls=@()}
    try{
      $cmd=@([FixtureUI]::FindPackCommands($exe,$h,$epid,"Region settings")|Where-Object {$_.ToolbarResource -or $_.LiveEnabled})
