@@ -7,7 +7,7 @@ from pathlib import Path
 from active_logistics_audit import FILES, filehash, member
 
 CARGO_IDS={"CargoBarrels","CargoWoodenPlanks","CargoMetalPlanks","CargoServiceSpareParts","CargoVehiclesSpareParts","CargoCrateLarge"}
-RELEVANT=re.compile(r"cargo|slot|capacity|trailer|socket|attach|trucktype|category|type|length|width|template|parent|pack|load",re.I)
+RELEVANT=re.compile(r"cargo|slot|capacity|trailer|socket|attach|trucktype|category|type|length|width|template|parent|pack|load|^file$|^name$|^count$|^value$|^size$",re.I)
 VALUE=re.compile(r"^[A-Za-z0-9_ .:/;,+()<>-]{0,180}$")
 def walk(x):
     q=[x]
@@ -60,10 +60,10 @@ def main(a):
             p=i.filename.replace(chr(92),"/");low=p.lower()
             if not low.endswith(".xml"):continue
             leaf=p.rsplit("/",1)[-1][:-4]
-            is_cargo=bool(re.search(r"/classes/(?:cargo|cargos)/",low) or leaf.lower().startswith("cargo_"))
-            is_trailer=bool(re.search(r"/classes/(?:trucks|trailers)/",low) and ("trailer" in leaf.lower() or "semitrailer" in leaf.lower()))
-            is_truck=bool(re.search(r"/classes/trucks/",low) and not is_trailer)
-            is_template=bool("/_templates/" in low and any(k in low for k in ("truck","trailer","cargo")))
+            is_cargo=bool(re.search(r"(?:^|/)classes/(?:cargo|cargos)/",low) or leaf.lower().startswith("cargo_"))
+            is_trailer=bool(re.search(r"(?:^|/)classes/(?:trucks|trailers)/",low) and ("trailer" in leaf.lower() or "semitrailer" in leaf.lower()))
+            is_truck=bool(re.search(r"(?:^|/)classes/trucks/",low) and not is_trailer)
+            is_template=bool(("_templates/" in low) and any(k in low for k in ("truck","trailer","cargo")))
             if not any((is_cargo,is_trailer,is_truck,is_template)):continue
             root=read_xml(z,i)
             if root is None:
