@@ -164,6 +164,18 @@ public static class FixtureUI {
    if(Pid(dialog)!=pid||Pid(button)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="Create New Terrain"||GetParent(button)!=dialog||ClassName(button)!="Button"||GetDlgCtrlID(button)!=1||ControlText(button,pid)!="OK"||!IsWindowEnabled(button))return false;
    return PostMessage(dialog,0x0111,new IntPtr(1),button);
  }
+ public static bool DeclineOldBackup(IntPtr dialog,uint pid){
+   if(Pid(dialog)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="SnowRunner Editor"||!IsWindowEnabled(dialog))return false;
+   var prompts=new List<Win>();var yes=new List<Win>();var no=new List<Win>();
+   foreach(var w in Children(dialog)){
+     if(!w.Visible||!w.Enabled||Pid(new IntPtr(w.Hwnd))!=pid)continue;
+     string t=System.Text.RegularExpressions.Regex.Replace(ControlText(new IntPtr(w.Hwnd),pid).Trim(),@"\s+"," ");
+     if(w.ClassName=="Static"&&t=="You have backup for this level, would you like to load it?")prompts.Add(w);
+     if(w.ClassName=="Button"&&w.Id==6&&t.Replace("&","")=="Yes")yes.Add(w);
+     if(w.ClassName=="Button"&&w.Id==7&&t.Replace("&","")=="No")no.Add(w);
+   }
+   return prompts.Count==1&&yes.Count==1&&no.Count==1&&PostMessage(dialog,0x0111,new IntPtr(7),new IntPtr(no[0].Hwnd));
+ }
  public static bool ConfirmPack(IntPtr dialog,uint pid){
    if(Pid(dialog)!=pid||ClassName(dialog)!="#32770"||Title(dialog)!="SnowRunner Editor"||!IsWindowEnabled(dialog))return false;
    var prompts=new List<Win>();var yes=new List<Win>();var no=new List<Win>();
@@ -402,6 +414,14 @@ try{
     $tops=@([FixtureUI]::Tops($epid))
     $active=@($tops|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -cne 'Building Terrain' -and -not ($_.Title -ceq 'Snapping' -and [FixtureUI]::IsWindowEnabled($h))})
     if($active.Count){
+       if($active.Count -eq 1 -and -not $receipt.backup_declined){
+          $dlg=[IntPtr]$active[0].Hwnd
+          if([FixtureUI]::DeclineOldBackup($dlg,$epid)){
+             $receipt.backup_declined=$true
+             $receipt.backup_prompt_controls=@([FixtureUI]::Children($dlg))
+             continue
+          }
+       }
        if($active.Count -eq 1 -and -not $sceneConfirmed -and [FixtureUI]::ConfirmNewScene([IntPtr]$active[0].Hwnd,$epid)){
           $sceneConfirmed=$true;$receipt.scene_creation_confirmed=$true;continue
        }
@@ -524,7 +544,7 @@ try{
             }
           }
           if($receipt.pc_pack.invoked){
-            $deadline=[DateTime]::UtcNow.AddSeconds(150);$last='';$stable=0
+            $deadline=[DateTime]::UtcNow.AddSeconds(360);$last='';$stable=0
             do{
               Start-Sleep -Seconds 2
               $receipt.pc_pack.modal=@([FixtureUI]::Tops($epid)|Where-Object {$_.ClassName -ceq '#32770' -and $_.Enabled -and $_.Title -cne 'Snapping'})
@@ -534,8 +554,9 @@ try{
                 $receipt.pc_pack.confirmed=[FixtureUI]::ConfirmPack($dlg,$epid)
                 if($receipt.pc_pack.confirmed){Start-Sleep -Seconds 2;continue}
               }
-              if($receipt.pc_pack.modal.Count -and -not $receipt.pc_pack.confirmed){
+              if($receipt.pc_pack.modal.Count){
                 $receipt.pc_pack.dialog_controls=@(foreach($dlg in $receipt.pc_pack.modal){[FixtureUI]::Children([IntPtr]$dlg.Hwnd)})
+                foreach($dlg in $receipt.pc_pack.modal){if($dlg.Title -ne 'Building Terrain'){$null=Shot ([IntPtr]$dlg.Hwnd) ('pack-modal-'+$dlg.Hwnd)}}
               }
 
               $files=@(LabPackFiles)
@@ -572,7 +593,7 @@ try{
  }
 }finally{
  $receipt|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $ReportDir 'central-zone-open.json') -Encoding UTF8
- Write-Host ('PLAMER_E10K_NATIVE '+(@{fixture=$Fixture;status=$receipt.status;locators_loaded=$receipt.locators_loaded;expected_count=@($receipt.expected_ids).Count;scene_outputs_stable=$receipt.scene_outputs_stable;save_command_sent=$receipt.save_command_sent;warnings=@($receipt.warnings);save_modal=@($receipt.save_modal);pc_pack=$receipt.pc_pack;region_probe=$receipt.region_probe}|ConvertTo-Json -Depth 10 -Compress))
+ Write-Host ('PLAMER_E10K_NATIVE '+(@{fixture=$Fixture;status=$receipt.status;backup_declined=$receipt.backup_declined;locators_loaded=$receipt.locators_loaded;expected_count=@($receipt.expected_ids).Count;scene_outputs_stable=$receipt.scene_outputs_stable;save_command_sent=$receipt.save_command_sent;warnings=@($receipt.warnings);save_modal=@($receipt.save_modal);pc_pack=$receipt.pc_pack;region_probe=$receipt.region_probe}|ConvertTo-Json -Depth 10 -Compress))
  # Close only our own editor after a successful save when there are no modal dialogs.
  # Unknown dialogs are left intact, never acknowledged blindly.
  if($receipt.locators_loaded -and $receipt.scene_outputs_stable -and @($receipt.save_modal).Count -eq 0 -and -not $p.HasExited){
