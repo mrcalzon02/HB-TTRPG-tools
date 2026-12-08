@@ -21,12 +21,16 @@ def parse_xml(raw):
     t=re.sub(r"<\?xml[^?]*\?>","",t)
     return ET.fromstring("<Document>"+t+"</Document>")
 def metadata(root):
+    # Preserve actual game logistics attributes without truncation by physics,
+    # lighting, or the hundreds of unrelated wheel/mesh records.
     out=[]
+    tags={"GameData","AddonSlots","InstallSlot","InstallSocket","AddonSockets","Socket","LoadArea","RequiredAddon","_parent","Truck","TruckAddon","UiDesc","CargoSlots","CargoSlot","CargoType"}
     for e in root.iter():
-        attrs={k:v for k,v in e.attrib.items() if RELEVANT.search(k) and VALUE.fullmatch(v)}
-        if attrs or RELEVANT.search(e.tag):
-            out.append({"tag":e.tag,"attributes":attrs})
-    return out[:180]
+        if e.tag not in tags and not any(re.search(r"cargo|slot|quantity|pack|loadtype",k,re.I) for k in e.attrib):continue
+        attrs={k:v for k,v in e.attrib.items() if len(v)<=1024 and not any(ord(c)<32 for c in v)}
+        out.append({"tag":e.tag,"attributes":attrs})
+    if len(out)>4000:raise ValueError("metadata record cap")
+    return out
 def read_xml(z,i):
     if i.file_size>1024*1024 or i.flag_bits&1:return None
     try:return parse_xml(z.read(i))
@@ -34,7 +38,7 @@ def read_xml(z,i):
 def region_data(mods):
     for n,h in FILES.items():
         if filehash(mods/n)!=h:raise ValueError("installed baseline drift "+n)
-    rows=[];refs=collections.Counter();ids=set(CARGO_IDS)
+    rows=[];refs=collections.Counter();ids=set(CARGO_IDS);contexts=[]
     with zipfile.ZipFile(mods/"plamer_test_47944911204.zip") as z:
         reg=json.loads(member(z,"zone_settings.json"))["SslValue"]["data"]["Plamer_test_47944911204"]["mapDescs"]
         for m in reg:
@@ -49,9 +53,10 @@ def region_data(mods):
             for k,x in v.items():
                 if isinstance(x,str) and re.fullmatch(r"Cargo[A-Za-z0-9_]+",x):
                     ids.add(x);refs[x]+=1
-    return rows,dict(refs),ids
+                    contexts.append({"field":k,"cargo":x,"record":v})
+    return rows,dict(refs),ids,contexts
 def main(a):
-    recipes,refs,ids=region_data(a.mods)
+    recipes,refs,ids,contexts=region_data(a.mods)
     cargo=[];trailers=[];scouts=[];templates=[];errors=[];other=[]
     with zipfile.ZipFile(a.initial) as z:
         infos=z.infolist()
@@ -79,16 +84,19 @@ def main(a):
             if is_cargo:cargo.append(row)
             elif is_trailer:trailers.append(row)
             elif is_template:templates.append(row)
-    report={"schema":"plamer.e10c.cargo-catalog.v1","recipes":recipes,"objective_cargo_mentions":refs,"required_cargo_ids":sorted(ids),"cargo_classes":cargo,"trailer_classes":trailers,"scout_candidates":scouts,"template_metadata":templates,"unreadable_relevant_xml":errors,"gameplay_verified":False,"writes_to_game":False}
+    report={"schema":"plamer.e10d.cargo-catalog.v2","recipes":recipes,"objective_cargo_mentions":refs,"objective_cargo_contexts":contexts,"required_cargo_ids":sorted(ids),"cargo_classes":cargo,"trailer_classes":trailers,"scout_candidates":scouts,"template_metadata":templates,"unreadable_relevant_xml":errors,"gameplay_verified":False,"writes_to_game":False}
     if any(filehash(a.mods/n)!=h for n,h in FILES.items()):raise ValueError("installed baseline changed")
     with a.output.open("x",encoding="utf8") as f:json.dump(report,f,indent=2)
     print("PLAMER_E10C_RECIPE "+json.dumps({"recipes":recipes,"objective_cargo_mentions":refs,"ids":sorted(ids)},separators=(",",":")))
     print("PLAMER_E10C_CARGO "+json.dumps(cargo,separators=(",",":")))
-    print("PLAMER_E10C_TRAILERS "+json.dumps([{"class":v["class"],"metadata":[m for m in v["metadata"] if re.search(r"cargo|slot|trailer|socket|attach|template|parent",m["tag"]+" "+str(m["attributes"]),re.I)]} for v in trailers],separators=(",",":")))
+    print("PLAMER_E10D_TRAILERS "+json.dumps([{"class":v["class"],"metadata":[m for m in v["metadata"] if m["tag"] in ("GameData","AddonSlots","InstallSocket","LoadArea","_parent","RequiredAddon")]} for v in trailers],separators=(",",":")))
+    print("PLAMER_E10D_SCOUTS "+json.dumps([{"class":v["class"],"metadata":[m for m in v["metadata"] if m["tag"] in ("GameData","AddonSockets","Socket","_parent","Truck","RequiredAddon") and (m["tag"] in ("_parent","Truck") or any("scout" in str(x).lower() for x in m["attributes"].values()))]} for v in scouts],separators=(",",":")))
+    print("PLAMER_E10D_OBJECTIVE_CONTEXTS "+json.dumps(contexts,separators=(",",":")))
     print("PLAMER_E10C_SUMMARY "+json.dumps({k:len(report[k]) for k in ("cargo_classes","trailer_classes","scout_candidates","template_metadata","unreadable_relevant_xml")}))
 def self_test():
-    r=parse_xml(b'<_parent File="scout_trailer"/><Truck><CargoSlots Count="2"/><Socket Type="Scouting"/></Truck>')
+    r=parse_xml(b'<_parent File="scout_trailer"/><Truck><CargoSlots Count="2"/><AddonSlots Quantity="2" Type="Cargo"/><Socket Type="Scouting"/></Truck>')
     m=metadata(r);assert any(x["tag"]=="CargoSlots" for x in m)
+    assert any(x["tag"]=="AddonSlots" and x["attributes"]["Quantity"]=="2" for x in m)
     assert any(x["attributes"].get("Type")=="Scouting" for x in m)
     try:parse_xml(b'<!DOCTYPE x [<!ENTITY a "x">]><x/>')
     except ValueError:pass
