@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$ReportDir,[Parameter(Mandatory=$true)][string]$Fixture,[switch]$OpenOnly)
+param([Parameter(Mandatory=$true)][string]$ReportDir,[Parameter(Mandatory=$true)][string]$Fixture,[switch]$OpenOnly,[switch]$SkipRegion)
 $ErrorActionPreference='Stop'
 if($Fixture -notmatch '^level_plamer_e04_full_(central|lagner)_[0-9]{5,15}$'){throw 'Invalid isolated fixture name'}
 if($env:RUNNER_NAME -cne 'OLD-CORE30-homebrew' -or $env:COMPUTERNAME -cne 'OLD-CORE30' -or $env:GITHUB_REPOSITORY -cne 'mrcalzon02/Dens-Mortis' -or $env:GITHUB_REF -cne 'refs/heads/main' -or [Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0){throw 'Unauthorized host or session'}
@@ -566,7 +566,7 @@ try{
 
               $files=@(LabPackFiles)
               $sig=($files|Sort-Object FullName|ForEach-Object {$_.FullName+':'+$_.Length+':'+$_.LastWriteTimeUtc.Ticks}) -join '|'
-              if(@($files|Where-Object {$_.Extension -eq '.pak'}).Count -eq 1 -and @($files|Where-Object {$_.Extension -eq '.zip'}).Count -eq 1 -and $sig -ceq $last){$stable++}else{$stable=0};$last=$sig
+              if(@($files|Where-Object {$_.Extension -eq '.pak' -and $_.Length -gt 0}).Count -eq 1 -and $sig -ceq $last){$stable++}else{$stable=0};$last=$sig
               if($stable -ge 2){break}
             }while([DateTime]::UtcNow -lt $deadline)
             $receipt.pc_pack.packages=@($files|ForEach-Object {@{path=$_.FullName;bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}})
@@ -578,21 +578,30 @@ try{
    }else{$receipt.status='native-title-only'}
  }
   # Observe the actual native Region Settings dialog after the second map is packed.
- if($Fixture -match '_central_' -and $receipt.locators_loaded -and $receipt.scene_outputs_stable -and @($receipt.save_modal).Count -eq 0 -and ($OpenOnly -or $receipt.pc_pack.status -eq 'native-pack-files-observed')){
+ if(-not $SkipRegion -and $Fixture -match '_central_' -and $receipt.locators_loaded -and $receipt.scene_outputs_stable -and @($receipt.save_modal).Count -eq 0 -and ($OpenOnly -or $receipt.pc_pack.status -eq 'native-pack-files-observed')){
    $receipt.region_probe=@{status='not-qualified';controls=@()}
    try{
      $cmd=@([FixtureUI]::FindPackCommands($exe,$h,$epid,"Region settings")|Where-Object {$_.ToolbarResource -or $_.LiveEnabled})
      $receipt.region_probe.commands=$cmd
      if($cmd.Count -eq 1 -and [FixtureUI]::SendQualifiedRegion($h,$epid,$Fixture,$exe,[uint32]$cmd[0].Id)){
-        Start-Sleep -Seconds 3
-        $wins=@([FixtureUI]::Tops($epid)|Where-Object {$_.Hwnd -ne $h.ToInt64() -and $_.Title -match 'Region'})
-        $receipt.region_probe.windows=$wins
+        $until=[DateTime]::UtcNow.AddSeconds(45)
+        do{
+          Start-Sleep -Seconds 2
+          $processes=@(Get-CimInstance Win32_Process |Where-Object {$_.ParentProcessId -eq $epid -or ($_.ExecutablePath -and $_.ExecutablePath.StartsWith([IO.Path]::GetDirectoryName($exe),[StringComparison]::OrdinalIgnoreCase) -and $_.Name -match 'Region|Zone|Editor|Settings')})
+          $ids=@($epid)+@($processes|ForEach-Object {[uint32]$_.ProcessId})|Select-Object -Unique
+          $windows=@(foreach($id in $ids){foreach($w in [FixtureUI]::Tops([uint32]$id)){if($w.Hwnd -ne $h.ToInt64()){@{pid=$id;window=$w}}}})
+          $wins=@($windows|Where-Object {$_.window.Title -match 'Region' -and $_.window.Visible})
+          if($wins.Count -eq 1){break}
+        }while([DateTime]::UtcNow -lt $until)
+        $receipt.region_probe.processes=@($processes|Select-Object ProcessId,ParentProcessId,Name,ExecutablePath)
+        $receipt.region_probe.windows=$windows
         if($wins.Count -eq 1){
-          $rw=[IntPtr]$wins[0].Hwnd
+          $rw=[IntPtr]$wins[0].window.Hwnd
           $receipt.region_probe.controls=@([FixtureUI]::Children($rw))
           $receipt.region_probe.capture=Shot $rw 'native-region-settings'
           $receipt.region_probe.status='native-region-dialog-observed'
-        }else{$receipt.region_probe.status='native-region-dialog-not-unique'}
+        }else{$receipt.region_probe.status='native-region-dialog-not-unique';$receipt.region_probe.capture=Shot $h 'native-region-main-window' $false}
+
      }
    }catch{$receipt.region_probe.status='blocked';$receipt.region_probe.error=$_.Exception.Message}
  }
