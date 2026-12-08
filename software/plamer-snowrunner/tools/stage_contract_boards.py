@@ -146,7 +146,7 @@ def main(a):
     print("PLAMER_E10J_RESULT "+json.dumps({k:v for k,v in report.items() if k!="boards"}|{"boards":[{k:v for k,v in b.items() if k!="placements"}|{"locators":len(b["placements"])} for b in report["boards"]],"entries":len(files),"archive_sha256":filehash(a.output),"archive_bytes":a.output.stat().st_size},separators=(",",":")))
 def self_test():
     e=xml(b'<Zone Id="a" LengthDiameter="10" Width="6"/>')
-    g=pack([("a",[e,e]),("b",[e])],30)
+    g=pack([("a",[e,e]),("b",[e])],60)
     assert len(g)>=1 and sum(len(p["groups"]) for p in g)==2
     print("PLAMER_E10J_SELF_TEST_PASS")
 if __name__=="__main__":
