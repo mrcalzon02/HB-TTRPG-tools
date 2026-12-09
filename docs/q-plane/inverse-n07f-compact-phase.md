@@ -16,3 +16,8 @@ K=|p|²/(2m)=s²|Pi|²/(2m). Round cotangent norm alone is not physical kinetic 
 
 ## Verification
 2652 exact in-session assertions, 168 fixtures (42 pole fixtures), seed 0x514e3766, dimensions 1,2,3,4,8,16,32; canonical one-form and two-variation symplectic tests, sphere/tangent constraints, N06 two-stage comparison, exact pole control and invalid recovery. Counts {"valid compact phase":168,"source recovery":168,"explicit inverse recovery":168,"sphere position":168,"tangent velocity":168,"tangent covector representative":168,"canonical pairing invariant":168,"physical kinetic invariant":168,"mechanical momentum diagnostic":168,"symplectic pairing invariant":168,"variation of tangency constraint":168,"variation position tangent":168,"canonical one form on arbitrary variation":168,"finite pole phase":42,"pole momentum analytic":42,"N06 two stage compact position":126,"N06 two stage compact velocity":126,"N06 two stage compact covector":126,"analytic pole values":1,"analytic pole momentum derivative":1,"source infinity rejected":1,"nonunit rejected":1,"nontangent rejected":1,"nonpositive mass rejected":1}. Recurring runner extended; independent hosted result pending. No physical validation.
+
+
+### N07f independent verification receipt
+
+[Run 48428907465](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48428907465), job 148749868400, commit cad5363e5ba3ad265501673e556dc3ce8c9d04cc: success. Node v22.23.5, 134260 assertions across 26 suites, 17609 ms summed subprocess elapsed, 118284 KiB maximum individual RSS. N07f 2652 assertions, 232 ms, 60720 KiB. No controlled performance comparison or physical validation.

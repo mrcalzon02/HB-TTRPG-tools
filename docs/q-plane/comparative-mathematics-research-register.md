@@ -423,3 +423,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 49. N07f — compact canonical phase transport
 
 [Assertions A55–A57](inverse-n07f-compact-phase.md) · [Module](../../tools/q-plane/inverse-compact-phase.mjs) · [Regression](../../tests/q-plane-inverse-n07f.test.mjs). Exact compact tangent/cotangent lift, recovery, one-form and symplectic pairing, physical kinetic invariance and pole variation; 2652 exact in-session assertions across 168 fixtures (42 poles). Recurring CI extended; independent pending. Fixed chart, source infinity excluded, no physical validation. N07g/N07h/N08/S04/E08 open.
+
+
+### N07f independent verification receipt
+
+[Run 48428907465](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48428907465), job 148749868400, commit cad5363e5ba3ad265501673e556dc3ce8c9d04cc: success. Node v22.23.5, 134260 assertions across 26 suites, 17609 ms summed subprocess elapsed, 118284 KiB maximum individual RSS. N07f 2652 assertions, 232 ms, 60720 KiB. No controlled performance comparison or physical validation.
+
+## 50. N07g — certified angular reconstruction
+
+[Assertions A58–A60](inverse-n07g-pole-angles.md) · [Module](../../tools/q-plane/inverse-pole-angles.mjs) · [Regression](../../tests/q-plane-inverse-n07g.test.mjs). Reference-relative radial heading and plane inclination, exact symbolic signed radicals and conservative bounds, algebraic dot cancellation, side/refinement diagnostics. 1017 exact in-session checks on 126 fixtures and controls; recurring CI extended, independent pending. No universal Strange Entry definition or physical validation. N07h/N08/S04/E08 open.
