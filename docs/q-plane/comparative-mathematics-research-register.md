@@ -310,3 +310,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ### N04 independent verification receipt
 
 [Run 48224816706](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48224816706) passed for 575136a1068c07eb1dfcaef31e87384543c204de: 83,756 assertions, 13 suites, 6679 ms summed elapsed, 103140 KiB maximum individual peak RSS. N05 independent verification [48225366466](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48225366466) initiated; 103504 expected assertions, not yet a confirmed result.
+
+
+### N05 independent verification receipt
+
+[Run 48225366466](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48225366466), job 148035614493: success, Node v22.23.5, 103,504 assertions across 14 suites. Maximum individual RSS 100092 KiB; summed subprocess time 8500 ms. N05 suite 19,748 assertions, 520 ms, 78788 KiB. No physical validation or controlled performance comparison.
+
+## 38. N06 — inverse phase-space cotangent lift (first pass)
+
+[Assertions A22–A24](inverse-n06-phase-space.md) · [Module](../../tools/q-plane/inverse-phase.mjs) · [Regression](../../tests/q-plane-inverse-n06.test.mjs). Tangent/covector reciprocity, canonical pairing, symplectic form and exact phase-volume invariance, full position-dependent momentum variation, metric-preserving norms. 3897 exact in-session assertions, 350 fixtures, 40 full Jacobian determinant controls. Existing recurring runner expanded; standalone CI pending. N06 partial; spline/measure integration, N07, S04 and E08 open. No physical validation or new fundamental law.
