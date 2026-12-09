@@ -23,3 +23,23 @@ For linear equality Cx=b with n=p+q unknowns over rationals, consistency iff ran
 The N02 test joins the same push/manual/weekly verification runner. Keep N01 and spline tests unchanged. Independent Node result pending. Future N03: inverse rational splines, exact exclusion of denominator zeros and failure at poles. N04: metrics and chart transport, N05 probability measure pushforward, N06 integrated comparisons, N07 directional pole limits. S04 and E08 remain open.
 
 Background: Encyclopedia of Mathematics, Super-space https://encyclopediaofmath.org/wiki/Super-space ; nLab, super vector space https://ncatlab.org/nlab/show/super+vector+space ; graded generating-function and rank-nullity formulas derived explicitly above.
+
+## Independent Node verification receipt
+
+[Run 48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48223821569), job 148030427297, code commit bdaa771bf39d853cfb2b7ee4ed4fcd5e4cc14987, conclusion success. Node v22.23.5, linux/x64. 71,076 assertions across 11 standalone suites; summed subprocess elapsed 5076 ms, maximum individual RSS 104520 KiB.
+
+| Suite | Assertions | Elapsed ms | Peak RSS KiB |
+|---|---:|---:|---:|
+| core | 7264 | 498 | 57452 |
+| transforms | 7021 | 774 | 64636 |
+| constraints | 4574 | 264 | 63060 |
+| geometry | 11696 | 1235 | 104520 |
+| succession | 2416 | 158 | 65648 |
+| integration | 24 | 53 | 56724 |
+| kernel | 13233 | 124 | 58208 |
+| spline-research | 4102 | 1095 | 103716 |
+| inverse-n01 | 4920 | 382 | 65612 |
+| inverse-center | 2822 | 369 | 64796 |
+| inverse-n02 | 13004 | 124 | 58928 |
+
+One hosted run, includes startup/test overhead, no controlled performance or physical validation. N03 introduced separately.
