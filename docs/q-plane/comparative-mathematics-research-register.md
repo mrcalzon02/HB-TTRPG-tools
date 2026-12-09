@@ -364,3 +364,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 43. N06f — rotating reciprocal referentials
 
 [Assertions A37–A39](inverse-n06f-rotating-referential.md) · [Module](../../tools/q-plane/inverse-rotating.mjs) · [Regression](../../tests/q-plane-inverse-n06f.test.mjs). Orthogonal body axes, Coriolis/Euler/centrifugal coordinate terms, canonical drift and residual covariance, rotation-before/after-inversion controls. 1408 exact in-session assertions across 140 fixtures and analytic cases; recurring CI extended, independent result pending. Local jet only, no new physical law. N07 next; S04/E08 open.
+
+
+### N06f independent verification receipt
+
+[Run 48259685132](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48259685132), job 148150112685, code commit c2d616c67e7e359e96416ad5d9af52f06f11a0dd: success, Node v22.23.5, 121775 assertions across 20 suites, 15128 ms summed subprocess elapsed, 110708 KiB maximum individual RSS. N06f 1408 assertions, 1888 ms, 110708 KiB. No controlled performance comparison or physical validation.
+
+## 44. N07 — compact pole directional germs
+
+[Assertions A40–A42](inverse-n07-compact-poles.md) · [Module](../../tools/q-plane/inverse-compact.mjs) · [Regression](../../tests/q-plane-inverse-n07.test.mjs). Exact compact physical-time third jets, source recovery, odd/even radial contact, explicit endpoint and stationary diagnostics, N03 global pole classification. 4374 exact in-session assertions across 168 fixtures and 336 regular samples. No physical validation; independent CI pending. N07b algebraic root isolation/batch event diagnostics, N08, S04/E08 open.
