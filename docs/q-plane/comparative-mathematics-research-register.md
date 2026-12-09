@@ -337,3 +337,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 40. N06c — spline force-residual audit
 
 [Assertions A28–A30](inverse-n06c-spline-audit.md) · [Module](../../tools/q-plane/inverse-spline-audit.mjs) · [Regression](../../tests/q-plane-inverse-n06c.test.mjs). Exact time scaling, complete residual polynomial, coefficient work-energy identity, chart-covariant acceleration and canonical rate residuals, local/global pole distinction. 4379 exact in-session assertions across 140 fixtures and 420 sample states; analytic controls disprove endpoint-only and energy-only validation. Recurring runner extended; independent CI pending. No physical validation or general dynamics solver. N06d/N07/S04/E08 open.
+
+
+### N06c independent verification receipt
+
+[Run 48229509700](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48229509700), job 148049475025, code commit 218ef4e48abc8ea633bd9b894d9a4fcfb3abc6c6: success. Node v22.23.5, 115728 assertions across 17 suites, 6699 ms summed elapsed, 99036 KiB peak individual RSS. N06c: 4379 assertions, 848 ms, 89696 KiB. No physical validation.
+
+## 41. N06d — moving inversion center and scale
+
+[Assertions A31–A33](inverse-n06d-moving-referential.md) · [Module](../../tools/q-plane/inverse-moving.mjs) · [Regression](../../tests/q-plane-inverse-n06d.test.mjs). Exact second-order time-dependent chart jets, canonical drift correction, physical versus coordinate work, fixed-center controls. 2108 exact in-session assertions across 210 fixtures plus analytic counterexamples. Recurring runner extended; independent hosted CI pending. Local fixed-axis nonrelativistic model only. N06e/N07/S04/E08 open.
