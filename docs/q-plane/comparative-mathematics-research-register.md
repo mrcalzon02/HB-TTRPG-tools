@@ -414,3 +414,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 48. N07e — algebraic directional descriptors and certified bounds
 
 [Assertions A52–A54](inverse-n07e-algebraic-directions.md) · [Module](../../tools/q-plane/inverse-algebraic-directions.mjs) · [Regression](../../tests/q-plane-inverse-n07e.test.mjs). Exact symbolic leading polynomial at isolated real root, rational component/norm/compact bounds, nonzero witnesses, separate refinement statuses. 1602 exact in-session checks on 126 fixtures plus analytic controls. Recurring CI extended, independent pending. No normalized angular or physical claims. N07f/N08/S04/E08 open.
+
+
+### N07e independent verification receipt
+
+[Run 48427722919](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48427722919), job 148745734098, commit 2f35454457a28ccf9410aef502b485fe5f971b0a: success. Node v22.23.5, 131608 assertions across 25 suites, 18836 ms summed subprocess elapsed, 124512 KiB maximum individual RSS. N07e 1602 assertions, 370 ms, 69832 KiB. No controlled performance comparison or physical validation.
+
+## 49. N07f — compact canonical phase transport
+
+[Assertions A55–A57](inverse-n07f-compact-phase.md) · [Module](../../tools/q-plane/inverse-compact-phase.mjs) · [Regression](../../tests/q-plane-inverse-n07f.test.mjs). Exact compact tangent/cotangent lift, recovery, one-form and symplectic pairing, physical kinetic invariance and pole variation; 2652 exact in-session assertions across 168 fixtures (42 poles). Recurring CI extended; independent pending. Fixed chart, source infinity excluded, no physical validation. N07g/N07h/N08/S04/E08 open.

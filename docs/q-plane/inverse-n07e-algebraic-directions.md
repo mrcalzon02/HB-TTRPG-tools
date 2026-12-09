@@ -16,3 +16,8 @@ Source radial representatives before and after are (-1)^m L and L; inverse repre
 
 ## Verification
 1602 exact in-session assertions, 126 seeded fixtures (0x514e3765), known rational roots with mixed multiplicity and durations, exact N07 comparisons, component/norm containment, side policy, irrational analytic squared bracket, coarse/fine refinement, cluster and residence controls. Counts {"valid algebraic diagnostics":126,"event count":126,"multiplicity preserved":126,"symbolic leading polynomial":126,"leading bounds contain known root value":126,"norm bound contains exact norm":126,"nonzero certified":126,"signs certified":126,"compact coefficient bounds":126,"before side policy":126,"after side policy":126,"inverse side sign":126,"exact N07 cross-check":81,"irrational symbolic descriptor":1,"irrational directional bound certified by squares":1,"coarse enclosure not overclaimed":1,"refinement certifies signs":1,"cluster no direction":1,"residence no invented ray":1,"pole free no events":1,"invalid duration rejected":1,"exact rational vector":1}. Existing runner extended; independent hosted result pending. No empirical validation. Next N07f compact canonical phase space, N08 joint uncertainty, S04/E08 open.
+
+
+### N07e independent verification receipt
+
+[Run 48427722919](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48427722919), job 148745734098, commit 2f35454457a28ccf9410aef502b485fe5f971b0a: success. Node v22.23.5, 131608 assertions across 25 suites, 18836 ms summed subprocess elapsed, 124512 KiB maximum individual RSS. N07e 1602 assertions, 370 ms, 69832 KiB. No controlled performance comparison or physical validation.
