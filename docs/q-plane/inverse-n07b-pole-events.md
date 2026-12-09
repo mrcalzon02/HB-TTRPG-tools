@@ -17,3 +17,8 @@ Experimental tools/q-plane/inverse-pole-events.mjs locate(input,duration,depth=2
 ## Validation
 
 1287 exact in-session assertions across 126 seeded planted-root fixtures (0x514e3762), dimensions 1–32, known rational multiplicities, irrational sign bracket, close-root cluster and refinement, dyadic/endpoints, degenerate inputs. Counts {"valid discovery":126,"distinct count":126,"ordered root enclosure":193,"multiplicity":193,"parity":193,"exact diagnostic":135,"exact event time":135,"interval time bounds":58,"interval resolution":58,"no invented direction":58,"irrational isolated":1,"irrational bracket signs":1,"close roots unresolved honestly":1,"refinement separates cluster":1,"non-dyadic repeated root":1,"dyadic split exact":1,"linear squarefree rational exact":1,"endpoints and midpoint exact without double count":1,"identically pole":1,"no pole":1,"invalid depth":1,"invalid duration":1}. Independent hosted run pending; recurring runner extended. Next N07c dynamic compact jets, N07d chain event orchestration, N08 joint uncertainty and S04/E08 open. No physical validation.
+
+
+### N07b independent verification receipt
+
+[Run 48401231254](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48401231254), job 148651194438, commit 1efb801e8f169a2ccf8f5a5ca2f077bd53f98fd1: success. Node v22.23.5, 127436 assertions across 22 suites, 11919 ms summed subprocess elapsed, 116744 KiB maximum individual RSS. N07b 1287 assertions, 149 ms, 65984 KiB. No controlled performance comparison or physical validation.

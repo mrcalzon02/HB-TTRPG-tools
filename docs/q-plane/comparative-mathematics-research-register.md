@@ -382,3 +382,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 45. N07b — automatic pole-event isolation
 
 [Assertions A43–A45](inverse-n07b-pole-events.md) · [Module](../../tools/q-plane/inverse-pole-events.mjs) · [Regression](../../tests/q-plane-inverse-n07b.test.mjs). Exact open-interval Sturm bisection, multiplicity via gcd ladder, ordered physical-time brackets, exact N07 diagnostics, explicit unresolved clusters. 1287 in-session assertions across 126 fixtures and analytic controls; recurring runner extended, independent CI pending. No algebraic directional evaluation or physical validation. N07c/N07d/N08/S04/E08 open.
+
+
+### N07b independent verification receipt
+
+[Run 48401231254](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48401231254), job 148651194438, commit 1efb801e8f169a2ccf8f5a5ca2f077bd53f98fd1: success. Node v22.23.5, 127436 assertions across 22 suites, 11919 ms summed subprocess elapsed, 116744 KiB maximum individual RSS. N07b 1287 assertions, 149 ms, 65984 KiB. No controlled performance comparison or physical validation.
+
+## 46. N07c — dynamic compact reciprocal referentials
+
+[Assertions A46–A48](inverse-n07c-dynamic-compact.md) · [Module](../../tools/q-plane/inverse-compact-dynamic.mjs) · [Regression](../../tests/q-plane-inverse-n07c.test.mjs). Local second-order dynamic compact jets, source recovery, physical velocity/drift split, exact residual differential through moving poles, explicit higher-order uncertainty. 1653 in-session assertions across 140 fixtures, 35 moving-pole controls; recurring CI extended, independent result pending. No global moving event search or physical validation. N07d/N07e/N08/S04/E08 open.
