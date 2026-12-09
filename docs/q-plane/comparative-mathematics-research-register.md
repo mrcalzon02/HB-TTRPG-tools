@@ -432,3 +432,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 50. N07g — certified angular reconstruction
 
 [Assertions A58–A60](inverse-n07g-pole-angles.md) · [Module](../../tools/q-plane/inverse-pole-angles.mjs) · [Regression](../../tests/q-plane-inverse-n07g.test.mjs). Reference-relative radial heading and plane inclination, exact symbolic signed radicals and conservative bounds, algebraic dot cancellation, side/refinement diagnostics. 1017 exact in-session checks on 126 fixtures and controls; recurring CI extended, independent pending. No universal Strange Entry definition or physical validation. N07h/N08/S04/E08 open.
+
+
+### N07g hosted verification status
+
+[Run 48434311526](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48434311526), commit dfc42577013df4b76db4fe27d6e8f3c3f57c250a: in_progress, conclusion not yet available at N07h checkpoint. No independent assertion total claimed without logs.
+
+## 51. N07h — dynamic compact canonical phase
+
+[Assertions A61–A63](inverse-n07h-dynamic-phase.md) · [Module](../../tools/q-plane/inverse-compact-dynamic-phase.mjs) · [Regression](../../tests/q-plane-inverse-n07h.test.mjs). Exact dynamic compact momentum and rates, inverse source recovery, kinetic and drift, residual power, N07c/f compatibility through poles. 2281 exact in-session checks across 140 fixtures, 35 poles. Recurring CI extended; independent pending. No potential integration or physical validation. N08/N09/S04/E08 open.
