@@ -21,4 +21,23 @@ Existing E01–E07 suite plus S01–S03 and N01 prior scripts and N01b new exact
 
 N01b executed in-session 2822 exact assertions over 280 fixtures n=1,2,3,4,8,16,32; seed 0x514e3162. Groups {"pole swap":7,"compact poles antipodal":7,"pole chart roundtrip":7,"unit sphere":280,"antipodal inversion":280,"chart roundtrip":280,"pole exchange twice":280,"compact chordal distance":280,"compact metric antipodal invariance":280,"absolute squared cross ratio invariant":280,"prime exponent reversal":280,"paired radial volume scale":280,"spherical normal sign reversal":200,"original maximum inverse not stationary":1,"off-center line maps to circle":80}. Independent standalone Node result pending at creation. The exact counterexample and circle identity are additional controls. No measured physical or real-data results.
 
-Public mathematical background: https://ncatlab.org/nlab/show/one-point+compactification ; https://ncatlab.org/nlab/show/stereographic+projection ; https://www.maths.dur.ac.uk/users/anna.felikson/Geometry/Geometry14-15/outline.pdf (cross ratio). 
+Public mathematical background: https://ncatlab.org/nlab/show/one-point+compactification ; https://ncatlab.org/nlab/show/stereographic+projection ; https://www.maths.dur.ac.uk/users/anna.felikson/Geometry/Geometry14-15/outline.pdf (cross ratio).
+
+## Independent Node verification receipt
+
+Code commit fd04270e261c813bd803d0a39acddbfc133ec953; [GitHub Actions run 48223331290](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48223331290), job 148028739423, conclusion success. Node v22.23.5, linux/x64. 58,072 assertions across 10 suites. Summed subprocess elapsed 6579 ms; maximum individual peak RSS 102336 KiB. Single hosted run, includes startup/test overhead, not controlled benchmarking.
+
+| Suite | Assertions | Elapsed ms | Peak RSS KiB |
+|---|---:|---:|---:|
+| core | 7264 | 674 | 57284 |
+| transforms | 7021 | 1050 | 66384 |
+| constraints | 4574 | 338 | 63952 |
+| geometry | 11696 | 1565 | 102336 |
+| succession | 2416 | 199 | 70596 |
+| integration | 24 | 66 | 56612 |
+| kernel | 13233 | 162 | 57824 |
+| spline-research | 4102 | 1603 | 101420 |
+| inverse-n01 | 4920 | 453 | 64436 |
+| inverse-center | 2822 | 469 | 63352 |
+
+Synthetic exact checks and software regression only; no physical validation. Weekly schedule configured, scheduled-run completion not yet established.

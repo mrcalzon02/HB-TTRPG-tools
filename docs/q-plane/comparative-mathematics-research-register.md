@@ -280,3 +280,9 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 34. N02 — signed dimensional algebra
 
 [Assertion ledger A10–A12 and proofs](inverse-n02-signed-dimensional-algebra.md) · [Exact regression](../../tests/q-plane-inverse-n02.test.mjs). Distinct two-sector signature, signed quotient, integer Laurent scaling grades and actual linear constraint rank. 13004 exact in-session assertions across 1700 fixtures; positive/negative index cancellation does not remove degrees of freedom; exponent reflection is not parity reversal; consistent nullity differs from signed index. Existing recurring runner includes N02; independent run pending. N03 next, no physical validation or exclusive new algebra. S04 and E08 remain open.
+
+### Independent verification receipts — inverse-center and signed algebra
+
+[Run 48223331290](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48223331290) passed at fd04270e261c813bd803d0a39acddbfc133ec953: 58,072 assertions, 10 suites, 6579 ms summed subprocess elapsed, 102336 KiB peak individual RSS.
+
+N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48223821569) in progress at this checkpoint; 71,076 expected assertions, not yet a verified independent result.
