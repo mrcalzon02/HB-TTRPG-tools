@@ -294,3 +294,7 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ### N02 independent verification receipt
 
 [Run 48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48223821569) passed for bdaa771bf39d853cfb2b7ee4ed4fcd5e4cc14987: 71,076 assertions, 11 suites, 5076 ms summed elapsed, 104520 KiB maximum individual peak RSS. N03 independent verification [48224354512](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48224354512) initiated; 78474 expected assertions, not yet a confirmed result.
+
+## 36. N04 — dual-center metrics and transported arithmetic
+
+[Assertions A16–A18](inverse-n04-dual-metrics.md) · [Experimental module](../../tools/q-plane/dual-metrics.mjs) · [Exact regression](../../tests/q-plane-inverse-n04.test.mjs). Three distinct metrics; pullback distance and speed invariance; inverse-chart conjugated vector arithmetic including infinity identity; second-order derivative transport and Euclidean curvature/remote-heading counterexamples. 5282 exact in-session assertions across 350 fixtures, seven dimensions. Conventional algebra and conformal calculus, no new physical law. Recurring regression extended; Node pending. N05 measure transport next, N06/N07, S04/E08 open.
