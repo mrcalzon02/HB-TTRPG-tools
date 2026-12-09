@@ -21,3 +21,24 @@ Experimental module tools/q-plane/inverse-spline.mjs, not added to stable index.
 ## Executed verification
 
 7398 in-session assertions across 180 planted fixtures with n=1,2,3,8,16,32, plus explicit cases. Seed 0x514e3033. {"analytic classification":9,"pole finite compact":1,"inverse compact at pole":1,"dyadic sampling misses tangential pole":1,"translated center":1,"invalid scale":1,"outside progression":1,"unresolved bound is not pole":1,"coarse box cannot exclude zero":1,"refined box eventually positive":1,"planted common root oracle":180,"nested clearance bounds":180,"pole not falsely certified":120,"continuous enclosure sample control":1620,"compact unit sphere":1620,"compact antipodal relation":1620,"inverse radius identity":1500,"inverse radius bounds":540}. 60 safe and 120 pole-intersecting randomized fixtures; safe clearance certificates at depths 0 and 4: 60, 60. This generator intentionally includes simple safe polynomials, not representative performance evidence. Explicit two-coordinate near-pole case distinguishes root proof from box certification; double root at 1/3 missed by every dyadic sample j/32; irrational root sqrt(1/2); endpoints, zero segment, distinct roots, translated center, and input rejection. Analytic identities justify continuous bounds, not dense sampling alone. In-session tests execute actual factory and shared fetched kernel; standalone Node CI pending. Repeat via node tests/q-plane-inverse-n03.test.mjs, integrated into push/manual/weekly runner. Provisional rational input and degree/depth limits. No empirical or physical validation. N04 metric and chart transport next; S04 and E08 open.
+
+## Independent Node verification receipt
+
+[Run 48224354512](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48224354512), job 148032197818, code commit e84a992bcef17cbc951132a196fc080f9e6870c5, conclusion success. Node v22.23.5, linux/x64. 78,474 assertions across 12 standalone suites; summed subprocess elapsed 5548 ms, maximum individual RSS 104376 KiB.
+
+| Suite | Assertions | Elapsed ms | Peak RSS KiB |
+|---|---:|---:|---:|
+| core | 7264 | 491 | 59720 |
+| transforms | 7021 | 756 | 63668 |
+| constraints | 4574 | 259 | 63768 |
+| geometry | 11696 | 1194 | 104376 |
+| succession | 2416 | 124 | 67672 |
+| integration | 24 | 50 | 53952 |
+| kernel | 13233 | 135 | 54120 |
+| spline-research | 4102 | 1329 | 96596 |
+| inverse-n01 | 4920 | 339 | 60868 |
+| inverse-center | 2822 | 344 | 61352 |
+| inverse-n02 | 13004 | 124 | 56712 |
+| inverse-n03 | 7398 | 403 | 75180 |
+
+Single hosted run including startup and test overhead, no controlled performance or physical validation. N04 introduced separately.
