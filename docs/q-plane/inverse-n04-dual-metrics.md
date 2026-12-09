@@ -26,3 +26,25 @@ Experimental tools/q-plane/dual-metrics.mjs: exchange(scope,p), distances(scope,
 ## Verification
 
 5282 exact in-session assertions across 350 seeded randomized fixtures, dimensions 1,2,3,4,8,16,32 and explicit analytic controls. Seed 0x514e3034; {"pole pair":7,"inverse zero is excluded from addition":7,"pole metric distinction":7,"original metric preserved exactly":350,"dual Euclidean distances exchanged":350,"compact distance invariant":350,"transported addition homomorphism":350,"transported addition associative":350,"transported additive identity":350,"transported cancellation at infinity":350,"transported scaling":350,"transported distributivity":350,"second order chain rule involution":350,"inverse speed conformal factor":350,"pullback speed invariant":350,"local tangent inner product covariant":350,"round speed invariant":350,"curvature recovered":350,"line to circle jet":1,"curvature not invariant in Euclidean chart":1,"pole jet undefined":1,"stationary curvature undefined":1,"remote equal headings can reverse":1,"scalar harmonic addition":1,"zero scalar maps to identity":1,"invalid dimension":1,"bad scale":1,"unsupported chart":1,"quadratic source acceleration":1}. Checks paired distances, original-metric preservation, spherical invariance, additive identity/cancellation/associativity, scalar distributivity, exact second-order roundtrip, conformal inner products, pullback and round speed, curvature noninvariance and analytic line/curve jet. Roundtrip tests are consistency checks, not independent proof of every derivative; analytic controls and displayed differentiation give separate evidence. No standalone Node result yet; added to weekly/manual/push suite. Next N05: change of variables, probability conservation and singular measures. N06 integration, N07 pole direction; E08 and S04 remain open. No new foundational theorem exclusive to Q demonstrated.
+
+## Independent Node verification receipt
+
+[Run 48224816706](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48224816706), job 148033767312, code commit 575136a1068c07eb1dfcaef31e87384543c204de, conclusion success. Node v22.23.5, linux/x64. 83,756 assertions across 13 standalone suites; summed subprocess elapsed 6679 ms, maximum individual RSS 103140 KiB.
+
+| Suite | Assertions | Elapsed ms | Peak RSS KiB |
+|---|---:|---:|---:|
+| core | 7264 | 501 | 59184 |
+| transforms | 7021 | 761 | 69356 |
+| constraints | 4574 | 256 | 60696 |
+| geometry | 11696 | 1220 | 96956 |
+| succession | 2416 | 142 | 70588 |
+| integration | 24 | 51 | 56564 |
+| kernel | 13233 | 115 | 57448 |
+| spline-research | 4102 | 1247 | 103140 |
+| inverse-n01 | 4920 | 336 | 63952 |
+| inverse-center | 2822 | 343 | 63268 |
+| inverse-n02 | 13004 | 122 | 58364 |
+| inverse-n03 | 7398 | 453 | 73700 |
+| inverse-n04 | 5282 | 1132 | 75040 |
+
+Single hosted run including startup and test overhead, no controlled performance or physical validation. N05 introduced separately.

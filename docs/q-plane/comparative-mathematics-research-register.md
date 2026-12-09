@@ -306,3 +306,7 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 37. N05 — reciprocal probability and measure
 
 [Assertions A19–A21](inverse-n05-probability-measure.md) · [Experimental module](../../tools/q-plane/inverse-measure.mjs) · [Exact regression](../../tests/q-plane-inverse-n05.test.mjs). Source-preserving reciprocal open shells and boundary atoms (including poles), sharp CDF bounds with attaining witnesses, strict/inclusive tail identity, local density Jacobian, round measure control. 19748 exact in-session assertions across 750 fixtures. Information preserved only under full bijection; coarse ranges remain uncertain. Recurring regression extended; Node pending. N06 integration, N07 pole direction, S04/E08 open. No new physical law or prime advantage.
+
+### N04 independent verification receipt
+
+[Run 48224816706](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48224816706) passed for 575136a1068c07eb1dfcaef31e87384543c204de: 83,756 assertions, 13 suites, 6679 ms summed elapsed, 103140 KiB maximum individual peak RSS. N05 independent verification [48225366466](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48225366466) initiated; 103504 expected assertions, not yet a confirmed result.
