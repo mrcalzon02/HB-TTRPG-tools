@@ -350,3 +350,17 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 42. N06e — piecewise continuity and impulse audit
 
 [Assertions A34–A36](inverse-n06e-spline-joins.md) · [Module](../../tools/q-plane/inverse-joins.mjs) · [Regression](../../tests/q-plane-inverse-n06e.test.mjs). Physical time-normalized junction jets, implied vs declared impulses, common-chart comparison, exact kinetic jump and connected momentum budget; position gaps and poles explicitly differentiated. 2531 exact in-session assertions across 210 fixtures and analytic controls. Recurring runner extended; hosted CI pending. N06d hosted result not yet available at initial check. No collision identification, continuous force validation, total energy or physical law. N06f/N07/S04/E08 open.
+
+
+### N06d independent verification receipt
+
+[Run 48231102295](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48231102295), job 148054841290: success, Node v22.23.5, 117836 assertions across 18 suites, 9023 ms summed elapsed, peak individual RSS 99616 KiB. N06d 2108 assertions, 517 ms, 75512 KiB.
+
+
+### N06e independent verification receipt
+
+[Run 48231483796](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48231483796), job 148056140562, code commit 994aef2dab073c666b505f8d049e76b986367a1f: success, Node v22.23.5, 120367 assertions across 19 suites, 10218 ms summed elapsed, peak individual RSS 101276 KiB. N06e 2531 assertions, 340 ms, 72856 KiB. No physical validation or controlled performance comparison.
+
+## 43. N06f — rotating reciprocal referentials
+
+[Assertions A37–A39](inverse-n06f-rotating-referential.md) · [Module](../../tools/q-plane/inverse-rotating.mjs) · [Regression](../../tests/q-plane-inverse-n06f.test.mjs). Orthogonal body axes, Coriolis/Euler/centrifugal coordinate terms, canonical drift and residual covariance, rotation-before/after-inversion controls. 1408 exact in-session assertions across 140 fixtures and analytic cases; recurring CI extended, independent result pending. Local jet only, no new physical law. N07 next; S04/E08 open.
