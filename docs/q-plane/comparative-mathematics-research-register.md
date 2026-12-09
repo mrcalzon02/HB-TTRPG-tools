@@ -328,3 +328,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 39. N06b — autonomous Hamiltonian transport
 
 [Assertions A25–A27](inverse-n06b-hamiltonian.md) · [Module](../../tools/q-plane/inverse-hamiltonian.mjs) · [Regression](../../tests/q-plane-inverse-n06b.test.mjs). Exact force/coordinate decomposition, kinetic and potential invariance, canonical rate comparison against N06 and acceleration against N04. 3948 in-session assertions, 280 fixtures and 41 analytic free-trajectory samples. No physical experiment or numerical integrator; recurring runner extended, independent CI pending. N06c spline integration next; N07/S04/E08 open.
+
+
+### N06b independent verification receipt
+
+[Run 48226927761](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48226927761), job 148040854425, code commit f95caa1a6ebe5faee53e88ea405750140214766d: success. Node v22.23.5, 111,349 assertions across 16 suites; 6449 ms summed elapsed, peak individual RSS 98480 KiB. N06b: 3948 assertions, 462 ms, 71072 KiB. No physical validation.
+
+## 40. N06c — spline force-residual audit
+
+[Assertions A28–A30](inverse-n06c-spline-audit.md) · [Module](../../tools/q-plane/inverse-spline-audit.mjs) · [Regression](../../tests/q-plane-inverse-n06c.test.mjs). Exact time scaling, complete residual polynomial, coefficient work-energy identity, chart-covariant acceleration and canonical rate residuals, local/global pole distinction. 4379 exact in-session assertions across 140 fixtures and 420 sample states; analytic controls disprove endpoint-only and energy-only validation. Recurring runner extended; independent CI pending. No physical validation or general dynamics solver. N06d/N07/S04/E08 open.
