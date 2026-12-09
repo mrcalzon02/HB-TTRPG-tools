@@ -276,3 +276,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 33. N01b — paired inverse center and recurring checkpoint
 
 [Assertion/assumption ledger and regimen](inverse-center-checkpoint.md) · [Exact tests](../../tests/q-plane-inverse-center.test.mjs). Two-pole compactification, inverse exponential progression, metric distinctions, cross-ratio invariant, origin-plane Delta and off-center plane transport, counterexample to peak invariance. 2822 exact checks across 280 fixtures. Spline, N01 and N01b suites added to CI; weekly schedule and manual/push verification. Independent Node result pending. No absolute physical center or new gravitational law established. N02/N03/N04/N05, S04 and E08 open.
+
+## 34. N02 — signed dimensional algebra
+
+[Assertion ledger A10–A12 and proofs](inverse-n02-signed-dimensional-algebra.md) · [Exact regression](../../tests/q-plane-inverse-n02.test.mjs). Distinct two-sector signature, signed quotient, integer Laurent scaling grades and actual linear constraint rank. 13004 exact in-session assertions across 1700 fixtures; positive/negative index cancellation does not remove degrees of freedom; exponent reflection is not parity reversal; consistent nullity differs from signed index. Existing recurring runner includes N02; independent run pending. N03 next, no physical validation or exclusive new algebra. S04 and E08 remain open.
