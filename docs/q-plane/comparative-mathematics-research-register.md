@@ -319,3 +319,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 38. N06 — inverse phase-space cotangent lift (first pass)
 
 [Assertions A22–A24](inverse-n06-phase-space.md) · [Module](../../tools/q-plane/inverse-phase.mjs) · [Regression](../../tests/q-plane-inverse-n06.test.mjs). Tangent/covector reciprocity, canonical pairing, symplectic form and exact phase-volume invariance, full position-dependent momentum variation, metric-preserving norms. 3897 exact in-session assertions, 350 fixtures, 40 full Jacobian determinant controls. Existing recurring runner expanded; standalone CI pending. N06 partial; spline/measure integration, N07, S04 and E08 open. No physical validation or new fundamental law.
+
+
+### N06 independent verification receipt
+
+[Run 48226173240](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48226173240), job 148038302528, code commit baa99bc554a755854a3b2fee838a01e8b6fae673: success. Node v22.23.5, 107,401 assertions across 15 suites, 9641 ms summed elapsed, maximum individual RSS 105332 KiB. N06: 3897 assertions, 451 ms, 60172 KiB. No physical validation.
+
+## 39. N06b — autonomous Hamiltonian transport
+
+[Assertions A25–A27](inverse-n06b-hamiltonian.md) · [Module](../../tools/q-plane/inverse-hamiltonian.mjs) · [Regression](../../tests/q-plane-inverse-n06b.test.mjs). Exact force/coordinate decomposition, kinetic and potential invariance, canonical rate comparison against N06 and acceleration against N04. 3948 in-session assertions, 280 fixtures and 41 analytic free-trajectory samples. No physical experiment or numerical integrator; recurring runner extended, independent CI pending. N06c spline integration next; N07/S04/E08 open.
