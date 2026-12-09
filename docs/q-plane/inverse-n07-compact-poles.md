@@ -17,3 +17,8 @@ inspect(input,q,duration) accepts N03 segment record {id,frame,center,scale,coef
 ## Verification
 
 4374 exact in-session assertions, 168 seeded planted-root fixtures and 336 regular samples, seed 0x514e3037, dimensions 1,2,3,4,8,16,32. Tests parity, time scaling, compact third derivative, N03 comparison, source recovery, sphere identities, round speed, endpoints and stationary degeneracy. Counts {"pole inspect valid":168,"exact planted pole classification":168,"contact order":168,"radial parity":168,"side rays":168,"physical time leading coefficient":168,"compact leading coefficient":168,"compact pole coordinate":168,"compact tangent stationary iff higher order":168,"pole jet recovered":168,"regular sample":336,"N03 compact agreement":336,"regular jet recovered":336,"sphere norm":336,"sphere first derivative constraint":336,"sphere second derivative constraint":336,"sphere third derivative constraint":336,"round speed invariance":336,"one-sided start contact":1,"analytic compact third jet":1,"one-sided end contact":1,"identically pole no invented direction":1,"invalid duration":1,"out of range progression":1}. Independent hosted run pending; recurring runner extended. Next N07b exact root isolation and batch/event diagnostics, N08 joint uncertainty, S04/E08 open.
+
+
+### N07 independent verification receipt
+
+[Run 48400098460](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48400098460), job 148647119734, code commit 8a9572c96a868a10033532bce14f1fe3226df2c2: success. Node v22.23.5, 126149 assertions across 21 suites, 8995 ms summed subprocess elapsed, 108384 KiB maximum individual RSS. N07 4374 assertions, 386 ms, 74704 KiB. No controlled performance comparison or physical validation.

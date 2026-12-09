@@ -373,3 +373,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 44. N07 — compact pole directional germs
 
 [Assertions A40–A42](inverse-n07-compact-poles.md) · [Module](../../tools/q-plane/inverse-compact.mjs) · [Regression](../../tests/q-plane-inverse-n07.test.mjs). Exact compact physical-time third jets, source recovery, odd/even radial contact, explicit endpoint and stationary diagnostics, N03 global pole classification. 4374 exact in-session assertions across 168 fixtures and 336 regular samples. No physical validation; independent CI pending. N07b algebraic root isolation/batch event diagnostics, N08, S04/E08 open.
+
+
+### N07 independent verification receipt
+
+[Run 48400098460](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48400098460), job 148647119734, code commit 8a9572c96a868a10033532bce14f1fe3226df2c2: success. Node v22.23.5, 126149 assertions across 21 suites, 8995 ms summed subprocess elapsed, 108384 KiB maximum individual RSS. N07 4374 assertions, 386 ms, 74704 KiB. No controlled performance comparison or physical validation.
+
+## 45. N07b — automatic pole-event isolation
+
+[Assertions A43–A45](inverse-n07b-pole-events.md) · [Module](../../tools/q-plane/inverse-pole-events.mjs) · [Regression](../../tests/q-plane-inverse-n07b.test.mjs). Exact open-interval Sturm bisection, multiplicity via gcd ladder, ordered physical-time brackets, exact N07 diagnostics, explicit unresolved clusters. 1287 in-session assertions across 126 fixtures and analytic controls; recurring runner extended, independent CI pending. No algebraic directional evaluation or physical validation. N07c/N07d/N08/S04/E08 open.
