@@ -346,3 +346,7 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 41. N06d — moving inversion center and scale
 
 [Assertions A31–A33](inverse-n06d-moving-referential.md) · [Module](../../tools/q-plane/inverse-moving.mjs) · [Regression](../../tests/q-plane-inverse-n06d.test.mjs). Exact second-order time-dependent chart jets, canonical drift correction, physical versus coordinate work, fixed-center controls. 2108 exact in-session assertions across 210 fixtures plus analytic counterexamples. Recurring runner extended; independent hosted CI pending. Local fixed-axis nonrelativistic model only. N06e/N07/S04/E08 open.
+
+## 42. N06e — piecewise continuity and impulse audit
+
+[Assertions A34–A36](inverse-n06e-spline-joins.md) · [Module](../../tools/q-plane/inverse-joins.mjs) · [Regression](../../tests/q-plane-inverse-n06e.test.mjs). Physical time-normalized junction jets, implied vs declared impulses, common-chart comparison, exact kinetic jump and connected momentum budget; position gaps and poles explicitly differentiated. 2531 exact in-session assertions across 210 fixtures and analytic controls. Recurring runner extended; hosted CI pending. N06d hosted result not yet available at initial check. No collision identification, continuous force validation, total energy or physical law. N06f/N07/S04/E08 open.
