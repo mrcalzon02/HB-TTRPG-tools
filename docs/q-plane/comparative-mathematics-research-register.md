@@ -272,3 +272,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 ## 32. Inverse-dimensional referentials — N01
 
 [Proposed definitions and research sequence](inverse-dimensional-referentials.md) · [Exact benchmark](../../scripts/q-plane-inverse-n01.mjs). Distinguish ordinary dimensionality, virtual dimension and negative dilation weight. Antipodal spherical inversion J_a(x)=-a²x/||x||² yields inverse n-volume scaling under source dilation, preserving ordinary ambient dimension away from origin. 4920 exact in-session checks across 420 fixtures, n=1,2,3,4,8,16,32. Separate chart type and metric required; origin singular, no physical negative space or gravitational consequence established. N02 virtual algebra, N03 rational inverse splines and singularities, N04 metric transport, N05 measure transport, N06 comparison staged. S04 and E08 remain open.
+
+## 33. N01b — paired inverse center and recurring checkpoint
+
+[Assertion/assumption ledger and regimen](inverse-center-checkpoint.md) · [Exact tests](../../tests/q-plane-inverse-center.test.mjs). Two-pole compactification, inverse exponential progression, metric distinctions, cross-ratio invariant, origin-plane Delta and off-center plane transport, counterexample to peak invariance. 2822 exact checks across 280 fixtures. Spline, N01 and N01b suites added to CI; weekly schedule and manual/push verification. Independent Node result pending. No absolute physical center or new gravitational law established. N02/N03/N04/N05, S04 and E08 open.

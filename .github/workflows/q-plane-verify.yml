@@ -4,8 +4,10 @@ on:
     paths:
       - 'tools/q-plane/**'
       - 'tests/q-plane-*.test.mjs'
-      - 'scripts/q-plane-verify.mjs'
+      - 'scripts/q-plane-*.mjs'
       - '.github/workflows/q-plane-verify.yml'
+  schedule:
+    - cron: '0 16 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
