@@ -22,3 +22,8 @@ Experimental tools/q-plane/inverse-compact-dynamic.mjs transform(scope,frame,sou
 ### N07c hosted verification interruption
 
 [Run 48404223766](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48404223766), job 148661926957, commit cf9fafb664a87999bcf25dda3ed03cd055b84cad: cancelled at checkout; regression skipped. Retry request accepted. Not a pass or a mathematical failure. Independent baseline remains 127436 assertions across 22 suites until a completed successful run is read back.
+
+
+### N07c independent verification retry receipt
+
+[Run 48404223766](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48404223766), successful retry job 148696768829, commit cf9fafb664a87999bcf25dda3ed03cd055b84cad: Node v22.23.5, 129089 assertions across 23 suites, 17950 ms summed subprocess elapsed, 120864 KiB maximum individual RSS. N07c 1653 assertions, 1983 ms, 120864 KiB. Earlier cancelled attempt retained.

@@ -400,3 +400,17 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 47. N07d — multi-segment singularity orchestration
 
 [Assertions A49–A51](inverse-n07d-chain-events.md) · [Module](../../tools/q-plane/inverse-chain-events.mjs) · [Regression](../../tests/q-plane-inverse-n07d.test.mjs). Exact elapsed time indexing, shared junction deduplication with local provenance, disconnected and one-sided diagnostics, residence and unresolved clusters. 917 in-session exact checks on 84 generated chains and analytic controls. Recurring runner extended; independent CI pending. N07c run cancelled before tests; retry requested. N07e/N07f/N08/S04/E08 open.
+
+
+### N07c independent verification retry receipt
+
+[Run 48404223766](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48404223766), successful retry job 148696768829, commit cf9fafb664a87999bcf25dda3ed03cd055b84cad: Node v22.23.5, 129089 assertions across 23 suites, 17950 ms summed subprocess elapsed, 120864 KiB maximum individual RSS. N07c 1653 assertions, 1983 ms, 120864 KiB. Earlier cancelled attempt retained.
+
+
+### N07d independent verification receipt
+
+[Run 48414292805](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48414292805), job 148698000276, commit 58da2b38096cf6c18f95d637222b00577bd3a598: success. Node v22.23.5, 130006 assertions across 24 suites, 14600 ms summed subprocess elapsed, 132012 KiB maximum individual RSS. N07d 917 assertions, 328 ms, 79708 KiB. No controlled performance comparison or physical validation.
+
+## 48. N07e — algebraic directional descriptors and certified bounds
+
+[Assertions A52–A54](inverse-n07e-algebraic-directions.md) · [Module](../../tools/q-plane/inverse-algebraic-directions.mjs) · [Regression](../../tests/q-plane-inverse-n07e.test.mjs). Exact symbolic leading polynomial at isolated real root, rational component/norm/compact bounds, nonzero witnesses, separate refinement statuses. 1602 exact in-session checks on 126 fixtures plus analytic controls. Recurring CI extended, independent pending. No normalized angular or physical claims. N07f/N08/S04/E08 open.
