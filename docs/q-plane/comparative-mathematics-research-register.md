@@ -391,3 +391,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 46. N07c — dynamic compact reciprocal referentials
 
 [Assertions A46–A48](inverse-n07c-dynamic-compact.md) · [Module](../../tools/q-plane/inverse-compact-dynamic.mjs) · [Regression](../../tests/q-plane-inverse-n07c.test.mjs). Local second-order dynamic compact jets, source recovery, physical velocity/drift split, exact residual differential through moving poles, explicit higher-order uncertainty. 1653 in-session assertions across 140 fixtures, 35 moving-pole controls; recurring CI extended, independent result pending. No global moving event search or physical validation. N07d/N07e/N08/S04/E08 open.
+
+
+### N07c hosted verification interruption
+
+[Run 48404223766](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48404223766), job 148661926957, commit cf9fafb664a87999bcf25dda3ed03cd055b84cad: cancelled at checkout; regression skipped. Retry request accepted. Not a pass or a mathematical failure. Independent baseline remains 127436 assertions across 22 suites until a completed successful run is read back.
+
+## 47. N07d — multi-segment singularity orchestration
+
+[Assertions A49–A51](inverse-n07d-chain-events.md) · [Module](../../tools/q-plane/inverse-chain-events.mjs) · [Regression](../../tests/q-plane-inverse-n07d.test.mjs). Exact elapsed time indexing, shared junction deduplication with local provenance, disconnected and one-sided diagnostics, residence and unresolved clusters. 917 in-session exact checks on 84 generated chains and analytic controls. Recurring runner extended; independent CI pending. N07c run cancelled before tests; retry requested. N07e/N07f/N08/S04/E08 open.
