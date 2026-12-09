@@ -286,3 +286,7 @@ Prefer a small modular library with automated tests, explicit assumptions, stabl
 [Run 48223331290](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48223331290) passed at fd04270e261c813bd803d0a39acddbfc133ec953: 58,072 assertions, 10 suites, 6579 ms summed subprocess elapsed, 102336 KiB peak individual RSS.
 
 N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48223821569) in progress at this checkpoint; 71,076 expected assertions, not yet a verified independent result.
+
+## 35. N03 — inverse rational spline poles and clearance
+
+[Assertions A13–A15 and API](inverse-n03-spline-poles.md) · [Experimental module](../../tools/q-plane/inverse-spline.mjs) · [Exact tests](../../tests/q-plane-inverse-n03.test.mjs). Exact polynomial gcd/square-free Sturm distinct root counts on closed progression interval; compact pole continuation, rational inverse evaluation and exact Bernstein subdivision clearance bounds. 7398 in-session assertions, 180 planted fixtures plus analytic counterexamples. Coarse unresolved clearance is not pole intersection. Added recurring suite; independent Node pending. No uncertain control solver, general spatial/physical model or root isolation. N04 next; S04 and E08 remain open.
