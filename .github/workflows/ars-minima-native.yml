@@ -102,3 +102,5 @@ jobs:
         run: node research/micro-skill-db/msdb-unified.mjs --selftest
       - name: Persistent campaign policy and recoverable successor approvals
         run: node research/micro-skill-db/msdb-managed-campaign.mjs --selftest
+      - name: Runtime implementation selection against a pinned reference
+        run: node research/micro-skill-db/msdb-select-runtime.mjs --selftest
