@@ -90,3 +90,5 @@ jobs:
         run: node research/micro-skill-db/msdb-graph-library.mjs --selftest
       - name: Independent evolutionary islands and verified population reconciliation
         run: node research/micro-skill-db/msdb-islands.mjs --selftest
+      - name: Recursive macro-skill composition and transitive lineage
+        run: node research/micro-skill-db/msdb-graph-compose.mjs --selftest
