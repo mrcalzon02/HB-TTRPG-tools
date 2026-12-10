@@ -7,6 +7,8 @@ on:
       - 'research/micro-skill-db/tools/qwen_pulse_trace.py'
       - 'research/micro-skill-db/tools/qwen_pulse_session.py'
       - 'research/micro-skill-db/tools/qwen_pulse_viewer.html'
+      - 'research/micro-skill-db/tools/qwen_scalar_inspect.py'
+      - 'research/micro-skill-db/tools/qwen_pulse_compare.py'
       - '.github/workflows/ars-minima-qwen-intervention.yml'
 permissions:
   contents: read
@@ -42,6 +44,21 @@ jobs:
           print('INTERVENTION_VERIFIED',[(v['arm'],v['chosenToken'],v['expectedTokenRank'],v['output']['jensenShannonNats']) for v in a['arms']])
           PY
           echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Inspect exact changed scalar edges and reject missing overlay
+        run: |
+          python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf proof/baseline proof/baseline-query.json --stage 0:attn_q --rows 22 --cols 22
+          python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf proof/ablation proof/ablation-query.json --stage 0:attn_q --rows 22 --cols 22 --overlay proof/ablation-overlay.json
+          if python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf proof/ablation proof/invalid.json --stage 0:attn_q; then echo 'missing overlay accepted'; exit 1; fi
+          python - <<'PY'
+          import json
+          a=json.load(open('proof/baseline-query.json'))
+          b=json.load(open('proof/ablation-query.json'))
+          assert a['edgeCount']==b['edgeCount']==484
+          assert a['inputActivations']==b['inputActivations']
+          assert a['exactZeroWeights']<484 and b['exactZeroWeights']==484
+          assert b['exactZeroContributions']==484 and b['interventionSha256']
+          print('INTERVENED_SCALAR_VERIFIED',a['exactZeroWeights'],b['exactZeroWeights'],b['reconstructionMaxError'])
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
