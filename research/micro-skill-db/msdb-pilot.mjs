@@ -10,6 +10,7 @@
  * rational/real domains, skill provenance, signed policy enforcement, learned alternatives,
  * latent adapters, resource budgets, and cross-model equivalence testing.
  */
+import {pathToFileURL} from 'node:url';
 const skills = {
   "math.add@1": {
     "arity": 2,
@@ -140,4 +141,4 @@ function execute(id,args,mode="exact",registry={...skills,...macros}){if(!["exac
 function selftest(){let checks=0;function eq(a,b){if(a!==b)throw Error("expected "+b+" got "+a);checks++}function rejects(f){let caught=false;try{f()}catch(e){caught=true}eq(caught,true)}for(let a=-20;a<=20;a++)for(let b=-20;b<=20;b++){eq(execute("math.add@1",[a,b],"affine-only").result,a+b);eq(execute("math.sub@1",[a,b],"affine-only").result,a-b)}for(let a=-20;a<=20;a++)eq(execute("math.neg@1",[a],"affine-only").result,-a);for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++)for(let c=-4;c<=4;c++){eq(execute("math.multiply_add@1",[a,b,c],"prefer-affine").result,a*b+c);eq(execute("math.layered_example@1",[a,b,c,3],"prefer-affine").result,a*b+c-3)}const sample=execute("math.layered_example@1",[3,4,2,5],"prefer-affine");eq(sample.result,9);eq(sample.trace.filter(n=>n.fallback).length,1);eq(sample.trace.filter(n=>n.implementation==="affine-verified").length,2);rejects(()=>execute("math.mul@1",[2,3],"affine-only"));rejects(()=>execute("math.add@1",[1000000,1]));rejects(()=>execute("math.add@1",[0.5,1]));rejects(()=>execute("math.add@1",[1]));rejects(()=>execute("math.add@1",[1,2],"unknown"));const cyc={...skills,...macros,"bad@1":{arity:1,kind:"macro",domain:"bounded-integer",nodes:[{id:"a",skill:"bad@1",args:[{input:0}]}],output:"a"}};rejects(()=>execute("bad@1",[1],"exact",cyc));const forward={...skills,...macros,"bad@1":{arity:1,kind:"macro",domain:"bounded-integer",nodes:[{id:"a",skill:"math.neg@1",args:[{node:"b"}]}],output:"a"}};rejects(()=>execute("bad@1",[1],"exact",forward));const corrupt={...skills,"math.add@1":{...skills["math.add@1"],affine:{weights:[1,2],bias:0}}};rejects(()=>execute("math.add@1",[1,2],"affine-only",corrupt));return {checks,sample}}
 
 export { skills, macros, validate, execute, selftest };
-console.log(JSON.stringify(selftest(),null,2));
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) console.log(JSON.stringify(selftest(),null,2));
