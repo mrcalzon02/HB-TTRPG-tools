@@ -586,3 +586,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 66. N09h — certified nonlinear gravitational uncertainty
 
 [Assertions A106–A108](inverse-n09h-gravity-nonlinear-bounds.md) · [Module](../../tools/q-plane/gravity-nonlinear-bounds.mjs) · [Regression](../../tests/q-plane-inverse-n09h.test.mjs). Shared bounded affine parameter regions, exact correlated relative modes, adaptive clearance refinement, conditional nonlinear force/potential/direction certificates, collision witness versus unresolved distinction. 2141 in-session checks across 36 generated regions and controls. Recurring CI extended; independent pending. No complete collision feasibility, finite trajectory certificate or physical validation. N09i–k/N10/S04/E08 open.
+
+
+### N09h independent verification receipt
+
+[Run 48468397743](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48468397743), job 148886165881, commit 45153d3a2b50db69fd821ee1d9ce0ea93c0ea799: success. Node v22.23.5, 156136 assertions across 43 suites, 33800 ms summed subprocess elapsed, 124736 KiB maximum individual RSS. N09h 2141 assertions, 220 ms, 79972 KiB. No finite trajectory certificate or physical validation.
+
+## 67. N09i — structure-preserving gravitational comparison
+
+[Assertions A109–A111](inverse-n09i-gravity-structure-integration.md) · [Module](../../tools/q-plane/gravity-structure-integration.mjs) · [Regression](../../tests/q-plane-inverse-n09i.test.mjs). Conventional RK4 vs velocity-Verlet and compact canonical conjugacy, equal-step and near-equal force count, eight-period analytic orbit controls, invariant drift and independent guards. 222 in-session checks across 24 fixtures and controls. Recurring CI extended; independent pending. No certified numerical/physical error or universal advantage. N09j–m/N10/S04/E08 open.
