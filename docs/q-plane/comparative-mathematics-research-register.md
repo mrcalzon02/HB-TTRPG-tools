@@ -568,3 +568,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 64. N09f — endpoint geometric projection
 
 [Assertions A100–A102](inverse-n09f-gravity-projection.md) · [Module](../../tools/q-plane/gravity-trajectory.mjs) · [Regression](../../tests/q-plane-inverse-n09f.test.mjs). Optional tangent-lift radial normalization at initial/accepted RK4 endpoints, three-route matched comparison, geometric/physical drift diagnostics, legacy compatibility. 716 new checks across 54 circular and 9 eccentric fixtures, prior 512 rerun passed. Circular physical error improved 36, worsened 18, equal 0. No symplectic or universal accuracy claim. Recurring CI extended; independent pending. N09g/N09h/N10/S04/E08 open.
+
+
+### N09f independent verification receipt
+
+[Run 48466211277](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48466211277), job 148878775668, commit 15b29f06d350ab797bfd4af6cccea6d86c156855: success. Node v22.23.5, 153875 assertions across 41 suites, 58470 ms summed subprocess elapsed, 126800 KiB maximum individual RSS. N09f 716 assertions, 1544 ms, 76128 KiB. No controlled performance comparison or physical validation.
+
+## 65. N09g — bounded referential selection
+
+[Assertions A103–A105](inverse-n09g-referential-selection.md) · [Module](../../tools/q-plane/gravity-referential-selection.mjs) · [Regression](../../tests/q-plane-inverse-n09g.test.mjs). Coarse/fine numerical comparison, explicit tolerances and eligibility, bounded RHS count, deterministic ranking and no silent source fallback. 120 in-session checks across 12 fixtures and controls. Recurring CI extended; independent pending. No certified error, global optimum, dynamic switching or performance claim. N09h/N09i/N10/S04/E08 open.
