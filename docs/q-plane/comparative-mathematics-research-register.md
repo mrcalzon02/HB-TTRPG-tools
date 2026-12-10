@@ -473,3 +473,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 54. N08c — exact finite nonlinear phase ensemble comparison
 
 [Assertions A70–A72](inverse-n08c-phase-ensemble.md) · [Module](../../tools/q-plane/inverse-phase-ensemble.mjs) · [Regression](../../tests/q-plane-inverse-n08c.test.mjs). Exact weighted atom transport, joint moments, pole probability, nonlinear moment constraints, blockwise linear approximation diagnostics and caller tolerances. 457 in-session checks across 44 generated ensembles plus controls. Recurring CI extended; independent pending. No population inference, automated switch or physical validation. N08d/N08e/N09/S04/E08 open.
+
+
+### N08c independent verification receipt
+
+[Run 48441952806](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48441952806), job 148795674410, commit bc9ee9cebd2eefc811eee8dbe5a827a252733299: success. Node v22.23.5, 140249 assertions across 31 suites, 17828 ms summed subprocess elapsed, 127724 KiB maximum individual RSS. N08c 457 assertions, 4476 ms, 122912 KiB. No controlled performance comparison or physical validation.
+
+## 55. N08d — joint observer and source phase covariance
+
+[Assertions A73–A75](inverse-n08d-frame-uncertainty.md) · [Module](../../tools/q-plane/inverse-frame-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n08d.test.mjs). Correlated observer/source perturbations, local orientation modes, exact PSD/rank and compact tangent constraints, explicit input order and Jacobians. 282 in-session checks across 34 fixtures and controls. Recurring CI extended, independent pending. No full joint recovery, finite-frame inference or empirical validation. N08e/N08f/N09/S04/E08 open.
