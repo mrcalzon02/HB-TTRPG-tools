@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.39. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.40. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -649,6 +649,24 @@ Source at 02d79dadaf3760bbda751a2fda90909c97685e81; function-body syntax checked
 
 Native v0.37 concurrent coordinator/anchor harness passed 66 checks over 25 subprocesses per platform ([run 48483809909](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48483809909)). Later concurrent v0.38 graph registration run 48483917328 failed on both OSes at the graph ID validator; current graph-library source has a concurrent correction to the over-escaped storage regex. Full regression confirmation pending; no graph library native checks added here.
 
+## v0.40 bounded recursive macro-skill composition
+
+The [composition engine](msdb-graph-compose.mjs) accepts graph definitions with pinned registered macro-skill nodes (`selection:"graph:graph.example@1"`, exact `contentHash`, optional `backend:"graph"`). Each child output is referenced as `node:ID:OUTPUT_NAME`, even for a single named output. The compiler recursively checks child identity, input contracts, experimental/guard opt-in and transitive composition metadata, then expands the child into existing typed leaf invocations with deterministic node names. The expanded graph is qualified and registered through the existing graph library. Original composition source and deduplicated child identities/hashes are retained as metadata.
+
+```sh
+node research/micro-skill-db/msdb-graph-compose.mjs --preview ./graphs catalogs.json index.json graph.composed@1 composition.json examples.json > composed-record.json
+node research/micro-skill-db/msdb-graph-compose.mjs --publish ./graphs catalogs.json index.json composed-record.json
+node research/micro-skill-db/msdb-graph-compose.mjs --verify ./graphs catalogs.json index.json graph.composed@1
+node research/micro-skill-db/msdb-graph-compose.mjs --run ./graphs catalogs.json index.json graph.composed@1 args.json
+node research/micro-skill-db/msdb-graph-compose.mjs --selftest
+```
+
+Limits: six nested expansion levels, 16 child visits, 32 expanded leaf nodes, existing finite-domain qualification and graph limits. Child inputs must be proved contained within the child's declared domain; partial range overlap at child boundaries is rejected even with graph guards enabled. Child execution policies cannot be escalated by implicit expansion. Cycle and forward-reference detection fail closed. Composition verification regenerates the expansion and dependency metadata before execution. The strict composition interface checks child record availability; the existing plain graph library can still execute the flattened graph if its leaf bindings remain valid, even if a historical child record is missing. This is bounded static expansion, not unrestricted runtime recursion, conditional control flow, or distributed execution. Full self-contained graph transport and unified graph indexing remain pending.
+
+At ed09d667890beccfc56d9e6935898ee173109734, 16 assertions passed using retrieved actual dispatcher, index, graph and graph-library functions, injected backend/storage fixtures and a synthetic digest. The triple-negation composition expanded to three leaf nodes with two transitive child identities; both Boolean inputs matched, and cycle, wrong/missing child hash, forward edge, visit budget and missing-child execution were tested. CI step added at 47b02d0c328be87fc88b3689ba3eee098fbc9fe5; native module execution pending.
+
+Persistence correction: native run [48483917328](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48483917328) failed on both platforms with "versioned graph ID required" due to over-escaped filesystem ID/filename regex literals. Corrected at 3ef75f7962d5786db6747c53e6104b96489a6ed0 and checked both regex literals from committed source. Repair run [48484585960](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48484585960) passed the graph registration step on Ubuntu at the time of recording; Windows remained in progress. The correction changes the graph-library adapter fingerprint, so records produced with the defective adapter require fresh qualification. Existing core execution engine fingerprints remain unchanged.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -693,7 +711,8 @@ Native v0.37 concurrent coordinator/anchor harness passed 66 checks over 25 subp
 | v0.35 cross-backend graph native integration assertions | 12 |
 | v0.36 coordinator native assertions | 22 |
 | v0.38 immutable graph registration fixture assertions | 21 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,534 |
+| v0.40 recursive composition fixture assertions | 16 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,550 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 | v0.37 concurrent coordinator and anchor harness checks | 66 |
@@ -718,7 +737,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistent graph registration and portable receipt requalification implemented. Next add recursive graph composition, graph index/dispatch integration, complete dependency bundles, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion implemented. Next add graph index/dispatch integration, complete dependency bundles, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation implemented, native qualification pending. Next persistent island coordination, guarded coordinator operations and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
