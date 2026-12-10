@@ -604,3 +604,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 68. N09j — dynamic referential switching
 
 [Assertions A112–A114](inverse-n09j-gravity-chart-switching.md) · [Module](../../tools/q-plane/gravity-chart-switching.mjs) · [Regression](../../tests/q-plane-inverse-n09j.test.mjs). Direct compact RK4 with bounded accepted-boundary chart changes, conditioning trigger/hysteresis, physical state roundtrip and canonical covector diagnostics, explicit guards and fixed-path parity. 151 in-session checks across 12 fixtures and controls. Recurring CI extended; independent pending. No intermediate-stage switching, uncertainty transport, certified accuracy or physical validation. N09k–m/N10/S04/E08 open.
+
+
+### N09j independent verification receipt
+
+[Run 48472004056](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472004056), job 148898285666, commit 35808a737712e8472f07ca5b1b083925e13ae97b: success. Node v22.23.5, 156509 assertions across 45 suites, 36927 ms summed subprocess elapsed, 124128 KiB maximum individual RSS. N09j 151 assertions, 570 ms, 63500 KiB. No uncertainty transport or certified physical error.
+
+## 69. N09k — dependency-aware source trajectory reuse
+
+[Assertions A115–A117](inverse-n09k-source-reuse.md) · [Module](../../tools/q-plane/gravity-referential-selection.mjs) · [Regression](../../tests/q-plane-inverse-n09k.test.mjs). Source integrations once per resolution, compact-only backend, reduced RHS budget 12N(1+2K), original route/ranking parity and partial guards. 223 in-session checks across 18 fixtures and controls; prior 120 rerun. No wall-clock speed or new physics claim. Independent pending. N09l–n/N10/S04/E08 open.

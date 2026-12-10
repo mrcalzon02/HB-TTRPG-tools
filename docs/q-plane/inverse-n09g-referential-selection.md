@@ -15,3 +15,8 @@ Experimental tools/q-plane/gravity-referential-selection.mjs select(scope,{traje
 ### N09g independent verification receipt
 
 [Run 48467620488](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48467620488), job 148883549561, commit 1a6c294b1121a28ee5de994058a785290397165a: success. Node v22.23.5, 153995 assertions across 42 suites, 44698 ms summed subprocess elapsed, 128172 KiB maximum individual RSS. N09g 120 assertions, 1779 ms, 93832 KiB. No certified physical error or performance advantage.
+
+
+### N09k budget supersession
+
+The redundant-source implementation and budget in A104 are historical. See [N09k](inverse-n09k-source-reuse.md) for the current selector's reduced bound 12N(1+2K); ranking unchanged.

@@ -4,7 +4,7 @@ import * as O from '../tools/q-plane/gravity-trajectory.mjs';
 function verify(K,M,O){
  const counts={};function check(k,b){if(!b)throw Error(k);counts[k]=(counts[k]??0)+1}
  const zeros=n=>Array(n).fill(0),axis=(n,i)=>zeros(n).map((_,j)=>i===j?1:0),scope=n=>({id:"N09g",frame:"inertial",unit:"normalized",dimension:n});
- const input=(n,steps=32)=>({trajectory:{position:axis(n,0),velocity:axis(n,1),gravityCenter:zeros(n),mu:1,duration:Math.PI/2,steps,sampleEvery:steps/8,minimumRadius:1e-8,minimumChartDenominator:1e-10},candidates:[{id:"gravity",center:zeros(n),scale:1},{id:"start",center:axis(n,0),scale:1},{id:"end",center:axis(n,1),scale:1}],policy:"allow-source",tolerances:{positionDifference:1e-4,velocityDifference:1e-4,specificEnergyDrift:1e-4,angularMomentumDrift:1e-4,sphereDefect:1e-4,tangencyDefect:1e-4,minimumChartDenominator:1e-8},maxRhsEvaluations:36*steps*3});
+ const input=(n,steps=32)=>({trajectory:{position:axis(n,0),velocity:axis(n,1),gravityCenter:zeros(n),mu:1,duration:Math.PI/2,steps,sampleEvery:steps/8,minimumRadius:1e-8,minimumChartDenominator:1e-10},candidates:[{id:"gravity",center:zeros(n),scale:1},{id:"start",center:axis(n,0),scale:1},{id:"end",center:axis(n,1),scale:1}],policy:"allow-source",tolerances:{positionDifference:1e-4,velocityDifference:1e-4,specificEnergyDrift:1e-4,angularMomentumDrift:1e-4,sphereDefect:1e-4,tangencyDefect:1e-4,minimumChartDenominator:1e-8},maxRhsEvaluations:12*steps*7});
  let fixtures=0;const metrics=[];
  for(const n of [2,3,4,8,16,32])for(const steps of [32,64]){
   const p=input(n,steps),s=scope(n),h=M.select(s,p);fixtures++;

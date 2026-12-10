@@ -3,7 +3,7 @@ import * as K from './kernel.mjs';
 function createOrbit(K){
  const {exact,arr,label,integer,R,bad}=K;
  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=v=>Math.hypot(...v),scale=(v,c)=>v.map(x=>x*c),plus=(a,b)=>a.map((x,i)=>x+b[i]),minus=(a,b)=>a.map((x,i)=>x-b[i]),finite=x=>typeof x==="number"&&Number.isFinite(x),positive=x=>finite(x)&&x>0,valid=(a,n)=>arr(a)&&a.length===n&&a.every(finite);
- function compareInternal(scope,input,projected=false){
+ function compareInternal(scope,input,projected=false,compactOnly=false){
   if(!exact(scope,["id","frame","unit","dimension"])||!label(scope.id)||!label(scope.frame)||!label(scope.unit)||!integer(scope.dimension,2,32))return bad("scope");
   if(!exact(input,["position","velocity","gravityCenter","coordinateCenter","scale","mu","duration","steps","sampleEvery","minimumRadius","minimumChartDenominator"]))return bad("record");
   const n=scope.dimension,b=n+1,{position:X0,velocity:v0,gravityCenter:G,coordinateCenter:C,scale:a,mu,duration,steps,sampleEvery,minimumRadius,minimumChartDenominator}=input;
@@ -63,6 +63,7 @@ function createOrbit(K){
     return {status:"complete",stepsCompleted:steps,rhsEvaluations:evaluations,checkpoints,final:checkpoints.at(-1),diagnostics:{maxAcceptedSpecificEnergyDrift:maxEnergyDrift,maxAcceptedAngularMomentumDrift:maxAngularDrift,minAcceptedRadius:minRadius,maxAcceptedSphereDefect:compact?maxSphereDefect:null,maxAcceptedTangencyDefect:compact?maxTangencyDefect:null,minAcceptedChartDenominator:compact?minDenominator:null,...(useProjection?{projectionCount,maxPositionCorrection,maxVelocityCorrection,maxPreProjectionSphereDefect,maxPreProjectionTangencyDefect}:{})}};
    }catch(e){if(!["gravity-radius-guard","compact-source-infinity-guard","nonfinite-numerical-state","compact-projection-degenerate"].includes(e.message))throw e;return {status:"stopped",code:e.message,attemptedStep:step,rhsEvaluations:evaluations,checkpoints,final:null,diagnostics:null}}
   }
+  if(compactOnly)return R("ok",{scope,input,stepSize:dt,compact:integrate("compact"),projected:integrate("projected"),method:"compact-routes-only-rk4"});
   const source=integrate("source"),compact=integrate("compact"),matched=source.checkpoints.slice(0,Math.min(source.checkpoints.length,compact.checkpoints.length)).map((p,i)=>({step:p.step,time:p.time,positionDifference:norm(minus(p.position,compact.checkpoints[i].position)),velocityDifference:norm(minus(p.velocity,compact.checkpoints[i].velocity))}));
   if(matched.some(v=>!finite(v.positionDifference)||!finite(v.velocityDifference)))return bad("comparison-overflow","undefined");
   const result={scope,method:"matched-fixed-step-rk4-binary64",input,stepSize:dt,source,compact,comparison:{status:source.status==="complete"&&compact.status==="complete"?"complete":"partial",matched,final:source.final&&compact.final?matched.at(-1):null},limitations:{certifiedErrorBounds:false,continuousCollisionClearanceCertified:false,compactConstraintsProjected:false,symplecticIntegrator:false,physicalValidation:false,movingFrameIncluded:false}};
@@ -77,6 +78,7 @@ function createOrbit(K){
  }
  function compare(scope,input){return compareInternal(scope,input,false)}
  function compareProjected(scope,input){return compareInternal(scope,input,true)}
- return Object.freeze({compare,compareProjected});
+ function compactRoutes(scope,input){return compareInternal(scope,input,true,true)}
+ return Object.freeze({compare,compareProjected,compactRoutes});
 }
-export const {compare,compareProjected}=createOrbit(K);
+export const {compare,compareProjected,compactRoutes}=createOrbit(K);
