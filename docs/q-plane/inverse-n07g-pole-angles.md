@@ -15,3 +15,8 @@ compare(input,duration,reference,depth=24) in tools/q-plane/inverse-pole-angles.
 ### N07g hosted verification status
 
 [Run 48434311526](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48434311526), commit dfc42577013df4b76db4fe27d6e8f3c3f57c250a: in_progress, conclusion not yet available at N07h checkpoint. No independent assertion total claimed without logs.
+
+
+### N07g independent verification receipt
+
+[Run 48434311526](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48434311526), job 148768888801, commit dfc42577013df4b76db4fe27d6e8f3c3f57c250a: success, Node v22.23.5, 135277 assertions across 27 suites, 19336 ms summed subprocess elapsed, 122312 KiB maximum individual RSS. N07g 1017 assertions, 460 ms, 79344 KiB.

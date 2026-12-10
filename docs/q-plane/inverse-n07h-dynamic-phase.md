@@ -13,3 +13,8 @@ From finite-source compact patch z=−U_sp/(1+U_last), p_z=−2(Pi_sp+z Pi_last)
 
 ## Verification
 2281 exact in-session assertions, 140 seeded fixtures (35 poles; 0x514e3768), dimensions 1,2,3,4,8,16,32, mixed translation, rotation and scale, N07f independent unit-scale variation comparison, N07c compatibility, inverse rate recovery, model state substitution, cotangent residual, source drift expression and analytic mixed pole control. Counts {"valid dynamic phase":140,"source momentum recovered":140,"source momentum rate recovered":140,"compact momentum tangent":140,"differentiated tangency":140,"kinetic invariant":140,"physical residual power":140,"canonical pairing physical velocity":140,"normalized fixed phase position":140,"normalized fixed phase momentum":140,"normalized fixed phase momentum rate":140,"normalized fixed phase velocity":140,"model momentum rate state substitution":140,"residual cotangent lift":140,"Hamiltonian drift source expression":140,"N07c preserved":140,"pole momentum finite analytic":35,"analytic mixed pole momentum":1,"analytic mixed pole momentum rate":1,"analytic drift energy":1,"stationary physical momentum":1,"invalid mass":1,"invalid scale":1}. Recurring runner extended, N07h independent pending. N08 joint uncertainty, N09 gravity, S04/E08 open.
+
+
+### N07h independent verification receipt
+
+[Run 48434742845](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48434742845), job 148770415523, commit bc8846bd61c874d82eb42e86105bec107e8cdd3d: success, Node v22.23.5, 137558 assertions across 28 suites, 21926 ms summed subprocess elapsed, 126808 KiB maximum individual RSS. N07h 2281 assertions, 1873 ms, 121556 KiB. No controlled performance comparison or physical validation.

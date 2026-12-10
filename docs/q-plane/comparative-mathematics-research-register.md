@@ -441,3 +441,17 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 51. N07h — dynamic compact canonical phase
 
 [Assertions A61–A63](inverse-n07h-dynamic-phase.md) · [Module](../../tools/q-plane/inverse-compact-dynamic-phase.mjs) · [Regression](../../tests/q-plane-inverse-n07h.test.mjs). Exact dynamic compact momentum and rates, inverse source recovery, kinetic and drift, residual power, N07c/f compatibility through poles. 2281 exact in-session checks across 140 fixtures, 35 poles. Recurring CI extended; independent pending. No potential integration or physical validation. N08/N09/S04/E08 open.
+
+
+### N07g independent verification receipt
+
+[Run 48434311526](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48434311526), job 148768888801, commit dfc42577013df4b76db4fe27d6e8f3c3f57c250a: success, Node v22.23.5, 135277 assertions across 27 suites, 19336 ms summed subprocess elapsed, 122312 KiB maximum individual RSS. N07g 1017 assertions, 460 ms, 79344 KiB.
+
+
+### N07h independent verification receipt
+
+[Run 48434742845](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48434742845), job 148770415523, commit bc8846bd61c874d82eb42e86105bec107e8cdd3d: success, Node v22.23.5, 137558 assertions across 28 suites, 21926 ms summed subprocess elapsed, 126808 KiB maximum individual RSS. N07h 2281 assertions, 1873 ms, 121556 KiB. No controlled performance comparison or physical validation.
+
+## 52. N08 — joint compact phase covariance
+
+[Assertions A64–A66](inverse-n08-phase-uncertainty.md) · [Module](../../tools/q-plane/inverse-phase-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n08.test.mjs). Exact rational PSD/rank validation, correlated first-order covariance pushforward, tangent constraints and symplectic left-inverse recovery including poles. 459 in-session assertions across 56 fixtures and analytic controls. Recurring CI extended, independent pending. Linearized only; no nonlinear mean/covariance or quantum/physical validation. N08b/N08c/N09/S04/E08 open.
