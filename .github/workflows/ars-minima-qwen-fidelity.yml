@@ -4,7 +4,7 @@ on:
     branches: [ars-minima]
     paths:
       - 'research/micro-skill-db/tools/qwen_reference_fidelity.py'
-      - 'research/micro-skill-db/tools/qwen_scalar_inspect.py'
+      - 'research/micro-skill-db/tools/qwen_scalar*'
       - '.github/workflows/ars-minima-qwen-fidelity.yml'
 permissions:
   contents: read
@@ -51,6 +51,14 @@ jobs:
                   assert math.isclose(row['selectedSum']+row['remainingSum']+row['bias'],row['reconstructed'],rel_tol=1e-12,abs_tol=1e-12)
           print('Exact scalar product and full-row reconstruction checks passed')
           PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Headed scalar microscope proof
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/qwen_scalar_test.mjs research/micro-skill-db/tools/qwen_scalar_viewer.html proof/query.json proof
       - name: Install independent CPU reference
         run: |
           pip install --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.16 || CMAKE_BUILD_PARALLEL_LEVEL=2 CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_CUDA=OFF" pip install llama-cpp-python==0.3.16
