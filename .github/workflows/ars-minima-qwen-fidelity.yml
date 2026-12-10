@@ -1,0 +1,69 @@
+name: Ars Minima Qwen fidelity and scalar drill-down
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_reference_fidelity.py'
+      - 'research/micro-skill-db/tools/qwen_scalar_inspect.py'
+      - '.github/workflows/ars-minima-qwen-fidelity.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fidelity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-real-pulse-trace-and-headed-proof
+          run-id: 48648874878
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Install scalar decoder
+        run: pip install gguf numpy
+      - name: Acquire pinned source
+        run: |
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Inspect actual scalar contributions and full selected rows
+        run: |
+          mkdir -p proof
+          BASE=$(find evidence -path '*/sessions/*/pulse-00' -type d | head -n 1)
+          test -n "$BASE"
+          python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf "$BASE" proof/query.json --stage 0:attn_q --rows 16 --cols 16
+          python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf "$BASE" proof/down.json --stage 12:ffn_down --row 30 --col 300 --rows 32 --cols 32
+          python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf "$BASE" proof/logits.json --stage 24:logits --row 16 --rows 16 --cols 16
+          python - <<'PY'
+          import json, math
+          for name,n in [('query',256),('down',1024),('logits',256)]:
+              a=json.load(open('proof/'+name+'.json'))
+              assert a['edgeCount']==n
+              for row in a['rows']:
+                  assert all(math.isclose(w*x,c,rel_tol=1e-12,abs_tol=1e-12) for w,x,c in zip(row['weights'],a['inputActivations'],row['contributions']))
+                  assert math.isclose(row['selectedSum']+row['remainingSum']+row['bias'],row['reconstructed'],rel_tol=1e-12,abs_tol=1e-12)
+          print('Exact scalar product and full-row reconstruction checks passed')
+          PY
+      - name: Install independent CPU reference
+        run: |
+          pip install --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.16 || CMAKE_BUILD_PARALLEL_LEVEL=2 CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_CUDA=OFF" pip install llama-cpp-python==0.3.16
+          pip freeze > proof/environment.txt
+      - name: Independent reference fidelity gate
+        run: |
+          BASE=$(find evidence -path '*/sessions/*/pulse-00' -type d | head -n 1)
+          NEXT=$(find evidence -path '*/sessions/*/pulse-01' -type d | head -n 1)
+          VAR=$(find evidence -path '*/variant/pulse-00' -type d | head -n 1)
+          test -n "$BASE" && test -n "$NEXT" && test -n "$VAR"
+          python research/micro-skill-db/tools/qwen_reference_fidelity.py model.gguf proof/fidelity "$BASE" "$NEXT" "$VAR"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-reference-fidelity-and-scalar-evidence
+          path: proof/
