@@ -62,3 +62,5 @@ jobs:
         run: node research/micro-skill-db/msdb-discovery.mjs --selftest
       - name: Vector population checkpoint replay and warm-start continuation
         run: node research/micro-skill-db/msdb-vector-checkpoint.mjs --selftest
+      - name: Portable checkpoint reference closure transfer and recovery
+        run: node research/micro-skill-db/msdb-checkpoint-bundle.mjs --selftest
