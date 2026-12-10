@@ -82,3 +82,5 @@ jobs:
         run: node research/micro-skill-db/msdb-work.mjs --selftest
       - name: Typed cross-backend macro-skill execution graphs
         run: node research/micro-skill-db/msdb-graph.mjs --selftest
+      - name: Persistent coordinator ledger and conflict-safe acceptance
+        run: node research/micro-skill-db/msdb-coordinator.mjs --selftest
