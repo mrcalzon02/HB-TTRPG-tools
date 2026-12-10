@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.6. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.7. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -31,6 +31,8 @@ node research/micro-skill-db/msdb-structure.mjs --sensitivity math.mul@1
 
 - v0.6 [persistent store](msdb-store.mjs): immutable SHA-256 objects, versioned references, audit, explicit orphan recovery, saved-macro search and dispatch.
 
+- v0.7 [recursive composition](msdb-compose.mjs): immutable macro references, runtime source fingerprint, typed dependency expansion, composition audit and recovery preflight.
+
 ## Local persistent capability library
 
 Use an explicit local database directory (not the source repository). No external service or authorization is required after source installation. For example:
@@ -53,6 +55,28 @@ Example graph.json (three scalar inputs restricted to [-5,5]):
 
 The store publishes objects/<sha256>.json and refs/<versioned-id>.ref using exclusive temporary files, file fsync and atomic hard-link publication. The two publications are separate: a failure can leave an orphan. Audit reports orphans, pending files and corruption without deleting them. Recovery is explicit and cannot overwrite a conflicting reference. SHA-256 identifies exact serialized record bytes, not semantic equivalence or authorization. Directory fsync is skipped on Windows; actual power-loss durability, Windows and multi-process behavior remain untested. The store assumes a trusted local directory and a hard-link-capable filesystem.
 
+## Recursive persistent composition
+
+For a database containing composed records, use the v0.7 interface instead of the older v0.6 CLI (the old CLI does not recognize composed records).
+
+```sh
+node research/micro-skill-db/msdb-compose.mjs --selftest
+node research/micro-skill-db/msdb-compose.mjs --save ./local-msdb macro.multiply_add@1 graph.json
+node research/micro-skill-db/msdb-compose.mjs --list ./local-msdb
+node research/micro-skill-db/msdb-compose.mjs --compose ./local-msdb macro.layered@1 composition.json
+node research/micro-skill-db/msdb-compose.mjs --inspect ./local-msdb macro.layered@1
+node research/micro-skill-db/msdb-compose.mjs --run ./local-msdb macro.layered@1 '[3,4,2,5]'
+node research/micro-skill-db/msdb-compose.mjs --audit ./local-msdb
+```
+
+Example composition.json, using the graph.json above. Replace REPLACE_WITH_HASH with the actual hash returned by --save or --list.
+
+```json
+{"inputs":[{"type":"integer","shape":[],"encoding":"scalar","min":-5,"max":5},{"type":"integer","shape":[],"encoding":"scalar","min":-5,"max":5},{"type":"integer","shape":[],"encoding":"scalar","min":-5,"max":5},{"type":"integer","shape":[],"encoding":"scalar","min":-5,"max":5}],"nodes":[{"id":"inner","skill":"macro.multiply_add@1","hash":"REPLACE_WITH_HASH","args":["in:0","in:1","in:2"]},{"id":"difference","skill":"math.sub@1","args":["node:inner","in:3"]}],"output":"node:difference"}
+```
+
+Compositions reference exact stored record hashes and versioned IDs. The runtime pin is a SHA-256 fingerprint of all seven participating module source files. Changing any of those files blocks existing composed records until explicitly re-registered under a new version. This is an intentionally strict prototype policy; no migration or compatibility negotiation yet. It does not authenticate publishers, pin the Node executable or retroactively pin v0.6 extracted records when run alone. Composition requires range-proven inputs and validates every macro boundary before flattening. Maximum recursion depth 12, visits 256, expanded nodes 128, calls per manifest 128. The dependency audit distinguishes missing or mismatched dependencies from valid closures. Recovery checks the closure before publishing a missing reference.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -63,8 +87,12 @@ The store publishes objects/<sha256>.json and refs/<versioned-id>.ref using excl
 | v0.5 | 2,684 |
 | Prior research assertion total | 41,839 |
 | v0.6 local filesystem fixture assertions | 22 |
+| v0.7 composition fixture assertions | 1,350 |
+| v0.1–v0.5 + v0.7 research assertions | 43,189 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
+
+v0.7 checkpoint 91b1ff2875059d30ddcd0f2853cff5307b278f82: 1,350 composition assertions passed against retrieved committed source using actual v0.1–v0.5 functions and an injected in-memory store fixture with synthetic hashes. The 41,839 previous research assertions passed again. The real filesystem and SHA-256 composition integration, native CLI, runtime fingerprint calculation, and changed v0.6 object-lookup path are not independently executed. Local Node v22.16.0 is present but GitHub DNS resolution still fails. The combined native test entry point is included, not yet verified.
 
 ## Research boundaries
 - Hand-authored neural circuits, not trained models. Runtime reference oracles are retained.
@@ -76,7 +104,7 @@ Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ra
 
 ## Consolidated development queue
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; independent Node/CI verification outstanding.
-2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry, exact-byte SHA-256 IDs, and store discovery/execution implemented in v0.6; next verify actual combined CLI, add immutable backend-version pinning and recursive stored macro composition, and independently verify artifact provenance.
+2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Next verify actual combined CLI and filesystem/SHA integration, add dependency-aware portability and explicit version migration, and independently verify artifact provenance.
 3. Add exact Boolean/threshold equivalence on bounded domains; strengthen polynomial budgets and adversarial tests.
 4. Extend mutation searches to coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
