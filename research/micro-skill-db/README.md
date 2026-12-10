@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.25. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.26. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -395,6 +395,22 @@ Files are capped at 8 MiB and published with exclusive temporary creation, fsync
 
 Native v0.23 vector population qualification passed on both platforms ([run 48469375456](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48469375456)). Concurrent discovery work is preserved separately.
 
+## v0.26 portable vector checkpoints and reference closures
+
+```sh
+node research/micro-skill-db/msdb-checkpoint-bundle.mjs --selftest
+node research/micro-skill-db/msdb-checkpoint-bundle.mjs --pack ./local-extensions checkpoint-1.json portable.json
+node research/micro-skill-db/msdb-checkpoint-bundle.mjs --preflight ./worker-extensions portable.json
+node research/micro-skill-db/msdb-checkpoint-bundle.mjs --unpack ./worker-extensions portable.json restored.json
+node research/micro-skill-db/msdb-vector-checkpoint.mjs --resume ./worker-extensions restored.json next.json 123
+```
+
+A same-engine portable envelope includes the checkpoint, exact engine/search fingerprints, and dependency bundles for each pinned scalar reference used by the seed population. Shared dependency records are deduplicated for preflight and import. Preflight reconstructs the entire dependency closure in a scratch store, verifies immutable hashes, checks destination conflicts, and independently replays the checkpoint before any destination capability is published. Import publishes in dependency-first order, verifies destination replay, and writes the restored checkpoint separately. Interrupted import can be retried; matching records are reused. The CLI checks an existing checkpoint output for conflicts before import. Publication is not globally transactional; a file write or concurrent destination change can leave partially published references. Parent checkpoints are not bundled. No cross-engine migration, signed authentication, automatic candidate promotion or live LCI deployment.
+
+Bounds: 8 MiB envelope, up to eight unique scalar roots and 64 combined records, existing per-root bundle limits and checkpoint/search budgets. The planned native selftest transfers two scalar references sharing a common leaf (three unique records), verifies replay, warm-start continuation, deterministic repack, conflict rejection and interrupted import recovery. Source at 27efe7f9a9afc6c6b9fcefc1c2232a84821642e7; function-body syntax checked, native execution pending. No runtime fingerprinted source changed.
+
+Native verification: [run 48472067570](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472067570) passed on Windows and Ubuntu, including 55 capability characterization assertions and 17 checkpoint replay/continuation assertions. The ledger incorporates both without counting earlier tests twice.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -425,7 +441,8 @@ Native v0.23 vector population qualification passed on both platforms ([run 4846
 | v0.22 population evolution fixture assertions | 41 |
 | v0.23 vector population fixture assertions | 21 |
 | v0.24 capability characterization fixture assertions | 55 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,223 |
+| v0.25 checkpoint native assertions | 17 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,240 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
