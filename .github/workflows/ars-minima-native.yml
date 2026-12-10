@@ -114,3 +114,5 @@ jobs:
         run: node research/micro-skill-db/msdb-allocation-benchmark.mjs --selftest
       - name: Immutable performance observation catalog and comparable aggregation
         run: node research/micro-skill-db/msdb-observations.mjs --selftest
+      - name: Larger multi-output paired evolutionary allocation suite
+        run: node research/micro-skill-db/msdb-allocation-suite.mjs --selftest
