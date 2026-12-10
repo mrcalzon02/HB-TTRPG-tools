@@ -1,10 +1,16 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.4. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.5. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
 
 ```sh
+# Unified entry point
+node research/micro-skill-db/msdb.mjs --selftest
+node research/micro-skill-db/msdb.mjs --list
+node research/micro-skill-db/msdb.mjs --run math.mul@1 '[3,4]'
+node research/micro-skill-db/msdb.mjs --expr '2+3(4^2-1)'
+# Original module entry points remain available
 node research/micro-skill-db/msdb-pilot.mjs
 node research/micro-skill-db/msdb-precedence.mjs --selftest
 node research/micro-skill-db/msdb-neural.mjs --selftest
@@ -21,6 +27,8 @@ node research/micro-skill-db/msdb-structure.mjs --sensitivity math.mul@1
 - v0.3 [typed neural registry](msdb-neural.mjs): integer and Boolean ports, square and threshold activations, range inspection and runtime differential checking.
 - v0.4 [structural equivalence](msdb-structure.mjs): exact rational polynomial normal form, deterministic mutation counterexamples, range-proven integer affine fusion.
 
+- v0.5 [unified facade](msdb.mjs): backend-aware discovery, execution dispatch, selected-output ancestor extraction, versioned in-memory macro registration and receipt validation.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -28,9 +36,10 @@ node research/micro-skill-db/msdb-structure.mjs --sensitivity math.mul@1
 | v0.2 | 2,717 |
 | v0.3 | 22,291 |
 | v0.4 | 9,275 |
-| Total | 39,155 |
+| v0.5 | 2,684 |
+| Total | 41,839 |
 
-Checkpoint 0fd7e5cbb9f1dc12aa41c195c9f69b21a1e3e03c. All four selftest bodies ran in an isolated JavaScript environment against GitHub-retrieved source or the newly authored code. The v0.4 selftest was rerun from committed source. The v0.2 expression compiler was also exercised against the real v0.1 backend (result 47). Node CLI/ESM entry points and CI were not run: the local container could not resolve raw.githubusercontent.com.
+Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Node CLI/ESM entry points and CI remain unverified. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
 
 ## Research boundaries
 - Hand-authored neural circuits, not trained models. Runtime reference oracles are retained.
@@ -38,11 +47,11 @@ Checkpoint 0fd7e5cbb9f1dc12aa41c195c9f69b21a1e3e03c. All four selftest bodies ra
 - Finite perturbation tests do not prove arbitrary weight redundancy. Threshold networks are excluded from polynomial analysis.
 - The affine fusion experiment reduced 9 stored parameters to 4, with 9,261 tested input combinations. No measured speedup is claimed.
 - Static trusted experimental inputs only; no untrusted model sandbox.
-- Existing modules remain separate; no live LCI deployment or DNWLE/InterLat adapter.
+- The facade unifies access, not the underlying registries. Extracted macro records are JSON-serializable and registered in memory; no persistent catalog, signed receipts, automatic semantic skill recognition, or live LCI deployment. The extraction sourceRevision identifies the fixed base used for this research implementation, not a cryptographic signature or dynamic graph provenance.
 
 ## Consolidated development queue
-1. Unified discovery/execution facade and single test entry point; integrate v0.2, v0.3 and v0.4 without breaking old contracts.
-2. Extract reusable subgraphs and register versioned macro-skills with provenance, input/output types, and equivalence receipts.
+1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; independent Node/CI verification outstanding.
+2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Next: persistent registry, stable content IDs, and discovery/execution of registered macros through the same facade; independently verify artifact provenance.
 3. Add exact Boolean/threshold equivalence on bounded domains; strengthen polynomial budgets and adversarial tests.
 4. Extend mutation searches to coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
