@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.41. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.42. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -685,6 +685,25 @@ Source at 162dfa3d67d80d2c387c5c6ba6d147e9db0b2a77; function-body syntax checked
 
 Native v0.39 island search passed 25 assertions on both platforms ([run 48484702763](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48484702763)): two four-generation searches evaluated 59 candidates each; eight unique retained configurations reconciled to six survivors, four shape signatures and a seven-parameter winner. The corrected v0.38 graph library passed eight additional native integration checks in the same run. Concurrent v0.40 recursive graph composition passed its native workflow ([run 48484820289](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48484820289)); no uncounted additional integration checks assumed here.
 
+## v0.42 portable heterogeneous macro-skill dependency bundles
+
+The [graph transport module](msdb-graph-bundle.mjs) collects a registered graph's transitive child records in dependency-first order, extracts exact leaf identities, and includes legacy and scalar extension bundles plus cosine/vector reports. Experimental reference extensions are included even if not explicitly invoked as graph nodes. Built-ins are reconstructed from matching engine fingerprints. The complete envelope is sealed with a transport fingerprint and SHA-256 content hash.
+
+```sh
+node research/micro-skill-db/msdb-graph-bundle.mjs --pack ./graphs catalogs.json graph.example@1 portable.json
+node research/micro-skill-db/msdb-graph-bundle.mjs --preflight ./worker-graphs worker-catalogs.json portable.json
+node research/micro-skill-db/msdb-graph-bundle.mjs --unpack ./worker-graphs worker-catalogs.json portable.json
+node research/micro-skill-db/msdb-graph-bundle.mjs --selftest
+```
+
+Preflight reconstructs the full package in a fresh scratch catalog, requalifies every graph and leaf, regenerates the envelope and checks exact equality. Only then does it check destination identities for conflicts. Import installs scalar/legacy dependencies before experimental reports and child graphs before parents, verifies readback and repacks the destination root. Repeated publication is immutable/idempotent. Destination directories must be configured for all required sources. Preflight may create empty directories, but does not publish destination capabilities. Destination publication is not atomic across the entire package; interrupted imports may leave immutable records and should be audited before retry. Separate per-root legacy/extension bundles can duplicate common dependency bytes; roots are deduplicated, but this is not a globally deduplicated transport format.
+
+Limits: 8 MiB envelope, 16 graph records, 32 leaf roots, six graph dependency levels, existing per-root bundle and qualification limits. No signature-based authentication, cross-engine conversion, network transfer, or transaction guarantee. Scratch verification can be expensive. Existing core and graph adapter fingerprints are unchanged.
+
+At 9ac7e66344715625f4c1a0bce27e47b3724b4ad8, 12 fixture assertions passed using injected transport contexts and synthetic digest. They cover dependency order, scratch-only preflight, repeated import, exact repacking, conflict rejection, altered hashes, missing/extra dependencies and invalid leaf payloads. The native selftest is designed to transport a two-graph hierarchy with an actual scalar reference and cosine report into a fresh destination and check all four Boolean inputs, preflight and repacking (nine additional assertions pending native verification). Legacy/vector transport paths are implemented but are not exercised by that new native fixture. CI added at ab2034257a331e23833db16ecf3f16b51f82b838.
+
+Native verification update: [run 48484820289](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48484820289) passed recursive graph composition, graph registration and independent evolutionary islands on Windows and Ubuntu.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -732,7 +751,8 @@ Native v0.39 island search passed 25 assertions on both platforms ([run 48484702
 | v0.38 graph registration native integration assertions | 8 |
 | v0.39 island exploration native assertions | 25 |
 | v0.40 recursive composition fixture assertions | 16 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,583 |
+| v0.42 graph transport fixture assertions | 12 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,595 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 | v0.37 concurrent coordinator and anchor harness checks | 66 |
@@ -757,7 +777,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion implemented. Next add graph index/dispatch integration, complete dependency bundles, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 full graph closure transport implemented. Next add graph index/dispatch integration, all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds implemented, native qualification pending. Next round anchoring, cumulative budget tracking, independent process scheduling and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
