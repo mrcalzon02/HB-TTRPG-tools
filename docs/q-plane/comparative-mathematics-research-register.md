@@ -747,3 +747,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 85. P03d — interaction capability registry
 
 [Registry](particle-p03d-interaction-registry.md) · [Module](../../tools/q-plane/particle-interaction-registry.mjs) · [Regression](../../tests/q-plane-particle-p03d.test.mjs). Twelve explicit operations, initial-state preflight, conditional parameter requirements, unsupported/data-required status, no fallback and selected-only backend dispatch. 881 in-session checks across 144 ordered pair fixtures and controls. No new physics or physical validation. Independent pending.
+
+
+### P03d hosted verification receipt
+
+[Run 48636580361](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48636580361), job 149474485229, commit 6d8dd61bc85e3b4aa54ff10d88b7c91594626ad9: success. Node v22.23.5, 165912 assertions across 62 suites, 58407 ms summed subprocess elapsed, 127752 KiB maximum individual RSS. P03d 881 assertions, 71 ms, 57632 KiB.
+
+## 86. P03e — analytic hydrogen spatial electronic control
+
+[Spatial density](particle-p03e-spatial-density.md) · [Module](../../tools/q-plane/atomic-spatial-density.mjs) · [Regression](../../tests/q-plane-particle-p03e.test.mjs). Normalized 1s, 2s, 2p0 density and radial probability, quantiles, declared axis, independent quadrature, explicit nonhydrogen guard. 185 in-session checks across 33 point fixtures and controls. No multi-electron or interaction probability claim. Independent pending.
