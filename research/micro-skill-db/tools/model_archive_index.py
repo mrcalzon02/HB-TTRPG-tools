@@ -28,6 +28,7 @@ def candidates(root,max_files,max_entries):
     found=[];entries=0
     def fail(e):raise e
     for base,dirs,files in os.walk(root,followlinks=False,onerror=fail):
+        entries+=len(dirs);require(entries<=max_entries,"directory entry budget exceeded")
         dirs[:]=sorted(d for d in dirs if not (Path(base)/d).is_symlink())
         for name in sorted(files):
             entries+=1;require(entries<=max_entries,"directory entry budget exceeded")
@@ -69,7 +70,7 @@ def scan(root,out,max_files,max_entries,max_bytes,map_all):
     files=candidates(root,max_files,max_entries);size=sum(p.stat().st_size for p in files);require(size<=max_bytes,"source byte budget exceeded")
     seen={};errors=[]
     for p in files:
-        rel=p.relative_to(root).as_posix()
+        rel=p.relative_to(root).as_posix();h=None
         try:
             h=sha(p)
             if h in seen:
@@ -88,7 +89,7 @@ def scan(root,out,max_files,max_entries,max_bytes,map_all):
                 row["atlas"]="mapped";row["atlasSha256"]=digest(a)
         except Exception as e:
             errors.append({"path":rel,"error":str(e)})
-            if 'h' in locals() and h in seen and seen[h]["aliases"]==[rel] and map_all:seen[h]["atlas"]="failed"
+            if h in seen and seen[h]["aliases"]==[rel] and map_all:seen[h]["atlas"]="failed"
     rows=sorted(seen.values(),key=lambda x:x["modelSha256"])
     body={"schema":"neural.archive-inventory@1","sourceRootLabel":root.name,"filesDiscovered":len(files),"uniqueModels":len(rows),"sourceBytesScanned":size,"uniqueSourceBytes":sum(x["sourceBytes"] for x in rows),"models":rows,"errors":errors,"mappingRequested":map_all,"scope":"explicit scanned local directory only; no remote archive inventory, no source copies or changes"}
     ident=digest(body);publish(out/"inventories"/(ident+".json"),body);print("ARCHIVE_INDEX",json.dumps({"inventorySha256":ident,"files":len(files),"unique":len(rows),"mapped":sum(x["atlas"]=="mapped" for x in rows),"errors":errors}),flush=True);return body
