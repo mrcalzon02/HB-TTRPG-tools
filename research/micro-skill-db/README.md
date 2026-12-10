@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.43. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.44. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -721,6 +721,27 @@ Source at 5070b460ae8211dad3ed852f981855b460e1a722; function-body syntax checked
 
 Native v0.41 persistent rounds passed 29 checks in [run 48486830782](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48486830782) on both platforms: 118 first-round and 48 second-round candidate evaluations, six survivors each, seven-parameter winner. Concurrent v0.42 graph closure transport passed [run 48486957445](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48486957445); additional native checks not assumed or counted here.
 
+## v0.44 unified six-source retrieval and strict graph invocation
+
+The [unified adapter](msdb-unified.mjs) extends the existing five-source index with a sixth source for registered heterogeneous macro-skills, without modifying existing graph or execution engine fingerprints. Graph rows expose named output contracts, exact content identities, observed finite-domain behavior fingerprints, structural fingerprints, and pinned leaf and child dependencies. Strict composition verification is performed during indexing and invocation; missing child records block composed graphs even if flattened leaf execution is still possible.
+
+```sh
+node research/micro-skill-db/msdb-unified.mjs --build ./graphs catalogs.json unified-index.json
+node research/micro-skill-db/msdb-unified.mjs --search unified-index.json search.json
+node research/micro-skill-db/msdb-unified.mjs --plan ./graphs catalogs.json unified-index.json request.json invocation.json
+node research/micro-skill-db/msdb-unified.mjs --execute ./graphs catalogs.json unified-index.json invocation.json
+node research/micro-skill-db/msdb-unified.mjs --invoke ./graphs catalogs.json unified-index.json request.json
+node research/micro-skill-db/msdb-unified.mjs --selftest
+```
+
+A request such as `{"selection":"graph:graph.example@1","args":[true],"backend":"graph"}` selects a registered graph; existing source-qualified leaf selections use the original dispatcher. Graph results are ordered arrays corresponding to named outputs, even for a single result. Graphs whose definitions permit experimental execution require explicit `allowExperimental:true` on the request, conservatively even when no experimental node is present. Unified plans bind both index hashes, current live descriptor, arguments and (for leaves) the original invocation receipt. Execution reconstructs the plan and checks live identity, result contracts and strict graph lineage. A change to the base index requires rebuilding the unified snapshot. Unqualified IDs must resolve uniquely.
+
+Limits: 4,096 total indexed rows, existing snapshot/record file limits, graph and composition execution/qualification limits. The snapshot does not grant authorization; content hashes are not signatures. Index building and graph inspection requalify records and can be expensive. No distributed execution, automatic graph publication or production LCI integration. The adapter is a separate interface; the original five-source dispatcher remains unchanged.
+
+At cd428a8129786c832cd15b209d1dc4b35f1859f4, 16 assertions passed using actual retrieved index, dispatch, graph, graph-library and composition functions with injected backend/storage fixtures and a synthetic digest. Tests cover search by child dependency, built-in and registered graph invocation, typed named outputs, immutable invocation integrity, input/backend rejection, experimental opt-in, row limits and strict missing-child rejection. Native selftest creates persistent nested graphs and a six-source snapshot, invokes built-in and graph capabilities and verifies missing-child blocking (six additional assertions pending). CI added at 7f62d00602d945b331df7f056ed3c435ce96a978.
+
+Native verification update: [run 48486957445](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48486957445) passed graph closure transport and persistent evolutionary island rounds on both Windows and Ubuntu. Transport's legacy and vector integration regression fixtures remain outstanding.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -770,7 +791,8 @@ Native v0.41 persistent rounds passed 29 checks in [run 48486830782](https://git
 | v0.40 recursive composition fixture assertions | 16 |
 | v0.41 persistent round native assertions | 29 |
 | v0.42 graph transport fixture assertions | 12 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,624 |
+| v0.44 unified graph retrieval and dispatch fixture assertions | 16 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,640 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 | v0.37 concurrent coordinator and anchor harness checks | 66 |
@@ -795,7 +817,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 full graph closure transport implemented. Next add graph index/dispatch integration, all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 graph closure transport native passed; v0.44 unified six-source retrieval and strict graph invocation implemented. Next add all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds native passed; v0.43 cumulative budget accounting and adaptive allocation implemented, native qualification pending. Next durable campaign policy enforcement, round anchoring, independent process scheduling and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
