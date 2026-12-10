@@ -631,3 +631,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 71. N09m — validated finite-time gravity evolution
 
 [Assertions A121–A123](inverse-n09m-gravity-validated-evolution.md) · [Module](../../tools/q-plane/gravity-validated-evolution.mjs) · [Regression](../../tests/q-plane-inverse-n09m.test.mjs). Strict interval Picard tube inclusion, continuous conditional clearance, integral endpoint enclosure, dyadic outward rounding, bounded step-halving, explicit certified prefixes. 516 in-session checks across 18 analytical fixtures and controls. Recurring CI extended; independent pending. No sharpness, long-term, or empirical validation claim. N09n–p/N10/S04/E08 open.
+
+
+### N09m independent verification receipt
+
+[Run 48476591634](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48476591634), job 148913540540, commit f127ad496e2c56ae47b9f8f6b664e83197c0e179: success. Node v22.23.5, 158053 assertions across 48 suites, 51474 ms summed subprocess elapsed, 127104 KiB maximum individual RSS. N09m 516 assertions, 465 ms, 95336 KiB. Conditional mathematical certificates, no empirical validation.
+
+## 72. N09n — evidence-separated integrator selection
+
+[Assertions A124–A126](inverse-n09n-integrator-selection.md) · [Module](../../tools/q-plane/gravity-integrator-selection.mjs) · [Regression](../../tests/q-plane-inverse-n09n.test.mjs). Explicit certified versus numerical policy, complete/prefix and endpoint-width gates, coarse/fine accuracy/conservation/work ranking, representation and structure requirements, separate logical budgets, no silent fallback. 138 in-session checks across 12 numerical fixtures and certified controls. Recurring CI extended; independent pending. No physical validation or global optimum. N09o–q/N10/S04/E08 open.
