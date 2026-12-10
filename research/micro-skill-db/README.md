@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.5. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.6. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -29,6 +29,30 @@ node research/micro-skill-db/msdb-structure.mjs --sensitivity math.mul@1
 
 - v0.5 [unified facade](msdb.mjs): backend-aware discovery, execution dispatch, selected-output ancestor extraction, versioned in-memory macro registration and receipt validation.
 
+- v0.6 [persistent store](msdb-store.mjs): immutable SHA-256 objects, versioned references, audit, explicit orphan recovery, saved-macro search and dispatch.
+
+## Local persistent capability library
+
+Use an explicit local database directory (not the source repository). No external service or authorization is required after source installation. For example:
+
+```sh
+node research/micro-skill-db/msdb-store.mjs --selftest
+node research/micro-skill-db/msdb-store.mjs --list ./local-msdb
+node research/micro-skill-db/msdb-store.mjs --save ./local-msdb macro.multiply_add@1 graph.json
+node research/micro-skill-db/msdb-store.mjs --run ./local-msdb macro.multiply_add@1 '[3,4,2]'
+node research/micro-skill-db/msdb-store.mjs --audit ./local-msdb
+# To explicitly recover an orphan reported by the audit:
+# node research/micro-skill-db/msdb-store.mjs --recover ./local-msdb SHA256_HASH
+```
+
+Example graph.json (three scalar inputs restricted to [-5,5]):
+
+```json
+{"inputs":[{"type":"integer","shape":[],"encoding":"scalar","min":-5,"max":5},{"type":"integer","shape":[],"encoding":"scalar","min":-5,"max":5},{"type":"integer","shape":[],"encoding":"scalar","min":-5,"max":5}],"nodes":[{"id":"product","skill":"math.mul@1","args":["in:0","in:1"]},{"id":"sum","skill":"math.add@1","args":["node:product","in:2"]}],"output":"node:sum"}
+```
+
+The store publishes objects/<sha256>.json and refs/<versioned-id>.ref using exclusive temporary files, file fsync and atomic hard-link publication. The two publications are separate: a failure can leave an orphan. Audit reports orphans, pending files and corruption without deleting them. Recovery is explicit and cannot overwrite a conflicting reference. SHA-256 identifies exact serialized record bytes, not semantic equivalence or authorization. Directory fsync is skipped on Windows; actual power-loss durability, Windows and multi-process behavior remain untested. The store assumes a trusted local directory and a hard-link-capable filesystem.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -37,9 +61,10 @@ node research/micro-skill-db/msdb-structure.mjs --sensitivity math.mul@1
 | v0.3 | 22,291 |
 | v0.4 | 9,275 |
 | v0.5 | 2,684 |
-| Total | 41,839 |
+| Prior research assertion total | 41,839 |
+| v0.6 local filesystem fixture assertions | 22 |
 
-Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Node CLI/ESM entry points and CI remain unverified. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
+Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
 
 ## Research boundaries
 - Hand-authored neural circuits, not trained models. Runtime reference oracles are retained.
@@ -47,11 +72,11 @@ Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ra
 - Finite perturbation tests do not prove arbitrary weight redundancy. Threshold networks are excluded from polynomial analysis.
 - The affine fusion experiment reduced 9 stored parameters to 4, with 9,261 tested input combinations. No measured speedup is claimed.
 - Static trusted experimental inputs only; no untrusted model sandbox.
-- The facade unifies access, not the underlying registries. Extracted macro records are JSON-serializable and registered in memory; no persistent catalog, signed receipts, automatic semantic skill recognition, or live LCI deployment. The extraction sourceRevision identifies the fixed base used for this research implementation, not a cryptographic signature or dynamic graph provenance.
+- The facade unifies access, not the underlying registries. Extracted macro records can now be registered persistently through the v0.6 store adapter; no signed receipts, automatic semantic skill recognition, or live LCI deployment. The extraction sourceRevision identifies the fixed base used for this research implementation, not a cryptographic signature or dynamic graph provenance.
 
 ## Consolidated development queue
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; independent Node/CI verification outstanding.
-2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Next: persistent registry, stable content IDs, and discovery/execution of registered macros through the same facade; independently verify artifact provenance.
+2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry, exact-byte SHA-256 IDs, and store discovery/execution implemented in v0.6; next verify actual combined CLI, add immutable backend-version pinning and recursive stored macro composition, and independently verify artifact provenance.
 3. Add exact Boolean/threshold equivalence on bounded domains; strengthen polynomial budgets and adversarial tests.
 4. Extend mutation searches to coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
