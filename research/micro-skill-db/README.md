@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.24. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.25. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -378,6 +378,22 @@ Limits: 8 scalar inputs, 4,096 observed cases, 2 million estimated network param
 At 0ac5efcc0dfe898088250fa6da44b6343084a2ba, 55 assertions passed against committed source using retrieved neural, extension and candidate functions, an injected memory store and synthetic digest. Addition was recognized over 25 inputs; distinct neural implementations shared a behavior hash; a zero-only domain matched addition, subtraction and multiplication simultaneously; XOR was reconstructed over four inputs and also qualified against a separately supplied program. Incorrect hypotheses, examples, reference behavior and invalid/oversized networks were rejected. Two fixture capabilities were explicitly published, and discovery metadata survived publication. Native discovery CI added at 218ea7b4da4283cc7f0b123edafeaaeea67e166f; final native result pending. No existing fingerprinted engine sources changed.
 
 Native verification update: [run 48469127086](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48469127086) passed v0.22 population evolution on Ubuntu and Windows. [Run 48469375456](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48469375456) passed the v0.23 vector population workflow on both platforms.
+
+## v0.25 vector evolutionary checkpoints
+
+```sh
+node research/micro-skill-db/msdb-vector-checkpoint.mjs --selftest
+node research/micro-skill-db/msdb-vector-checkpoint.mjs --start ./local-extensions seeds.json checkpoint-1.json 9876
+node research/micro-skill-db/msdb-vector-checkpoint.mjs --verify ./local-extensions checkpoint-1.json
+node research/micro-skill-db/msdb-vector-checkpoint.mjs --resume ./local-extensions checkpoint-1.json checkpoint-2.json 123
+node research/micro-skill-db/msdb-vector-checkpoint.mjs --export-seeds ./local-extensions checkpoint-2.json survivors.json
+```
+
+Population results now expose full final survivor configurations and evidence, not only the winner and shape history. An immutable checkpoint includes initial seeds, search settings, complete result and survivor population, search-source fingerprint, parent checkpoint hash and SHA-256 receipt hash. Verification independently reruns the entire bounded search and compares the receipt exactly. Resume requalifies all previous survivors and starts a new bounded search linked to the parent; it is a warm start, not restoration of the original PRNG or visited set, and may revisit prior candidates. It does not recover an interrupted in-progress generation. The parent hash is a link, not proof that the parent file exists; retain parent receipts separately. Portable seed exports require matching independently provisioned scalar reference capabilities.
+
+Files are capped at 8 MiB and published with exclusive temporary creation, fsync and hard link; identical writes are reusable, divergent writes refused. Windows directory fsync is skipped. Replay requires compatible source fingerprints and numerics; this is a trusted local format rather than signed provenance. No automatic capability publication. Existing scalar/cosine/vector execution pins unchanged; the checkpoint search pin includes population and checkpoint sources. Function-body syntax checked with module URL substitution, native filesystem and replay selftest pending. Source at 43ae637a629198d4b65eb0c8c14c83e4612cc9de; survivor export at c7072dd561f7fcfa1c69f0841f57c4263bbcd21c.
+
+Native v0.23 vector population qualification passed on both platforms ([run 48469375456](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48469375456)). Concurrent discovery work is preserved separately.
 
 ## Evidence ledger
 | Module | Assertions per selftest |
