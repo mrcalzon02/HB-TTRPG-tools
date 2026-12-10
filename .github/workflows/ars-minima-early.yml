@@ -1,7 +1,7 @@
-name: Ars Minima EA2 shadow evaluation acceptance
+name: Ars Minima EA3 shadow evidence acceptance
 on:
   push:
-    branches: [ars-minima-early-20261210-ea2]
+    branches: [ars-minima-early-20261210-ea3]
     paths:
       - 'research/micro-skill-db/**'
       - '.github/workflows/ars-minima-early.yml'
@@ -38,20 +38,28 @@ jobs:
           node research/micro-skill-db/msdb-shadow.mjs --selftest > shadow-evidence.json
           cat shadow-evidence.json
           node -e "const r=require('./shadow-evidence.json'); if(r.fixture.checks!==11||r.native.checks!==5||r.native.report.counts.matched!==4||r.native.report.counts['baseline-mismatch']!==1)process.exit(1)"
+      - name: Persistent shadow evidence and diagnostic aggregation
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/micro-skill-db/msdb-shadow-ledger.mjs --selftest > ledger-evidence.json
+          cat ledger-evidence.json
+          node -e "const r=require('./ledger-evidence.json'); if(r.fixture.checks!==15||r.native.checks!==4||r.native.summary.groups[0].status!=='review-required')process.exit(1)"
       - name: Create exact source and evidence manifest
         shell: bash
         run: |
           set -euo pipefail
           git rev-parse HEAD > early-source-commit.txt
-          node --input-type=module -e "import fs from 'node:fs';import path from 'node:path';import{createHash}from'node:crypto';const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);const files=[...walk('research/micro-skill-db'),'early-evidence.json','shadow-evidence.json','early-source-commit.txt'].sort();fs.writeFileSync('early-sha256.txt',files.map(p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'  '+p.split(path.sep).join('/')).join('\n')+'\n')"
+          node --input-type=module -e "import fs from 'node:fs';import path from 'node:path';import{createHash}from'node:crypto';const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);const files=[...walk('research/micro-skill-db'),'early-evidence.json','shadow-evidence.json','ledger-evidence.json','early-source-commit.txt'].sort();fs.writeFileSync('early-sha256.txt',files.map(p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'  '+p.split(path.sep).join('/')).join('\n')+'\n')"
       - name: Upload accepted source checkpoint and smoke evidence
         uses: actions/upload-artifact@v4
         with:
-          name: ars-minima-0.57-ea2-${{ matrix.os }}-${{ github.sha }}
+          name: ars-minima-0.57-ea3-${{ matrix.os }}-${{ github.sha }}
           path: |
             research/micro-skill-db/
             early-evidence.json
             shadow-evidence.json
+            ledger-evidence.json
             early-source-commit.txt
             early-sha256.txt
           if-no-files-found: error
