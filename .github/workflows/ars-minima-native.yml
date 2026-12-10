@@ -110,3 +110,5 @@ jobs:
         run: node research/micro-skill-db/msdb-campaign-anchor.mjs --selftest
       - name: Host-specific capability benchmarking and observation readback
         run: node research/micro-skill-db/msdb-benchmark.mjs --selftest
+      - name: Paired adaptive and uniform evolutionary allocation benchmark
+        run: node research/micro-skill-db/msdb-allocation-benchmark.mjs --selftest
