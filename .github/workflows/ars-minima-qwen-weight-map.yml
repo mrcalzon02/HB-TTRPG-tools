@@ -1,0 +1,31 @@
+name: Ars Minima Qwen weight atlas
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - '.github/workflows/ars-minima-qwen-weight-map.yml'
+      - 'research/micro-skill-db/tools/qwen_weight_map.py'
+permissions:
+  contents: read
+jobs:
+  weight-atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoder and renderer
+        run: pip install gguf numpy matplotlib
+      - name: Acquire public Qwen specialist weights
+        run: |
+          curl --fail --location --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Measure and render real weights
+        run: python research/micro-skill-db/tools/qwen_weight_map.py model.gguf weight-atlas
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen-coder-0.5b-weight-atlas
+          path: weight-atlas/
+          if-no-files-found: error
