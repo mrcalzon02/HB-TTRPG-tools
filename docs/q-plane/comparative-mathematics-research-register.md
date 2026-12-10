@@ -550,3 +550,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 62. N09d — correlated gravitational uncertainty
 
 [Assertions A94–A96](inverse-n09d-gravity-uncertainty.md) · [Module](../../tools/q-plane/gravity-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n09d.test.mjs). Exact local gradient coefficients, rational linearized joint acceleration/potential covariance even at irrational radii, correlated center/strength effects, optional scaled N08b directional adapter. 304 in-session checks across 36 fixtures and controls; recurring CI extended, independent pending. No nonlinear bound or physical validation. N09e–g/N10/S04/E08 open.
+
+
+### N09d independent verification receipt
+
+[Run 48461476589](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461476589), job 148862646268, commit 35cfa1e37d2d7e4a768a63eeea734de75c64c25f: success. Node v22.23.5, 152721 assertions across 39 suites, 37333 ms summed subprocess elapsed, 128012 KiB maximum individual RSS. N09d 304 assertions, 1832 ms, 97028 KiB. No controlled performance comparison or physical validation.
+
+## 63. N09e — gravitational Delta and adherence reconstruction
+
+[Assertions A97–A99](inverse-n09e-gravity-delta.md) · [Module](../../tools/q-plane/gravity-delta.mjs) · [Regression](../../tests/q-plane-inverse-n09e.test.mjs). Exact binary64 checkpoint Hermite reconstruction, N08e continuous interpolant certificates, global maxima and adherence horizon, distinct partial routes. 438 in-session checks across 18 fixtures and controls. Recurring CI extended, independent pending. No physical orbit bound or empirical validation. N09f–h/N10/S04/E08 open.

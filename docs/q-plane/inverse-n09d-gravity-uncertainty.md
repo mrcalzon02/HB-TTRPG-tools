@@ -13,3 +13,8 @@ Experimental tools/q-plane/gravity-uncertainty.mjs inspect(scope,input), scope {
 
 ## Verification
 304 exact in-session checks across 36 generated Gram-factor fixtures (seed 0x514e3964), dimensions 2–32, radial/transverse eigenstructure, trace, common-mode and strength cancellation, irrational covariance, independent Gram pushforward, direction adapter and invalid inputs. Counts {"radial transverse gradient":1,"three-dimensional trace zero":1,"analytic acceleration covariance":1,"analytic potential covariance":1,"common mode cancellation":1,"opposing center uncertainty":1,"strength uncertainty correlation":1,"strength position cancellation":1,"irrational nominal exact rational covariance":1,"direction adapter certified":1,"ambiguous linearized direction":1,"collision rejected":1,"invalid mu":1,"invalid covariance shape":1,"indefinite covariance":1,"asymmetric covariance":1,"valid generated covariance":36,"independent Gram propagation":36,"rank bound":36,"force covariance scaling":36,"translation cancellation Jacobian":36,"radial eigenvector exact":36,"trace dimension identity":36,"explicit limitations":36}. Recurring runner extended; independent hosted pending. Next N09e gravitational Delta/coherence, N09f geometric constraint-preserving integration, N09g adaptive referential selection.
+
+
+### N09d independent verification receipt
+
+[Run 48461476589](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461476589), job 148862646268, commit 35cfa1e37d2d7e4a768a63eeea734de75c64c25f: success. Node v22.23.5, 152721 assertions across 39 suites, 37333 ms summed subprocess elapsed, 128012 KiB maximum individual RSS. N09d 304 assertions, 1832 ms, 97028 KiB. No controlled performance comparison or physical validation.
