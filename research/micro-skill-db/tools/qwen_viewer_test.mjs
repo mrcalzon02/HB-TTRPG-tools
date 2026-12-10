@@ -18,7 +18,7 @@ await page.locator('#file').setInputFiles(atlas);
 await page.waitForFunction(()=>document.querySelector('#source').textContent.includes('Measured atlas loaded'));
 yes(await page.locator('#add').isEnabled());
 await page.locator('#detail').evaluate(e=>{e.value=1;e.dispatchEvent(new Event('input'))});
-await page.locator('svg g[aria-label="attn_q"]').first().click();
+await page.locator('svg g[data-node="blk.11.attn_q.weight"]').click();
 eq(await page.locator('#tensor').inputValue(),'blk.11.attn_q.weight');
 await page.locator('#focus').evaluate(e=>{e.value=12;e.dispatchEvent(new Event('input'))});
 await page.locator('#add').click();
