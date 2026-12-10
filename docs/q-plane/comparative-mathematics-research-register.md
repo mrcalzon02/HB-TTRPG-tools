@@ -693,3 +693,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 79. P02e — comparative interaction geometry
 
 [Geometry comparison](particle-p02e-geometry-comparison.md) · [Module](../../tools/q-plane/particle-geometry-comparison.mjs) · [Regression](../../tests/q-plane-particle-p02e.test.mjs). Linear impact, observed accepted endpoint minimum and numerical effective-potential turning bracket; reciprocal copper controls. 246 in-session checks across 24 fixtures and controls. Shared synthetic force; no certified continuum or empirical prediction. Independent pending.
+
+
+### P02e hosted verification receipt
+
+[Run 48486861061](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48486861061), job 148947796604, commit 0333236960e0e9d03e530cf56e14a4ba12a9c5ab: success. Node v22.23.5, 163040 assertions across 56 suites, 74057 ms summed subprocess elapsed, 129344 KiB maximum individual RSS. P02e 246 assertions, 1613 ms, 80608 KiB. Synthetic central force only.
+
+## 80. P02f — reciprocal incoming/outgoing directional transition
+
+[Transition diagnostics](particle-p02f-entry-transition.md) · [Module](../../tools/q-plane/particle-entry-transition.mjs) · [Regression](../../tests/q-plane-particle-p02f.test.mjs). Incident basis, longitudinal and transverse displacement/ballistic residual, reciprocal spherical direction, antipodal axis guard, impulses and energy. 251 in-session checks across 24 fixtures and controls. Checkpoint-only synthetic evidence, no empirical validation. Independent pending.
