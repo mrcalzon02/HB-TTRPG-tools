@@ -24,9 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Native research, storage and recursive composition
-        run: node research/micro-skill-db/msdb-compose.mjs --selftest
-      - name: Native SHA-256 bundle transfer
-        run: node research/micro-skill-db/msdb-bundle.mjs --selftest
+      - name: Native research, storage and cross-process bundle transfer
+        run: node research/micro-skill-db/msdb-native-test.mjs
       - name: Threshold equivalence and coordinated mutations
         run: node research/micro-skill-db/msdb-threshold.mjs --selftest
