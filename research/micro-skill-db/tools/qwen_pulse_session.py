@@ -1,0 +1,68 @@
+"""Local-only text-to-trace server and bounded greedy generation.
+Use explicit paths; never expose model files or arbitrary filesystem paths via HTTP.
+"""
+import argparse, hashlib, json, re, uuid
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from tokenizers import Tokenizer
+from qwen_pulse_trace import trace, SHA, sha, require
+
+def run(model,tokenizer_path,prompt,steps,out,chat=False):
+    require(isinstance(prompt,str) and 0<len(prompt)<=2048,"prompt length 1–2048 characters")
+    require(type(steps) is int and 1<=steps<=3,"generation limit 1–3")
+    require(type(chat) is bool,"chat mode boolean")
+    require(sha(model)==SHA,"source model mismatch")
+    tok=Tokenizer.from_file(str(tokenizer_path));tokenizer_hash=sha(tokenizer_path)
+    require(tok.token_to_id("<|im_end|>")==151645 and tok.token_to_id("<|endoftext|>")==151643,"unexpected tokenizer special tokens")
+    require(not any(s in prompt for s in ["<|im_start|>","<|im_end|>","<|endoftext|>"]),"literal control tokens not accepted")
+    text=("<|im_start|>user\n"+prompt+"<|im_end|>\n<|im_start|>assistant\n") if chat else prompt
+    ids=tok.encode(text,add_special_tokens=False).ids
+    require(1<=len(ids) and len(ids)+steps-1<=32,"prompt plus generated prefix exceeds 32 tokens")
+    require(not out.exists(),"session output directory already exists");out.mkdir(parents=True,exist_ok=False)
+    initial=ids.copy();generated=[];pulses=[]
+    def label(i):
+        return tok.decode([i],skip_special_tokens=False) if tok.id_to_token(i) is not None else "[unmapped token "+str(i)+"]"
+    for n in range(steps):
+        d=out/f"pulse-{n:02d}";r=trace(model,ids,len(ids)-1,d)
+        for t in r["stages"][-1]["topTokens"]:t["text"]=label(t["id"])
+        chosen=r["stages"][-1]["topTokens"][0]["id"]
+        generated.append(chosen);r["chosenToken"]={"id":chosen,"text":label(chosen)}
+        r["tokens"]=[{"id":i,"text":label(i)} for i in ids]
+        (d/"trace.json").write_text(json.dumps(r,separators=(",",":"),allow_nan=False))
+        pulses.append(r);ids=[*ids,chosen]
+        if chosen in (151643,151645):break
+    response=tok.decode(generated,skip_special_tokens=True)
+    report={"schema":"qwen.pulse-session@1","modelSha256":SHA,"tokenizerSha256":tokenizer_hash,"prompt":prompt,"chat":chat,"inputTokens":[{"id":i,"text":label(i)} for i in initial],"outputTokens":[{"id":i,"text":label(i)} for i in generated],"output":response,"pulses":pulses,"scope":"Greedy bounded generation using independent dequantized Qwen2 prefill. Recomputes prefix for each generated token; no KV cache. Only final input position retained in each pulse. No independent runtime equivalence asserted."}
+    (out/"session.json").write_text(json.dumps(report,separators=(",",":"),allow_nan=False))
+    return report
+
+def serve(model,tokenizer,root,port):
+    root.mkdir(parents=True,exist_ok=True)
+    page=Path(__file__).with_name("qwen_pulse_viewer.html").read_bytes()
+    class Handler(BaseHTTPRequestHandler):
+        def send_json(self,status,data):
+            b=json.dumps(data,separators=(",",":"),allow_nan=False).encode()
+            self.send_response(status);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(b)));self.send_header("Cache-Control","no-store");self.end_headers();self.wfile.write(b)
+        def do_GET(self):
+            if self.path not in ("/","/index.html"):self.send_error(404);return
+            self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(page)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(page)
+        def do_POST(self):
+            if self.path!="/trace":self.send_error(404);return
+            try:
+                require(self.headers.get("Host") in (f"127.0.0.1:{port}",f"localhost:{port}"),"local host only")
+                require(self.headers.get("Origin") in (None,f"http://127.0.0.1:{port}",f"http://localhost:{port}"),"origin refused")
+                require(self.headers.get("Content-Type","").split(";")[0]=="application/json","JSON required")
+                n=int(self.headers.get("Content-Length","0"));require(0<n<=8192,"request size")
+                p=json.loads(self.rfile.read(n));require(isinstance(p,dict),"request object")
+                report=run(model,tokenizer,p.get("prompt"),p.get("steps",1),root/uuid.uuid4().hex,p.get("chat",False))
+                self.send_json(200,report)
+            except Exception as e:self.send_json(400,{"error":str(e)})
+    with HTTPServer(("127.0.0.1",port),Handler) as server:
+        print(f"Pulse explorer http://127.0.0.1:{port}",flush=True);server.serve_forever()
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("model",type=Path);p.add_argument("tokenizer",type=Path);p.add_argument("output",type=Path);p.add_argument("--prompt");p.add_argument("--steps",type=int,default=1);p.add_argument("--chat",action="store_true");p.add_argument("--serve",action="store_true");p.add_argument("--port",type=int,default=8765);a=p.parse_args()
+    if a.serve:serve(a.model,a.tokenizer,a.output,a.port)
+    else:
+        r=run(a.model,a.tokenizer,a.prompt,a.steps,a.output,a.chat)
+        print("SESSION_COMPLETE",json.dumps({"inputTokens":r["inputTokens"],"outputTokens":r["outputTokens"],"output":r["output"],"pulses":len(r["pulses"])},ensure_ascii=True))
