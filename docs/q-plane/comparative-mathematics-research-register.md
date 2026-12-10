@@ -464,3 +464,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 53. N08b — certified directional uncertainty
 
 [Assertions A67–A69](inverse-n08b-direction-uncertainty.md) · [Module](../../tools/q-plane/direction-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n08b.test.mjs). Exact ellipsoid origin membership and PSD rank, rational projection/norm bounds and conditional nominal coherence cone, explicit conditional Markov bound. 1775 in-session checks across 84 fixtures and controls. Recurring CI extended, independent pending. No empirical Q-coherence or physical validation. N08c/N08d/N09/S04/E08 open.
+
+
+### N08b independent verification receipt
+
+[Run 48439092976](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48439092976), job 148785664695, commit 1ed7fa60762a22c44a661873477b2a26eb3f7329: success. Node v22.23.5, 139792 assertions across 30 suites, 23332 ms summed subprocess elapsed, 121676 KiB maximum individual RSS. N08b 1775 assertions, 154 ms, 66084 KiB. No controlled performance comparison or physical validation.
+
+## 54. N08c — exact finite nonlinear phase ensemble comparison
+
+[Assertions A70–A72](inverse-n08c-phase-ensemble.md) · [Module](../../tools/q-plane/inverse-phase-ensemble.mjs) · [Regression](../../tests/q-plane-inverse-n08c.test.mjs). Exact weighted atom transport, joint moments, pole probability, nonlinear moment constraints, blockwise linear approximation diagnostics and caller tolerances. 457 in-session checks across 44 generated ensembles plus controls. Recurring CI extended; independent pending. No population inference, automated switch or physical validation. N08d/N08e/N09/S04/E08 open.

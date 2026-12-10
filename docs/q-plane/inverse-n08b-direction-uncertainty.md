@@ -13,3 +13,8 @@ If mu,C are exact population mean/covariance, random vector lies in mu+range(C) 
 
 ## Verification
 1775 exact in-session assertions, 84 seeded rank-one fixtures (0x514e3862) and analytic controls across dimensions 1–32, sampled points with exact known membership, zero boundary, nullspace separator, anisotropic full rank, conditional Markov, invalid PSD and orientation. Counts {"valid singular ellipsoid":84,"exact origin exclusion":84,"direction available":84,"conditional probability bound":84,"nominal coherence cone":84,"sample norm enclosure":420,"sample dot enclosure":420,"sample angular enclosure":420,"boundary origin included":84,"nullspace separator":1,"anisotropic separator":1,"rank Markov bound":1,"exact point projection":1,"zero singleton no heading":1,"negative variance invalid":1,"zero pivot nonzero row invalid":1,"nonsymmetric invalid":1,"negative radius invalid":1,"zero reference invalid":1,"unknown sign symmetric bounds":1}. Tests exercise exact arithmetic; finite sampling alone is not proof of bound. Recurring runner extended, independent hosted result pending. N08c finite-spread nonlinear comparison next, N08d frame uncertainty, N09/S04/E08 open.
+
+
+### N08b independent verification receipt
+
+[Run 48439092976](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48439092976), job 148785664695, commit 1ed7fa60762a22c44a661873477b2a26eb3f7329: success. Node v22.23.5, 139792 assertions across 30 suites, 23332 ms summed subprocess elapsed, 121676 KiB maximum individual RSS. N08b 1775 assertions, 154 ms, 66084 KiB. No controlled performance comparison or physical validation.
