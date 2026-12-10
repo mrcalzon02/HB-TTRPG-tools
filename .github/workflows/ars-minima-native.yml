@@ -36,3 +36,5 @@ jobs:
         run: node research/micro-skill-db/msdb-extension-bundle.mjs --selftest
       - name: Explicit cross-engine migration and lineage
         run: node research/micro-skill-db/msdb-migrate.mjs --selftest
+      - name: Candidate qualification and affine synthesis
+        run: node research/micro-skill-db/msdb-candidate.mjs --selftest
