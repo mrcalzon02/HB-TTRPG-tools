@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.27. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.28. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -431,6 +431,24 @@ Implementation at 8420717d0106867ef77056478c2bc41090f38303: 51 assertions passed
 
 Native verification update: [run 48472056531](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472056531) passed v0.24 discovery on Ubuntu and Windows; [run 48472067570](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472067570) also passed v0.25 vector checkpoint replay and continuation.
 
+## v0.28 exact vector generation-boundary recovery
+
+```sh
+node research/micro-skill-db/msdb-vector-resume.mjs --selftest
+node research/micro-skill-db/msdb-vector-resume.mjs --start ./local-extensions seed-spec.json state-0.json
+node research/micro-skill-db/msdb-vector-resume.mjs --advance ./local-extensions state-0.json state-3.json EXPECTED_STATE_HASH 3
+node research/micro-skill-db/msdb-vector-resume.mjs --advance ./local-extensions state-3.json state-final.json EXPECTED_STATE_HASH 8
+node research/micro-skill-db/msdb-vector-resume.mjs --replay ./local-extensions state-final.json EXPECTED_STATE_HASH
+```
+
+Seed spec is an object with `seeds` (array of vector configurations) and optional `settings` (seed, populationSize, generations, maxCandidates). Save the printed stateHash independently in a trusted channel. Each generation boundary retains exact PRNG state, next individual serial, selected population and evidence, visited topology keys, attempts, generation history, cumulative estimated work and original fixed search budgets. Advance validates the trusted digest and engine/search fingerprint, requalifies surviving configurations, and continues from the stored generation without reevaluating previously visited mutation candidates. Independent replay recomputes the entire prefix, detecting altered history even if a new digest was calculated. Fast continuation assumes the independently trusted expected digest; self-reported hashes are not authentication. Immutable state outputs use the earlier checkpoint writer. A multi-generation advance only saves the final requested boundary; use one generation per CLI call for interruption recovery. No mid-generation recovery or untrusted checkpoint sandbox.
+
+Separate search-state schema and source fingerprint preserve v0.23/v0.25/v0.26 compatibility. The implementation derives its proposal and selection logic from v0.23; future maintenance must keep their semantics aligned where intended. Limits: 8 MiB state, 12 generations, 256 candidates, 20 million estimated candidate parameter operations (excluding survivor requalification and reference overhead). State size can terminate a run before the candidate budget is exhausted; retain prior boundary files. The stored visited keys are complete topology JSON, not lossy fingerprints.
+
+At 76a6cafa0bba6bcca5bb0276c2f6694348f1e7dc, 21 assertions passed against actual retrieved vector/cosine functions, independent fixture oracles and a synthetic digest. The seed-9876 eight-generation run evaluated 136 candidates. After serialization at generation 3 (59 evaluated), continuation performed the remaining 77 evaluations and produced a byte-identical final JSON state to uninterrupted execution, retaining a seven-parameter winner. Tampering, forged digest replay, completed state and invalid advance limits were rejected. Native SHA-256, filesystem CLI and real-store qualification pending; fixture comparison is not cross-platform determinism proof. No existing execution or search fingerprint changed.
+
+Native v0.26 checkpoint transport passed 21 assertions on both platforms ([run 48472969484](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472969484)). Concurrent v0.27 isolation fixture results retained.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -462,8 +480,10 @@ Native verification update: [run 48472056531](https://github.com/mrcalzon02/HB-T
 | v0.23 vector population fixture assertions | 21 |
 | v0.24 capability characterization fixture assertions | 55 |
 | v0.25 checkpoint native assertions | 17 |
+| v0.26 portable checkpoint native assertions | 21 |
 | v0.27 isolation fixture assertions | 51 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,291 |
+| v0.28 exact recovery fixture assertions | 21 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,333 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -487,7 +507,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation implemented. Next add broader catalog matching, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints implemented, native qualification pending. Next lineage persistence and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact generation-boundary recovery fixture passed, native qualification pending. Next exact-state transport, durable lineage and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
