@@ -107,11 +107,15 @@ For single-threshold units with dyadic coefficients and bounded scalar integer/b
 
 A coordinated sweep evaluates 24 scale/bias combinations per skill. For comparison, 13 equivalent and 11 inconclusive; for Boolean AND, 13 equivalent and 11 counterexamples. These are configuration counts, not training steps or estimates of generalization.
 
-Native CI: [Ars Minima workflow](../../.github/workflows/ars-minima-native.yml) runs on the research branch with Ubuntu and Windows, Node 22, and the real composition/storage/bundle and threshold selftests. Workflow added at 5092dc8cb69ab807be4854e5cd1ebd8f799cad8f; execution status not yet established.
+Native CI: [Ars Minima workflow](../../.github/workflows/ars-minima-native.yml) runs on the research branch with Ubuntu and Windows, Node 22, and the real composition/storage/bundle and threshold selftests. Workflow added at 5092dc8cb69ab807be4854e5cd1ebd8f799cad8f; native qualification verified below.
 
 ## Native cross-process qualification
 
-Run `node research/micro-skill-db/msdb-native-test.mjs` using Node.js 22. The dependency-free harness runs the combined and bundle selftests in separate native processes, saves a leaf and composed capability, exports and imports a bundle into a disposable worker store, independently verifies SHA-256 and exact object bytes, compares source/worker executions, tests duplicate reuse, non-overwrite and tamper rejection, and emits a JSON receipt. Temporary stores are removed in a finally block. The existing Ars Minima Linux/Windows matrix invokes this harness and retains the threshold selftest. Qualification remains pending actual successful execution; syntax checks alone are not a pass. No runtime module or runtime pin is changed.
+Run `node research/micro-skill-db/msdb-native-test.mjs` using Node.js 22. The dependency-free harness runs the combined and bundle selftests in separate native processes, saves a leaf and composed capability, exports and imports a bundle into a disposable worker store, independently verifies SHA-256 and exact object bytes, compares source/worker executions, tests duplicate reuse, non-overwrite and tamper rejection, and emits a JSON receipt. Temporary stores are removed in a finally block. The existing Ars Minima Linux/Windows matrix invokes this harness and retains the threshold selftest. Native qualification at a9fa119f77ff0be85d4b40a9cee04a12c19e7340 passed on Linux and Windows (Node v22.23.5): 57 harness checks, 24 subprocesses per platform, 41,839 research + 22 storage + 1,350 composition + 366 bundle + 55 threshold checks. [Run 48459249808](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48459249808). These are per-platform counts, not unique discoveries across both platforms. No runtime module or runtime pin is changed.
+
+## v0.10 bounded wide-domain witness search
+
+Run `node research/micro-skill-db/msdb-witness.mjs --selftest` or `node research/micro-skill-db/msdb-witness.mjs --sweep logic.ge@1`. The analyzer retains v0.9 proofs and exhaustive checks, then probes deterministic diagonal, neighboring, endpoint and pairwise inputs when the result is inconclusive. At most 4,096 probes and 2,000,000 parameter operations in this fallback phase; default 1,024 probes. A witnessed difference disproves equivalence; absence of a witness never proves it. The comparison sweep now yields 13 proved and 11 counterexamples, zero inconclusive; AND remains 13 proved and 11 counterexamples. Example: [0,0] with bias -0.25 changes >= from true to false. Multilayer exhaustive checking succeeds on a 25-case narrow domain, while a wide-domain equivalent two-layer configuration remains inconclusive. No candidate is promoted; no runtime fingerprint changes. 39 fixture assertions passed using retrieved neural/threshold functions with imports and CLI wrappers removed; native CI pending.
 
 ## Evidence ledger
 | Module | Assertions per selftest |
@@ -127,7 +131,9 @@ Run `node research/micro-skill-db/msdb-native-test.mjs` using Node.js 22. The de
 | v0.1–v0.5 + v0.7 research assertions | 43,189 |
 | v0.8 bundle fixture assertions | 366 |
 | v0.9 threshold assertions | 55 |
-| Cumulative research assertions (excluding v0.6 filesystem fixture) | 43,610 |
+| v0.10 witness assertions | 39 |
+| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,649 |
+| Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
 
@@ -146,9 +152,9 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 - The facade unifies access, not the underlying registries. Extracted macro records can now be registered persistently through the v0.6 store adapter; no signed receipts, automatic semantic skill recognition, or live LCI deployment. The extraction sourceRevision identifies the fixed base used for this research implementation, not a cryptographic signature or dynamic graph provenance.
 
 ## Consolidated development queue
-1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; independent Node/CI verification outstanding.
-2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Next verify actual combined CLI and filesystem/SHA integration, add explicit version migration, and independently verify artifact provenance.
-3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. Next add wide-domain counterexample search, multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
+1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
+2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
+3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Initial coordinated sweep implemented] Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
