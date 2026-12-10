@@ -116,3 +116,5 @@ jobs:
         run: node research/micro-skill-db/msdb-observations.mjs --selftest
       - name: Larger multi-output paired evolutionary allocation suite
         run: node research/micro-skill-db/msdb-allocation-suite.mjs --selftest
+      - name: Structural resource accounting across capability representations
+        run: node research/micro-skill-db/msdb-resources.mjs --selftest
