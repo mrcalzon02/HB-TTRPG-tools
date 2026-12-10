@@ -4,6 +4,7 @@ on:
     branches: [ars-minima]
     paths:
       - 'research/micro-skill-db/tools/qwen_intervention_campaign.py'
+      - 'research/micro-skill-db/tools/qwen_campaign*'
       - '.github/workflows/ars-minima-qwen-campaign.yml'
 permissions:
   contents: read
@@ -43,6 +44,14 @@ jobs:
           print('MATCHED_CAMPAIGN_VERIFIED')
           PY
           echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Headed campaign evidence viewer
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/qwen_campaign_test.mjs research/micro-skill-db/tools/qwen_campaign_viewer.html proof/campaign.json proof
       - uses: actions/upload-artifact@v4
         if: always()
         with:
