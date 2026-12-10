@@ -44,3 +44,5 @@ jobs:
         run: node research/micro-skill-db/msdb-cosine.mjs --selftest
       - name: Multi-architecture selection and Boolean synthesis
         run: node research/micro-skill-db/msdb-selector.mjs --selftest
+      - name: Experimental cosine library publication and execution
+        run: node research/micro-skill-db/msdb-cosine-library.mjs --selftest
