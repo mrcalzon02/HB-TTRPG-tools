@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.45. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.46. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -764,6 +764,27 @@ Source at b0e91327f40dfba4fe645349da7e957d01a0e89a; function-body syntax checked
 
 Native v0.43 campaign accounting passed 25 assertions on both platforms in [run 48552628851](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48552628851). With a 180-candidate ceiling, two rounds used 166 candidates and retained 14 available; adaptive allocation divided 48 into 27 and 21, with survivor credits 2 and 1. Estimated candidate parameter-case work: 24,756. Concurrent v0.42 graph transport passed nine additional native integration checks in the same run. Concurrent v0.44 six-source retrieval and strict invocation passed [run 48552980949](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48552980949); no additional native assertions assumed here.
 
+## v0.46 reference-qualified runtime implementation selection
+
+The [runtime selector](msdb-select-runtime.mjs) evaluates explicitly supplied alternative implementations through the unified six-source invocation adapter. It pins live descriptors, accepts a declared finite comparison input domain contained in the reference and candidate contracts, and compares every projected output against the reference. Scalar outputs are normalized to one-element arrays; vector and graph outputs can be explicitly projected and reordered by named coordinates. If coordinates are omitted, all outputs are compared in declared order; matching output types and observed values do not prove matching intended semantics or output contracts outside the comparison domain.
+
+```json
+{"reference":{"selection":"extension:macro.ext.example@1","backend":"program"},"candidates":[{"selection":"extension:macro.ext.example@1","backend":"neural"}],"objective":"dependencies","maxCalls":256}
+```
+
+```sh
+node research/micro-skill-db/msdb-select-runtime.mjs --select ./graphs catalogs.json unified-index.json selection.json
+node research/micro-skill-db/msdb-select-runtime.mjs --selftest
+```
+
+The reference is included as a qualified baseline. Fully matched candidates alone are ranked, and counterexamples, blocked candidates and incomplete budgets are retained. The default objective is count of distinct reported dependencies, not estimated computational or memory cost; ties use source-qualified identity, backend and coordinates. Optional `"measureLatency":true,"objective":"latency"` ranks median monotonic-clock time for planning, live qualification and execution on the current host. These are end-to-end observations, not isolated inference benchmarks; sample order, caches, repeated qualification and system load can affect rankings. No speedup or memory reduction is established by fixture timings. Experimental capabilities require explicit opt-in for each request. Optional exact contentHash fields check requested identities; every invocation compares its descriptor to the one pinned at selection start. The report is advisory: no automatic publication, persistent optimization policy, or execution after ranking.
+
+Limits: 12 alternative requests, 64 complete comparison input combinations, at most 512 unified invocation attempts (default 256), existing engine budgets. An optional inputs array narrows the reference input domain. Candidate comparisons that cannot fit their complete domain in the remaining call budget are marked incomplete without sampling. The call cap is not a total time or lower-level requalification budget. No automatic catalog-wide candidate discovery, parameter-based cross-representation ranking, measured memory accounting or production LCI integration.
+
+At 3d195ca533c256454475ceb067a89deef75281e3, 15 assertions passed with injected execution fixtures, a synthetic digest and synthetic clock. Four Boolean inputs were compared; two equivalent alternatives (one explicitly projected vector) and one non-equivalent candidate were tested in 13 calls including the baseline. Budget-limited selection, content-pin rejection, incompatible output projections and opt-in latency measurement were exercised. Native selftest registers an actual XOR extension, compares its programmatic and neural implementations with a built-in AND negative control, and verifies the reference pin (five additional assertions pending native verification). CI added at 0ceae9d7a6fa83a6f21c8636337422cbc9d78491.
+
+Native verification update: [run 48552980949](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48552980949) passed the unified six-source adapter and adaptive island allocation on both Windows and Ubuntu.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -816,7 +837,8 @@ Native v0.43 campaign accounting passed 25 assertions on both platforms in [run 
 | v0.42 graph transport native integration assertions | 9 |
 | v0.43 campaign accounting native assertions | 25 |
 | v0.44 unified graph retrieval and dispatch fixture assertions | 16 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,674 |
+| v0.46 reference-qualified runtime selection fixture assertions | 15 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,689 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 | v0.37 concurrent coordinator and anchor harness checks | 66 |
@@ -841,7 +863,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 graph closure transport native passed; v0.44 unified six-source retrieval and strict graph invocation implemented. Next add all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 graph closure transport native passed; v0.44 unified six-source retrieval and strict graph invocation native passed; v0.46 reference-qualified runtime selection implemented. Next add persistent selection policies, bounded candidate retrieval, comparable measured performance protocols, all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds native passed; v0.43 cumulative budget accounting and adaptive allocation native passed; v0.45 managed policy and successor authorization implemented, native qualification pending. Next campaign history anchoring, allocation comparison experiments, independent process scheduling and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
