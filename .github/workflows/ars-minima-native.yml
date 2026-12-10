@@ -121,4 +121,8 @@ jobs:
       - name: Qualified topology regrowth and matched recovery experiments
         run: node research/micro-skill-db/msdb-regrowth.mjs --selftest
       - name: Resource-constrained multi-objective capability selection
+        if: ${{ !cancelled() }}
         run: node research/micro-skill-db/msdb-multiobjective.mjs --selftest
+      - name: Bounded automatic capability route discovery and policy preparation
+        if: ${{ !cancelled() }}
+        run: node research/micro-skill-db/msdb-discover-routes.mjs --selftest
