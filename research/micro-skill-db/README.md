@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.44. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.45. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -742,6 +742,28 @@ At cd428a8129786c832cd15b209d1dc4b35f1859f4, 16 assertions passed using actual r
 
 Native verification update: [run 48486957445](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48486957445) passed graph closure transport and persistent evolutionary island rounds on both Windows and Ubuntu. Transport's legacy and vector integration regression fixtures remain outstanding.
 
+## v0.45 persistent managed campaign policy
+
+```sh
+node research/micro-skill-db/msdb-managed-campaign.mjs --selftest
+node research/micro-skill-db/msdb-managed-campaign.mjs --policy INITIAL_PLAN_HASH limits.json policy.json
+node research/micro-skill-db/msdb-managed-campaign.mjs --init ./campaign ./local-extensions TRUSTED_POLICY_HASH policy.json plan.json
+node research/micro-skill-db/msdb-managed-campaign.mjs --status ./campaign ./local-extensions TRUSTED_POLICY_HASH
+node research/micro-skill-db/msdb-managed-campaign.mjs --submit ./campaign ./local-extensions TRUSTED_POLICY_HASH result.json
+node research/micro-skill-db/msdb-managed-campaign.mjs --finalize ./campaign ./local-extensions TRUSTED_POLICY_HASH
+node research/micro-skill-db/msdb-managed-campaign.mjs --propose ./campaign ./local-extensions TRUSTED_POLICY_HASH settings.json proposal.json
+node research/micro-skill-db/msdb-managed-campaign.mjs --authorize ./campaign ./local-extensions TRUSTED_POLICY_HASH proposal.json TRUSTED_PROPOSAL_HASH next-plan.json
+node research/micro-skill-db/msdb-managed-campaign.mjs --recover ./campaign ./local-extensions TRUSTED_POLICY_HASH TRUSTED_PROPOSAL_HASH next-plan.json
+```
+
+Managed storage contains immutable policy, deterministic numbered round directories and one immutable approval record per authorized successor. Policy pins the initial plan and runtime, campaign limits and exploration floor. Retain its hash independently. The wrapper discovers the round chain instead of relying on a caller-supplied directory list. It checks the exploration floor and rejects the reserved island ID `parent`. Before issuing a successor it independently regenerates the candidate proposal, verifies the trusted proposal hash and stores its approval. A durable pending approval reserves its entire allocation. Recovery finishes issuing or opening the approved round, and retrying the most recent approval returns its existing successor. A successor issued through a lower-level command without a recorded approval is rejected by the managed interface; an existing successor must match the approved settings, reconciliation and regenerated plan. Separate immutable approval slots prevent competing proposals from silently overwriting one another.
+
+Scope: trusted local storage with hard-link support; this does not prevent an operator or other process with write access from executing lower-level research tools or modifying files. Policy and proposal hashes must be retained independently. Historical approval records are hash-checked, and existing successors regenerated, but no separately anchored campaign tail or signed authorization exists. Truncating both a round and its corresponding approval may evade detection without an external history anchor. Managed status replays previous work; no performance benchmark or cross-process contention proof for this wrapper yet. Candidate budgets do not count verification replays or impose OS-level limits. Existing runtime fingerprints unchanged.
+
+Source at b0e91327f40dfba4fe645349da7e957d01a0e89a; function-body syntax checked, native qualification pending. The test covers durable approval before successor publication, reservation, reopening and recovery, repeated authorization, fixed policy, two rounds, budget exhaustion, removed approval and bypassed successor rejection.
+
+Native v0.43 campaign accounting passed 25 assertions on both platforms in [run 48552628851](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48552628851). With a 180-candidate ceiling, two rounds used 166 candidates and retained 14 available; adaptive allocation divided 48 into 27 and 21, with survivor credits 2 and 1. Estimated candidate parameter-case work: 24,756. Concurrent v0.42 graph transport passed nine additional native integration checks in the same run. Concurrent v0.44 six-source retrieval and strict invocation passed [run 48552980949](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48552980949); no additional native assertions assumed here.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -791,8 +813,10 @@ Native verification update: [run 48486957445](https://github.com/mrcalzon02/HB-T
 | v0.40 recursive composition fixture assertions | 16 |
 | v0.41 persistent round native assertions | 29 |
 | v0.42 graph transport fixture assertions | 12 |
+| v0.42 graph transport native integration assertions | 9 |
+| v0.43 campaign accounting native assertions | 25 |
 | v0.44 unified graph retrieval and dispatch fixture assertions | 16 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,640 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,674 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 | v0.37 concurrent coordinator and anchor harness checks | 66 |
@@ -818,7 +842,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 graph closure transport native passed; v0.44 unified six-source retrieval and strict graph invocation implemented. Next add all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds native passed; v0.43 cumulative budget accounting and adaptive allocation implemented, native qualification pending. Next durable campaign policy enforcement, round anchoring, independent process scheduling and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds native passed; v0.43 cumulative budget accounting and adaptive allocation native passed; v0.45 managed policy and successor authorization implemented, native qualification pending. Next campaign history anchoring, allocation comparison experiments, independent process scheduling and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
