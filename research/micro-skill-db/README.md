@@ -109,6 +109,10 @@ A coordinated sweep evaluates 24 scale/bias combinations per skill. For comparis
 
 Native CI: [Ars Minima workflow](../../.github/workflows/ars-minima-native.yml) runs on the research branch with Ubuntu and Windows, Node 22, and the real composition/storage/bundle and threshold selftests. Workflow added at 5092dc8cb69ab807be4854e5cd1ebd8f799cad8f; execution status not yet established.
 
+## Native cross-process qualification
+
+Run `node research/micro-skill-db/msdb-native-test.mjs` using Node.js 22. The dependency-free harness runs the combined and bundle selftests in separate native processes, saves a leaf and composed capability, exports and imports a bundle into a disposable worker store, independently verifies SHA-256 and exact object bytes, compares source/worker executions, tests duplicate reuse, non-overwrite and tamper rejection, and emits a JSON receipt. Temporary stores are removed in a finally block. The existing Ars Minima Linux/Windows matrix invokes this harness and retains the threshold selftest. Qualification remains pending actual successful execution; syntax checks alone are not a pass. No runtime module or runtime pin is changed.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
