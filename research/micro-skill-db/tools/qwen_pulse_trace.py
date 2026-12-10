@@ -1,5 +1,5 @@
 """Experimental float32 execution trace of the exact archived Qwen GGUF.
-Qwen2 decoder-only prefill, bounded to 1–8 explicit token IDs. No generation loop.
+Qwen2 decoder-only prefill, bounded to 1–32 explicit token IDs. No generation loop.
 """
 import argparse, hashlib, json
 from pathlib import Path
@@ -42,7 +42,7 @@ def contribution(w,x):
 def trace(model,ids,focus,out):
     require(sha(model)==SHA,"source hash mismatch")
     reader=GGUFReader(str(model));ts={t.name:t for t in reader.tensors}
-    require(len(ts)==291,"tensor count");require(1<=len(ids)<=8 and all(type(i) is int and 0<=i<151936 for i in ids),"token IDs");require(0<=focus<len(ids),"focus token")
+    require(len(ts)==291,"tensor count");require(1<=len(ids)<=32 and all(type(i) is int and 0<=i<151936 for i in ids),"token IDs");require(0<=focus<len(ids),"focus token")
     require(not out.exists(),"output directory already exists")
     stages=[];raw={};checks=0
     def tensor(name,shape):
@@ -95,6 +95,7 @@ def trace(model,ids,focus,out):
     report={"schema":"qwen.pulse-trace@1","modelSha256":SHA,"tokenIds":ids,"focusToken":focus,"stages":stages,"checks":checks,"activationArchiveSha256":sha(out/"activations.npz"),"scope":"Independent float32 dequantized Qwen2 prefill, selected token stage activations, causal attention and grouped linear contributions. Not yet compared against an independent inference runtime. Stage sequence is pedagogical execution order, not physical timing."}
     (out/"trace.json").write_text(json.dumps(report,separators=(",",":"),allow_nan=False))
     print("TRACE_COMPLETE",len(stages),checks,"top",report["stages"][-1]["topTokens"][:3],flush=True)
+    return report
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("model",type=Path);p.add_argument("output",type=Path);p.add_argument("--tokens",nargs="+",type=int,default=[40,318,264]);p.add_argument("--focus",type=int,default=2);a=p.parse_args();trace(a.model,a.tokens,a.focus,a.output)
