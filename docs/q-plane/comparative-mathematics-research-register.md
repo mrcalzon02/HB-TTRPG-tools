@@ -640,3 +640,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 72. N09n — evidence-separated integrator selection
 
 [Assertions A124–A126](inverse-n09n-integrator-selection.md) · [Module](../../tools/q-plane/gravity-integrator-selection.mjs) · [Regression](../../tests/q-plane-inverse-n09n.test.mjs). Explicit certified versus numerical policy, complete/prefix and endpoint-width gates, coarse/fine accuracy/conservation/work ranking, representation and structure requirements, separate logical budgets, no silent fallback. 138 in-session checks across 12 numerical fixtures and certified controls. Recurring CI extended; independent pending. No physical validation or global optimum. N09o–q/N10/S04/E08 open.
+
+
+### N09n independent verification receipt
+
+[Run 48477722531](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48477722531), job 148917301761, commit c090352827a028792e020d00db211cc18b61cc19: success. Node v22.23.5, 158191 assertions across 49 suites, 48297 ms summed subprocess elapsed, 128324 KiB maximum individual RSS. N09n 138 assertions, 570 ms, 76276 KiB. No runtime or global optimum claim.
+
+## 73. N09o — exact uncertainty transport across chart transitions
+
+[Assertions A127–A129](inverse-n09o-chart-uncertainty-transport.md) · [Module](../../tools/q-plane/phase-chart-transport.mjs) · [Regression](../../tests/q-plane-inverse-n09o.test.mjs). Exact local tangent covariance transport with PSD/tangent validation and physical roundtrip, exact finite weighted atom transport, chart provenance. 176 in-session checks across 14 configurations and controls. Independent pending. No moving frame uncertainty, hard region or in-flight integration claim. N09p–q/N10/S04/E08 open.
