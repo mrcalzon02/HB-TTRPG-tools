@@ -76,3 +76,5 @@ jobs:
         run: node research/micro-skill-db/msdb-index.mjs --selftest
       - name: Independent process exact evolutionary state handoff
         run: node research/micro-skill-db/msdb-state-native-test.mjs
+      - name: Unified live-checked invocation across all five catalog sources
+        run: node research/micro-skill-db/msdb-dispatch.mjs --selftest
