@@ -523,3 +523,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 59. N09 — conventional Newtonian gravity and compact transport
 
 [Assertions A85–A87](inverse-n09-gravity.md) · [Module](../../tools/q-plane/inverse-gravity.mjs) · [Regression](../../tests/q-plane-inverse-n09.test.mjs). Fixed-center Newtonian control with rational-radius domain, separate physical collision/coordinate pole, energy/angular momentum/eccentricity and residual rates, N07h dynamic compact comparison. 665 exact in-session checks across 72 fixtures and controls; recurring CI extended, independent pending. No finite integration or new gravitational law. N09b/N09c/N10/S04/E08 open.
+
+
+### N09 independent verification receipt
+
+[Run 48458128132](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48458128132), job 148851351344, commit 6832cf1fe17b8559b330a3981d90abb3ccfebacf: success. Node v22.23.5, 151293 assertions across 36 suites, 34433 ms summed subprocess elapsed, 121044 KiB maximum individual RSS. N09 665 assertions, 763 ms, 98864 KiB. No controlled performance comparison or physical validation.
+
+## 60. N09b — finite gravitational trajectory convergence
+
+[Assertions A88–A90](inverse-n09b-gravity-trajectory.md) · [Module](../../tools/q-plane/gravity-trajectory.mjs) · [Regression](../../tests/q-plane-inverse-n09b.test.mjs). Matched binary64 RK4 source/direct compact evolution, circular analytic convergence, distinct guards and invariant/constraint defects. 512 numerical checks across 54 fixtures and controls; recurring CI extended, independent pending. No certified error, continuous collision clearance, symplectic integration, measured speed or physical validation. N09c/N09d/N09e/N10/S04/E08 open.
