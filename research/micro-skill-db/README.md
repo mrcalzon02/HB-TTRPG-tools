@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.17. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.19. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -276,6 +276,22 @@ This is a tuple of bounded discrete outputs, not general tensors or continuous-v
 
 Native verification: [run 48467618860](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48467618860) passed on both Windows and Ubuntu, including 18 persistent cosine library assertions and 24 selector assertions. The concurrent selector and cosine library both used the v0.17 label; they are separate modules and counted separately.
 
+## v0.19 capability-preserving structural evolution
+
+The [evolution engine](msdb-evolve.mjs) applies bounded deterministic greedy search to an already qualified neural seed. It generates individual node pruning, identical-unit merging with outgoing weight consolidation, affine-layer fusion, coordinated square and threshold rescaling, and zero-weight/bias candidates. Every proposal must pass the existing exhaustive finite-domain program/neural qualification before ranking. The lexicographic objective is stored parameters, estimated dense operations, layers, nonzero weights, then absolute parameter magnitude. Identical topology proposals are skipped. Improvement lineage and rejection reasons are retained in the evolution output; the winner is a normal candidate report, not automatically published.
+
+```sh
+node research/micro-skill-db/msdb-evolve.mjs --selftest
+node research/micro-skill-db/msdb-evolve.mjs --evolve ./local-extensions macro.ext.optimized@1 seed.json optimized-report.json
+node research/micro-skill-db/msdb-candidate.mjs --publish ./local-extensions optimized-report.json
+```
+
+Use a fresh versioned identity and a declarative definition or a candidate report containing a neural seed. If a candidate report is used, its definition is treated as a new proposal and independently qualified; it is not a trusted provenance receipt. Default limits: 128 evaluated candidates and 8 rounds; configurable API bounds 256 and 16. The additional 20-million estimated qualification-work cap counts candidate parameters plus program nodes times domain cases; it is not a hard wall-clock or total dependency/audit-work bound. Existing extension limits still apply. The complete evolution output includes all considered mutations and lineage; the optional output file contains only the winner report. No genetic population, crossover, randomized training, universal equivalence, global optimality, measured speedup, or automatic publication is claimed. No fingerprinted runtime module changed.
+
+At 9c7516eabdb1d0f2b8fc6e7a23a96e5effa422e2, 77 fixture assertions passed using retrieved actual neural, extension, candidate and selector functions with a memory-backed store and synthetic digest. Doubling: 10 to 2 parameters, 12 to 2 estimated operations, 7 input cases. Product: 17 to 9 parameters, 28 to 14 estimated operations, 49 input cases. AND threshold: [8,8], bias -16 became [1,1], bias -2 in three rounds, with unchanged topology; the round budget stopped further search. Across the three experiments 81 unique candidate evaluations included 56 rejections. The doubling/product winners were explicitly published and executed over their full declared domains in the fixture. Native evolution CI added at e6efb9a4fb30be64fc7e9edc34b2702ccfedfb29; result pending.
+
+Native verification update: [run 48467570032](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48467570032) confirmed selector success on Windows and Ubuntu. [Run 48468141373](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48468141373) confirmed the v0.18 vector step on both platforms.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -300,7 +316,8 @@ Native verification: [run 48467618860](https://github.com/mrcalzon02/HB-TTRPG-to
 | v0.17 selector fixture assertions | 24 |
 | v0.17 cosine library native assertions | 18 |
 | v0.18 vector adapter fixture assertions | 20 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 43,985 |
+| v0.19 structural evolution fixture assertions | 77 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,062 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -323,8 +340,8 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. Next connect coordinated structural evolution and multilayer polynomial synthesis to this pipeline. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Next native vector verification, vector publication, evolutionary generation and broader analytical error bounds.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution implemented. Next add deeper polynomial synthesis, population-based evolutionary search, and independently scoped holdout verification; preserve domain contracts.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification passed; next vector publication, evolutionary generation and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
