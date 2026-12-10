@@ -52,3 +52,5 @@ jobs:
         run: node research/micro-skill-db/msdb-evolve.mjs --selftest
       - name: Shared cosine vector structural compression
         run: node research/micro-skill-db/msdb-vector-compress.mjs --selftest
+      - name: Persistent vector capability registration and compression
+        run: node research/micro-skill-db/msdb-vector-library.mjs --selftest
