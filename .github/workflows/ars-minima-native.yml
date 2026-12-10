@@ -132,3 +132,6 @@ jobs:
       - name: Strict cross-index selection policy migration
         if: ${{ !cancelled() }}
         run: node research/micro-skill-db/msdb-policy-migrate.mjs --selftest
+      - name: First-generation resource successor migration across catalog snapshots
+        if: ${{ !cancelled() }}
+        run: node research/micro-skill-db/msdb-successor-migrate.mjs --selftest
