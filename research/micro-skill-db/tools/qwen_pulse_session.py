@@ -46,6 +46,7 @@ def serve(model,tokenizer,root,port):
     root.mkdir(parents=True,exist_ok=True)
     pages={"/": "qwen_pulse_viewer.html","/index.html":"qwen_pulse_viewer.html","/workstation":"neural_workstation.html",**{"/"+name:name for name in ("qwen_proximal_viewer.html","qwen_pulse_viewer.html","qwen_comparison_viewer.html","qwen_scalar_viewer.html")}}
     pages={key:Path(__file__).with_name(name).read_bytes() for key,name in pages.items()}
+    completed=set() # only sessions created successfully during this server lifetime
     class Handler(BaseHTTPRequestHandler):
         def send_json(self,status,data):
             b=json.dumps(data,separators=(",",":"),allow_nan=False).encode()
@@ -55,14 +56,29 @@ def serve(model,tokenizer,root,port):
             page=pages[self.path]
             self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(page)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(page)
         def do_POST(self):
-            if self.path!="/trace":self.send_error(404);return
+            if self.path not in ("/trace","/inspect"):self.send_error(404);return
             try:
                 require(self.headers.get("Host") in (f"127.0.0.1:{port}",f"localhost:{port}"),"local host only")
                 require(self.headers.get("Origin") in (None,f"http://127.0.0.1:{port}",f"http://localhost:{port}"),"origin refused")
                 require(self.headers.get("Content-Type","").split(";")[0]=="application/json","JSON required")
                 n=int(self.headers.get("Content-Length","0"));require(0<n<=81920,"request size")
                 p=json.loads(self.rfile.read(n));require(isinstance(p,dict),"request object")
-                report=run(model,tokenizer,p.get("prompt"),p.get("steps",1),root/uuid.uuid4().hex,p.get("chat",False),p.get("overlay"))
+                if self.path=="/inspect":
+                    from qwen_scalar_inspect import inspect
+                    ident=p.get("sessionId");pulse=p.get("pulse")
+                    require(isinstance(ident,str) and re.fullmatch(r"[a-f0-9]{32}",ident) and ident in completed,"unknown live session")
+                    require(type(pulse) is int and 0<=pulse<=2,"pulse index")
+                    session=root/ident;d=session/f"pulse-{pulse:02d}"
+                    require(d.is_dir() and not d.is_symlink() and not session.is_symlink(),"unknown pulse")
+                    patch=session/"overlay.json";overlay=None
+                    if patch.exists():
+                        require(patch.is_file() and not patch.is_symlink() and patch.stat().st_size<=65536,"overlay file")
+                        overlay=json.loads(patch.read_text())
+                    report=inspect(model,d,p.get("stage"),p.get("row"),p.get("col"),p.get("rows"),p.get("cols"),overlay)
+                else:
+                    ident=uuid.uuid4().hex
+                    report=run(model,tokenizer,p.get("prompt"),p.get("steps",1),root/ident,p.get("chat",False),p.get("overlay"))
+                    completed.add(ident);report={**report,"sessionId":ident}
                 self.send_json(200,report)
             except Exception as e:self.send_json(400,{"error":str(e)})
     with HTTPServer(("127.0.0.1",port),Handler) as server:
