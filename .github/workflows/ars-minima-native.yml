@@ -84,3 +84,5 @@ jobs:
         run: node research/micro-skill-db/msdb-graph.mjs --selftest
       - name: Persistent coordinator ledger and conflict-safe acceptance
         run: node research/micro-skill-db/msdb-coordinator.mjs --selftest
+      - name: Concurrent coordinator contention and trusted ledger anchoring
+        run: node research/micro-skill-db/msdb-coordinator-native-test.mjs
