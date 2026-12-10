@@ -756,3 +756,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 86. P03e — analytic hydrogen spatial electronic control
 
 [Spatial density](particle-p03e-spatial-density.md) · [Module](../../tools/q-plane/atomic-spatial-density.mjs) · [Regression](../../tests/q-plane-particle-p03e.test.mjs). Normalized 1s, 2s, 2p0 density and radial probability, quantiles, declared axis, independent quadrature, explicit nonhydrogen guard. 185 in-session checks across 33 point fixtures and controls. No multi-electron or interaction probability claim. Independent pending.
+
+
+### P03e hosted verification receipt
+
+[Run 48648097610](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48648097610), job 149515696432, commit 43a3b6884f226be42d205cd30d752e20ce59ba0b: success. Node v22.23.5, 166097 assertions across 63 suites, 75057 ms summed subprocess elapsed, 128420 KiB maximum individual RSS. P03e 185 assertions, 66 ms, 58096 KiB.
+
+## 87. P03f — screened spherical multi-electron density
+
+[Screened density](particle-p03f-screened-density.md) · [Module](../../tools/q-plane/atomic-screened-density.mjs) · [Regression](../../tests/q-plane-particle-p03f.test.mjs). H and Cu ground-state group density, ionization occupancy, normalized radial distributions, reciprocal point sampling. 564 checks across 80 point fixtures and controls. Integer-n spherical approximation, not external radial density validation. Independent pending.
