@@ -702,3 +702,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 80. P02f — reciprocal incoming/outgoing directional transition
 
 [Transition diagnostics](particle-p02f-entry-transition.md) · [Module](../../tools/q-plane/particle-entry-transition.mjs) · [Regression](../../tests/q-plane-particle-p02f.test.mjs). Incident basis, longitudinal and transverse displacement/ballistic residual, reciprocal spherical direction, antipodal axis guard, impulses and energy. 251 in-session checks across 24 fixtures and controls. Checkpoint-only synthetic evidence, no empirical validation. Independent pending.
+
+
+### P02f hosted verification receipt
+
+[Run 48552825953](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48552825953), job 149174059516, commit add5ff97922a1e0153761d38d847c2af1962757f: success. Node v22.23.5, 163291 assertions across 57 suites, 44390 ms summed subprocess elapsed, 133320 KiB maximum individual RSS. P02f 251 assertions, 582 ms, 106248 KiB. Synthetic classical interaction only.
+
+## 81. P02g — multidimensional transition uncertainty
+
+[Directional ensemble](particle-p02g-directional-ensemble.md) · [Module](../../tools/q-plane/particle-directional-ensemble.mjs) · [Regression](../../tests/q-plane-particle-p02g.test.mjs). Joint residual/impulse/energy moments, unit-vector directional statistics, second moments, explicit undefined and failed weight, conditional gates, reciprocal copper controls. 61 in-session checks across 6 fixtures and controls. No continuous certification or physical validation. Independent pending.
