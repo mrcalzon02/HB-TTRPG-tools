@@ -10,3 +10,8 @@ For K candidates and N coarse steps, old upper bound 36NK, new 12N(1+2K). Source
 
 ## A117 — verification
 223 new checks across 18 fixtures (six dimensions, 1/3/8 candidates), route serialized equivalence, exact selected record/ranking parity, policy, partial physical/chart guard, tight preflight, instrumented dispatch, deterministic accounting. Previous N09g 120 assertions rerun passed with updated budget expectation. Measured logical RHS counts [{"candidates":1,"coarseSteps":16,"old":576,"new":576,"avoided":0},{"candidates":3,"coarseSteps":16,"old":1728,"new":1344,"avoided":384},{"candidates":8,"coarseSteps":16,"old":4608,"new":3264,"avoided":1344}]. Counts {"complete selection":18,"rank and records unchanged":18,"actual count reduction":18,"source once accounting":18,"tight budget accepted":18,"tight preflight rejection":18,"compact-only exact route parity":72,"policy parity":36,"partial guard parity":1,"partial actual savings":1,"first chart failure source reused":1,"partial physical stop parity":1,"initial physical guard unchanged":1,"actual dispatch":1,"no backend call on budget rejection":1}. No physical accuracy or wall-clock improvement claim. Recurring CI extended; independent pending. Next N09l exact collision feasibility, N09m certified finite-time gravitational evolution, N09n integrator selection, N10/S04/E08 open.
+
+
+### N09k independent verification receipt
+
+[Run 48473083150](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48473083150), job 148901900321, commit d8f44425d17b2670b359588bf4494cba458e8dde: success. Node v22.23.5, 156732 assertions across 46 suites, 49436 ms summed subprocess elapsed, 124812 KiB maximum individual RSS. N09k 223 assertions, 2470 ms, 102596 KiB. No wall-clock performance claim.

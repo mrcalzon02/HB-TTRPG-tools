@@ -613,3 +613,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 69. N09k — dependency-aware source trajectory reuse
 
 [Assertions A115–A117](inverse-n09k-source-reuse.md) · [Module](../../tools/q-plane/gravity-referential-selection.mjs) · [Regression](../../tests/q-plane-inverse-n09k.test.mjs). Source integrations once per resolution, compact-only backend, reduced RHS budget 12N(1+2K), original route/ranking parity and partial guards. 223 in-session checks across 18 fixtures and controls; prior 120 rerun. No wall-clock speed or new physics claim. Independent pending. N09l–n/N10/S04/E08 open.
+
+
+### N09k independent verification receipt
+
+[Run 48473083150](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48473083150), job 148901900321, commit d8f44425d17b2670b359588bf4494cba458e8dde: success. Node v22.23.5, 156732 assertions across 46 suites, 49436 ms summed subprocess elapsed, 124812 KiB maximum individual RSS. N09k 223 assertions, 2470 ms, 102596 KiB. No wall-clock performance claim.
+
+## 70. N09l — exact collision feasibility and radial extrema
+
+[Assertions A118–A120](inverse-n09l-gravity-collision-feasibility.md) · [Module](../../tools/q-plane/gravity-nonlinear-bounds.mjs) · [Regression](../../tests/q-plane-inverse-n09l.test.mjs). Exact convex box KKT minimum, vertex maximum, complete instantaneous collision feasibility, radial bound integration via inspectExact. 805 new checks across 36 regions and controls; 2141 prior rerun. No finite trajectory certificate or runtime advantage. Independent pending. N09m–n/N10/S04/E08 open.
