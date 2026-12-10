@@ -94,3 +94,5 @@ jobs:
         run: node research/micro-skill-db/msdb-graph-compose.mjs --selftest
       - name: Persistent evolutionary island rounds and successor lineage
         run: node research/micro-skill-db/msdb-island-round.mjs --selftest
+      - name: Portable heterogeneous macro-skill graph closure transport
+        run: node research/micro-skill-db/msdb-graph-bundle.mjs --selftest
