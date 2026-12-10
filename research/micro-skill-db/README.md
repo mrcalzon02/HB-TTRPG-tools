@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.48. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.49. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -823,6 +823,28 @@ Source at a37731618f6bdd484165e208a55fb69395ab4765; function-body syntax checked
 
 Native v0.45 managed campaign passed 24 assertions and recovered the approved second round, with 166 candidates used and 14 remaining, on both platforms in [run 48620803126](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48620803126). The same run passed six additional native integration checks for v0.44 unified retrieval. Concurrent v0.47 guarded runtime selection passed [run 48622568699](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48622568699). No uncounted additional checks assumed.
 
+## v0.49 host-specific capability benchmarking and observation records
+
+The [benchmark module](msdb-benchmark.mjs) measures the qualified routes in an existing immutable selection policy. Each route is checked against the exact pinned live descriptor and stored reference result on every call. Every route receives the same input cases and requested warmup and measurement rounds; route and input order rotate deterministically to reduce fixed-order bias. A route that fails validation is blocked and removed from subsequent samples. A failed reference prevents comparative ranking.
+
+```json
+{"warmup":1,"repeats":3,"maxCalls":512}
+```
+
+```sh
+node research/micro-skill-db/msdb-benchmark.mjs --benchmark ./policies ./graphs catalogs.json unified-index.json policy.example@1 benchmark-options.json observation.json
+node research/micro-skill-db/msdb-benchmark.mjs --inspect observation.json
+node research/micro-skill-db/msdb-benchmark.mjs --selftest
+```
+
+Observation files bind the policy hash, index hash, benchmark source fingerprint, runtime/host profile (OS, architecture, CPU model/count, available parallelism, total RAM, Node and V8 versions), protocol, raw samples, completeness and timing summaries. Timing uses monotonic milliseconds for descriptor inspection, invocation planning, verified execution and result checking, with min/median/nearest-rank p95/max. Execution includes existing live requalification and is not isolated neural inference time. RSS and heap-used observations are process-wide snapshots immediately before and after calls, not peak memory measurements or allocations attributable to an individual capability. Comparisons remain host- and workload-specific; rotational ordering does not eliminate cache, scheduling, garbage-collection or thermal effects. No GPU telemetry, parameter footprint measurement, CPU affinity, confidence interval or power measurement is implemented.
+
+The benchmark is advisory and never changes the source policy. Optional observation output uses exclusive file creation; SHA-256 readback verifies content integrity, not authenticity or hardware attestation. No existing engine or adapter fingerprints were changed. Limits: 0–5 warmup rounds, 1–20 measurement rounds, 2,048 invocation attempts maximum (512 default), 13 routes and 64 input cases inherited from policy qualification. The entire requested balanced schedule must fit the budget before calls begin. Underlying qualification time is not bounded by this invocation count. Observation files are limited to 8 MiB.
+
+At af53b0f904c4438dab58e62d300138e312da12d6, 19 assertions passed using an injected clock, memory sampler and execution fixture. Twelve calls (four warmup, eight measured) were exercised; timing phase separation, rotating order, budget refusal, result mismatch, descriptor drift, reference failure and observation integrity were checked. Synthetic timing values are not measured performance evidence. Native selftest creates an actual extension and built-in NOT selection policy, measures both with a real monotonic clock and process memory observations, saves and rereads the observation, and confirms the policy was not modified (five additional assertions pending). CI added at 180818b8b82f64f45f3aa41ba45423af41078f42.
+
+Native verification update: [run 48622568699](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48622568699) passed persistent selection policies on both Windows and Ubuntu.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -879,7 +901,8 @@ Native v0.45 managed campaign passed 24 assertions and recovered the approved se
 | v0.45 managed campaign native assertions | 24 |
 | v0.46 reference-qualified runtime selection fixture assertions | 15 |
 | v0.47 persistent selection policy fixture assertions | 20 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,739 |
+| v0.49 host-specific benchmark fixture assertions | 19 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,758 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 | v0.37 concurrent coordinator and anchor harness checks | 66 |
@@ -904,7 +927,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 graph closure transport native passed; v0.44 unified six-source retrieval and strict graph invocation native passed; v0.46 reference-qualified runtime selection native passed; v0.47 persistent guarded selection policies implemented. Next add bounded candidate retrieval, comparable measured performance protocols, hardware-specific observation records, all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 graph closure transport native passed; v0.44 unified six-source retrieval and strict graph invocation native passed; v0.46 reference-qualified runtime selection native passed; v0.47 persistent guarded selection policies native passed; v0.49 host-specific benchmarking and observation records implemented. Next add bounded candidate retrieval, persistent observation aggregation, parameter/storage cost inspection, comparable allocation experiments, all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds native passed; v0.43 cumulative budget accounting and adaptive allocation native passed; v0.45 managed policy and successor authorization native passed; v0.48 external campaign anchors implemented, native qualification pending. Next allocation comparison experiments, guarded campaign operations, independent process scheduling and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
