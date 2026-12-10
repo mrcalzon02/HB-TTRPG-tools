@@ -49,9 +49,9 @@ def scan(model,left,right,out):
             bias=np.zeros(shape[0],dtype=np.float64);bn=name[:-7]+".bias"
             if bn in ts:bias=np.asarray(dequantize(ts[bn].data,ts[bn].tensor_type),dtype=np.float32).reshape(-1).astype(np.float64)
             f,rb,cb,scale,err=matrix_features(w,av[par],bv[par],av[sid],bv[sid],bias)
-            arrays[name]=f;order=sorted(range(1600),key=lambda k:(-float(f[k//40,k%40,4]),k))[:5]
+            arrays[name]=f;order=sorted(range(1600),key=lambda k:(-float(f[k//40,k%40,4]),k))[:32]
             best=[entry(name,f,rb,cb,k//40,k%40) for k in order];top.extend(best)
-            summaries.append({"tensor":name,"stage":sid,"shape":list(shape),"scalars":int(w.size),"tiles":1600,"normalizer":scale,"reconstructionMaxError":err,"top":best})
+            summaries.append({"tensor":name,"stage":sid,"shape":list(shape),"scalars":int(w.size),"tiles":1600,"normalizer":scale,"reconstructionMaxError":err,"top":best[:5]})
             print("LOCALIZED_MATRIX",name,"max_relative_delta",best[0]["relativeDelta"],"error",err,flush=True)
     top.sort(key=lambda e:(-e["relativeDelta"],e["tensor"],e["tile"]))
     target=top[0];require(target["relativeDelta"]>0,"no nonzero candidate")
