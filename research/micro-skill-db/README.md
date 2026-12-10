@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.8. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.9. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -34,6 +34,8 @@ node research/micro-skill-db/msdb-structure.mjs --sensitivity math.mul@1
 - v0.7 [recursive composition](msdb-compose.mjs): immutable macro references, runtime source fingerprint, typed dependency expansion, composition audit and recovery preflight.
 
 - v0.8 [portable capability bundles](msdb-bundle.mjs): complete pinned dependency closure, bundle and record integrity, destination preflight, immutable incremental import and explicit retry.
+
+- v0.9 [threshold equivalence](msdb-threshold.mjs): exact integer-lattice normal forms, exhaustive finite Boolean-output equivalence, counterexamples and coordinated scaling/bias sweeps.
 
 ## Local persistent capability library
 
@@ -93,6 +95,20 @@ node research/micro-skill-db/msdb-compose.mjs --run ./worker-msdb macro.layered@
 
 Export refuses to overwrite an existing file. The bundle includes a strict participating-runtime fingerprint, root identity/hash, dependency-first records, each exact serialized record hash, and a hash of the complete bundle body. Import verifies closure, order, hashes, contracts, and destination conflicts before publishing records. Limits: 8 MiB bundle, 1 MiB per record, 129 records, depth 12, plus the existing composition limits. Identical records are reused. Publication is atomic per individual immutable object/reference, not across the bundle; a partial import may remain after an I/O failure. Retry the same bundle to reuse completed entries. Preflight is not a lock; concurrent conflicts still fail closed at publication. No signatures, authorization, migration, automatic synchronization or untrusted-code sandbox are provided. A copied bundle requires an independently installed compatible runtime. The seven-module execution fingerprint does not include the transfer utility itself.
 
+## Threshold equivalence and mutation analysis
+
+```sh
+node research/micro-skill-db/msdb-threshold.mjs --selftest
+node research/micro-skill-db/msdb-threshold.mjs --sweep logic.ge@1
+node research/micro-skill-db/msdb-threshold.mjs --sweep logic.and@1
+```
+
+For single-threshold units with dyadic coefficients and bounded scalar integer/bit inputs, scale all coefficients onto an integer lattice. Divide the weight vector by its positive greatest common divisor g and use the integer threshold ceil(-bias/g). A matching normal form proves the same decision function, provided the conservative binary64 exactness bound holds. Different forms are not evidence of inequivalence by themselves. Finite-domain enumeration (up to 65,536 cases and a 2,000,000-parameter-operation budget) compares actual binary64 Boolean outputs; an oversized domain remains inconclusive. No candidate is automatically registered or promoted.
+
+A coordinated sweep evaluates 24 scale/bias combinations per skill. For comparison, 13 equivalent and 11 inconclusive; for Boolean AND, 13 equivalent and 11 counterexamples. These are configuration counts, not training steps or estimates of generalization.
+
+Native CI: [Ars Minima workflow](../../.github/workflows/ars-minima-native.yml) runs on the research branch with Ubuntu and Windows, Node 22, and the real composition/storage/bundle and threshold selftests. Workflow added at 5092dc8cb69ab807be4854e5cd1ebd8f799cad8f; execution status not yet established.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -106,7 +122,8 @@ Export refuses to overwrite an existing file. The bundle includes a strict parti
 | v0.7 composition fixture assertions | 1,350 |
 | v0.1–v0.5 + v0.7 research assertions | 43,189 |
 | v0.8 bundle fixture assertions | 366 |
-| Cumulative research assertions (excluding v0.6 filesystem fixture) | 43,555 |
+| v0.9 threshold assertions | 55 |
+| Cumulative research assertions (excluding v0.6 filesystem fixture) | 43,610 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
 
@@ -114,10 +131,12 @@ v0.7 checkpoint 91b1ff2875059d30ddcd0f2853cff5307b278f82: 1,350 composition asse
 
 v0.8 checkpoint ae59f04c078687866b57f3c9e7ab62eeb311c627: 366 new assertions passed using the retrieved v0.1–v0.7 execution functions, an injected memory store and a deterministic synthetic digest (not SHA-256). A three-record dependency closure round-tripped, with 343 input combinations matching the reference. Tampering, missing/extra records, duplicate IDs, order mismatch, runtime mismatch, conflict and simulated interrupted import were exercised. The 41,839 v0.1–v0.5 assertions also passed again. The native SHA-256, filesystem and CLI paths are included but not independently run in this cycle. The 1,350 v0.7 assertions are carried forward from their previous run.
 
+v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed using retrieved neural registry and authored threshold code in isolated JavaScript. Earlier assertion totals are carried forward, not rerun in this iteration. Native CI configured; no run confirmed yet.
+
 ## Research boundaries
 - Hand-authored neural circuits, not trained models. Runtime reference oracles are retained.
 - Algebraic equivalence is not a proof of equal floating-point behavior or equal intermediate contracts.
-- Finite perturbation tests do not prove arbitrary weight redundancy. Threshold networks are excluded from polynomial analysis.
+- Finite perturbation tests do not prove arbitrary weight redundancy. Threshold networks are excluded from polynomial analysis; v0.9 adds a separate bounded threshold proof and finite-enumeration method.
 - The affine fusion experiment reduced 9 stored parameters to 4, with 9,261 tested input combinations. No measured speedup is claimed.
 - Static trusted experimental inputs only; no untrusted model sandbox.
 - The facade unifies access, not the underlying registries. Extracted macro records can now be registered persistently through the v0.6 store adapter; no signed receipts, automatic semantic skill recognition, or live LCI deployment. The extraction sourceRevision identifies the fixed base used for this research implementation, not a cryptographic signature or dynamic graph provenance.
@@ -125,8 +144,8 @@ v0.8 checkpoint ae59f04c078687866b57f3c9e7ab62eeb311c627: 366 new assertions pas
 ## Consolidated development queue
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; independent Node/CI verification outstanding.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Next verify actual combined CLI and filesystem/SHA integration, add explicit version migration, and independently verify artifact provenance.
-3. Add exact Boolean/threshold equivalence on bounded domains; strengthen polynomial budgets and adversarial tests.
-4. Extend mutation searches to coordinated changes, pruning and holdout verification; preserve domain contracts.
+3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. Next add wide-domain counterexample search, multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
+4. [Initial coordinated sweep implemented] Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
