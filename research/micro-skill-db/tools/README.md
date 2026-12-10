@@ -77,3 +77,14 @@ python qwen_intervention_campaign.py model.gguf campaign-001
 ```
 
 Load campaign-001/campaign.json into the Campaign results tab or standalone qwen_campaign_viewer.html. Four prespecified arithmetic cases, seven arms each; control tiles matched using discovery baseline weight/contribution energies, not treatment or holdout outcomes. View probability-point changes, JS divergence, rank and evidence hashes. The 28-trace study is exploratory, not a qualified extracted capability. Native campaign and scalar-3D results pending at initial commit; prior workstation and live intervention passed runs 48674062669 and 48673957456. See the roadmap for details and limitations.
+
+## All-projection localization and second decoder adapter
+
+```sh
+python qwen_localization_study.py model.gguf baseline/pulse-00 variant/pulse-00 localization-study
+python neural_decoder_adapter.py smollm2.gguf smollm-proof --qualify
+```
+
+The localization study accepts the verified original aligned 1+1= and 1+2= discovery pulses, measures all 168 block projections at 40×40 tile resolution, selects one descriptive target and matched control, then evaluates three fixed factors on two prespecified holdout inputs. See the roadmap for the ranking, normalization, exact reconstruction, matching and bounded 18-trace protocol. Retain null or negative effects.
+
+The new separate decoder adapter accepts only the two source-pinned exact GGUF files in its SPECS table. Install gguf, numpy and llama-cpp-python==0.3.16 for independent qualification. The neutral trace schema captures actual operations for each supported specimen, while the independent gate retains full reference logits and all error metrics. The Qwen-specific workstation and runtime are unchanged in architecture support; neutral-schema rendering and second-family intervention support are subsequent tasks. Native qualification pending.
