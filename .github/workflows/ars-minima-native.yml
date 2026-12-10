@@ -96,3 +96,5 @@ jobs:
         run: node research/micro-skill-db/msdb-island-round.mjs --selftest
       - name: Portable heterogeneous macro-skill graph closure transport
         run: node research/micro-skill-db/msdb-graph-bundle.mjs --selftest
+      - name: Cross-round budget accounting and adaptive island allocation
+        run: node research/micro-skill-db/msdb-campaign.mjs --selftest
