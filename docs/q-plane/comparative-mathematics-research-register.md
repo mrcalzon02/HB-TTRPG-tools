@@ -720,3 +720,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 82. P03a — atomic electronic reference data and internal energy ledger
 
 [Atomic state data](particle-p03a-atomic-internal-energy.md) · [Module](../../tools/q-plane/atomic-internal-energy.mjs) · [Regression](../../tests/q-plane-particle-p03a.test.mjs). Source-backed thresholds, selected Cu levels and charge states, reciprocal nominal energy accounting, decimal/fraction adapter, charge/electron accounting. 880 in-session checks across 144 paired controls and guards. No transition probabilities or full density model. Independent pending.
+
+
+### P03a hosted verification receipt
+
+[Run 48622681156](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48622681156), job 149424942986, commit 3e241bd7e8ce3dc3e71c69a526e4fc1717cf8a46: success. Node v22.23.5, 164232 assertions across 59 suites, 73604 ms summed subprocess elapsed, 129488 KiB maximum individual RSS. P03a 880 assertions, 96 ms, 58536 KiB.
+
+## 83. P03b — neutral particle interaction channel registry
+
+[Neutral channels](particle-p03b-neutral-channels.md) · [Module](../../tools/q-plane/neutral-particle-channels.mjs) · [Regression](../../tests/q-plane-particle-p03b.test.mjs). Explicit physical projectile role, isolated elastic/Compton kinematic controls, data-required atomic/nuclear channels, no probabilities. 407 in-session checks across 81 fixtures and controls. Independent pending.
