@@ -500,3 +500,17 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 57. N08f — evidence-aware uncertainty evaluation
 
 [Assertions A79–A81](inverse-n08f-uncertainty-evaluation.md) · [Module](../../tools/q-plane/uncertainty-evaluation.mjs) · [Regression](../../tests/q-plane-inverse-n08f.test.mjs). Tagged evidence, explicit accuracy policy, exact/validated linear selection on supplied ensemble, conditional ellipsoid precision refinement, hard-bounded Delta routing, unsupported conversions rejected. 39 exact in-session integration checks; recurring CI extended, independent pending. No performance or physical prediction claim. N08g/N09/S04/E08 open.
+
+
+### N08e independent verification receipt
+
+[Run 48452957836](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48452957836), job 148833574526, commit 0809ab291c0da9ab169cdace04510dea45270981: success, Node v22.23.5, 148561 assertions across 33 suites, 31679 ms summed subprocess elapsed, 132228 KiB maximum individual RSS. N08e 8030 assertions, 323 ms, 83228 KiB.
+
+
+### N08f independent verification receipt
+
+[Run 48453355576](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48453355576), job 148834904599, commit 93470228dce087f16daeab5600614fb76bd13e7f: success, Node v22.23.5, 148600 assertions across 34 suites, 23576 ms summed subprocess elapsed, 125136 KiB maximum individual RSS. N08f 39 assertions, 47 ms, 57584 KiB. No controlled performance comparison or physical validation.
+
+## 58. N08g — budgeted adaptive Delta refinement
+
+[Assertions A82–A84](inverse-n08g-adaptive-delta.md) · [Module](../../tools/q-plane/delta-adherence.mjs) · [Regression](../../tests/q-plane-inverse-n08g.test.mjs). Exact dyadic goal-directed refinement, independent peak/horizon width targets, bounded work, explicit exhaustion, N08f routing. 2028 new exact in-session checks on 48 generated fixtures and controls; prior N08e 8030 rerun passed. Analytic 9 versus 256 uniform leaves, no wall-clock or universal speed claim. Recurring CI extended; independent pending. N09/N10/S04/E08 open.

@@ -18,3 +18,8 @@ Experimental tools/q-plane/delta-adherence.mjs inspect(scope,input,depth=6); sco
 ### N08e hosted status
 
 [Run 48452957836](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48452957836), commit 0809ab291c0da9ab169cdace04510dea45270981: in_progress, conclusion unavailable. No independent assertion total claimed without logs.
+
+
+### N08e independent verification receipt
+
+[Run 48452957836](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48452957836), job 148833574526, commit 0809ab291c0da9ab169cdace04510dea45270981: success, Node v22.23.5, 148561 assertions across 33 suites, 31679 ms summed subprocess elapsed, 132228 KiB maximum individual RSS. N08e 8030 assertions, 323 ms, 83228 KiB.

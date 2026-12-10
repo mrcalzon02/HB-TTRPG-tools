@@ -44,6 +44,11 @@ function createEvaluation(K,C,E,F,D,T){
    }
    return finish("certified-ellipsoid","explicit-bounded-direction-region",r,{attempts,precisionExhausted:r.directionStatus==="norm-bound-needs-refinement",boundSemantics:"conditional-on-declared-region",populationConfidenceEstablished:false});
   }
+  if(delta&&e.kind==="adaptive-bounded-cubic"){
+   if(!exact(e,["kind","input","options"]))return bad("adaptive-bounded-cubic-evidence");
+   const r=T.inspectAdaptive(scope,e.input,e.options);if(r.status!=="ok")return failed("adaptive-bernstein-intervals",r);
+   return finish("adaptive-bernstein-intervals","explicit-bounded-cubic-with-refinement-budget",r,{boundSemantics:"conditional-on-declared-hard-bounds",physicalPredictionEstablished:false,stopReason:r.adaptive.stopReason,targetsMet:r.adaptive.targetsMet});
+  }
   if(delta&&e.kind==="bounded-cubic"){
    if(!exact(e,["kind","input","depth"])||!integer(e.depth,0,8))return bad("bounded-cubic-evidence");
    const r=T.inspect(scope,e.input,e.depth);if(r.status!=="ok")return failed("certified-bernstein-intervals",r);
