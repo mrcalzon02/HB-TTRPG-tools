@@ -64,3 +64,5 @@ jobs:
         run: node research/micro-skill-db/msdb-vector-checkpoint.mjs --selftest
       - name: Portable checkpoint reference closure transfer and recovery
         run: node research/micro-skill-db/msdb-checkpoint-bundle.mjs --selftest
+      - name: Neural substructure isolation and source equivalence
+        run: node research/micro-skill-db/msdb-isolate.mjs --selftest
