@@ -157,6 +157,27 @@ The data-only bundle preserves versioned identities, exact record hashes, source
 
 Native v0.10 verification: run [48460042423](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48460042423) completed successfully on Linux and Windows, including witness tests. The v0.11 workflow at 086bde5e206b88182c7938b795da624191a28157 also reported success ([48461167020](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461167020)).
 
+## v0.13 explicit cross-engine migration
+
+On the original engine checkout, install the compatible migration utility without changing the fingerprinted runtime modules. Capture the root and all pinned dependencies:
+
+```sh
+node research/micro-skill-db/msdb-migrate.mjs --capture ./old-extensions macro.ext.quadruple@1 upgrade.json
+```
+
+Retain the printed capsule hash from the trusted source separately. On the new engine, using a separate destination directory:
+
+```sh
+node research/micro-skill-db/msdb-migrate.mjs --plan ./new-extensions upgrade.json EXPECTED_CAPSULE_HASH
+node research/micro-skill-db/msdb-migrate.mjs --migrate ./new-extensions upgrade.json EXPECTED_CAPSULE_HASH
+```
+
+The capsule includes the old engine fingerprint, dependency closure and exhaustive reference outputs (program and optional neural backend). The target increments each version by one, remaps dependency IDs and hashes in dependency-first order, requalifies in scratch storage and compares every recorded output before destination publication. Version collisions, identical engine pins, reference mismatches, malformed capsules and immutable destination conflicts fail closed. The JSON lineage receipt includes old/new IDs and hashes, both engine pins, source capsule and bundle hashes, target bundle hash and tested case count. Save the receipt externally; it is not automatically persisted. The old store and capsule are retained. Retry reuses identical published records.
+
+Limits: 256 input combinations total across the closure, 8 MiB capsule, existing extension registration and bundle limits. This conservative cap limits repeated per-input requalification; there is no broad-domain migration proof, arbitrary schema conversion or support for changing definitions. Hashes provide integrity, not authentication; use a trusted source runtime and independently communicated capsule hash. The test uses the same implementation with distinct test pins, not two genuinely changed engine implementations. No runtime fingerprint bypass or existing runtime changes. Implementation at facac13d67f69e312c5cd506fb932ac22f2df05b; function-body syntax checked; native CI pending.
+
+Native v0.12 qualification: [run 48461487170](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461487170) passed on Ubuntu and Windows, including 20 extension-bundle checks and all earlier tests. The cumulative count excludes the 22 storage checks and 57 native harness checks.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -173,7 +194,8 @@ Native v0.10 verification: run [48460042423](https://github.com/mrcalzon02/HB-TT
 | v0.9 threshold assertions | 55 |
 | v0.10 witness assertions | 39 |
 | v0.11 dynamic registration fixture assertions | 23 |
-| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,672 |
+| v0.12 native extension bundle assertions | 20 |
+| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,692 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -196,7 +218,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, qualify v0.12 extension bundle transport and add explicit engine migration, then connect capability generators and structural evolution to explicit qualification and publication. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration implemented, native qualification pending, then connect capability generators and structural evolution to explicit qualification and publication. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
