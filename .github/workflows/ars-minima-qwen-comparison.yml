@@ -1,0 +1,40 @@
+name: Ars Minima comparative 3D pulse viewer
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_comparison*'
+      - '.github/workflows/ars-minima-qwen-comparison.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  headed-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-real-pulse-trace-and-headed-proof
+          run-id: 48648874878
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Install headed browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Inspect real paired execution and identity control
+        run: |
+          V=$(find evidence -name variant-comparison.json -type f | head -n 1)
+          I=$(find evidence -name identity-comparison.json -type f | head -n 1)
+          test -n "$V" && test -n "$I"
+          xvfb-run -a node research/micro-skill-db/tools/qwen_comparison_test.mjs research/micro-skill-db/tools/qwen_comparison_viewer.html "$V" "$I" proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-comparative-3d-headed-proof
+          path: proof/
