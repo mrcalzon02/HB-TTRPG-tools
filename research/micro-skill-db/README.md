@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.51. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.52. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -879,6 +879,22 @@ At d4be2406a3ee0ffa3137d37d3594aa91f4a3d289, 16 fixture assertions passed using 
 
 Native benchmark verification: [run 48623907347](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48623907347) passed on both Windows and Ubuntu. For the NOT demonstration (four measured samples per route), Windows AMD EPYC 7763 reported median total verified invocation latency 1.2704 ms for built-in typed neural and 2.97005 ms for extension program; Ubuntu Intel Xeon 6975P-C reported 0.5501495 ms and 0.599405 ms respectively. These are actual small CI observations, not isolated inference timings or generalizable speedups. External campaign anchors passed in the same run.
 
+## v0.52 larger shared-cosine allocation benchmark suite
+
+```sh
+node research/micro-skill-db/msdb-allocation-suite.mjs --selftest
+node research/micro-skill-db/msdb-allocation-suite.mjs --run suite.json
+node research/micro-skill-db/msdb-allocation-suite.mjs --verify suite.json TRUSTED_SUITE_HASH
+```
+
+The suite expands the synthetic XOR/XNOR benchmark into two independently qualified three-input parity workloads: pair/triple (four outputs, 12 cosine units, 100 initial parameters) and all-pairs/triple (six outputs, 16 cosine units, 166 initial parameters). Each scalar reference has all eight independent truth-table examples. The intentionally redundant seeds include repeated, sign-inverted and unused cosine units. Every vector seed is exhaustively qualified on all eight joint input cases. Each workload runs two paired trials (seeds 123 and 9876), three islands, six survivor slots, two generations, 24 shared baseline candidates and 36 candidates per treatment arm, with a four-candidate exploration floor. Total assigned candidate allowance is 384, excluding replay and reference qualification.
+
+The report preserves full v0.50 benchmark receipts and summarizes actual evaluated counts, estimated parameter-case work, novel survivors, shape diversity, parameter reductions, and whether the adaptive allocation actually differs from the uniform treatment. Explicit wins/losses/ties are descriptive, not statistical evidence of superiority. Larger workloads and short baseline allocations are designed to reduce premature saturation; no guarantee of a differentiated allocation or unsaturated outcome. The suite is still a synthetic discrete compression experiment, not a general-purpose training benchmark. All fixtures are built in disposable local stores; no live capability publication or existing runtime fingerprint changes. Full suite verification independently rebuilds the fixtures and reruns the experiment; the CI selftest checks receipt persistence and wrong-hash rejection but does not perform a second full suite replay.
+
+Source at d3c18a82a227f2fb9c64b12f333e7cd7983b5967; function-body syntax checked, native qualification pending.
+
+Native v0.50 paired benchmark passed 23 checks on both platforms in [run 48633638576](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48633638576). Both trial seeds reached seven parameters in the common first round; adaptive and uniform each allocated/evaluated 96 second-round candidates, incurred 13,132 estimated parameter-case operations and retained zero novel second-round survivors. Both adaptive splits were identical to uniform (24/24), and both trials tied. This validates the protocol but does not establish an adaptive advantage. The same run passed five additional native v0.49 host benchmark checks. Concurrent v0.51 observation catalog aggregation passed [run 48633777936](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48633777936); no additional integration counts assumed.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -939,8 +955,10 @@ Native benchmark verification: [run 48623907347](https://github.com/mrcalzon02/H
 | v0.47 persistent selection native integration assertions | 5 |
 | v0.48 campaign anchoring native assertions | 22 |
 | v0.49 host-specific benchmark fixture assertions | 19 |
+| v0.49 host-specific benchmark native integration assertions | 5 |
+| v0.50 paired allocation native assertions | 23 |
 | v0.51 observation catalog and aggregation fixture assertions | 16 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,806 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,834 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 | v0.37 concurrent coordinator and anchor harness checks | 66 |
@@ -966,7 +984,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution native passed; v0.38 persistence repaired after native filename-regex failure; v0.40 bounded recursive graph expansion native passed; v0.42 graph closure transport native passed; v0.44 unified six-source retrieval and strict graph invocation native passed; v0.46 reference-qualified runtime selection native passed; v0.47 persistent guarded selection policies native passed; v0.49 host-specific benchmarking native passed; v0.51 persistent comparable observation aggregation implemented. Next add parameter/storage cost inspection, bounded candidate retrieval, all-backend transport regression fixtures, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds native passed; v0.43 cumulative budget accounting and adaptive allocation native passed; v0.45 managed policy and successor authorization native passed; v0.48 external campaign anchors native passed; v0.50 paired allocation benchmark implemented, native qualification pending. Next larger unsaturated benchmarks, guarded campaign operations, independent process scheduling and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 concurrent acceptance and anchors native passed; v0.39 independent island exploration and reconciliation native passed; v0.41 persistent island rounds native passed; v0.43 cumulative budget accounting and adaptive allocation native passed; v0.45 managed policy and successor authorization native passed; v0.48 external campaign anchors native passed; v0.50 paired allocation benchmark native passed (two tied, identical-allocation trials); v0.52 larger multi-output benchmark suite implemented, native qualification pending. Next broader benchmark results, alternative selection strategies, guarded campaign operations and independent process scheduling.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
