@@ -104,3 +104,5 @@ jobs:
         run: node research/micro-skill-db/msdb-managed-campaign.mjs --selftest
       - name: Runtime implementation selection against a pinned reference
         run: node research/micro-skill-db/msdb-select-runtime.mjs --selftest
+      - name: Persistent runtime selection policies and guarded fallback
+        run: node research/micro-skill-db/msdb-selection-policy.mjs --selftest
