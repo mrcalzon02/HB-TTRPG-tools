@@ -1,4 +1,4 @@
-/** MSDB v0.13 — capability candidate qualification and affine synthesis.
+/** MSDB v0.14 — capability candidate qualification and affine synthesis.
  * Uses the v0.11 engine without changing its fingerprint or existing records.
  * Preview intercepts publication; destination directories may be created, no skill published.
  * Affine synthesis derives coefficients from the declared program and qualifies the complete finite domain.
