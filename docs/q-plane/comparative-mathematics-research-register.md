@@ -532,3 +532,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 60. N09b — finite gravitational trajectory convergence
 
 [Assertions A88–A90](inverse-n09b-gravity-trajectory.md) · [Module](../../tools/q-plane/gravity-trajectory.mjs) · [Regression](../../tests/q-plane-inverse-n09b.test.mjs). Matched binary64 RK4 source/direct compact evolution, circular analytic convergence, distinct guards and invariant/constraint defects. 512 numerical checks across 54 fixtures and controls; recurring CI extended, independent pending. No certified error, continuous collision clearance, symplectic integration, measured speed or physical validation. N09c/N09d/N09e/N10/S04/E08 open.
+
+
+### N09b independent verification receipt
+
+[Run 48459194359](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48459194359), job 148854941034, commit adc8ef17263aded30e848a73a037b47f2427cd9f: success. Node v22.23.5, 151805 assertions across 37 suites, 24462 ms summed subprocess elapsed, 130832 KiB maximum individual RSS. N09b 512 assertions, 235 ms, 65084 KiB. Numerical convergence controls only; no physical validation.
+
+## 61. N09c — certified irrational radius gravity
+
+[Assertions A91–A93](inverse-n09c-gravity-bounds.md) · [Module](../../tools/q-plane/inverse-gravity-bounds.mjs) · [Regression](../../tests/q-plane-inverse-n09c.test.mjs). Shared inverse-radius radical, exact affine force/energy/residual/compact transport enclosures, rational parity and precision controls. 612 exact in-session checks across 48 fixtures and controls. Recurring CI extended; independent pending. No finite trajectory certification or physical validation. N09d–g/N10/S04/E08 open.
