@@ -126,3 +126,6 @@ jobs:
       - name: Bounded automatic capability route discovery and policy preparation
         if: ${{ !cancelled() }}
         run: node research/micro-skill-db/msdb-discover-routes.mjs --selftest
+      - name: Resource-aware policy successor lineage and guarded execution
+        if: ${{ !cancelled() }}
+        run: node research/micro-skill-db/msdb-policy-successor.mjs --selftest
