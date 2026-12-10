@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.28. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.29. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -449,6 +449,25 @@ At 76a6cafa0bba6bcca5bb0276c2f6694348f1e7dc, 21 assertions passed against actual
 
 Native v0.26 checkpoint transport passed 21 assertions on both platforms ([run 48472969484](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472969484)). Concurrent v0.27 isolation fixture results retained.
 
+## v0.29 persistent catalog capability recognition
+
+The [recognition engine](msdb-recognition.mjs) compares characterized isolated neural configurations against built-in reference operations and the supplied persistent dynamic extension catalog. It checks compatible input contracts and matching output types, evaluates each reference program across the complete observed input domain, retains counterexamples, and distinguishes exact declared contract matches from matches restricted to a narrower observed domain. Equivalent identities are all reported; no arbitrary winner is selected.
+
+```sh
+node research/micro-skill-db/msdb-recognition.mjs --selftest
+node research/micro-skill-db/msdb-recognition.mjs --search ./local-extensions network.json
+node research/micro-skill-db/msdb-recognition.mjs --prepare ./local-extensions macro.ext.recognized@1 network.json reference-options.json recognized-report.json
+node research/micro-skill-db/msdb-candidate.mjs --publish ./local-extensions recognized-report.json
+```
+
+Optional search options: {"maxRecords":32,"maxCalls":256}. Explicit preparation options: {"referenceId":"macro.ext.existing@1","referenceHash":"EXACT_64_HEX_HASH","maxCalls":256}. Preparation rechecks the reference match and builds a programmatic call pinned to the existing capability's immutable ID/hash, preserving dependency closure. The candidate retains the source network hash, observed behavior hash, reference identity/hash and domain scope. Publication remains explicit.
+
+Search limits: defaults 32 catalog records and 256 reference calls; configurable maximum 64 records and 4,096 calls. The catalog audit and reference inspections may themselves requalify records and are not bounded by the reference-call cap. Blocked references, omitted records and unfinished comparisons make coverage incomplete; absence of a match is never proof of novelty beyond the searched references. Search is against a supplied scalar extension catalog, not yet the separate legacy, cosine or vector catalogs. The implementation uses live reference execution, not a persistent behavior index. Existing runtime fingerprints are unchanged.
+
+At ded304ebd46b40d948f4d70c33e4ec8b1e16f338, 28 assertions passed using retrieved actual neural, extension, candidate and discovery modules, a memory-backed store and synthetic digest. Two independently registered XOR identities matched all four inputs, XNOR was rejected by a counterexample, and an incompatible negation contract was excluded. Nine reference calls completed that search; a one-call limit correctly reported inconclusive. A discovered neural implementation was explicitly published with a pinned XOR dependency and independently executed over all four inputs in the fixture. Wrong hashes, insufficient reference budget and blocked references were tested. Final module version reconciled at 5cf78b488e42eed9307e124b17a46f6c5464c2bf. Native CI step added at 5f57ccf26617f8879d790001e27906453caa06ee; native result pending.
+
+Native verification update: [run 48473133532](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48473133532) passed on Windows and Ubuntu, including v0.26 portable checkpoint reference closures and v0.27 neural isolation.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -483,7 +502,8 @@ Native v0.26 checkpoint transport passed 21 assertions on both platforms ([run 4
 | v0.26 portable checkpoint native assertions | 21 |
 | v0.27 isolation fixture assertions | 51 |
 | v0.28 exact recovery fixture assertions | 21 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,333 |
+| v0.29 persistent catalog recognition fixture assertions | 28 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,361 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -506,7 +526,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation implemented. Next add broader catalog matching, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse implemented. Next add unified catalog indexing, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact generation-boundary recovery fixture passed, native qualification pending. Next exact-state transport, durable lineage and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
