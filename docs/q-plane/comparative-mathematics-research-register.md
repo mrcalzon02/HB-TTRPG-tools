@@ -455,3 +455,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 52. N08 — joint compact phase covariance
 
 [Assertions A64–A66](inverse-n08-phase-uncertainty.md) · [Module](../../tools/q-plane/inverse-phase-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n08.test.mjs). Exact rational PSD/rank validation, correlated first-order covariance pushforward, tangent constraints and symplectic left-inverse recovery including poles. 459 in-session assertions across 56 fixtures and analytic controls. Recurring CI extended, independent pending. Linearized only; no nonlinear mean/covariance or quantum/physical validation. N08b/N08c/N09/S04/E08 open.
+
+
+### N08 independent verification receipt
+
+[Run 48437960140](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48437960140), job 148781694316, commit 31cc8947759682815339e016edee6b4348fadc52: success. Node v22.23.5, 138017 assertions across 29 suites, 17300 ms summed subprocess elapsed, 123976 KiB maximum individual RSS. N08 459 assertions, 1217 ms, 96296 KiB. No controlled performance comparison or physical validation.
+
+## 53. N08b — certified directional uncertainty
+
+[Assertions A67–A69](inverse-n08b-direction-uncertainty.md) · [Module](../../tools/q-plane/direction-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n08b.test.mjs). Exact ellipsoid origin membership and PSD rank, rational projection/norm bounds and conditional nominal coherence cone, explicit conditional Markov bound. 1775 in-session checks across 84 fixtures and controls. Recurring CI extended, independent pending. No empirical Q-coherence or physical validation. N08c/N08d/N09/S04/E08 open.

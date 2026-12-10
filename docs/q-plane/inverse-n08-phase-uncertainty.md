@@ -13,3 +13,8 @@ Experimental tools/q-plane/inverse-phase-uncertainty.mjs propagate(scope,{positi
 
 ## Verification
 459 exact in-session checks across 56 seeded Gram-factor fixtures (0x514e3038), dimensions 1,2,3,4,8,16,32, rank-deficient/full-rank, pole and regular states, direct Gram pushforward, left inverse and constraints, analytic cross-correlation and invalid PSD controls. Counts {"valid covariance":56,"source rank":56,"linear covariance recovery":56,"factor pushforward":56,"output symmetry":56,"tangent constraints":56,"dimensions":56,"linearized not finite distribution":56,"analytic pole cross correlation":1,"pole status":1,"momentum normal variation at pole":1,"zero covariance rank":1,"singular covariance valid":1,"negative variance rejected":1,"indefinite covariance rejected":1,"zero diagonal cross covariance rejected":1,"nonsymmetric rejected":1,"wrong shape rejected":1,"nonrational rejected":1}. Initial execution had a syntax error in the test harness; corrected before running and committing. Recurring runner extended; independent hosted result pending. N08b directional uncertainty/coherence bounds, N08c finite-spread nonlinear controls, N09/S04/E08 open.
+
+
+### N08 independent verification receipt
+
+[Run 48437960140](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48437960140), job 148781694316, commit 31cc8947759682815339e016edee6b4348fadc52: success. Node v22.23.5, 138017 assertions across 29 suites, 17300 ms summed subprocess elapsed, 123976 KiB maximum individual RSS. N08 459 assertions, 1217 ms, 96296 KiB. No controlled performance comparison or physical validation.
