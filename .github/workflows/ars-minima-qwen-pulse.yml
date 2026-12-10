@@ -1,0 +1,48 @@
+name: Ars Minima Qwen execution pulse
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_pulse*'
+      - '.github/workflows/ars-minima-qwen-pulse.yml'
+permissions:
+  contents: read
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install trace and browser dependencies
+        run: |
+          pip install gguf numpy tokenizers
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Acquire model and official tokenizer
+        run: |
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+          curl -fL --retry 2 --max-time 60 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/resolve/main/tokenizer.json' -o tokenizer.json
+      - name: Execute text request and headed 3D viewer
+        run: |
+          python research/micro-skill-db/tools/qwen_pulse_session.py model.gguf tokenizer.json proof/sessions --serve >server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true; cat server.log' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
+          xvfb-run -a node research/micro-skill-db/tools/qwen_pulse_test.mjs proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-real-pulse-trace-and-headed-proof
+          path: |
+            proof/
+            server.log
