@@ -1,4 +1,4 @@
-/** MSDB v0.15 — quadratic graph-to-neural synthesis.
+/** MSDB v0.16 — quadratic graph-to-neural synthesis.
  * Exact symbolic propagation of bounded integer polynomial coefficients through
  * add/sub/neg/mul/const graphs; rejects intermediate degree > 2, unsupported ops.
  * Square-layer construction followed by affine output; exhaustive binary64
