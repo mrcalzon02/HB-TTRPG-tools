@@ -88,3 +88,5 @@ jobs:
         run: node research/micro-skill-db/msdb-coordinator-native-test.mjs
       - name: Persistent heterogeneous macro-skill graph registration
         run: node research/micro-skill-db/msdb-graph-library.mjs --selftest
+      - name: Independent evolutionary islands and verified population reconciliation
+        run: node research/micro-skill-db/msdb-islands.mjs --selftest
