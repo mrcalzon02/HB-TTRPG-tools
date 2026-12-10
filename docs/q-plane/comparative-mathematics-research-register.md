@@ -675,3 +675,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 77. P02c — joint reciprocal interaction uncertainty
 
 [Ensemble mechanics](particle-p02c-pair-uncertainty.md) · [Module](../../tools/q-plane/particle-pair-ensemble.mjs) · [Regression](../../tests/q-plane-particle-p02c.test.mjs). Joint weighted initial/endpoint covariance and relative position, common-mode cancellation, both-route eligibility, explicit failed mass and conditional policy. 57 in-session checks across 6 fixtures and controls. No continuous physical uncertainty certificate. Independent pending.
+
+
+### P02c hosted verification receipt
+
+[Run 48483867560](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48483867560), job 148937832108, commit f824ce67b88bd22dbe617c215e2c07786002cfed: success. Node v22.23.5, 161343 assertions across 54 suites, 72741 ms summed subprocess elapsed, 129240 KiB maximum individual RSS. P02c 57 assertions, 694 ms, 66844 KiB. Finite synthetic ensemble only.
+
+## 78. P02d — reciprocal spherical Strange Entry
+
+[Entry geometry](particle-p02d-strange-entry.md) · [Module](../../tools/q-plane/particle-strange-entry.mjs) · [Regression](../../tests/q-plane-particle-p02d.test.mjs). Declared 3D orientation, full sphere encoding/decoding, antipodal role exchange, radial approach, linear closest approach geometry, explicit pole and resolution guards. 1451 in-session checks across 160 fixtures and controls. Lab-relative geometry only, no force prediction or physical validation. Independent pending.
