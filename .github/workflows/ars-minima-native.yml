@@ -86,3 +86,5 @@ jobs:
         run: node research/micro-skill-db/msdb-coordinator.mjs --selftest
       - name: Concurrent coordinator contention and trusted ledger anchoring
         run: node research/micro-skill-db/msdb-coordinator-native-test.mjs
+      - name: Persistent heterogeneous macro-skill graph registration
+        run: node research/micro-skill-db/msdb-graph-library.mjs --selftest
