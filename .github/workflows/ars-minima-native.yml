@@ -98,3 +98,5 @@ jobs:
         run: node research/micro-skill-db/msdb-graph-bundle.mjs --selftest
       - name: Cross-round budget accounting and adaptive island allocation
         run: node research/micro-skill-db/msdb-campaign.mjs --selftest
+      - name: Unified six-source catalog and strict macro-skill invocation
+        run: node research/micro-skill-db/msdb-unified.mjs --selftest
