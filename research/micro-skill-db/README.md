@@ -197,6 +197,19 @@ v0.14 checkpoint c0c88f363b01d2cece359deb320ff92ae1a77cdc: 68 assertions passed 
 
 Native verification update: v0.12 extension bundle transfer and recovery passed on both Ubuntu and Windows ([run 48461487170](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461487170)), including all earlier integration steps.
 
+## v0.15 nested cosine experimental qualification
+
+```sh
+node research/micro-skill-db/msdb-cosine.mjs --selftest
+node research/micro-skill-db/msdb-cosine.mjs --qualify ./local-extensions macro.ext.example@1 config.json
+```
+
+The adapter evaluates bounded scalar affine/cosine layers, decodes to integer or Boolean values with an explicit absolute residual tolerance (0 through 0.25), and exhaustively compares against a qualified extension program. A report includes reference identity/hash, parameter count, cosine count, layer count, tested domain coverage, maximum observed residual and first rejection witness. Limits: 4,096 candidate input combinations, 2,000,000 candidate parameter operations, 16 layers, width 32, phase/intermediate magnitude 1e6; reference execution has its own existing qualification costs. The candidate parameter budget does not bound total oracle work. The implementation is experimental and does not publish cosine weights or change existing runtime fingerprints.
+
+Three hand-authored examples: XOR (cos(pi*(a+b)), then (1-z)/2), nested bit identity (cos(pi*x), then cos(pi*(z+1)/2), then (1+z)/2), and bounded signed integer parity (cos(pi*x), then (1-z)/2). Across 4, 2 and 9 cases respectively, decoded outputs match independent fixture oracles; maximum observed residual was zero on the fixture platform. Inversion and bias drift are rejected. 29 checks passed using an injected independent oracle/store fixture, not the actual extension runtime. Native real-store qualification is pending. Implementation at 6122b7424b92e9386dfb881249d6aed1870c75a4. No continuous-domain proof, learned model, vector support, evolutionary training or automatic publication is claimed.
+
+Native verification: [v0.13 run 48462618889](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462618889) passed on Linux and Windows, including 18 migration checks using distinct test pins with the same implementation. [v0.14 run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) reported success including candidate qualification.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -214,8 +227,10 @@ Native verification update: v0.12 extension bundle transfer and recovery passed 
 | v0.10 witness assertions | 39 |
 | v0.11 dynamic registration fixture assertions | 23 |
 | v0.12 native extension bundle assertions | 20 |
+| v0.13 native migration assertions | 18 |
 | v0.14 candidate pipeline fixture assertions | 68 |
-| Cumulative research assertions (excluding v0.6 filesystem fixture, native harness, and pending migration checks) | 43,760 |
+| v0.15 cosine adapter fixture assertions | 29 |
+| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,807 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -238,8 +253,8 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration implemented, native qualification pending; v0.14 non-publishing candidate qualification, explicit publication and affine synthesis implemented. Next connect structural evolution and broader generators to this pipeline. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
-5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 non-publishing candidate qualification, explicit publication and affine synthesis implemented. Next connect structural evolution and broader generators to this pipeline. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
+5. [Initial cosine adapter v0.15] Qualify native cosine experiments, integrate explicit candidate publication, add vector representations and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
