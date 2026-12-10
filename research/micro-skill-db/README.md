@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.13. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.14. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -178,7 +178,7 @@ Limits: 256 input combinations total across the closure, 8 MiB capsule, existing
 
 Native v0.12 qualification: [run 48461487170](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461487170) passed on Ubuntu and Windows, including 20 extension-bundle checks and all earlier tests. The cumulative count excludes the 22 storage checks and 57 native harness checks.
 
-## v0.13 candidate pipeline and verified affine synthesis
+## v0.14 candidate pipeline and verified affine synthesis
 
 The [candidate pipeline](msdb-candidate.mjs) separates qualification from publication. It uses a read-through overlay on the existing extension store: existing dependencies remain available, but candidate writes are intercepted. No capability is published during preview. Destination directories may be created.
 
@@ -193,7 +193,7 @@ The affine generator evaluates the declared program at the lower corner of its f
 
 Reports retain the candidate definition, engine fingerprint, expected immutable record hash and qualification evidence. Explicit publication verifies report integrity, reruns qualification against current dependencies, checks the immutable identity, and verifies the resulting record hash. Report hashes do not authenticate publishers; this is a trusted-local pipeline. Existing extension runtime sources are unchanged, preserving their fingerprint. Affine generation currently targets previously unused identities; publishing an identical qualified report is idempotent. Work limits and semantics are inherited from the extension engine. No arbitrary executable code or automatic promotion.
 
-v0.13 checkpoint c0c88f363b01d2cece359deb320ff92ae1a77cdc: 68 assertions passed against retrieved extension/neural source with a memory store and synthetic digest. The synthesized network for 2a+b has weights [2,1] and bias 0, passed all 49 input cases, and was explicitly published; a nonlinear multiplication candidate was rejected with counterexample [-2,-2], expected 4, actual 3. A subsequent capability reused the published skill. Two skills were published in the fixture. Native CI added at a554e46a0cd750d06728141741f0dc9e1d5e6117; pending independent result verification.
+v0.14 checkpoint c0c88f363b01d2cece359deb320ff92ae1a77cdc: 68 assertions passed against retrieved extension/neural source with a memory store and synthetic digest. The synthesized network for 2a+b has weights [2,1] and bias 0, passed all 49 input cases, and was explicitly published; a nonlinear multiplication candidate was rejected with counterexample [-2,-2], expected 4, actual 3. A subsequent capability reused the published skill. Two skills were published in the fixture. Native CI added at a554e46a0cd750d06728141741f0dc9e1d5e6117; pending independent result verification.
 
 Native verification update: v0.12 extension bundle transfer and recovery passed on both Ubuntu and Windows ([run 48461487170](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461487170)), including all earlier integration steps.
 
@@ -214,7 +214,8 @@ Native verification update: v0.12 extension bundle transfer and recovery passed 
 | v0.10 witness assertions | 39 |
 | v0.11 dynamic registration fixture assertions | 23 |
 | v0.12 native extension bundle assertions | 20 |
-| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,692 |
+| v0.14 candidate pipeline fixture assertions | 68 |
+| Cumulative research assertions (excluding v0.6 filesystem fixture, native harness, and pending migration checks) | 43,760 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -237,7 +238,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration implemented, native qualification pending, then connect capability generators and structural evolution to explicit qualification and publication. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration implemented, native qualification pending; v0.14 non-publishing candidate qualification, explicit publication and affine synthesis implemented. Next connect structural evolution and broader generators to this pipeline. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
