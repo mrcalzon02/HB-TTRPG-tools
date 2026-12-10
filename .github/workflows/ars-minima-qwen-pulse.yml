@@ -39,6 +39,26 @@ jobs:
           trap 'kill "$PID" 2>/dev/null || true; cat server.log' EXIT
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
           xvfb-run -a node research/micro-skill-db/tools/qwen_pulse_test.mjs proof
+      - name: Compare aligned prompt variants and negative control
+        run: |
+          python research/micro-skill-db/tools/qwen_pulse_compare.py --selftest
+          python research/micro-skill-db/tools/qwen_pulse_session.py model.gguf tokenizer.json proof/variant --prompt '1+2=' --steps 1
+          BASE=$(find proof/sessions -name pulse-00 -type d | head -n 1)
+          test -n "$BASE"
+          python research/micro-skill-db/tools/qwen_pulse_compare.py "$BASE" "$BASE" proof/identity-comparison.json
+          python research/micro-skill-db/tools/qwen_pulse_compare.py "$BASE" proof/variant/pulse-00 proof/variant-comparison.json
+          python - <<'PY'
+          import json
+          a=json.load(open('proof/identity-comparison.json'))
+          b=json.load(open('proof/variant-comparison.json'))
+          assert a['firstRecordedDivergence'] is None
+          assert a['output']['jensenShannonNats']==0
+          assert all(s['metrics']['deltaRms']==0 for s in a['stages'])
+          assert len(b['changedTokenPositions'])==1
+          assert b['firstRecordedDivergence'] is not None
+          assert len(b['stages'])==363
+          print('Paired trace comparison and identity control passed')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
