@@ -1,0 +1,51 @@
+name: Ars Minima independent decoder adapter qualification
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/neural_decoder_adapter.py'
+      - '.github/workflows/ars-minima-neural-adapter.yml'
+permissions:
+  contents: read
+jobs:
+  adapter:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: qwen2
+            url: https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf
+            sha: 1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32
+          - id: smollm2
+            url: https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
+            sha: ed5fa30c487b282ec156c29062f1222e5c20875a944ac98289dbd242e947f747
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire exact specimen
+        env:
+          MODEL_URL: ${{ matrix.url }}
+          MODEL_SHA: ${{ matrix.sha }}
+        run: |
+          curl -fL --retry 2 --max-time 240 "$MODEL_URL" -o model.gguf
+          echo "$MODEL_SHA  model.gguf" | sha256sum --check
+      - name: Install decoder and independent reference
+        run: |
+          pip install gguf numpy
+          pip install --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.16 || CMAKE_BUILD_PARALLEL_LEVEL=2 CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_CUDA=OFF" pip install llama-cpp-python==0.3.16
+      - name: Qualify actual architecture-specific execution
+        run: |
+          python research/micro-skill-db/tools/neural_decoder_adapter.py model.gguf proof --qualify
+          pip freeze > proof/environment.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-adapter-${{ matrix.id }}-evidence
+          path: proof/
