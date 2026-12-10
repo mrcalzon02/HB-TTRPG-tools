@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.7. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.8. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -32,6 +32,8 @@ node research/micro-skill-db/msdb-structure.mjs --sensitivity math.mul@1
 - v0.6 [persistent store](msdb-store.mjs): immutable SHA-256 objects, versioned references, audit, explicit orphan recovery, saved-macro search and dispatch.
 
 - v0.7 [recursive composition](msdb-compose.mjs): immutable macro references, runtime source fingerprint, typed dependency expansion, composition audit and recovery preflight.
+
+- v0.8 [portable capability bundles](msdb-bundle.mjs): complete pinned dependency closure, bundle and record integrity, destination preflight, immutable incremental import and explicit retry.
 
 ## Local persistent capability library
 
@@ -77,6 +79,20 @@ Example composition.json, using the graph.json above. Replace REPLACE_WITH_HASH 
 
 Compositions reference exact stored record hashes and versioned IDs. The runtime pin is a SHA-256 fingerprint of all seven participating module source files. Changing any of those files blocks existing composed records until explicitly re-registered under a new version. This is an intentionally strict prototype policy; no migration or compatibility negotiation yet. It does not authenticate publishers, pin the Node executable or retroactively pin v0.6 extracted records when run alone. Composition requires range-proven inputs and validates every macro boundary before flattening. Maximum recursion depth 12, visits 256, expanded nodes 128, calls per manifest 128. The dependency audit distinguishes missing or mismatched dependencies from valid closures. Recovery checks the closure before publishing a missing reference.
 
+## Offline capability transfer
+
+Use the same runtime version on both systems. A bundle is a data-only JSON document; it does not contain executable modules, learned weights, or credentials.
+
+```sh
+node research/micro-skill-db/msdb-bundle.mjs --selftest
+node research/micro-skill-db/msdb-bundle.mjs --export ./local-msdb macro.layered@1 layered.bundle.json
+node research/micro-skill-db/msdb-bundle.mjs --preflight ./worker-msdb layered.bundle.json
+node research/micro-skill-db/msdb-bundle.mjs --import ./worker-msdb layered.bundle.json
+node research/micro-skill-db/msdb-compose.mjs --run ./worker-msdb macro.layered@1 '[3,4,2,5]'
+```
+
+Export refuses to overwrite an existing file. The bundle includes a strict participating-runtime fingerprint, root identity/hash, dependency-first records, each exact serialized record hash, and a hash of the complete bundle body. Import verifies closure, order, hashes, contracts, and destination conflicts before publishing records. Limits: 8 MiB bundle, 1 MiB per record, 129 records, depth 12, plus the existing composition limits. Identical records are reused. Publication is atomic per individual immutable object/reference, not across the bundle; a partial import may remain after an I/O failure. Retry the same bundle to reuse completed entries. Preflight is not a lock; concurrent conflicts still fail closed at publication. No signatures, authorization, migration, automatic synchronization or untrusted-code sandbox are provided. A copied bundle requires an independently installed compatible runtime. The seven-module execution fingerprint does not include the transfer utility itself.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -89,10 +105,14 @@ Compositions reference exact stored record hashes and versioned IDs. The runtime
 | v0.6 local filesystem fixture assertions | 22 |
 | v0.7 composition fixture assertions | 1,350 |
 | v0.1–v0.5 + v0.7 research assertions | 43,189 |
+| v0.8 bundle fixture assertions | 366 |
+| Cumulative research assertions (excluding v0.6 filesystem fixture) | 43,555 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
 
 v0.7 checkpoint 91b1ff2875059d30ddcd0f2853cff5307b278f82: 1,350 composition assertions passed against retrieved committed source using actual v0.1–v0.5 functions and an injected in-memory store fixture with synthetic hashes. The 41,839 previous research assertions passed again. The real filesystem and SHA-256 composition integration, native CLI, runtime fingerprint calculation, and changed v0.6 object-lookup path are not independently executed. Local Node v22.16.0 is present but GitHub DNS resolution still fails. The combined native test entry point is included, not yet verified.
+
+v0.8 checkpoint ae59f04c078687866b57f3c9e7ab62eeb311c627: 366 new assertions passed using the retrieved v0.1–v0.7 execution functions, an injected memory store and a deterministic synthetic digest (not SHA-256). A three-record dependency closure round-tripped, with 343 input combinations matching the reference. Tampering, missing/extra records, duplicate IDs, order mismatch, runtime mismatch, conflict and simulated interrupted import were exercised. The 41,839 v0.1–v0.5 assertions also passed again. The native SHA-256, filesystem and CLI paths are included but not independently run in this cycle. The 1,350 v0.7 assertions are carried forward from their previous run.
 
 ## Research boundaries
 - Hand-authored neural circuits, not trained models. Runtime reference oracles are retained.
@@ -104,7 +124,7 @@ v0.7 checkpoint 91b1ff2875059d30ddcd0f2853cff5307b278f82: 1,350 composition asse
 
 ## Consolidated development queue
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; independent Node/CI verification outstanding.
-2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Next verify actual combined CLI and filesystem/SHA integration, add dependency-aware portability and explicit version migration, and independently verify artifact provenance.
+2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Next verify actual combined CLI and filesystem/SHA integration, add explicit version migration, and independently verify artifact provenance.
 3. Add exact Boolean/threshold equivalence on bounded domains; strengthen polynomial budgets and adversarial tests.
 4. Extend mutation searches to coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
