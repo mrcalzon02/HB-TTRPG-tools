@@ -72,3 +72,5 @@ jobs:
         run: node research/micro-skill-db/msdb-recognition.mjs --selftest
       - name: Portable exact evolutionary state and dependency transfer
         run: node research/micro-skill-db/msdb-state-bundle.mjs --selftest
+      - name: Unified capability index across all five catalog sources
+        run: node research/micro-skill-db/msdb-index.mjs --selftest
