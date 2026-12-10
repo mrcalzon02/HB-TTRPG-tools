@@ -1,0 +1,49 @@
+name: Ars Minima model archive inventory
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/model_archive_index.py'
+      - '.github/workflows/ars-minima-model-archive.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoder
+        run: pip install gguf numpy matplotlib
+      - name: Acquire verified specimen and duplicate alias
+        run: |
+          mkdir source
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o source/model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  source/model.gguf' | sha256sum --check
+          ln source/model.gguf source/alias.gguf
+      - name: Map and resume archive
+        run: |
+          python research/micro-skill-db/tools/model_archive_index.py source proof --map-all
+          python research/micro-skill-db/tools/model_archive_index.py source proof --map-all
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('proof')
+          inv=list((p/'inventories').glob('*.json'))
+          assert len(inv)==1
+          r=json.loads(inv[0].read_text())
+          assert r['filesDiscovered']==2 and r['uniqueModels']==1 and not r['errors']
+          m=r['models'][0]
+          assert m['tensorCount']==291 and m['storedScalars']==630167424 and m['atlas']=='mapped'
+          assert m['aliases']==['alias.gguf','model.gguf']
+          assert r['sourceBytesScanned']==2*r['uniqueSourceBytes']
+          print('ARCHIVE_VERIFIED',m['tensorCount'],m['storedScalars'],m['atlasSha256'])
+          PY
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  source/model.gguf' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-archive-index-and-atlas-proof
+          path: proof/
