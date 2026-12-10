@@ -108,3 +108,5 @@ jobs:
         run: node research/micro-skill-db/msdb-selection-policy.mjs --selftest
       - name: External managed campaign history anchoring and rollback detection
         run: node research/micro-skill-db/msdb-campaign-anchor.mjs --selftest
+      - name: Host-specific capability benchmarking and observation readback
+        run: node research/micro-skill-db/msdb-benchmark.mjs --selftest
