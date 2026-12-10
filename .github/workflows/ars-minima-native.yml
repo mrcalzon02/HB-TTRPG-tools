@@ -118,3 +118,5 @@ jobs:
         run: node research/micro-skill-db/msdb-allocation-suite.mjs --selftest
       - name: Structural resource accounting across capability representations
         run: node research/micro-skill-db/msdb-resources.mjs --selftest
+      - name: Qualified topology regrowth and matched recovery experiments
+        run: node research/micro-skill-db/msdb-regrowth.mjs --selftest
