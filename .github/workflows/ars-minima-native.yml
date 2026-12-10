@@ -100,3 +100,5 @@ jobs:
         run: node research/micro-skill-db/msdb-campaign.mjs --selftest
       - name: Unified six-source catalog and strict macro-skill invocation
         run: node research/micro-skill-db/msdb-unified.mjs --selftest
+      - name: Persistent campaign policy and recoverable successor approvals
+        run: node research/micro-skill-db/msdb-managed-campaign.mjs --selftest
