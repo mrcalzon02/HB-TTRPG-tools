@@ -44,13 +44,15 @@ def run(model,tokenizer_path,prompt,steps,out,chat=False,overlay=None):
 
 def serve(model,tokenizer,root,port):
     root.mkdir(parents=True,exist_ok=True)
-    page=Path(__file__).with_name("qwen_pulse_viewer.html").read_bytes()
+    pages={"/": "qwen_pulse_viewer.html","/index.html":"qwen_pulse_viewer.html","/workstation":"neural_workstation.html",**{"/"+name:name for name in ("qwen_proximal_viewer.html","qwen_pulse_viewer.html","qwen_comparison_viewer.html","qwen_scalar_viewer.html")}}
+    pages={key:Path(__file__).with_name(name).read_bytes() for key,name in pages.items()}
     class Handler(BaseHTTPRequestHandler):
         def send_json(self,status,data):
             b=json.dumps(data,separators=(",",":"),allow_nan=False).encode()
             self.send_response(status);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(b)));self.send_header("Cache-Control","no-store");self.end_headers();self.wfile.write(b)
         def do_GET(self):
-            if self.path not in ("/","/index.html"):self.send_error(404);return
+            if self.path not in pages:self.send_error(404);return
+            page=pages[self.path]
             self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(page)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(page)
         def do_POST(self):
             if self.path!="/trace":self.send_error(404);return
