@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.29. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.30. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -468,6 +468,22 @@ At ded304ebd46b40d948f4d70c33e4ec8b1e16f338, 28 assertions passed using retrieve
 
 Native verification update: [run 48473133532](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48473133532) passed on Windows and Ubuntu, including v0.26 portable checkpoint reference closures and v0.27 neural isolation.
 
+## v0.30 portable exact evolutionary state
+
+```sh
+node research/micro-skill-db/msdb-state-bundle.mjs --selftest
+node research/micro-skill-db/msdb-state-bundle.mjs --pack ./local-extensions state-3.json EXPECTED_STATE_HASH portable-state.json
+node research/micro-skill-db/msdb-state-bundle.mjs --preflight ./worker-extensions portable-state.json EXPECTED_STATE_HASH
+node research/micro-skill-db/msdb-state-bundle.mjs --unpack ./worker-extensions portable-state.json EXPECTED_STATE_HASH restored-state.json
+node research/micro-skill-db/msdb-vector-resume.mjs --advance ./worker-extensions restored-state.json final.json EXPECTED_STATE_HASH 8
+```
+
+The envelope transports the exact v0.28 search state and pinned scalar reference dependency closures. An independently trusted state hash is mandatory for packing, preflight and unpacking; an envelope hash alone does not authenticate the state. Preflight checks the complete dependency set, reconstructs it in a scratch store, and independently replays the saved generation prefix before destination publication. Import deduplicates shared records, verifies destination replay, and restores the immutable state file. Resume preserves PRNG, visited keys, histories and remaining budgets. Import can be retried after a partial publication; it is not a global transaction. No remote worker orchestration, cross-engine transport, automatic merge of divergent populations or signed provenance. Envelope capped at 8 MiB, eight roots and 64 unique records. Exact replay requires compatible numerics.
+
+Source at ebe9956d608164fb21431c56c34e91aae5c27640. Function-body syntax checked; native test pending. The test is designed to compare an uninterrupted eight-generation source search with a three-generation state transferred to a distinct filesystem reference store and continued to completion; verifies shared dependencies, deterministic repacking, conflicts, altered state, independently replayed forged history and interrupted-import recovery. No new test assertions counted until execution. No existing runtime/search fingerprint changed.
+
+Native readback: v0.28 exact recovery passed both platforms ([run 48475715591](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48475715591)); v0.29 catalog recognition passed its native workflow ([run 48475841693](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48475841693)). Concurrent catalog-index work preserved separately.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -527,7 +543,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse implemented. Next add unified catalog indexing, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact generation-boundary recovery fixture passed, native qualification pending. Next exact-state transport, durable lineage and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state dependency transport implemented, native qualification pending. Next cross-process transport proof, distributed work coordination, durable lineage and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
