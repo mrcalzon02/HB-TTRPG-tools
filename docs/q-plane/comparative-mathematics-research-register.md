@@ -482,3 +482,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 55. N08d — joint observer and source phase covariance
 
 [Assertions A73–A75](inverse-n08d-frame-uncertainty.md) · [Module](../../tools/q-plane/inverse-frame-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n08d.test.mjs). Correlated observer/source perturbations, local orientation modes, exact PSD/rank and compact tangent constraints, explicit input order and Jacobians. 282 in-session checks across 34 fixtures and controls. Recurring CI extended, independent pending. No full joint recovery, finite-frame inference or empirical validation. N08e/N08f/N09/S04/E08 open.
+
+
+### N08d independent verification receipt
+
+[Run 48444006451](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48444006451), job 148802757961, commit 83e949c5f10883d6c5787696b2ad688db97510c1: success. Node v22.23.5, 140531 assertions across 32 suites, 22519 ms summed subprocess elapsed, 128696 KiB maximum individual RSS. N08d 282 assertions, 825 ms, 105184 KiB. No controlled performance comparison or physical validation.
+
+## 56. N08e — signed normal Delta and directional adherence horizon
+
+[Assertions A76–A78](inverse-n08e-delta-adherence.md) · [Module](../../tools/q-plane/delta-adherence.mjs) · [Regression](../../tests/q-plane-inverse-n08e.test.mjs). Exact continuous Bernstein enclosures under declared deterministic pointwise errors; signed maximum and absolute maximum squared; candidate peak cells and bounded first nonadherence, explicit unresolved/right-censored cases. 8030 in-session checks across 48 fixtures and controls. Recurring CI extended, independent pending. No universal Q Delta replacement or physical threshold law. N08f/N09/S04/E08 open.

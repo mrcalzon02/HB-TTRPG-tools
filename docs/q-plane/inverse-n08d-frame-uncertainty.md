@@ -13,3 +13,8 @@ Experimental tools/q-plane/inverse-frame-uncertainty.mjs propagate(scope,frame,s
 
 ## Verification
 282 exact in-session checks, 34 generated fixtures (seed 0x514e3864), dimensions 1–32, rotated/reflected axes, correlated rank-deficient Gram factors, independent N08 covariance and N07f variation comparisons, common-mode cancellation, anticorrelation, scale/rotation at pole and invalid domains. Counts {"valid joint covariance":34,"rank bound":34,"input order dimension":34,"independent factor propagation":34,"constraint covariance":34,"N08 compact covariance equivalence":34,"N08 nominal equivalence":34,"N07f variation equivalence":34,"common position and center cancellation":1,"opposed center error amplifies position":1,"scale uncertainty at pole":1,"rotation uncertainty at pole":1,"deterministic rank zero":1,"nonorthogonal rejected":1,"nonskew rejected":1,"indefinite rejected":1,"asymmetry rejected":1,"wrong shape rejected":1}. Recurring runner extended; independent hosted result pending. Next N08e uncertainty in maximum Delta, N08f adaptive method selection, N09 gravity, S04/E08 open.
+
+
+### N08d independent verification receipt
+
+[Run 48444006451](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48444006451), job 148802757961, commit 83e949c5f10883d6c5787696b2ad688db97510c1: success. Node v22.23.5, 140531 assertions across 32 suites, 22519 ms summed subprocess elapsed, 128696 KiB maximum individual RSS. N08d 282 assertions, 825 ms, 105184 KiB. No controlled performance comparison or physical validation.
