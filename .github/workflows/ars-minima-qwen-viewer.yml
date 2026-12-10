@@ -1,0 +1,52 @@
+name: Ars Minima proximal Qwen viewer
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_proximal_viewer.html'
+      - 'research/micro-skill-db/tools/qwen_viewer_test.mjs'
+      - 'research/micro-skill-db/tools/qwen_overlay.py'
+      - '.github/workflows/ars-minima-qwen-viewer.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  viewer-and-editor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve measured atlas
+        uses: actions/download-artifact@v4
+        with:
+          name: qwen-coder-0.5b-weight-atlas
+          run-id: 48642667631
+          github-token: ${{ github.token }}
+          path: atlas
+      - name: Install browser dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Headed viewer navigation and overlay export
+        run: xvfb-run -a node research/micro-skill-db/tools/qwen_viewer_test.mjs research/micro-skill-db/tools/qwen_proximal_viewer.html atlas/weights.json proof
+      - name: Acquire checksum-pinned model
+        run: |
+          pip install gguf numpy
+          curl --fail --location --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Materialize reversible weight overlays
+        run: |
+          python research/micro-skill-db/tools/qwen_overlay.py model.gguf proof/overlay.json proof/materialized
+          python -c "import numpy as n; a=n.load('proof/materialized/tiles.npz'); assert n.all(a['replacement_0']==0); assert n.array_equal(a['replacement_1'],-a['original_1']); print('Actual ablation and inversion verified')"
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-proximal-viewer-proof
+          path: proof/
