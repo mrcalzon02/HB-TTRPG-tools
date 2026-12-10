@@ -38,3 +38,5 @@ jobs:
         run: node research/micro-skill-db/msdb-migrate.mjs --selftest
       - name: Candidate qualification and affine synthesis
         run: node research/micro-skill-db/msdb-candidate.mjs --selftest
+      - name: Quadratic graph-to-neural synthesis
+        run: node research/micro-skill-db/msdb-quadratic.mjs --selftest
