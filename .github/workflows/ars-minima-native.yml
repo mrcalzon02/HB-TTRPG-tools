@@ -32,3 +32,5 @@ jobs:
         run: node research/micro-skill-db/msdb-witness.mjs --selftest
       - name: Dynamic capability registration and extraction
         run: node research/micro-skill-db/msdb-extension.mjs --selftest
+      - name: Dynamic capability bundle transport and recovery
+        run: node research/micro-skill-db/msdb-extension-bundle.mjs --selftest
