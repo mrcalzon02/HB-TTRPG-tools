@@ -1,0 +1,50 @@
+name: Ars Minima matched intervention campaign
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_intervention_campaign.py'
+      - '.github/workflows/ars-minima-qwen-campaign.yml'
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoder
+        run: pip install gguf numpy
+      - name: Acquire immutable source
+        run: |
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Execute matched multi-input campaign
+        run: |
+          python research/micro-skill-db/tools/qwen_intervention_campaign.py model.gguf proof
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('proof')
+          a=json.loads((p/'campaign.json').read_text())
+          m=json.loads((p/'matching.json').read_text())
+          assert a['traces']==28 and a['controlsExact']
+          assert len(a['cases'])==4 and len(a['totals'])==14
+          assert len({tuple(x['tile']) for x in m['controls']})==2
+          for case in a['cases']:
+              assert len(case['arms'])==7
+              assert all(x['deltaExpectedProbability']==0 and x['jsNats']==0 for x in case['arms'] if x['arm'] in ('baseline','sham','restored'))
+          print('MATCHED_CAMPAIGN_VERIFIED')
+          PY
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-matched-intervention-campaign
+          path: proof/
