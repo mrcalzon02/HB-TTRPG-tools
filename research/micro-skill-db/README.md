@@ -270,7 +270,7 @@ node research/micro-skill-db/msdb-vector.mjs --qualify ./local-extensions vector
 
 A vector configuration contains common scalar input ports, shared affine/cosine layers, and an ordered tuple of two to eight named output coordinates. Each coordinate specifies its scalar output port, residual tolerance, reference capability ID and exact immutable reference hash. The final layer has one row and bias per output. Qualification projects each coordinate to the existing scalar cosine checker, then independently evaluates the shared multi-output network against all reference programs on every declared input combination. The vector's ordered results, residuals and intermediate layer traces are available programmatically. The 4,096-case and 2,000,000 candidate-parameter-operation budgets include scalar projections plus joint execution, not total reference qualification work.
 
-Initial experiment: XOR and XNOR share cos(pi*(a+b)), followed by distinct affine output decoders. Separate scalar configurations store 10 parameters; the shared configuration stores 7 (30% reduction), and evaluates one cosine instead of two per joint inference. These are structural counts, not measured runtime speedup. Both coordinates and all four joint input combinations matched independent fixture oracles. Inverted output, wrong reference hash, malformed output shape, duplicate coordinate name, numerical drift and invalid inputs are rejected. 20 checks passed using retrieved scalar cosine functions and a synthetic independent oracle/store fixture. Native extension-store CI pending. Implementation at 7d68a11ea838dcb298ec2f976593b794a22b5c3d.
+Initial experiment: XOR and XNOR share cos(pi*(a+b)), followed by distinct affine output decoders. Separate scalar configurations store 10 parameters; the shared configuration stores 7 (30% reduction), and evaluates one cosine instead of two per joint inference. These are structural counts, not measured runtime speedup. Both coordinates and all four joint input combinations matched independent fixture oracles. Inverted output, wrong reference hash, malformed output shape, duplicate coordinate name, numerical drift and invalid inputs are rejected. 20 checks passed using retrieved scalar cosine functions and a synthetic independent oracle/store fixture. Native extension-store CI passed on both platforms (run 48468141373). Implementation at 7d68a11ea838dcb298ec2f976593b794a22b5c3d.
 
 This is a tuple of bounded discrete outputs, not general tensors or continuous-vector equivalence. It does not publish vector weights into the scalar cosine catalog or extension database. Existing engine fingerprints remain unchanged; no trained network or live LCI deployment is claimed.
 
@@ -291,6 +291,19 @@ Use a fresh versioned identity and a declarative definition or a candidate repor
 At 9c7516eabdb1d0f2b8fc6e7a23a96e5effa422e2, 77 fixture assertions passed using retrieved actual neural, extension, candidate and selector functions with a memory-backed store and synthetic digest. Doubling: 10 to 2 parameters, 12 to 2 estimated operations, 7 input cases. Product: 17 to 9 parameters, 28 to 14 estimated operations, 49 input cases. AND threshold: [8,8], bias -16 became [1,1], bias -2 in three rounds, with unchanged topology; the round budget stopped further search. Across the three experiments 81 unique candidate evaluations included 56 rejections. The doubling/product winners were explicitly published and executed over their full declared domains in the fixture. Native evolution CI added at e6efb9a4fb30be64fc7e9edc34b2702ccfedfb29; result pending.
 
 Native verification update: [run 48467570032](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48467570032) confirmed selector success on Windows and Ubuntu. [Run 48468141373](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48468141373) confirmed the v0.18 vector step on both platforms.
+
+## v0.20 shared cosine vector structural compression
+
+```sh
+node research/micro-skill-db/msdb-vector-compress.mjs --selftest
+node research/micro-skill-db/msdb-vector-compress.mjs --compress ./local-extensions vector.json compressed.json
+```
+
+The compressor proposes removal of hidden units, merging identical affine/cosine units, and merging cosine units whose entire affine phase (weights and bias) is sign-inverted. Cosine is even, so the latter is a candidate for sharing; successor weights are combined and the redundant column removed. Floating-point differences are not assumed away: each accepted change must pass the existing independent-coordinate and joint finite-domain qualification. Greedy ranking minimizes stored parameter count. The initial configuration is retained unchanged. Reports include the accepted lineage, rejected attempts and witnesses, structural counts and stop condition. Default 64 candidate attempts and 8 rounds, capped at 128 and 16 respectively; estimated candidate work capped at 20 million parameter operations, excluding reference execution overhead. No automatic publication, continuous-domain proof, global optimum or measured speedup.
+
+The four-unit XOR/XNOR fixture compressed from 22 to 7 parameters (68.18% reduction), and four cosine activations to one (75% reduction), across three accepted changes: sign-symmetric merge, identical merge and pruning. Ten candidates were evaluated; four were rejected. All four joint inputs matched the original independent reference programs. 21 assertions passed using retrieved cosine/vector functions with synthetic oracle/store fixtures; native qualification pending. Implementation at d0f835ae3e47324d28c9cc2eadbad9f1c41a54c1. No existing runtime sources or fingerprints changed.
+
+Native v0.18 vector qualification passed on Windows and Ubuntu ([run 48468141373](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48468141373)). Concurrent scalar structural evolution v0.19 is retained separately; this module addresses experimental cosine/vector compression rather than replacing it.
 
 ## Evidence ledger
 | Module | Assertions per selftest |
@@ -316,6 +329,7 @@ Native verification update: [run 48467570032](https://github.com/mrcalzon02/HB-T
 | v0.17 selector fixture assertions | 24 |
 | v0.17 cosine library native assertions | 18 |
 | v0.18 vector adapter fixture assertions | 20 |
+| v0.20 vector compression fixture assertions | 21 |
 | v0.19 structural evolution fixture assertions | 77 |
 | Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,062 |
 | Native cross-process harness checks | 57 |
