@@ -666,3 +666,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 76. P02b — reciprocal two-body trajectory evolution
 
 [Pair evolution](particle-p02b-pair-evolution.md) · [Module](../../tools/q-plane/particle-pair-evolution.mjs) · [Regression](../../tests/q-plane-particle-p02b.test.mjs). Direct pair versus reduced-mass kick-drift-kick, moving copper reference and transit, role exchange, recoil, relative Delta and heading diagnostics, conservation and guards. 108 in-session checks across 9 copper fixtures and controls. Shared force law, no continuous clearance or physical validation. Independent pending.
+
+
+### P02b hosted verification receipt
+
+[Run 48482671034](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48482671034), job 148933848058, commit da58f02ceca51a59ccb67198e4a7f330b5cf6b0c: success. Node v22.23.5, 161286 assertions across 53 suites, 39552 ms summed subprocess elapsed, 128688 KiB maximum individual RSS. P02b 108 assertions, 347 ms, 68776 KiB. Synthetic classical controls only.
+
+## 77. P02c — joint reciprocal interaction uncertainty
+
+[Ensemble mechanics](particle-p02c-pair-uncertainty.md) · [Module](../../tools/q-plane/particle-pair-ensemble.mjs) · [Regression](../../tests/q-plane-particle-p02c.test.mjs). Joint weighted initial/endpoint covariance and relative position, common-mode cancellation, both-route eligibility, explicit failed mass and conditional policy. 57 in-session checks across 6 fixtures and controls. No continuous physical uncertainty certificate. Independent pending.
