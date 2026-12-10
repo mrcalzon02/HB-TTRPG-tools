@@ -10,3 +10,8 @@ New inspectExact(scope,input,options) in gravity-nonlinear-bounds.mjs retains N0
 
 ## A120 — verification
 805 exact new checks across 36 generated regions, 324 interior samples, six dimensions, rank deficiency, zero/eight modes, nondyadic and boundary collision, exact KKT and vertex verification, legacy parity, refinement, invalid inputs. Analytic r=(1+t,1-t) exact s range [2,4] with one cell, magnitude [1/4,1/2] at mu=1; nondyadic collision beta=-1/3. Counts {"zero modes":1,"exact correlated clearance":1,"legacy root unresolved":1,"nondyadic exact collision":1,"rank deficient collision":1,"rank deficient clearance":1,"boundary collision":1,"common-mode exact clearance":1,"eight modes boundary optimum":1,"invalid mode cap":1,"nonpositive mu still rejected":1,"exact witness in box":36,"exact extrema attained":36,"independent KKT certificate":36,"global clearance classification":36,"work cap":36,"exact range used in field":36,"legacy unchanged":36,"all vertex extrema enclosed":216,"interior exact radial enclosure":324,"exact global range retained under refinement":1,"deterministic":1}. 2141 previous N09h checks rerun passed. Recurring runner extended; hosted pending. Next N09m certified finite-time gravitational evolution, N09n integrator selection, N10/S04/E08 open.
+
+
+### N09l independent verification receipt
+
+[Run 48475826808](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48475826808), job 148911017658, commit d6b72f0c33028c12bed095254a22eedf7249cbd6: success. Node v22.23.5, 157537 assertions across 47 suites, 51257 ms summed subprocess elapsed, 126000 KiB maximum individual RSS. N09l 805 assertions, 125 ms, 66812 KiB. No finite-time trajectory certificate in N09l.

@@ -622,3 +622,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 70. N09l — exact collision feasibility and radial extrema
 
 [Assertions A118–A120](inverse-n09l-gravity-collision-feasibility.md) · [Module](../../tools/q-plane/gravity-nonlinear-bounds.mjs) · [Regression](../../tests/q-plane-inverse-n09l.test.mjs). Exact convex box KKT minimum, vertex maximum, complete instantaneous collision feasibility, radial bound integration via inspectExact. 805 new checks across 36 regions and controls; 2141 prior rerun. No finite trajectory certificate or runtime advantage. Independent pending. N09m–n/N10/S04/E08 open.
+
+
+### N09l independent verification receipt
+
+[Run 48475826808](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48475826808), job 148911017658, commit d6b72f0c33028c12bed095254a22eedf7249cbd6: success. Node v22.23.5, 157537 assertions across 47 suites, 51257 ms summed subprocess elapsed, 126000 KiB maximum individual RSS. N09l 805 assertions, 125 ms, 66812 KiB. No finite-time trajectory certificate in N09l.
+
+## 71. N09m — validated finite-time gravity evolution
+
+[Assertions A121–A123](inverse-n09m-gravity-validated-evolution.md) · [Module](../../tools/q-plane/gravity-validated-evolution.mjs) · [Regression](../../tests/q-plane-inverse-n09m.test.mjs). Strict interval Picard tube inclusion, continuous conditional clearance, integral endpoint enclosure, dyadic outward rounding, bounded step-halving, explicit certified prefixes. 516 in-session checks across 18 analytical fixtures and controls. Recurring CI extended; independent pending. No sharpness, long-term, or empirical validation claim. N09n–p/N10/S04/E08 open.
