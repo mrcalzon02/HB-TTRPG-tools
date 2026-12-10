@@ -491,3 +491,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 56. N08e — signed normal Delta and directional adherence horizon
 
 [Assertions A76–A78](inverse-n08e-delta-adherence.md) · [Module](../../tools/q-plane/delta-adherence.mjs) · [Regression](../../tests/q-plane-inverse-n08e.test.mjs). Exact continuous Bernstein enclosures under declared deterministic pointwise errors; signed maximum and absolute maximum squared; candidate peak cells and bounded first nonadherence, explicit unresolved/right-censored cases. 8030 in-session checks across 48 fixtures and controls. Recurring CI extended, independent pending. No universal Q Delta replacement or physical threshold law. N08f/N09/S04/E08 open.
+
+
+### N08e hosted status
+
+[Run 48452957836](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48452957836), commit 0809ab291c0da9ab169cdace04510dea45270981: in_progress, conclusion unavailable. No independent assertion total claimed without logs.
+
+## 57. N08f — evidence-aware uncertainty evaluation
+
+[Assertions A79–A81](inverse-n08f-uncertainty-evaluation.md) · [Module](../../tools/q-plane/uncertainty-evaluation.mjs) · [Regression](../../tests/q-plane-inverse-n08f.test.mjs). Tagged evidence, explicit accuracy policy, exact/validated linear selection on supplied ensemble, conditional ellipsoid precision refinement, hard-bounded Delta routing, unsupported conversions rejected. 39 exact in-session integration checks; recurring CI extended, independent pending. No performance or physical prediction claim. N08g/N09/S04/E08 open.

@@ -13,3 +13,8 @@ Experimental tools/q-plane/delta-adherence.mjs inspect(scope,input,depth=6); sco
 
 ## Verification
 8030 exact in-session checks across 48 seeded cubic fixtures (0x514e3865), six dimensions, analytic crossing, exact equality, stationary, reversed, ambiguous, signed negative and interior peak controls; sample containment for bounded perturbations, invalid input. Counts {"analytic crossing bracket":1,"signed maximum exact":1,"absolute maximum squared exact":1,"full prefix adherent":1,"zero velocity nonadherence":1,"opposite heading nonadherence":1,"ambiguous direction retained":1,"negative signed maximum distinguished":1,"interior peak exact":1,"threshold equality adherent":1,"nonunit normal rejected":1,"nonorthogonal normal rejected":1,"zero threshold rejected":1,"negative error rejected":1,"valid generated trajectory":48,"ordered cells":48,"sample signed Delta enclosure":1584,"sample speed enclosure":1584,"sample heading enclosure":1584,"adherence certificate sound":1584,"maximum bound covers sample":1584}. Finite sample tests do not prove continuous enclosure; Bernstein convex-hull and interval derivation provide certificate. Recurring runner extended; independent hosted pending. Next N08f adaptive evaluation method selection, N09 gravity, S04/E08 open.
+
+
+### N08e hosted status
+
+[Run 48452957836](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48452957836), commit 0809ab291c0da9ab169cdace04510dea45270981: in_progress, conclusion unavailable. No independent assertion total claimed without logs.
