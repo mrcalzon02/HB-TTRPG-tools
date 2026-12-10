@@ -74,3 +74,5 @@ jobs:
         run: node research/micro-skill-db/msdb-state-bundle.mjs --selftest
       - name: Unified capability index across all five catalog sources
         run: node research/micro-skill-db/msdb-index.mjs --selftest
+      - name: Independent process exact evolutionary state handoff
+        run: node research/micro-skill-db/msdb-state-native-test.mjs
