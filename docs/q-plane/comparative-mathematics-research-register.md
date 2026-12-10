@@ -595,3 +595,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 67. N09i — structure-preserving gravitational comparison
 
 [Assertions A109–A111](inverse-n09i-gravity-structure-integration.md) · [Module](../../tools/q-plane/gravity-structure-integration.mjs) · [Regression](../../tests/q-plane-inverse-n09i.test.mjs). Conventional RK4 vs velocity-Verlet and compact canonical conjugacy, equal-step and near-equal force count, eight-period analytic orbit controls, invariant drift and independent guards. 222 in-session checks across 24 fixtures and controls. Recurring CI extended; independent pending. No certified numerical/physical error or universal advantage. N09j–m/N10/S04/E08 open.
+
+
+### N09i independent verification receipt
+
+[Run 48469078025](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48469078025), job 148888426914, commit 454f09abf65512887e3ab7aeabd16234e728b29b: success. Node v22.23.5, 156358 assertions across 44 suites, 65480 ms summed subprocess elapsed, 129616 KiB maximum individual RSS. N09i 222 assertions, 3740 ms, 73460 KiB. No certified physical error or measured speed advantage.
+
+## 68. N09j — dynamic referential switching
+
+[Assertions A112–A114](inverse-n09j-gravity-chart-switching.md) · [Module](../../tools/q-plane/gravity-chart-switching.mjs) · [Regression](../../tests/q-plane-inverse-n09j.test.mjs). Direct compact RK4 with bounded accepted-boundary chart changes, conditioning trigger/hysteresis, physical state roundtrip and canonical covector diagnostics, explicit guards and fixed-path parity. 151 in-session checks across 12 fixtures and controls. Recurring CI extended; independent pending. No intermediate-stage switching, uncertainty transport, certified accuracy or physical validation. N09k–m/N10/S04/E08 open.
