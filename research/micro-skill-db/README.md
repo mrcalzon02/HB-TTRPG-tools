@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.11. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.13. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -177,6 +177,25 @@ The capsule includes the old engine fingerprint, dependency closure and exhausti
 Limits: 256 input combinations total across the closure, 8 MiB capsule, existing extension registration and bundle limits. This conservative cap limits repeated per-input requalification; there is no broad-domain migration proof, arbitrary schema conversion or support for changing definitions. Hashes provide integrity, not authentication; use a trusted source runtime and independently communicated capsule hash. The test uses the same implementation with distinct test pins, not two genuinely changed engine implementations. No runtime fingerprint bypass or existing runtime changes. Implementation at facac13d67f69e312c5cd506fb932ac22f2df05b; function-body syntax checked; native CI pending.
 
 Native v0.12 qualification: [run 48461487170](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461487170) passed on Ubuntu and Windows, including 20 extension-bundle checks and all earlier tests. The cumulative count excludes the 22 storage checks and 57 native harness checks.
+
+## v0.13 candidate pipeline and verified affine synthesis
+
+The [candidate pipeline](msdb-candidate.mjs) separates qualification from publication. It uses a read-through overlay on the existing extension store: existing dependencies remain available, but candidate writes are intercepted. No capability is published during preview. Destination directories may be created.
+
+```sh
+node research/micro-skill-db/msdb-candidate.mjs --selftest
+node research/micro-skill-db/msdb-candidate.mjs --qualify ./local-extensions macro.ext.example@1 definition.json report.json
+node research/micro-skill-db/msdb-candidate.mjs --generate-affine ./local-extensions macro.ext.affine@1 definition.json affine-report.json
+node research/micro-skill-db/msdb-candidate.mjs --publish ./local-extensions affine-report.json
+```
+
+The affine generator evaluates the declared program at the lower corner of its finite integer input domain and at neighboring basis points, derives a candidate single-layer identity-activation network, and submits it to exhaustive qualification over the complete declared domain. Singleton input dimensions receive zero weights. Nonlinear programs are not presumed to be affine: a failed equivalence check returns a rejected candidate and reason, without publishing it. This is deterministic synthesis from a supplied executable specification, not discovery from arbitrary neural weights or a learned model.
+
+Reports retain the candidate definition, engine fingerprint, expected immutable record hash and qualification evidence. Explicit publication verifies report integrity, reruns qualification against current dependencies, checks the immutable identity, and verifies the resulting record hash. Report hashes do not authenticate publishers; this is a trusted-local pipeline. Existing extension runtime sources are unchanged, preserving their fingerprint. Affine generation currently targets previously unused identities; publishing an identical qualified report is idempotent. Work limits and semantics are inherited from the extension engine. No arbitrary executable code or automatic promotion.
+
+v0.13 checkpoint c0c88f363b01d2cece359deb320ff92ae1a77cdc: 68 assertions passed against retrieved extension/neural source with a memory store and synthetic digest. The synthesized network for 2a+b has weights [2,1] and bias 0, passed all 49 input cases, and was explicitly published; a nonlinear multiplication candidate was rejected with counterexample [-2,-2], expected 4, actual 3. A subsequent capability reused the published skill. Two skills were published in the fixture. Native CI added at a554e46a0cd750d06728141741f0dc9e1d5e6117; pending independent result verification.
+
+Native verification update: v0.12 extension bundle transfer and recovery passed on both Ubuntu and Windows ([run 48461487170](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461487170)), including all earlier integration steps.
 
 ## Evidence ledger
 | Module | Assertions per selftest |
