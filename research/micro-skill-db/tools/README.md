@@ -67,3 +67,13 @@ python qwen_intervention_study.py model.gguf intervention-study
 ```
 
 The controlled study captures six arms (baseline/sham/ablation/inversion/random-control/restored) and compares actual activation/logit vectors. Its target is predeclared, and its independent expected output is token 18 ('3'). Missing/mismatched overlays are refused by the scalar inspector; when present, the heatmap represents effective dequantized weights, not a rewritten source file. Compare arbitrary original and intervened captures with qwen_pulse_compare.py, which retains both intervention receipts. Native study and headed live-overlay qualification pending at commit time. This is a one-prompt exploratory intervention, not proof of a localized arithmetic skill. See the [roadmap](NEURAL-ATLAS-ROADMAP.md) for fidelity limits and next gates.
+
+## Integrated workstation and matched intervention campaign
+
+Start the loopback server and open http://127.0.0.1:8765/workstation . Load the verified Qwen atlas (original weights.json or archive atlas.json), inspect fixed block coordinates and select a tensor. The editor accepts the same validated atlas, while preserving its own draft state. Live pulse requests can inspect a 16×16 scalar neighborhood and hand the actual receipt to the microscope. The microscope now offers 2D matrix and 3D individual connection views with exact edge-count accounting, selection scope, independent spacing and bounded edge caps.
+
+```sh
+python qwen_intervention_campaign.py model.gguf campaign-001
+```
+
+Load campaign-001/campaign.json into the Campaign results tab or standalone qwen_campaign_viewer.html. Four prespecified arithmetic cases, seven arms each; control tiles matched using discovery baseline weight/contribution energies, not treatment or holdout outcomes. View probability-point changes, JS divergence, rank and evidence hashes. The 28-trace study is exploratory, not a qualified extracted capability. Native campaign and scalar-3D results pending at initial commit; prior workstation and live intervention passed runs 48674062669 and 48673957456. See the roadmap for details and limitations.
