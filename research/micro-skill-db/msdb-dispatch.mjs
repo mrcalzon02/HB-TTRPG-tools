@@ -1,4 +1,4 @@
-/** MSDB v0.31 — unified, live-checked capability invocation.
+/** MSDB v0.33 — unified, live-checked capability invocation.
  * Trusted local interface. Explicit experimental opt-in. No authorization grants.
  * Snapshot metadata is never sufficient to execute an immutable reference.
  */
