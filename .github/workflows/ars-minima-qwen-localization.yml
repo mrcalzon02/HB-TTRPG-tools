@@ -1,0 +1,63 @@
+name: Ars Minima discovery localization and held-out dose response
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_localization*'
+      - '.github/workflows/ars-minima-qwen-localization.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-real-pulse-trace-and-headed-proof
+          run-id: 48648874878
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Install decoder and acquire immutable specimen
+        run: |
+          pip install gguf numpy
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: All projection scan and matched dose response
+        run: |
+          A=$(find evidence -path '*/sessions/*/pulse-00' -type d | head -n 1)
+          B=$(find evidence -path '*/variant/pulse-00' -type d | head -n 1)
+          test -n "$A" && test -n "$B"
+          python research/micro-skill-db/tools/qwen_localization_study.py model.gguf "$A" "$B" proof
+          python - <<'PY'
+          import json,numpy as np
+          from pathlib import Path
+          p=Path('proof')
+          s=json.loads((p/'scan/localization.json').read_text())
+          a=json.loads((p/'study.json').read_text())
+          assert s['matrixCount']==168 and s['tiles']==268800
+          assert len(s['matrices'])==168 and len(s['top32'])==32
+          assert a['traces']==18 and a['controlsExact'] and len(a['totals'])==3
+          assert a['target']['scalars']==a['control']['scalars'] and a['target']['tile']!=a['control']['tile']
+          with np.load(p/'scan/features.npz',allow_pickle=False) as f:
+              assert len(f.files)==168
+              assert all(f[k].shape==(40,40,5) and np.isfinite(f[k]).all() for k in f.files)
+          for c in a['cases']:
+              assert len(c['arms'])==9
+              assert all(x['deltaExpectedProbability']==0 and x['jsNats']==0 for x in c['arms'] if x['group'] in ('baseline','sham','restored'))
+          print('LOCALIZATION_DOSE_VERIFIED')
+          PY
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-localization-dose-evidence
+          path: proof/
