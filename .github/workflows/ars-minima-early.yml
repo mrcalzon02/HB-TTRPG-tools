@@ -1,0 +1,50 @@
+name: Ars Minima early deployment acceptance
+on:
+  push:
+    branches: [ars-minima-early-20261210]
+    paths:
+      - 'research/micro-skill-db/**'
+      - '.github/workflows/ars-minima-early.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  early:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/micro-skill-db
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Early activation, reopen, invocation, observation smoke acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/micro-skill-db/msdb-early.mjs --selftest > early-evidence.json
+          cat early-evidence.json
+          node -e "const r=require('./early-evidence.json'); if(r.checks!==8||r.verification.status!=='passed')process.exit(1)"
+      - name: Create exact source and evidence manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > early-source-commit.txt
+          node --input-type=module -e "import fs from 'node:fs';import path from 'node:path';import{createHash}from'node:crypto';const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);const files=[...walk('research/micro-skill-db'),'early-evidence.json','early-source-commit.txt'].sort();fs.writeFileSync('early-sha256.txt',files.map(p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'  '+p.split(path.sep).join('/')).join('\n')+'\n')"
+      - name: Upload accepted source checkpoint and smoke evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ars-minima-0.57-ea1-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            research/micro-skill-db/
+            early-evidence.json
+            early-source-commit.txt
+            early-sha256.txt
+          if-no-files-found: error
+          retention-days: 30
