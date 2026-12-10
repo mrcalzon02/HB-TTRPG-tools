@@ -115,7 +115,7 @@ Run `node research/micro-skill-db/msdb-native-test.mjs` using Node.js 22. The de
 
 ## v0.10 bounded wide-domain witness search
 
-Run `node research/micro-skill-db/msdb-witness.mjs --selftest` or `node research/micro-skill-db/msdb-witness.mjs --sweep logic.ge@1`. The analyzer retains v0.9 proofs and exhaustive checks, then probes deterministic diagonal, neighboring, endpoint and pairwise inputs when the result is inconclusive. At most 4,096 probes and 2,000,000 parameter operations in this fallback phase; default 1,024 probes. A witnessed difference disproves equivalence; absence of a witness never proves it. The comparison sweep now yields 13 proved and 11 counterexamples, zero inconclusive; AND remains 13 proved and 11 counterexamples. Example: [0,0] with bias -0.25 changes >= from true to false. Multilayer exhaustive checking succeeds on a 25-case narrow domain, while a wide-domain equivalent two-layer configuration remains inconclusive. No candidate is promoted; no runtime fingerprint changes. 39 fixture assertions passed using retrieved neural/threshold functions with imports and CLI wrappers removed; native CI pending.
+Run `node research/micro-skill-db/msdb-witness.mjs --selftest` or `node research/micro-skill-db/msdb-witness.mjs --sweep logic.ge@1`. The analyzer retains v0.9 proofs and exhaustive checks, then probes deterministic diagonal, neighboring, endpoint and pairwise inputs when the result is inconclusive. At most 4,096 probes and 2,000,000 parameter operations in this fallback phase; default 1,024 probes. A witnessed difference disproves equivalence; absence of a witness never proves it. The comparison sweep now yields 13 proved and 11 counterexamples, zero inconclusive; AND remains 13 proved and 11 counterexamples. Example: [0,0] with bias -0.25 changes >= from true to false. Multilayer exhaustive checking succeeds on a 25-case narrow domain, while a wide-domain equivalent two-layer configuration remains inconclusive. No candidate is promoted; no runtime fingerprint changes. 39 fixture assertions passed using retrieved neural/threshold functions with imports and CLI wrappers removed; native CI passed (run 48460042423).
 
 ## v0.11 native dynamic capability registration
 
@@ -141,6 +141,21 @@ Example double.json:
 Use `--register-extracted DIR ID FILE` with a JSON object containing `record` (a v0.5 extracted macro record) and `examples` (independently supplied expected results). The supported DSL operations are add/sub/mul/neg/ge/eq/and/or/not/select/const and content-pinned call. Optional neural configurations use existing identity/square/threshold activation support. Registration exhaustively evaluates all declared inputs (maximum 4,096 combinations) and verifies supplied examples and optional neural equivalence; total shared qualification work budget 2,000,000 steps, graph nodes 64, dependency depth 8, dependency records 32. Evidence and pins are rechecked on load/execute. Qualification is relative to the declared program and examples, not proof of an independently intended semantic specification. Arbitrary code, new activation types, broad-domain proofs, dynamic extension bundle transport, shared storage with older macros, migration, and automatic semantic recognition are not implemented. Runtime source changes require explicit re-registration; no silent promotion.
 
 v0.11 implementation checkpoint 33c9bee5324217a120029bdc1af595fefe822ebc: 23 assertions passed with retrieved committed source, actual base facade and an injected memory store using synthetic hashes. Three registered capabilities (new program/neural double, recursive quadruple, converted extracted graph) were demonstrated. The previous 41,839 base research assertions were rerun and passed. Native extension workflow added at f07b44537d85fb15f7fb86f1a2177bdeb5e9466c; its result must be read back independently. The earlier native v0.9 Linux/Windows qualification is confirmed by run 48459163713.
+
+## v0.12 portable extension bundles
+
+Use a compatible engine installation on each machine:
+
+```sh
+node research/micro-skill-db/msdb-extension-bundle.mjs --selftest
+node research/micro-skill-db/msdb-extension-bundle.mjs --export ./local-extensions macro.ext.quadruple@1 quad.json
+node research/micro-skill-db/msdb-extension-bundle.mjs --preflight ./worker-extensions quad.json
+node research/micro-skill-db/msdb-extension-bundle.mjs --import ./worker-extensions quad.json
+```
+
+The data-only bundle preserves versioned identities, exact record hashes, source engine fingerprint and dependency-first definitions. A scratch store independently requalifies every definition before any capability is published to the destination, verifies reconstructed hashes and checks immutable name conflicts. Existing identical records are reused; interrupted publication can be retried. Export refuses to overwrite an existing file. Preflight may create empty catalog directories but does not publish capabilities to the destination. Bundle size is capped at 8 MiB, dependency depth at 8, and records at 32; existing extension qualification limits apply per registration. Publication is not globally transactional or locked, hashes are not signatures, and scratch requalification does not establish intended semantics beyond the declared program and examples. Same-engine transport only: migration across changed engine fingerprints requires a separate explicit protocol. No existing runtime source was modified. Implementation at 23b0de51e9bfa871ce6e7da5a517c20a28636a25; function-body syntax checked, native selftest pending. 
+
+Native v0.10 verification: run [48460042423](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48460042423) completed successfully on Linux and Windows, including witness tests. The v0.11 workflow at 086bde5e206b88182c7938b795da624191a28157 also reported success ([48461167020](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48461167020)).
 
 ## Evidence ledger
 | Module | Assertions per selftest |
@@ -181,7 +196,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, add extension bundle transport and engine migration, then connect capability generators and structural evolution to explicit qualification and publication. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, qualify v0.12 extension bundle transport and add explicit engine migration, then connect capability generators and structural evolution to explicit qualification and publication. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
