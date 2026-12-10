@@ -1,0 +1,32 @@
+name: Ars Minima native integration
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/**'
+      - '.github/workflows/ars-minima-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/micro-skill-db
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native research, storage and recursive composition
+        run: node research/micro-skill-db/msdb-compose.mjs --selftest
+      - name: Native SHA-256 bundle transfer
+        run: node research/micro-skill-db/msdb-bundle.mjs --selftest
+      - name: Threshold equivalence and coordinated mutations
+        run: node research/micro-skill-db/msdb-threshold.mjs --selftest
