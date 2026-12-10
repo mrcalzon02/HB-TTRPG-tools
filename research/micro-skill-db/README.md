@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.21. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.22. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -324,6 +324,20 @@ The native selftest is designed to retain original and compressed XOR/XNOR varia
 
 Native v0.20 compression verification: [run 48468568675](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48468568675) passed on Windows and Ubuntu, including all preceding regression tests.
 
+## v0.22 seeded population-based neural evolution
+
+The [population engine](msdb-population.mjs) extends v0.19 structural mutations with deterministic seeded proposal ordering, row-level crossover between identical layer shapes and activations, bounded weight/bias perturbations, elitist survival, and topology-signature diversity retention. All surviving individuals pass full existing finite-domain qualification. Diversity is based on activation and dimension signatures, not a proof of behavioral or representational diversity. Crossover between incompatible shapes is rejected. The winner is a regular candidate report and is not automatically published.
+
+```sh
+node research/micro-skill-db/msdb-population.mjs --selftest
+node research/micro-skill-db/msdb-population.mjs --search ./local-extensions macro.ext.population@1 seed.json winner-report.json 9876
+node research/micro-skill-db/msdb-candidate.mjs --publish ./local-extensions winner-report.json
+```
+
+API defaults: population 6, generations 6, candidates 192, seed 12345. Bounds: population 2–12, generations 1–16, evaluated candidates 1–384, unsigned 32-bit seed; each parent contributes at most 128 structural proposals per generation. Buffered topology JSON character count is capped at 8 Mi characters per generation; this is not an actual heap-memory bound. Qualification estimate capped at 20 million parameter/node-case units, excluding dependency, audit and other overhead. The report retains generation membership, parent serials, methods, rejected reasons, evaluation counts and termination condition. The optional winner file contains only the candidate report. Exact reproducibility was tested within one fixture environment with a fixed seed; no cross-platform bitwise determinism claim.
+
+At 2a7357bb598b62d84f556726d15188e247c3400a, 41 assertions passed against committed source with actual existing qualification and mutation functions, an in-memory store and synthetic digest. The product experiment (seed 9876, 8 generations, population 6) evaluated 189 distinct candidates, qualified 46 and rejected 143, including 9 evaluated crossover proposals. Three topology signatures survived from generation 2 onward. Parameters fell from 17 to 9, estimated dense operations from 28 to 14; the winner was published and independently executed across all 25 declared inputs in the fixture. A repeated seeded run returned an identical report. Native population CI added at 9ba4988ab8b04486723313743e59ae7d87b76963; result pending. No fingerprinted runtime changes, measured speedup, global optimum or performance beyond the finite domain claimed.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -350,7 +364,8 @@ Native v0.20 compression verification: [run 48468568675](https://github.com/mrca
 | v0.18 vector adapter fixture assertions | 20 |
 | v0.20 vector compression fixture assertions | 21 |
 | v0.19 structural evolution fixture assertions | 77 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,083 |
+| v0.22 population evolution fixture assertions | 41 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture, native harness and pending vector-library checks) | 44,124 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -373,7 +388,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). Next add deeper polynomial synthesis, population-based evolutionary search, and independently scoped holdout verification; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search implemented. Next add deeper polynomial synthesis, independent specification/holdout protocols, and automatic capability characterization; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication implemented, native qualification pending. Next population-based evolutionary generation and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
