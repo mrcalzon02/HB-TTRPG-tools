@@ -514,3 +514,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 58. N08g — budgeted adaptive Delta refinement
 
 [Assertions A82–A84](inverse-n08g-adaptive-delta.md) · [Module](../../tools/q-plane/delta-adherence.mjs) · [Regression](../../tests/q-plane-inverse-n08g.test.mjs). Exact dyadic goal-directed refinement, independent peak/horizon width targets, bounded work, explicit exhaustion, N08f routing. 2028 new exact in-session checks on 48 generated fixtures and controls; prior N08e 8030 rerun passed. Analytic 9 versus 256 uniform leaves, no wall-clock or universal speed claim. Recurring CI extended; independent pending. N09/N10/S04/E08 open.
+
+
+### N08g independent verification receipt
+
+[Run 48456878347](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48456878347), job 148847106618, commit daee2339b0d4b97af82d03e7a38c73181f070e47: success. Node v22.23.5, 150628 assertions across 35 suites, 24813 ms summed subprocess elapsed, 123204 KiB maximum individual RSS. N08g 2028 assertions, 638 ms, 99980 KiB. No controlled performance comparison or physical validation.
+
+## 59. N09 — conventional Newtonian gravity and compact transport
+
+[Assertions A85–A87](inverse-n09-gravity.md) · [Module](../../tools/q-plane/inverse-gravity.mjs) · [Regression](../../tests/q-plane-inverse-n09.test.mjs). Fixed-center Newtonian control with rational-radius domain, separate physical collision/coordinate pole, energy/angular momentum/eccentricity and residual rates, N07h dynamic compact comparison. 665 exact in-session checks across 72 fixtures and controls; recurring CI extended, independent pending. No finite integration or new gravitational law. N09b/N09c/N10/S04/E08 open.
