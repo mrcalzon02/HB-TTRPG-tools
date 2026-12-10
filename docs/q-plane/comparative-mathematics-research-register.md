@@ -684,3 +684,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 78. P02d — reciprocal spherical Strange Entry
 
 [Entry geometry](particle-p02d-strange-entry.md) · [Module](../../tools/q-plane/particle-strange-entry.mjs) · [Regression](../../tests/q-plane-particle-p02d.test.mjs). Declared 3D orientation, full sphere encoding/decoding, antipodal role exchange, radial approach, linear closest approach geometry, explicit pole and resolution guards. 1451 in-session checks across 160 fixtures and controls. Lab-relative geometry only, no force prediction or physical validation. Independent pending.
+
+
+### P02d hosted verification receipt
+
+[Run 48484741606](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48484741606), job 148940714838, commit f8e51a9dd6bcc475b7b467f8f38f3010cc3cb6b9: success. Node v22.23.5, 162794 assertions across 55 suites, 51128 ms summed subprocess elapsed, 128372 KiB maximum individual RSS. P02d 1451 assertions, 42 ms, 55240 KiB.
+
+## 79. P02e — comparative interaction geometry
+
+[Geometry comparison](particle-p02e-geometry-comparison.md) · [Module](../../tools/q-plane/particle-geometry-comparison.mjs) · [Regression](../../tests/q-plane-particle-p02e.test.mjs). Linear impact, observed accepted endpoint minimum and numerical effective-potential turning bracket; reciprocal copper controls. 246 in-session checks across 24 fixtures and controls. Shared synthetic force; no certified continuum or empirical prediction. Independent pending.
