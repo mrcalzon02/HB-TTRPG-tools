@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.9. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.11. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -117,6 +117,31 @@ Run `node research/micro-skill-db/msdb-native-test.mjs` using Node.js 22. The de
 
 Run `node research/micro-skill-db/msdb-witness.mjs --selftest` or `node research/micro-skill-db/msdb-witness.mjs --sweep logic.ge@1`. The analyzer retains v0.9 proofs and exhaustive checks, then probes deterministic diagonal, neighboring, endpoint and pairwise inputs when the result is inconclusive. At most 4,096 probes and 2,000,000 parameter operations in this fallback phase; default 1,024 probes. A witnessed difference disproves equivalence; absence of a witness never proves it. The comparison sweep now yields 13 proved and 11 counterexamples, zero inconclusive; AND remains 13 proved and 11 counterexamples. Example: [0,0] with bias -0.25 changes >= from true to false. Multilayer exhaustive checking succeeds on a 25-case narrow domain, while a wide-domain equivalent two-layer configuration remains inconclusive. No candidate is promoted; no runtime fingerprint changes. 39 fixture assertions passed using retrieved neural/threshold functions with imports and CLI wrappers removed; native CI pending.
 
+## v0.11 native dynamic capability registration
+
+**Architectural requirement:** MSDB is an extensible capability library, not a hard-coded inventory. New authored, generated, discovered, and evolved capabilities must be registrable without modifying engine source. Every candidate carries a versioned identity, provenance, executable definition, typed contract, qualification evidence, and optional neural implementation. Discovery, qualification, and publication are distinct stages. No automatic promotion of unqualified candidates.
+
+The [extension engine](msdb-extension.mjs) implements this requirement for finite scalar integer/Boolean declarative graphs. The extension namespace is `macro.ext.NAME@VERSION` (an immutable store-compatible identity, not a restriction to multi-operation skills). Use a dedicated extension directory, separate from v0.6–v0.8 macro stores. The extension catalog discovers built-ins and registered extensions; a pinned extension can call another extension. Extracted v0.5 graphs can be converted via the programmatic `registerExtracted` API or CLI. No edits to the built-in neural registry are needed.
+
+```sh
+node research/micro-skill-db/msdb-extension.mjs --selftest
+node research/micro-skill-db/msdb-extension.mjs --register ./local-extensions macro.ext.double@1 double.json
+node research/micro-skill-db/msdb-extension.mjs --list ./local-extensions
+node research/micro-skill-db/msdb-extension.mjs --inspect ./local-extensions macro.ext.double@1
+node research/micro-skill-db/msdb-extension.mjs --run ./local-extensions macro.ext.double@1 '[3]' neural
+node research/micro-skill-db/msdb-extension.mjs --audit ./local-extensions
+```
+
+Example double.json:
+
+```json
+{"description":"Double a bounded integer","provenance":{"origin":"generated","source":"authored arithmetic specification"},"inputs":[{"type":"integer","shape":[],"encoding":"scalar","min":-3,"max":3}],"output":{"type":"integer","shape":[],"encoding":"scalar","min":-6,"max":6},"nodes":[{"id":"d","op":"add","args":["in:0","in:0"]}],"result":"node:d","examples":[{"args":[-3],"expected":-6},{"args":[2],"expected":4}],"neural":{"inputs":[{"type":"integer","shape":[],"encoding":"scalar","min":-3,"max":3}],"output":{"type":"integer","shape":[],"encoding":"scalar","min":-6,"max":6},"topology":[{"weights":[[2]],"bias":[0],"activation":"identity"}]}}
+```
+
+Use `--register-extracted DIR ID FILE` with a JSON object containing `record` (a v0.5 extracted macro record) and `examples` (independently supplied expected results). The supported DSL operations are add/sub/mul/neg/ge/eq/and/or/not/select/const and content-pinned call. Optional neural configurations use existing identity/square/threshold activation support. Registration exhaustively evaluates all declared inputs (maximum 4,096 combinations) and verifies supplied examples and optional neural equivalence; total shared qualification work budget 2,000,000 steps, graph nodes 64, dependency depth 8, dependency records 32. Evidence and pins are rechecked on load/execute. Qualification is relative to the declared program and examples, not proof of an independently intended semantic specification. Arbitrary code, new activation types, broad-domain proofs, dynamic extension bundle transport, shared storage with older macros, migration, and automatic semantic recognition are not implemented. Runtime source changes require explicit re-registration; no silent promotion.
+
+v0.11 implementation checkpoint 33c9bee5324217a120029bdc1af595fefe822ebc: 23 assertions passed with retrieved committed source, actual base facade and an injected memory store using synthetic hashes. Three registered capabilities (new program/neural double, recursive quadruple, converted extracted graph) were demonstrated. The previous 41,839 base research assertions were rerun and passed. Native extension workflow added at f07b44537d85fb15f7fb86f1a2177bdeb5e9466c; its result must be read back independently. The earlier native v0.9 Linux/Windows qualification is confirmed by run 48459163713.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -132,7 +157,8 @@ Run `node research/micro-skill-db/msdb-witness.mjs --selftest` or `node research
 | v0.8 bundle fixture assertions | 366 |
 | v0.9 threshold assertions | 55 |
 | v0.10 witness assertions | 39 |
-| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,649 |
+| v0.11 dynamic registration fixture assertions | 23 |
+| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,672 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -155,7 +181,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Initial coordinated sweep implemented] Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, add extension bundle transport and engine migration, then connect capability generators and structural evolution to explicit qualification and publication. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. Add cosine and vector configurations with explicit error tolerances and representation adapters.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
