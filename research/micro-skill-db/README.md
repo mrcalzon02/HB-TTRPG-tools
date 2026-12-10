@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.35. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.36. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -580,6 +580,24 @@ Limits: at most 16 original inputs, 32 nodes, 16 named graph outputs, 64 argumen
 
 At fc3dd943e341252d81909cb444945fdb739f1061, 31 assertions passed using retrieved real dispatcher/index functions with injected backend fixtures and a synthetic digest. The Boolean graph routed XOR/XNOR coordinates across vector, scalar extension and built-in nodes and matched all four inputs. A separate built-in/legacy integer chain demonstrated explicit range guards, with a deterministic failure at the second node after one completed node. Ambiguous/unsupported vector references, forward edges, duplicate nodes, changed content pins, stale plans, missing opt-in and invalid inputs were exercised. Native selftest prepares a five-node chain spanning all five actual catalog types and checks its result and trace on all four Boolean inputs (12 additional assertions, not counted until native verification). CI added at becb78c644c70caab51a76c86d8793b0b9591974; final module at 218feaea4430253d74badcdd21cc504e69e0ae37. Native v0.33 dispatch and v0.32 handoff passed in [run 48477745600](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48477745600).
 
+## v0.36 persistent coordinator ledger
+
+```sh
+node research/micro-skill-db/msdb-coordinator.mjs --selftest
+node research/micro-skill-db/msdb-coordinator.mjs --init ./ledger ./local-extensions state-0.json TRUSTED_STATE_HASH
+node research/micro-skill-db/msdb-coordinator.mjs --assign ./ledger ./local-extensions job-1 worker-a 3 assignment.json
+node research/micro-skill-db/msdb-work.mjs --execute ./worker-extensions assignment.json TRUSTED_ASSIGNMENT_HASH result.json
+node research/micro-skill-db/msdb-coordinator.mjs --receive ./ledger ./local-extensions result.json
+node research/micro-skill-db/msdb-coordinator.mjs --status ./ledger ./local-extensions
+node research/micro-skill-db/msdb-coordinator.mjs --export-head ./ledger ./local-extensions next-state.json
+```
+
+A local append-only chain of immutable genesis, issue and acceptance events is the authority for current research state. Every event contains the previous event hash, sequence, engine/search fingerprints and content digest. The current head is reconstructed by replay; accepted results are independently verified using v0.34. Exclusive hard-link publication of each numbered event slot provides optimistic conflict detection: concurrent divergent writers cannot replace the same slot, and must reload and retry. Identical events are reusable. No separate mutable head pointer is required. Assignment identities are immutable; repeating an identical request returns its stored assignment, while reusing the ID with different settings fails. Repeated accepted receipts are idempotent; competing results based on an older head are stale. A failed assignment export can be retried by job ID.
+
+Bounds: 64 committed events, 8 MiB per event, 128 additional pending entries. A full scan replays all accepted intervals and can be expensive; no measured performance improvement. Pending temporary files are reported rather than removed. A trusted local filesystem with hard-link support is required. Hash chains alone do not prevent privileged rewriting or tail truncation; retain independent head/event anchors if tamper evidence across restarts is required. No network locking, worker authentication, signed receipts, actual power-loss proof or cross-process contention stress test yet. Source at c58a644df6e08b1e93bf5a358ed0f09d674cc2dd; function-body syntax checked, native qualification pending. The selftest covers reopening, two accepted jobs, competing stale work, retries, changed receipt rejection, pending files, corruption and sequence gaps. Existing runtime fingerprints unchanged.
+
+Native v0.34 worker assignments passed 21 assertions on both platforms ([run 48479733873](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48479733873)); concurrent v0.35 typed cross-backend graph execution passed its native workflow ([run 48479895995](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48479895995)).
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -619,8 +637,9 @@ At fc3dd943e341252d81909cb444945fdb739f1061, 31 assertions passed using retrieve
 | v0.30 unified index fixture assertions | 15 |
 | v0.30 unified index native integration assertions | 5 |
 | v0.33 dispatch fixture assertions | 19 |
+| v0.34 worker assignment native assertions | 21 |
 | v0.35 cross-backend graph fixture assertions | 31 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,458 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,479 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 
@@ -645,7 +664,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution implemented. Next add persistent macro-skill graph registration and portability, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments implemented, native qualification pending. Next serialized coordinator head acceptance, durable lineage, independent branch reconciliation and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator ledger implemented, native qualification pending. Next independent-process contention testing, external ledger anchoring, independent branch reconciliation and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
