@@ -649,3 +649,7 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 73. N09o — exact uncertainty transport across chart transitions
 
 [Assertions A127–A129](inverse-n09o-chart-uncertainty-transport.md) · [Module](../../tools/q-plane/phase-chart-transport.mjs) · [Regression](../../tests/q-plane-inverse-n09o.test.mjs). Exact local tangent covariance transport with PSD/tangent validation and physical roundtrip, exact finite weighted atom transport, chart provenance. 176 in-session checks across 14 configurations and controls. Independent pending. No moving frame uncertainty, hard region or in-flight integration claim. N09p–q/N10/S04/E08 open.
+
+## 74. P01 — multi-particle Q measurement benchmark
+
+[Particle benchmark](particle-p01-measurement-benchmark.md) · [Module](../../tools/q-plane/particle-measurement-benchmark.mjs) · [Regression](../../tests/q-plane-particle-p01.test.mjs). Six species, relativistic vacuum magnetic trajectories, operational Delta/heading adherence, transit time, signed rotation and alias diagnostics, matched-rigidity/neutral ambiguity controls. 1773 in-session checks across 216 tracks. No detector, material or physical validation. P02–P04 and N09p–q/N10/S04/E08 open. N09o hosted verification pending at base read.
