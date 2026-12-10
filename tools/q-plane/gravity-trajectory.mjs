@@ -3,7 +3,7 @@ import * as K from './kernel.mjs';
 function createOrbit(K){
  const {exact,arr,label,integer,R,bad}=K;
  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=v=>Math.hypot(...v),scale=(v,c)=>v.map(x=>x*c),plus=(a,b)=>a.map((x,i)=>x+b[i]),minus=(a,b)=>a.map((x,i)=>x-b[i]),finite=x=>typeof x==="number"&&Number.isFinite(x),positive=x=>finite(x)&&x>0,valid=(a,n)=>arr(a)&&a.length===n&&a.every(finite);
- function compare(scope,input){
+ function compareInternal(scope,input,projected=false){
   if(!exact(scope,["id","frame","unit","dimension"])||!label(scope.id)||!label(scope.frame)||!label(scope.unit)||!integer(scope.dimension,2,32))return bad("scope");
   if(!exact(input,["position","velocity","gravityCenter","coordinateCenter","scale","mu","duration","steps","sampleEvery","minimumRadius","minimumChartDenominator"]))return bad("record");
   const n=scope.dimension,b=n+1,{position:X0,velocity:v0,gravityCenter:G,coordinateCenter:C,scale:a,mu,duration,steps,sampleEvery,minimumRadius,minimumChartDenominator}=input;
@@ -34,9 +34,18 @@ function createOrbit(K){
   }
   let initial;
   try{initial=invariants(X0,v0)}catch(e){return R("undefined",{code:e.message,stage:"initial-physical-state"})}
+  // Tangent lift of radial normalization: D(U/|U|) V.
+  // Only accepted endpoints are projected, not intermediate RK4 stages.
+  function project(y){
+   const U=y.slice(0,b),V=y.slice(b),r=norm(U);
+   if(!positive(r))fail("compact-projection-degenerate");
+   const u=U.map(x=>x/r),v=minus(V,scale(u,dot(u,V))).map(x=>x/r);
+   return check([...u,...v]);
+  }
   function integrate(kind){
-   const compact=kind==="compact",rhs=compact?compactRhs:sourceRhs;let y,step=0,evaluations=0,maxEnergyDrift=0,maxAngularDrift=0,maxSphereDefect=0,maxTangencyDefect=0,minRadius=Infinity,minDenominator=Infinity;
-   const checkpoints=[];
+   const compact=kind!=="source",useProjection=kind==="projected",rhs=compact?compactRhs:sourceRhs;let y,step=0,evaluations=0,maxEnergyDrift=0,maxAngularDrift=0,maxSphereDefect=0,maxTangencyDefect=0,minRadius=Infinity,minDenominator=Infinity;
+   const checkpoints=[];let projectionCount=0,maxPositionCorrection=0,maxVelocityCorrection=0,maxPreProjectionSphereDefect=0,maxPreProjectionTangencyDefect=0;
+   function correct(y){const u=y.slice(0,b),v=y.slice(b),p=project(y);maxPositionCorrection=Math.max(maxPositionCorrection,norm(minus(u,p.slice(0,b))));maxVelocityCorrection=Math.max(maxVelocityCorrection,norm(minus(v,p.slice(b))));maxPreProjectionSphereDefect=Math.max(maxPreProjectionSphereDefect,Math.abs(dot(u,u)-1));maxPreProjectionTangencyDefect=Math.max(maxPreProjectionTangencyDefect,Math.abs(dot(u,v)));check([maxPositionCorrection,maxVelocityCorrection,maxPreProjectionSphereDefect,maxPreProjectionTangencyDefect]);projectionCount++;return p;}
    try{
     if(compact){const s=embed(X0,v0,field(X0));y=[...s.U,...s.V]}else y=[...X0,...v0];
     const counted=y=>{evaluations++;return rhs(y)};
@@ -48,15 +57,26 @@ function createOrbit(K){
      check([maxEnergyDrift,maxAngularDrift,maxSphereDefect,maxTangencyDefect,minRadius]);
      if(step%sampleEvery===0)checkpoints.push({step,time:step*dt,position:X,velocity:v,specificEnergy:h.energy,radius:h.radius});
     }
+    if(useProjection)y=correct(y);
     observe();
-    for(step=1;step<=steps;step++){y=rk4(y,counted);observe()}
-    return {status:"complete",stepsCompleted:steps,rhsEvaluations:evaluations,checkpoints,final:checkpoints.at(-1),diagnostics:{maxAcceptedSpecificEnergyDrift:maxEnergyDrift,maxAcceptedAngularMomentumDrift:maxAngularDrift,minAcceptedRadius:minRadius,maxAcceptedSphereDefect:compact?maxSphereDefect:null,maxAcceptedTangencyDefect:compact?maxTangencyDefect:null,minAcceptedChartDenominator:compact?minDenominator:null}};
-   }catch(e){if(!["gravity-radius-guard","compact-source-infinity-guard","nonfinite-numerical-state"].includes(e.message))throw e;return {status:"stopped",code:e.message,attemptedStep:step,rhsEvaluations:evaluations,checkpoints,final:null,diagnostics:null}}
+    for(step=1;step<=steps;step++){y=rk4(y,counted);if(useProjection)y=correct(y);observe()}
+    return {status:"complete",stepsCompleted:steps,rhsEvaluations:evaluations,checkpoints,final:checkpoints.at(-1),diagnostics:{maxAcceptedSpecificEnergyDrift:maxEnergyDrift,maxAcceptedAngularMomentumDrift:maxAngularDrift,minAcceptedRadius:minRadius,maxAcceptedSphereDefect:compact?maxSphereDefect:null,maxAcceptedTangencyDefect:compact?maxTangencyDefect:null,minAcceptedChartDenominator:compact?minDenominator:null,...(useProjection?{projectionCount,maxPositionCorrection,maxVelocityCorrection,maxPreProjectionSphereDefect,maxPreProjectionTangencyDefect}:{})}};
+   }catch(e){if(!["gravity-radius-guard","compact-source-infinity-guard","nonfinite-numerical-state","compact-projection-degenerate"].includes(e.message))throw e;return {status:"stopped",code:e.message,attemptedStep:step,rhsEvaluations:evaluations,checkpoints,final:null,diagnostics:null}}
   }
   const source=integrate("source"),compact=integrate("compact"),matched=source.checkpoints.slice(0,Math.min(source.checkpoints.length,compact.checkpoints.length)).map((p,i)=>({step:p.step,time:p.time,positionDifference:norm(minus(p.position,compact.checkpoints[i].position)),velocityDifference:norm(minus(p.velocity,compact.checkpoints[i].velocity))}));
   if(matched.some(v=>!finite(v.positionDifference)||!finite(v.velocityDifference)))return bad("comparison-overflow","undefined");
-  return R("ok",{scope,method:"matched-fixed-step-rk4-binary64",input,stepSize:dt,source,compact,comparison:{status:source.status==="complete"&&compact.status==="complete"?"complete":"partial",matched,final:source.final&&compact.final?matched.at(-1):null},limitations:{certifiedErrorBounds:false,continuousCollisionClearanceCertified:false,compactConstraintsProjected:false,symplecticIntegrator:false,physicalValidation:false,movingFrameIncluded:false}});
+  const result={scope,method:"matched-fixed-step-rk4-binary64",input,stepSize:dt,source,compact,comparison:{status:source.status==="complete"&&compact.status==="complete"?"complete":"partial",matched,final:source.final&&compact.final?matched.at(-1):null},limitations:{certifiedErrorBounds:false,continuousCollisionClearanceCertified:false,compactConstraintsProjected:false,symplecticIntegrator:false,physicalValidation:false,movingFrameIncluded:false}};
+  if(!projected)return R("ok",result);
+  const corrected=integrate("projected");
+  function compareRoutes(a,b){
+   const matched=a.checkpoints.slice(0,Math.min(a.checkpoints.length,b.checkpoints.length)).map((p,i)=>({step:p.step,time:p.time,positionDifference:norm(minus(p.position,b.checkpoints[i].position)),velocityDifference:norm(minus(p.velocity,b.checkpoints[i].velocity))}));
+   if(matched.some(v=>!finite(v.positionDifference)||!finite(v.velocityDifference)))return {status:"undefined",code:"comparison-overflow",matched:[],final:null};
+   return {status:a.final&&b.final?"complete":"partial",matched,final:a.final&&b.final?matched.at(-1):null};
+  }
+  return R("ok",{...result,method:"matched-rk4-with-optional-endpoint-tangent-lift-projection",projected:corrected,projectedComparison:{source:compareRoutes(source,corrected),unprojected:compareRoutes(compact,corrected)},projection:{method:"radial-normalization-tangent-lift",initialAndAcceptedEndpoints:true,intermediateStagesProjected:false,exactArithmetic:false,physicalAccuracyGuaranteed:false},limitations:{...result.limitations,compactConstraintsProjected:true,projectionSymplecticCertified:false}});
  }
- return Object.freeze({compare});
+ function compare(scope,input){return compareInternal(scope,input,false)}
+ function compareProjected(scope,input){return compareInternal(scope,input,true)}
+ return Object.freeze({compare,compareProjected});
 }
-export const {compare}=createOrbit(K);
+export const {compare,compareProjected}=createOrbit(K);

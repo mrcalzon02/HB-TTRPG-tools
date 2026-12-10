@@ -559,3 +559,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 63. N09e — gravitational Delta and adherence reconstruction
 
 [Assertions A97–A99](inverse-n09e-gravity-delta.md) · [Module](../../tools/q-plane/gravity-delta.mjs) · [Regression](../../tests/q-plane-inverse-n09e.test.mjs). Exact binary64 checkpoint Hermite reconstruction, N08e continuous interpolant certificates, global maxima and adherence horizon, distinct partial routes. 438 in-session checks across 18 fixtures and controls. Recurring CI extended, independent pending. No physical orbit bound or empirical validation. N09f–h/N10/S04/E08 open.
+
+
+### N09e independent verification receipt
+
+[Run 48462800427](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462800427), job 148867140988, commit 8d54dabf517d6dd6565c6190856c9e89b1d3b9aa: success. Node v22.23.5, 153159 assertions across 40 suites, 51494 ms summed subprocess elapsed, 127912 KiB maximum individual RSS. N09e 438 assertions, 17026 ms, 127828 KiB. No physical orbit certification.
+
+## 64. N09f — endpoint geometric projection
+
+[Assertions A100–A102](inverse-n09f-gravity-projection.md) · [Module](../../tools/q-plane/gravity-trajectory.mjs) · [Regression](../../tests/q-plane-inverse-n09f.test.mjs). Optional tangent-lift radial normalization at initial/accepted RK4 endpoints, three-route matched comparison, geometric/physical drift diagnostics, legacy compatibility. 716 new checks across 54 circular and 9 eccentric fixtures, prior 512 rerun passed. Circular physical error improved 36, worsened 18, equal 0. No symplectic or universal accuracy claim. Recurring CI extended; independent pending. N09g/N09h/N10/S04/E08 open.
