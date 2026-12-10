@@ -577,3 +577,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 65. N09g — bounded referential selection
 
 [Assertions A103–A105](inverse-n09g-referential-selection.md) · [Module](../../tools/q-plane/gravity-referential-selection.mjs) · [Regression](../../tests/q-plane-inverse-n09g.test.mjs). Coarse/fine numerical comparison, explicit tolerances and eligibility, bounded RHS count, deterministic ranking and no silent source fallback. 120 in-session checks across 12 fixtures and controls. Recurring CI extended; independent pending. No certified error, global optimum, dynamic switching or performance claim. N09h/N09i/N10/S04/E08 open.
+
+
+### N09g independent verification receipt
+
+[Run 48467620488](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48467620488), job 148883549561, commit 1a6c294b1121a28ee5de994058a785290397165a: success. Node v22.23.5, 153995 assertions across 42 suites, 44698 ms summed subprocess elapsed, 128172 KiB maximum individual RSS. N09g 120 assertions, 1779 ms, 93832 KiB. No certified physical error or performance advantage.
+
+## 66. N09h — certified nonlinear gravitational uncertainty
+
+[Assertions A106–A108](inverse-n09h-gravity-nonlinear-bounds.md) · [Module](../../tools/q-plane/gravity-nonlinear-bounds.mjs) · [Regression](../../tests/q-plane-inverse-n09h.test.mjs). Shared bounded affine parameter regions, exact correlated relative modes, adaptive clearance refinement, conditional nonlinear force/potential/direction certificates, collision witness versus unresolved distinction. 2141 in-session checks across 36 generated regions and controls. Recurring CI extended; independent pending. No complete collision feasibility, finite trajectory certificate or physical validation. N09i–k/N10/S04/E08 open.
