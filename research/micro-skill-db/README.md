@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.15. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.16. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -210,7 +210,7 @@ Three hand-authored examples: XOR (cos(pi*(a+b)), then (1-z)/2), nested bit iden
 
 Native verification: [v0.13 run 48462618889](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462618889) passed on Linux and Windows, including 18 migration checks using distinct test pins with the same implementation. [v0.14 run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) reported success including candidate qualification.
 
-## v0.15 quadratic graph-to-neural synthesis
+## v0.16 quadratic graph-to-neural synthesis
 
 The [quadratic generator](msdb-quadratic.mjs) propagates exact BigInt polynomial coefficients through declarative integer add, sub, neg, mul and const nodes. Supported intermediate polynomial degree is at most two; coefficient magnitudes are capped at 1,000,000. Unsupported operations or higher degrees are explicitly rejected. The generator builds square-activation hidden units and an identity output using shared diagonal terms or polarization, choosing the smaller supported hidden layer. Affine results use one identity layer. Every candidate must pass the existing exhaustive finite-domain qualification pipeline before explicit publication.
 
@@ -228,7 +228,7 @@ Example product.json:
 
 At e0339fa6f1f70978838f3b821a18021d16f6e8a1, 116 assertions passed against committed source with the actual extension/candidate engines and a memory-backed store using a synthetic digest. The product uses 9 stored parameters (two square units); the mixed quadratic ab+a²−2b+3 uses 17 parameters. Each passed 49 input cases, then was explicitly published and retested. Cubic degree was rejected; a zero polynomial and affine simplification were qualified without publication. The selected construction minimizes hidden units only between two available templates, not all possible architectures. No new runtime activation types, automatic promotion, learned-weight discovery, arbitrary polynomial depth or live LCI integration. Existing runtime pins are unchanged.
 
-Native verification update: [run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) passed on Ubuntu and Windows, including v0.13 migration and v0.14 candidate synthesis. The new quadratic step was added to the same matrix at a333762dda1e36f20d6899715dd0d96fe3c1196e; final v0.15 native status is pending readback.
+Native verification update: [run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) passed on Ubuntu and Windows, including v0.13 migration and v0.14 candidate synthesis. The new quadratic step was added to the same matrix at a333762dda1e36f20d6899715dd0d96fe3c1196e; final v0.16 native status is pending readback.
 
 ## Evidence ledger
 | Module | Assertions per selftest |
@@ -250,7 +250,8 @@ Native verification update: [run 48462804716](https://github.com/mrcalzon02/HB-T
 | v0.13 native migration assertions | 18 |
 | v0.14 candidate pipeline fixture assertions | 68 |
 | v0.15 cosine adapter fixture assertions | 29 |
-| Cumulative research assertions (excluding v0.6 filesystem fixture and native harness) | 43,807 |
+| v0.16 quadratic synthesis fixture assertions | 116 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 43,923 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -273,7 +274,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 non-publishing candidate qualification, explicit publication and affine synthesis implemented. Next connect structural evolution and broader generators to this pipeline. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis implemented. Next connect structural evolution, multilayer polynomial synthesis and threshold synthesis to this pipeline. Extend mutation searches to broader coordinated changes, pruning and holdout verification; preserve domain contracts.
 5. [Initial cosine adapter v0.15] Qualify native cosine experiments, integrate explicit candidate publication, add vector representations and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
