@@ -39,15 +39,30 @@ def contribution(w,x):
     require(np.allclose(reconstructed,expected,rtol=2e-4,atol=5e-4),"group decomposition mismatch")
     return {"inputBounds":ib.tolist(),"outputBounds":ob.tolist(),"rms":[rms(parts[a:z],axis=0).tolist() for a,z in zip(ob[:-1],ob[1:])],"mean":[parts[a:z].mean(axis=0,dtype=np.float64).tolist() for a,z in zip(ob[:-1],ob[1:])],"reconstructionMaxError":err}
 
-def trace(model,ids,focus,out):
+def trace(model,ids,focus,out,overlay=None):
     require(sha(model)==SHA,"source hash mismatch")
     reader=GGUFReader(str(model));ts={t.name:t for t in reader.tensors}
     require(len(ts)==291,"tensor count");require(1<=len(ids)<=32 and all(type(i) is int and 0<=i<151936 for i in ids),"token IDs");require(0<=focus<len(ids),"focus token")
     require(not out.exists(),"output directory already exists")
+    edits=[];overlay_hash=None;affected=0;applied=[]
+    if overlay is not None:
+        from qwen_overlay import validate
+        encoded=json.dumps(overlay,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+        require(len(encoded)<=65536,"overlay size")
+        edits,affected=validate(overlay,ts,SHA);overlay_hash=hashlib.sha256(encoded).hexdigest()
+    by_tensor={}
+    for edit in edits:by_tensor.setdefault(edit[0],[]).append(edit)
     stages=[];raw={};checks=0
     def tensor(name,shape):
         t=ts[name];require(tuple(int(x) for x in reversed(t.shape))==shape,"shape "+name)
-        return np.asarray(dequantize(t.data,t.tensor_type),dtype=np.float32).reshape(shape)
+        w=np.asarray(dequantize(t.data,t.tensor_type),dtype=np.float32).reshape(shape)
+        if name in by_tensor:
+            w=w.copy() # never mutate the memory-mapped source or shared decoder storage
+            for _,i,j,(r0,r1,c0,c1),factor in by_tensor[name]:
+                target=w[r0:r1,c0:c1];before=target.copy();target*=np.float32(factor)
+                require(np.isfinite(target).all(),"nonfinite overlay")
+                applied.append({"tensor":name,"tile":[i,j],"range":[r0,r1,c0,c1],"factor":factor,"scalarCount":int(target.size),"changedScalars":int(np.count_nonzero(target!=before)),"originalSha256":hashlib.sha256(before.astype("<f4").tobytes()).hexdigest(),"replacementSha256":hashlib.sha256(target.astype("<f4").tobytes()).hexdigest()})
+        return w
     def record(block,name,x,parents=(),extra=None):
         nonlocal checks
         require(x.ndim==2 and x.shape[0]==len(ids) and np.isfinite(x).all(),"invalid stage "+name)
@@ -90,9 +105,10 @@ def trace(model,ids,focus,out):
     require(np.isfinite(logits).all(),"nonfinite logits");top=np.argsort(logits)[-20:][::-1]
     raw["24:logits"]=logits;checks+=1
     stages.append({"id":"24:logits","block":24,"name":"logits","parents":[end],"width":len(logits),"rms":float(rms(logits)),"groups":groupstats(logits),"topTokens":[{"id":int(i),"logit":float(logits[i])} for i in top]})
+    require(len(applied)==len(edits) and sum(x["scalarCount"] for x in applied)==affected,"overlay execution coverage")
     require(sha(model)==SHA,"source changed");out.mkdir(parents=True,exist_ok=False)
     np.savez_compressed(out/"activations.npz",**raw)
-    report={"schema":"qwen.pulse-trace@1","modelSha256":SHA,"tokenIds":ids,"focusToken":focus,"stages":stages,"checks":checks,"activationArchiveSha256":sha(out/"activations.npz"),"scope":"Independent float32 dequantized Qwen2 prefill, selected token stage activations, causal attention and grouped linear contributions. Not yet compared against an independent inference runtime. Stage sequence is pedagogical execution order, not physical timing."}
+    report={"schema":"qwen.pulse-trace@1","modelSha256":SHA,"tokenIds":ids,"focusToken":focus,"stages":stages,"checks":checks,"intervention":{"overlaySha256":overlay_hash,"affectedScalars":affected,"applied":applied},"activationArchiveSha256":sha(out/"activations.npz"),"scope":"Independent float32 dequantized Qwen2 prefill, selected token stage activations, causal attention and grouped linear contributions. Not yet compared against an independent inference runtime. Stage sequence is pedagogical execution order, not physical timing."}
     (out/"trace.json").write_text(json.dumps(report,separators=(",",":"),allow_nan=False))
     print("TRACE_COMPLETE",len(stages),checks,"top",report["stages"][-1]["topTokens"][:3],flush=True)
     return report
