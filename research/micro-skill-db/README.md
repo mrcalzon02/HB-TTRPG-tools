@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.36. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.37. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -598,6 +598,20 @@ Bounds: 64 committed events, 8 MiB per event, 128 additional pending entries. A 
 
 Native v0.34 worker assignments passed 21 assertions on both platforms ([run 48479733873](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48479733873)); concurrent v0.35 typed cross-backend graph execution passed its native workflow ([run 48479895995](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48479895995)).
 
+## v0.37 external ledger anchors and concurrent acceptance harness
+
+```sh
+node research/micro-skill-db/msdb-ledger-anchor.mjs --capture ./ledger ./local-extensions anchor.json
+node research/micro-skill-db/msdb-ledger-anchor.mjs --verify ./ledger ./local-extensions anchor.json TRUSTED_ANCHOR_HASH
+node research/micro-skill-db/msdb-coordinator-native-test.mjs
+```
+
+The anchor seals a fully replay-verified ledger prefix: event count, last event hash, research head, generation and engine/search pins. Retain the anchor file and its expected SHA-256 independently of the ledger. Verification permits legitimate append-only extensions but rejects truncation below the anchored count, altered prefix history, invalid chain data and incompatible fingerprints. This is external integrity evidence, not signed provenance or protection against an attacker who controls both the ledger and trusted anchor. Verification is explicit, not yet integrated into every coordinator operation. It does not prevent truncation of unanchored suffixes.
+
+The native harness provisions two competing assignments at the same head and launches their receipt submissions in simultaneous independent Node processes. Exactly one must commit, the other must report a stale assignment or concurrent publication conflict. Reopening must show one acceptance event and one stale job; retries must not add another event. A separate legitimate divergent ledger exercises prefix substitution rejection, and temporary removal of the tail exercises anchored truncation rejection. The harness uses local filesystem processes, not independent hosts, and does not force a collision at a specific instruction or establish power-loss durability.
+
+Anchor source at d130664f2354d59c88f7fee19404b4ae2bb5f8f3; concurrent harness at 0ebc609fc2352db7b614ac3ef432c2213d5eadc7. Function-body syntax checks passed, native contention/anchor qualification pending. Existing fingerprints and coordinator source unchanged. Native v0.36 coordinator passed 22 assertions, and concurrent v0.35 graph execution passed 31 fixture and 12 additional native integration checks, on both platforms in [run 48480175803](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48480175803). Count the additional native checks once, not per OS.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -639,7 +653,9 @@ Native v0.34 worker assignments passed 21 assertions on both platforms ([run 484
 | v0.33 dispatch fixture assertions | 19 |
 | v0.34 worker assignment native assertions | 21 |
 | v0.35 cross-backend graph fixture assertions | 31 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,479 |
+| v0.35 cross-backend graph native integration assertions | 12 |
+| v0.36 coordinator native assertions | 22 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,513 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 
@@ -664,7 +680,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution implemented. Next add persistent macro-skill graph registration and portability, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator ledger implemented, native qualification pending. Next independent-process contention testing, external ledger anchoring, independent branch reconciliation and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments native passed; v0.36 persistent coordinator native passed; v0.37 external anchor and concurrent acceptance harness implemented, native qualification pending. Next guarded coordinator operations, independent branch exploration/reconciliation and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
