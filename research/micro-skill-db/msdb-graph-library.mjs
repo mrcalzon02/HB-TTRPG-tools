@@ -1,4 +1,4 @@
-/** MSDB v0.37 — immutable registered heterogeneous macro-skills.
+/** MSDB v0.38 — immutable registered heterogeneous macro-skills.
  * Portable graph receipts bind live dependencies, not a particular index snapshot.
  * Exhaustive bounded totality and explicit expected examples; no recursive graph calls yet.
  */
