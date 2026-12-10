@@ -541,3 +541,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 61. N09c — certified irrational radius gravity
 
 [Assertions A91–A93](inverse-n09c-gravity-bounds.md) · [Module](../../tools/q-plane/inverse-gravity-bounds.mjs) · [Regression](../../tests/q-plane-inverse-n09c.test.mjs). Shared inverse-radius radical, exact affine force/energy/residual/compact transport enclosures, rational parity and precision controls. 612 exact in-session checks across 48 fixtures and controls. Recurring CI extended; independent pending. No finite trajectory certification or physical validation. N09d–g/N10/S04/E08 open.
+
+
+### N09c independent verification receipt
+
+[Run 48460811704](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48460811704), job 148860424843, commit ddf080dfa980a2d52cff6d2dd7a99131d3d27fa1: success. Node v22.23.5, 152417 assertions across 38 suites, 34674 ms summed subprocess elapsed, 127920 KiB maximum individual RSS. N09c 612 assertions, 781 ms, 100056 KiB.
+
+## 62. N09d — correlated gravitational uncertainty
+
+[Assertions A94–A96](inverse-n09d-gravity-uncertainty.md) · [Module](../../tools/q-plane/gravity-uncertainty.mjs) · [Regression](../../tests/q-plane-inverse-n09d.test.mjs). Exact local gradient coefficients, rational linearized joint acceleration/potential covariance even at irrational radii, correlated center/strength effects, optional scaled N08b directional adapter. 304 in-session checks across 36 fixtures and controls; recurring CI extended, independent pending. No nonlinear bound or physical validation. N09e–g/N10/S04/E08 open.
