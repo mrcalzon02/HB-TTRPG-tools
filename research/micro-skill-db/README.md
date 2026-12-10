@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.30. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.32. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -510,6 +510,18 @@ At dca65f80c454516dd99c6e3e23b5f3d3b7fbed06, 15 assertions passed on the index f
 
 Native verification update: [run 48475841693](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48475841693) passed on Windows and Ubuntu, including persistent capability recognition and exact vector generation-boundary recovery.
 
+## v0.32 independent-process exact evolutionary handoff
+
+```sh
+node research/micro-skill-db/msdb-state-native-test.mjs
+```
+
+The dedicated integration harness invokes the actual extension, exact-recovery and transport CLIs in fresh Node processes with bounded subprocess timeouts and output buffers. It provisions a source capability store, records a generation-three boundary, runs an uninterrupted control, packs the state, preflights a separate empty destination store, imports dependencies and resumes to generation eight. It compares the persisted final state bytes, checks exact state and bundle digests, replays the final state, checks all four truth-table inputs through the destination reference programs, verifies idempotent import and repack, and rejects corruption, incorrect trusted hashes and conflicting output paths without replacing existing files. The harness uses isolated temporary directories on one host, not a networked or cross-OS handoff. Existing execution fingerprints unchanged.
+
+Source at 1e9537b84bdead5646767d2eea8785df426ab762; function-body syntax checked, native subprocess execution pending. Target: 59 prior candidate evaluations, 77 continued, identical final state bytes. The harness is recorded separately from research selftest totals.
+
+Native verification update: [run 48476523301](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48476523301) passed on Windows and Ubuntu, including 27 exact-state transport assertions and the unified index (15 fixture checks plus five native integration checks). Both concurrent v0.30 modules are retained and counted independently; v0.32 reserves a distinct label for the handoff harness.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -545,8 +557,10 @@ Native verification update: [run 48475841693](https://github.com/mrcalzon02/HB-T
 | v0.27 isolation fixture assertions | 51 |
 | v0.28 exact recovery fixture assertions | 21 |
 | v0.29 persistent catalog recognition fixture assertions | 28 |
+| v0.30 exact-state transport native assertions | 27 |
 | v0.30 unified index fixture assertions | 15 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,376 |
+| v0.30 unified index native integration assertions | 5 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,408 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -570,7 +584,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing implemented. Next add freshness verification, unified capability dispatch, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state dependency transport implemented, native qualification pending. Next cross-process transport proof, distributed work coordination, durable lineage and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff harness implemented, native qualification pending. Next distributed work coordination, durable lineage and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
