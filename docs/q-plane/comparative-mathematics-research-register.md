@@ -711,3 +711,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 81. P02g — multidimensional transition uncertainty
 
 [Directional ensemble](particle-p02g-directional-ensemble.md) · [Module](../../tools/q-plane/particle-directional-ensemble.mjs) · [Regression](../../tests/q-plane-particle-p02g.test.mjs). Joint residual/impulse/energy moments, unit-vector directional statistics, second moments, explicit undefined and failed weight, conditional gates, reciprocal copper controls. 61 in-session checks across 6 fixtures and controls. No continuous certification or physical validation. Independent pending.
+
+
+### P02g hosted verification receipt
+
+[Run 48620839662](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48620839662), job 149418351867, commit 67b768116487fdcdd0cfa1e261a9a93b31021846: success. Node v22.23.5, 163352 assertions across 58 suites, 41320 ms summed subprocess elapsed, 128024 KiB maximum individual RSS. P02g 61 assertions, 446 ms, 84752 KiB.
+
+## 82. P03a — atomic electronic reference data and internal energy ledger
+
+[Atomic state data](particle-p03a-atomic-internal-energy.md) · [Module](../../tools/q-plane/atomic-internal-energy.mjs) · [Regression](../../tests/q-plane-particle-p03a.test.mjs). Source-backed thresholds, selected Cu levels and charge states, reciprocal nominal energy accounting, decimal/fraction adapter, charge/electron accounting. 880 in-session checks across 144 paired controls and guards. No transition probabilities or full density model. Independent pending.
