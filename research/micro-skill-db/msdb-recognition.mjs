@@ -1,4 +1,4 @@
-/** MSDB v0.28 — persistent catalog recognition and pinned reuse.
+/** MSDB v0.29 — persistent catalog recognition and pinned reuse.
  * Exhaustive observed-domain comparison with immutable extension references.
  * Bounded reference calls; incomplete or blocked searches never imply novelty.
  * Explicit candidate preparation and publication; no fingerprinted runtime changes.
