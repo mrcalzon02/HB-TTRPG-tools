@@ -765,3 +765,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 87. P03f — screened spherical multi-electron density
 
 [Screened density](particle-p03f-screened-density.md) · [Module](../../tools/q-plane/atomic-screened-density.mjs) · [Regression](../../tests/q-plane-particle-p03f.test.mjs). H and Cu ground-state group density, ionization occupancy, normalized radial distributions, reciprocal point sampling. 564 checks across 80 point fixtures and controls. Integer-n spherical approximation, not external radial density validation. Independent pending.
+
+
+### P03f hosted verification receipt — shelving baseline
+
+[Run 48649595627](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48649595627), job 149521058009, commit 5f069dc92ba87a928f7405a3c5b690589ecc1914: success. Node v22.23.5; 166661 assertions across 64 suites; 77306 ms summed subprocess elapsed; 129536 KiB maximum individual peak RSS; P03f 564 assertions, 89 ms, 58920 KiB. Computational regression evidence only.
+
+## 88. Research shelving and autonomous-local handoff
+
+Owner-directed suspension on 2026-12-10 at verified experimental commit 5f069dc92ba87a928f7405a3c5b690589ecc1914. [Handoff](autonomous-research-handoff.md) · [Machine-readable backlog](autonomous-research-backlog.json). 26 initial work packages / 64 relative complexity units, not time estimates or completion percentages. R00–R02 local readiness and owner authorization precede research resumption; P03g scientific next. No code, scheduling, or live infrastructure changes. Existing CI retained.

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "program": "Q-Plane",
+  "date": "2026-12-10",
+  "status": "shelved-awaiting-local-autonomous-operation",
+  "resumeAuthorizationRequired": true,
+  "autoStart": false,
+  "baseline": {
+    "commit": "5f069dc92ba87a928f7405a3c5b690589ecc1914",
+    "runId": 48649595627,
+    "jobId": 149521058009,
+    "node": "v22.23.5",
+    "assertions": 166661,
+    "suites": 64,
+    "summedSubprocessElapsedMs": 77306,
+    "maxIndividualPeakRssKiB": 129536,
+    "p03f": {
+      "assertions": 564,
+      "elapsedMs": 89,
+      "peakRssKiB": 58920
+    }
+  },
+  "entrypoint": "node scripts/q-plane-verify.mjs",
+  "scope": "documentary handoff only; no execution, schedule, model, or source changes",
+  "weights": {
+    "1": "bounded verification or audit",
+    "2": "bounded implementation and independent controls",
+    "3": "multi-step research/data acquisition and validation",
+    "semantics": "planning complexity units; not hours, completion percentage, or total scientific effort"
+  },
+  "totals": {
+    "packages": 26,
+    "weight": 64,
+    "byTrack": {
+      "readiness": {
+        "packages": 3,
+        "weight": 5
+      },
+      "particle": {
+        "packages": 7,
+        "weight": 18
+      },
+      "material": {
+        "packages": 3,
+        "weight": 8
+      },
+      "measurement": {
+        "packages": 3,
+        "weight": 7
+      },
+      "gravity": {
+        "packages": 4,
+        "weight": 11
+      },
+      "geometry": {
+        "packages": 3,
+        "weight": 7
+      },
+      "foundation": {
+        "packages": 2,
+        "weight": 5
+      },
+      "validation": {
+        "packages": 1,
+        "weight": 3
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "R00",
+      "track": "readiness",
+      "weight": 1,
+      "dependsOn": [],
+      "title": "Reproduce pinned baseline on local runner",
+      "acceptance": "Record exact commit, Node version, 64 suites and 166661 assertions; archive stdout, stderr, timings and memory; distinguish local from hosted receipt.",
+      "status": "not-started"
+    },
+    {
+      "id": "R01",
+      "track": "readiness",
+      "weight": 2,
+      "dependsOn": [
+        "R00"
+      ],
+      "title": "Persistent sandbox and checkpoint recovery",
+      "acceptance": "Demonstrate interrupted synthetic test replay, durable task state, deterministic seeds, bounded retry, resource quotas and no loss of original inputs.",
+      "status": "not-started"
+    },
+    {
+      "id": "R02",
+      "track": "readiness",
+      "weight": 2,
+      "dependsOn": [
+        "R01"
+      ],
+      "title": "Owner-authorized resume gate and evidence workflow",
+      "acceptance": "Demonstrate local autonomous execution without cloud dependency, reviewable diffs, test receipt, isolated candidate, rollback, and owner-approved resume. Do not auto-start research from this manifest.",
+      "status": "not-started"
+    },
+    {
+      "id": "P03g",
+      "track": "particle",
+      "weight": 3,
+      "dependsOn": [
+        "R02"
+      ],
+      "title": "External atomic density reference comparison",
+      "acceptance": "Acquire licensed/versioned numerical radial data for H and Cu with units, method, charge and uncertainty metadata; compare electron count, mean/RMS radius and radial density residuals; keep missing reference data explicit.",
+      "status": "not-started"
+    },
+    {
+      "id": "P03h",
+      "track": "particle",
+      "weight": 2,
+      "dependsOn": [
+        "P03g"
+      ],
+      "title": "Reciprocal density overlap descriptors",
+      "acceptance": "Implement normalized spatial overlap integral with units, symmetry under reference exchange, independent quadrature and convergence; distinguish descriptor from transition probability or force.",
+      "status": "not-started"
+    },
+    {
+      "id": "P03i",
+      "track": "particle",
+      "weight": 3,
+      "dependsOn": [
+        "P03g"
+      ],
+      "title": "Improve isolated-atom spatial representation",
+      "acceptance": "Compare integer-n screened model with reference-backed orbital/radial representations; separate charge, isotope and orientation; reject unsupported states; record validation errors and holdout controls.",
+      "status": "not-started"
+    },
+    {
+      "id": "P03j",
+      "track": "particle",
+      "weight": 3,
+      "dependsOn": [
+        "R02",
+        "P03g"
+      ],
+      "title": "Electronic channel data and conservation audit",
+      "acceptance": "Verify stored spectroscopy constants against primary sources, correct provenance and units; separate threshold, selection rules, and measured/calculated channel data; no inference of probabilities from thresholds.",
+      "status": "not-started"
+    },
+    {
+      "id": "P03k",
+      "track": "particle",
+      "weight": 2,
+      "dependsOn": [
+        "P03j"
+      ],
+      "title": "General isolated final-state accounting",
+      "acceptance": "Specify conservation constraints for electronic transitions with emitted particles, explicit unresolved allocations and independent invariant checks; avoid claiming dynamics or probabilities.",
+      "status": "not-started"
+    },
+    {
+      "id": "P03l",
+      "track": "particle",
+      "weight": 3,
+      "dependsOn": [
+        "R02"
+      ],
+      "title": "Neutral interaction data provenance and applicability",
+      "acceptance": "Catalogue authoritative reference datasets for photon and neutron interaction categories, target and energy domain, uncertainty and license; keep unsupported channels unresolved; no source design, shielding optimization, or nuclear reaction engineering.",
+      "status": "not-started"
+    },
+    {
+      "id": "P03m",
+      "track": "particle",
+      "weight": 2,
+      "dependsOn": [
+        "P03j",
+        "P03l"
+      ],
+      "title": "Expand capability registry and stable kinematics",
+      "acceptance": "Include density and electronic state adapters, distinguish lab from rest-frame observables, improve near-comoving numerical stability, compare explicit selected dispatch against direct backends.",
+      "status": "not-started"
+    },
+    {
+      "id": "P04a",
+      "track": "material",
+      "weight": 2,
+      "dependsOn": [
+        "P03h",
+        "P03i"
+      ],
+      "title": "Multi-atom geometry and provenance",
+      "acceptance": "Represent isolated atom, molecule and crystalline reference as distinct types; periodic geometry and units checked against conventional copper lattice reference; no independent-atom sum claimed as validated solid density.",
+      "status": "not-started"
+    },
+    {
+      "id": "P04b",
+      "track": "material",
+      "weight": 3,
+      "dependsOn": [
+        "P04a"
+      ],
+      "title": "Electronic structure limitations in bulk copper",
+      "acceptance": "Establish source-backed comparison of isolated versus bulk electronic descriptions; record temperature/lattice/disorder assumptions and limits; no empirical conductivity inference from overlap alone.",
+      "status": "not-started"
+    },
+    {
+      "id": "P04c",
+      "track": "material",
+      "weight": 3,
+      "dependsOn": [
+        "P04b",
+        "P03m"
+      ],
+      "title": "Electrical-response benchmark scope",
+      "acceptance": "Compare conventional equilibrium electrical-response reference quantities with a documented passive measurement model; separate proposed Q observables from physical predictions; no hazardous source or exposure experiment.",
+      "status": "not-started"
+    },
+    {
+      "id": "P05a",
+      "track": "measurement",
+      "weight": 2,
+      "dependsOn": [
+        "R02"
+      ],
+      "title": "Synthetic detector observation contract",
+      "acceptance": "Specify timestamp, position, direction, resolution, calibration, dropout and event association; preserve truth versus observed data and deterministic seeds.",
+      "status": "not-started"
+    },
+    {
+      "id": "P05b",
+      "track": "measurement",
+      "weight": 3,
+      "dependsOn": [
+        "P05a",
+        "P03m"
+      ],
+      "title": "Inverse reconstruction and identifiability",
+      "acceptance": "Test matched rigidity, neutral ambiguity, reference exchange, unresolved directions and correlated noise; report confusion/error and ambiguity rather than forced identity.",
+      "status": "not-started"
+    },
+    {
+      "id": "P05c",
+      "track": "measurement",
+      "weight": 2,
+      "dependsOn": [
+        "P05b"
+      ],
+      "title": "Cross-model benchmark and falsification",
+      "acceptance": "Compare conventional baseline with proposed Q features using fixed held-out synthetic cases, calibration and error metrics; publish negative results and do not claim empirical superiority.",
+      "status": "not-started"
+    },
+    {
+      "id": "N09p",
+      "track": "gravity",
+      "weight": 2,
+      "dependsOn": [
+        "R02"
+      ],
+      "title": "Predictive chart switching and guarded recovery",
+      "acceptance": "Retain old path parity; compare fixed and dynamic chart controls; bounded retries from unchanged accepted state, count actual work, explicit failure and no continuous clearance claim.",
+      "status": "not-started"
+    },
+    {
+      "id": "N09q",
+      "track": "gravity",
+      "weight": 3,
+      "dependsOn": [
+        "N09p"
+      ],
+      "title": "Correlation-preserving validated evolution",
+      "acceptance": "Extend N09m interval evolution to retain shared uncertainty where justified; independent analytic enclosures, explicit conditioning and coverage, bounded failure semantics.",
+      "status": "not-started"
+    },
+    {
+      "id": "N09r",
+      "track": "gravity",
+      "weight": 3,
+      "dependsOn": [
+        "N09p",
+        "N09q"
+      ],
+      "title": "Integrate chart uncertainty transport",
+      "acceptance": "Connect N09o chart covariance/finite atom transport to dynamic evolution; verify tangent support, cross-correlation and reciprocal invariants; separate local differential from finite and hard bounds.",
+      "status": "not-started"
+    },
+    {
+      "id": "N10",
+      "track": "geometry",
+      "weight": 2,
+      "dependsOn": [
+        "R02"
+      ],
+      "title": "Unify Strange Entry across inverse and particle geometry",
+      "acceptance": "Reconcile N07e/g directional descriptors, pole events and P02d/f lab geometry; document orientation and time semantics, sphere seam, undefined poles, reciprocal transforms.",
+      "status": "not-started"
+    },
+    {
+      "id": "S04",
+      "track": "geometry",
+      "weight": 2,
+      "dependsOn": [
+        "R02"
+      ],
+      "title": "Resume original spline research register",
+      "acceptance": "Use splined-n-dimensional-research.md as authoritative S04 scope; preserve S01–S03 benchmarks, independently check planted fixtures and certify only justified intervals.",
+      "status": "not-started"
+    },
+    {
+      "id": "S05+",
+      "track": "geometry",
+      "weight": 3,
+      "dependsOn": [
+        "S04"
+      ],
+      "title": "Remaining spline roadmap",
+      "acceptance": "Reconcile remaining S-series including S06 pilot against original staged register; isolate individual experiments, compare conventional splines, prove or bound reconstruction/error claims.",
+      "status": "not-started"
+    },
+    {
+      "id": "E08",
+      "track": "foundation",
+      "weight": 2,
+      "dependsOn": [
+        "R02"
+      ],
+      "title": "Provenance and reproducibility layer",
+      "acceptance": "Complete deferred E08 source/provenance work: assumption IDs, units, data versions, inputs, outputs and exact code/test receipts; map legacy Q/I/E experiments to claims.",
+      "status": "not-started"
+    },
+    {
+      "id": "Q-AUDIT",
+      "track": "foundation",
+      "weight": 3,
+      "dependsOn": [
+        "E08"
+      ],
+      "title": "Formalize Q definitions and comparative mathematics",
+      "acceptance": "Reconcile Q01–Q12 and I01–I06 prime structural identity, fractional progression, referential succession, Strange Entry, Delta, coherence, probability and conflict semantics with conventional mathematical baselines; maintain proof/counterexample ledger.",
+      "status": "not-started"
+    },
+    {
+      "id": "G-REVIEW",
+      "track": "gravity",
+      "weight": 3,
+      "dependsOn": [
+        "N09r",
+        "Q-AUDIT"
+      ],
+      "title": "Gravitational research and hypothesis separation",
+      "acceptance": "Review G01–G03 and conventional Newtonian controls; distinguish coordinate transformations from gravitational hypotheses; specify falsifiable comparison against established models without asserting dark-matter replacement or physical negative dimensions.",
+      "status": "not-started"
+    },
+    {
+      "id": "V01",
+      "track": "validation",
+      "weight": 3,
+      "dependsOn": [
+        "P05c",
+        "P04c",
+        "N10",
+        "S05+",
+        "G-REVIEW",
+        "Q-AUDIT"
+      ],
+      "title": "Integrated evidence review",
+      "acceptance": "Produce traceable claim matrix, reproducible benchmark results, explicit unresolved hypotheses and independent review; empirical validation requires separately approved safe protocol and actual data.",
+      "status": "not-started"
+    }
+  ],
+  "executionPolicy": {
+    "maxActiveWorkPackagesPerWorker": 1,
+    "dependencyGate": "verified predecessor receipts and explicit owner resume authorization",
+    "defaultEvidence": [
+      "base commit",
+      "assumptions and units",
+      "data provenance",
+      "hypothesis and comparator",
+      "seed and input manifest",
+      "raw results",
+      "negative results",
+      "tests and environment",
+      "resource accounting",
+      "reviewable diff and readback"
+    ],
+    "limits": "local operator sets CPU/RAM/disk/time quotas before each run; stop and checkpoint on limits or unavailable data; do not mutate live infrastructure",
+    "researchSafety": "synthetic/computational and public reference-data work only; no physical radiation experiments without separate appropriate authorization and safety review",
+    "schedule": "existing schedules and CI unchanged; no autonomous research scheduling or commissioning performed"
+  }
+}
