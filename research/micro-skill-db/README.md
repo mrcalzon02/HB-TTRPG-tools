@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.14. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.15. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -209,6 +209,26 @@ The adapter evaluates bounded scalar affine/cosine layers, decodes to integer or
 Three hand-authored examples: XOR (cos(pi*(a+b)), then (1-z)/2), nested bit identity (cos(pi*x), then cos(pi*(z+1)/2), then (1+z)/2), and bounded signed integer parity (cos(pi*x), then (1-z)/2). Across 4, 2 and 9 cases respectively, decoded outputs match independent fixture oracles; maximum observed residual was zero on the fixture platform. Inversion and bias drift are rejected. 29 checks passed using an injected independent oracle/store fixture, not the actual extension runtime. Native real-store qualification is pending. Implementation at 6122b7424b92e9386dfb881249d6aed1870c75a4. No continuous-domain proof, learned model, vector support, evolutionary training or automatic publication is claimed.
 
 Native verification: [v0.13 run 48462618889](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462618889) passed on Linux and Windows, including 18 migration checks using distinct test pins with the same implementation. [v0.14 run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) reported success including candidate qualification.
+
+## v0.15 quadratic graph-to-neural synthesis
+
+The [quadratic generator](msdb-quadratic.mjs) propagates exact BigInt polynomial coefficients through declarative integer add, sub, neg, mul and const nodes. Supported intermediate polynomial degree is at most two; coefficient magnitudes are capped at 1,000,000. Unsupported operations or higher degrees are explicitly rejected. The generator builds square-activation hidden units and an identity output using shared diagonal terms or polarization, choosing the smaller supported hidden layer. Affine results use one identity layer. Every candidate must pass the existing exhaustive finite-domain qualification pipeline before explicit publication.
+
+```sh
+node research/micro-skill-db/msdb-quadratic.mjs --selftest
+node research/micro-skill-db/msdb-quadratic.mjs --generate ./local-extensions macro.ext.product@1 product.json product-report.json
+node research/micro-skill-db/msdb-candidate.mjs --publish ./local-extensions product-report.json
+```
+
+Example product.json:
+
+```json
+{"description":"Bounded integer product","provenance":{"origin":"authored","source":"multiplication specification"},"inputs":[{"type":"integer","shape":[],"encoding":"scalar","min":-3,"max":3},{"type":"integer","shape":[],"encoding":"scalar","min":-3,"max":3}],"output":{"type":"integer","shape":[],"encoding":"scalar","min":-9,"max":9},"nodes":[{"id":"m","op":"mul","args":["in:0","in:1"]}],"result":"node:m","examples":[{"args":[2,3],"expected":6},{"args":[-2,3],"expected":-6}]}
+```
+
+At e0339fa6f1f70978838f3b821a18021d16f6e8a1, 116 assertions passed against committed source with the actual extension/candidate engines and a memory-backed store using a synthetic digest. The product uses 9 stored parameters (two square units); the mixed quadratic ab+a²−2b+3 uses 17 parameters. Each passed 49 input cases, then was explicitly published and retested. Cubic degree was rejected; a zero polynomial and affine simplification were qualified without publication. The selected construction minimizes hidden units only between two available templates, not all possible architectures. No new runtime activation types, automatic promotion, learned-weight discovery, arbitrary polynomial depth or live LCI integration. Existing runtime pins are unchanged.
+
+Native verification update: [run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) passed on Ubuntu and Windows, including v0.13 migration and v0.14 candidate synthesis. The new quadratic step was added to the same matrix at a333762dda1e36f20d6899715dd0d96fe3c1196e; final v0.15 native status is pending readback.
 
 ## Evidence ledger
 | Module | Assertions per selftest |
