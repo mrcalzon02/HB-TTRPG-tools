@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.34. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.35. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -557,6 +557,29 @@ This is a file-based coordination protocol, not a network scheduler, atomic shar
 
 Native v0.32 handoff passed 99 harness checks across 30 subprocesses per platform ([run 48477574751](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48477574751)), including byte-identical final persisted states. Harness checks are recorded separately from the research selftest total. Concurrent v0.33 dispatch work preserved.
 
+## v0.35 typed cross-backend macro-skill execution graphs
+
+The [graph engine](msdb-graph.mjs) compiles a bounded, ordered computational DAG using live typed descriptors from the unified dispatcher. Nodes use source-qualified capability keys, optional exact content pins, explicit backend choices, and references to original inputs or preceding node outputs. Vector outputs are routed by named coordinate, not treated as an untyped scalar. Every compiled step binds the live content identity, runtime fingerprint, contracts and dependencies. Graph plans are content-hashed and independently recompiled before execution.
+
+Example graph definition (requires the named built-in capabilities in the index):
+
+```json
+{"schema":"msdb.graph@1","inputs":[{"type":"boolean","shape":[],"encoding":"bit"}],"nodes":[{"id":"first","selection":"builtin:logic.not@1","args":["in:0"]},{"id":"second","selection":"builtin:logic.not@1","args":["node:first"]}],"outputs":[{"name":"result","ref":"node:second"}]}
+```
+
+Use `node:ID:COORDINATE` to select a named vector output, and set `allowExperimental:true` to permit experimental cosine/vector nodes. Inputs and outputs are scalar integer or Boolean ports. Type mismatches and disjoint ranges are rejected during compilation; partially overlapping ranges require explicit `allowGuards:true`. Before executing a guarded node, actual arguments must satisfy its input contract. All nodes execute in listed order, including unused nodes. The first runtime failure stops execution and returns the completed prefix trace, failed node, reason and no final outputs. Preflight failures throw without executing graph nodes.
+
+```sh
+node research/micro-skill-db/msdb-graph.mjs --compile catalogs.json index.json graph.json graph-plan.json
+node research/micro-skill-db/msdb-graph.mjs --run catalogs.json index.json graph-plan.json args.json
+node research/micro-skill-db/msdb-graph.mjs --invoke catalogs.json index.json graph.json args.json
+node research/micro-skill-db/msdb-graph.mjs --selftest
+```
+
+Limits: at most 16 original inputs, 32 nodes, 16 named graph outputs, 64 arguments per node and eight vector coordinates; existing engine budgets still apply. Untyped pilot/expression backends are not eligible. Node-count limits do not bound total dependency qualification time. Execution is sequential, local and computational; no parallel worker scheduling, transactional rollback, authorization, durable graph registration or external side effects are provided. The graph receipt pins the live descriptors at compile time, not a cryptographic authorization. No fingerprinted execution engine sources changed; the dispatcher exposes a new live descriptor method.
+
+At fc3dd943e341252d81909cb444945fdb739f1061, 31 assertions passed using retrieved real dispatcher/index functions with injected backend fixtures and a synthetic digest. The Boolean graph routed XOR/XNOR coordinates across vector, scalar extension and built-in nodes and matched all four inputs. A separate built-in/legacy integer chain demonstrated explicit range guards, with a deterministic failure at the second node after one completed node. Ambiguous/unsupported vector references, forward edges, duplicate nodes, changed content pins, stale plans, missing opt-in and invalid inputs were exercised. Native selftest prepares a five-node chain spanning all five actual catalog types and checks its result and trace on all four Boolean inputs (12 additional assertions, not counted until native verification). CI added at becb78c644c70caab51a76c86d8793b0b9591974; final module at 218feaea4430253d74badcdd21cc504e69e0ae37. Native v0.33 dispatch and v0.32 handoff passed in [run 48477745600](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48477745600).
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -596,7 +619,8 @@ Native v0.32 handoff passed 99 harness checks across 30 subprocesses per platfor
 | v0.30 unified index fixture assertions | 15 |
 | v0.30 unified index native integration assertions | 5 |
 | v0.33 dispatch fixture assertions | 19 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,427 |
+| v0.35 cross-backend graph fixture assertions | 31 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,458 |
 | Native cross-process harness checks | 57 |
 | v0.32 independent-process state handoff harness checks | 99 |
 
@@ -620,7 +644,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch implemented. Next add bounded multi-capability execution graphs, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation native passed; v0.29 persistent extension catalog recognition and pinned reuse native passed; v0.30 unified catalog indexing native passed; v0.33 live-checked dispatch native passed; v0.35 typed heterogeneous graph execution implemented. Next add persistent macro-skill graph registration and portability, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
 5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints native passed; v0.28 exact recovery native passed; v0.30 exact-state transport native passed; v0.32 independent-process handoff native passed; v0.34 bounded work assignments implemented, native qualification pending. Next serialized coordinator head acceptance, durable lineage, independent branch reconciliation and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
