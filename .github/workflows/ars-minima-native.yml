@@ -54,3 +54,5 @@ jobs:
         run: node research/micro-skill-db/msdb-vector-compress.mjs --selftest
       - name: Persistent vector capability registration and compression
         run: node research/micro-skill-db/msdb-vector-library.mjs --selftest
+      - name: Seeded population evolution and diversity retention
+        run: node research/micro-skill-db/msdb-population.mjs --selftest
