@@ -112,3 +112,5 @@ jobs:
         run: node research/micro-skill-db/msdb-benchmark.mjs --selftest
       - name: Paired adaptive and uniform evolutionary allocation benchmark
         run: node research/micro-skill-db/msdb-allocation-benchmark.mjs --selftest
+      - name: Immutable performance observation catalog and comparable aggregation
+        run: node research/micro-skill-db/msdb-observations.mjs --selftest
