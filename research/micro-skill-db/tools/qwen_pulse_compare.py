@@ -65,7 +65,7 @@ def compare(left,right,threshold=1e-5):
             row["attentionDelta"]=(n-m).tolist()
         rows.append(row)
     first=next((r["id"] for r in rows if r["metrics"]["deltaRms"]>threshold),None)
-    report={"schema":"qwen.pulse-comparison@1","modelSha256":MODEL_SHA,"left":ap,"right":bp,"tokenIdsA":a["tokenIds"],"tokenIdsB":b["tokenIds"],"focusPosition":a["focusToken"],"changedTokenPositions":changes,"thresholdRms":threshold,"firstRecordedDivergence":first,"stages":rows,"output":distribution(av["24:logits"],bv["24:logits"]),"scope":"Same model, aligned position and prefix length; actual vector differences and cosine alignment. Group differences in RMS/mean summaries are not RMS of individual edge differences. Descriptive comparison, not proof of causal necessity or semantic localization."}
+    report={"schema":"qwen.pulse-comparison@1","modelSha256":MODEL_SHA,"left":{**ap,"intervention":a.get("intervention")},"right":{**bp,"intervention":b.get("intervention")},"tokenIdsA":a["tokenIds"],"tokenIdsB":b["tokenIds"],"focusPosition":a["focusToken"],"changedTokenPositions":changes,"thresholdRms":threshold,"firstRecordedDivergence":first,"stages":rows,"output":distribution(av["24:logits"],bv["24:logits"]),"scope":"Same model, aligned position and prefix length; actual vector differences and cosine alignment. Group differences in RMS/mean summaries are not RMS of individual edge differences. Descriptive comparison, not proof of causal necessity or semantic localization."}
     return report
 def selftest():
     a=np.array([1.,0.]);b=np.array([0.,1.]);checks=0
