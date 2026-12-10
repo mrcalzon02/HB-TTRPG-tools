@@ -738,3 +738,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 84. P03c — invariant electronic threshold kinematics
 
 [Electronic kinematics](particle-p03c-electronic-kinematics.md) · [Module](../../tools/q-plane/atomic-channel-kinematics.mjs) · [Regression](../../tests/q-plane-particle-p03c.test.mjs). Ionic/excited rest energy accounting, stable COM available energy, nominal channel margin, two-body final kinetic magnitudes, explicit multi-body allocation gap. 392 in-session checks across 72 fixtures and controls. No transition dynamics or probabilities. Independent pending.
+
+
+### P03c hosted verification receipt
+
+[Run 48633828694](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48633828694), job 149464641341, commit ac63e47e07821c34129947ae08f0c5e03fe0c20e: success. Node v22.23.5, 165031 assertions across 61 suites, 77850 ms summed subprocess elapsed, 126352 KiB maximum individual RSS. P03c 392 assertions, 143 ms, 59280 KiB.
+
+## 85. P03d — interaction capability registry
+
+[Registry](particle-p03d-interaction-registry.md) · [Module](../../tools/q-plane/particle-interaction-registry.mjs) · [Regression](../../tests/q-plane-particle-p03d.test.mjs). Twelve explicit operations, initial-state preflight, conditional parameter requirements, unsupported/data-required status, no fallback and selected-only backend dispatch. 881 in-session checks across 144 ordered pair fixtures and controls. No new physics or physical validation. Independent pending.
