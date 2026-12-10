@@ -68,3 +68,5 @@ jobs:
         run: node research/micro-skill-db/msdb-isolate.mjs --selftest
       - name: Exact vector population generation-boundary recovery
         run: node research/micro-skill-db/msdb-vector-resume.mjs --selftest
+      - name: Persistent capability recognition and pinned reuse
+        run: node research/micro-skill-db/msdb-recognition.mjs --selftest
