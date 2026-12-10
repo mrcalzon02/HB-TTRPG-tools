@@ -206,7 +206,7 @@ node research/micro-skill-db/msdb-cosine.mjs --qualify ./local-extensions macro.
 
 The adapter evaluates bounded scalar affine/cosine layers, decodes to integer or Boolean values with an explicit absolute residual tolerance (0 through 0.25), and exhaustively compares against a qualified extension program. A report includes reference identity/hash, parameter count, cosine count, layer count, tested domain coverage, maximum observed residual and first rejection witness. Limits: 4,096 candidate input combinations, 2,000,000 candidate parameter operations, 16 layers, width 32, phase/intermediate magnitude 1e6; reference execution has its own existing qualification costs. The candidate parameter budget does not bound total oracle work. The implementation is experimental and does not publish cosine weights or change existing runtime fingerprints.
 
-Three hand-authored examples: XOR (cos(pi*(a+b)), then (1-z)/2), nested bit identity (cos(pi*x), then cos(pi*(z+1)/2), then (1+z)/2), and bounded signed integer parity (cos(pi*x), then (1-z)/2). Across 4, 2 and 9 cases respectively, decoded outputs match independent fixture oracles; maximum observed residual was zero on the fixture platform. Inversion and bias drift are rejected. 29 checks passed using an injected independent oracle/store fixture, not the actual extension runtime. Native real-store qualification is pending. Implementation at 6122b7424b92e9386dfb881249d6aed1870c75a4. No continuous-domain proof, learned model, vector support, evolutionary training or automatic publication is claimed.
+Three hand-authored examples: XOR (cos(pi*(a+b)), then (1-z)/2), nested bit identity (cos(pi*x), then cos(pi*(z+1)/2), then (1+z)/2), and bounded signed integer parity (cos(pi*x), then (1-z)/2). Across 4, 2 and 9 cases respectively, decoded outputs match independent fixture oracles; maximum observed residual was zero on the fixture platform. Inversion and bias drift are rejected. 29 checks passed using an injected independent oracle/store fixture, not the actual extension runtime. Native real-store qualification passed on both platforms (run 48466243582). Implementation at 6122b7424b92e9386dfb881249d6aed1870c75a4. No continuous-domain proof, learned model, vector support, evolutionary training or automatic publication is claimed.
 
 Native verification: [v0.13 run 48462618889](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462618889) passed on Linux and Windows, including 18 migration checks using distinct test pins with the same implementation. [v0.14 run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) reported success including candidate qualification.
 
@@ -228,7 +228,7 @@ Example product.json:
 
 At e0339fa6f1f70978838f3b821a18021d16f6e8a1, 116 assertions passed against committed source with the actual extension/candidate engines and a memory-backed store using a synthetic digest. The product uses 9 stored parameters (two square units); the mixed quadratic ab+a²−2b+3 uses 17 parameters. Each passed 49 input cases, then was explicitly published and retested. Cubic degree was rejected; a zero polynomial and affine simplification were qualified without publication. The selected construction minimizes hidden units only between two available templates, not all possible architectures. No new runtime activation types, automatic promotion, learned-weight discovery, arbitrary polynomial depth or live LCI integration. Existing runtime pins are unchanged.
 
-Native verification update: [run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) passed on Ubuntu and Windows, including v0.13 migration and v0.14 candidate synthesis. The new quadratic step was added to the same matrix at a333762dda1e36f20d6899715dd0d96fe3c1196e; final v0.16 native status is pending readback.
+Native verification update: [run 48462804716](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48462804716) passed on Ubuntu and Windows, including v0.13 migration and v0.14 candidate synthesis. The new quadratic step was added to the same matrix at a333762dda1e36f20d6899715dd0d96fe3c1196e; v0.16 native qualification passed on both platforms (run 48466243582).
 
 ## v0.17 multi-architecture synthesis and selection
 
@@ -245,6 +245,21 @@ Boolean synthesis constructs a threshold detector for each true minterm and comb
 At 0c194d786ffa88d364a763e1de605479b41110e4, 24 assertions passed using retrieved neural, extension, candidate and quadratic sources with a memory-backed store and synthetic digest. Addition selected affine (3 parameters), multiplication quadratic (9), Boolean AND a single threshold (3), XOR a two-layer minterm network (9), and a cubic expression retained its program fallback. The XOR winner was explicitly published in the fixture and executed across all four inputs. A supplied incorrect network was rejected; duplicate affine/quadratic configurations were identified. Native selector CI added at 097b701c81f1de4337c481d3df0708ae2f940cd3; result pending.
 
 Native verification update: [run 48466321425](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48466321425) passed on Windows and Ubuntu, including both quadratic synthesis and experimental nested cosine qualification.
+
+## v0.17 immutable experimental cosine candidate library
+
+```sh
+node research/micro-skill-db/msdb-cosine-library.mjs --selftest
+node research/micro-skill-db/msdb-cosine-library.mjs --preview ./cos-candidates ./local-extensions cos.example@1 macro.ext.example@1 config.json > candidate-report.json
+node research/micro-skill-db/msdb-cosine-library.mjs --publish ./cos-candidates ./local-extensions candidate-report.json
+node research/micro-skill-db/msdb-cosine-library.mjs --inspect ./cos-candidates ./local-extensions cos.example@1
+node research/micro-skill-db/msdb-cosine-library.mjs --run ./cos-candidates ./local-extensions cos.example@1 '[true,false]'
+node research/micro-skill-db/msdb-cosine-library.mjs --audit ./cos-candidates ./local-extensions
+```
+
+Separate experimental namespace and directory. Preview qualifies against the existing program reference without publishing a candidate. Explicit publication requalifies and writes an immutable versioned report using exclusive temporary creation, file fsync and hard-link publication. Repeating identical publication is idempotent; a different report at the same ID fails. Every read verifies the report hash, engine/adapter source pin, reference content hash and full finite-domain qualification evidence; execution additionally checks the actual result against the program oracle. Audit exposes blocked and pending entries without deleting them. Report files are limited to 1 MiB, audits to 1,024 directory entries, and the earlier cosine qualification limits remain in force. The report pin includes the cosine adapter and library source; upgrading either requires fresh qualification. This is a trusted local experimental catalog, not a replacement for the extension store, a signed distribution format or a speed-optimized backend. Windows directory fsync is skipped; actual power-loss recovery is not established. Exact report equality can reject otherwise valid configurations with platform-dependent residuals. CLI preview uses stdout redirection; use a fresh report path.
+
+Implementation at 7d5ffa11899775043ca62b2b20a66fc1f38a7381. Function-body syntax checked with the module URL substituted; new native filesystem selftest pending. Existing engine and cosine adapter sources unchanged. Native v0.15 cosine and v0.16 quadratic synthesis steps both passed on Linux and Windows in [run 48466243582](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48466243582).
 
 ## Evidence ledger
 | Module | Assertions per selftest |
