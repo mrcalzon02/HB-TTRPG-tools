@@ -80,3 +80,5 @@ jobs:
         run: node research/micro-skill-db/msdb-dispatch.mjs --selftest
       - name: Bounded worker assignments and independent receipt verification
         run: node research/micro-skill-db/msdb-work.mjs --selftest
+      - name: Typed cross-backend macro-skill execution graphs
+        run: node research/micro-skill-db/msdb-graph.mjs --selftest
