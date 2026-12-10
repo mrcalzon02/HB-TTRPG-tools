@@ -729,3 +729,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 83. P03b — neutral particle interaction channel registry
 
 [Neutral channels](particle-p03b-neutral-channels.md) · [Module](../../tools/q-plane/neutral-particle-channels.mjs) · [Regression](../../tests/q-plane-particle-p03b.test.mjs). Explicit physical projectile role, isolated elastic/Compton kinematic controls, data-required atomic/nuclear channels, no probabilities. 407 in-session checks across 81 fixtures and controls. Independent pending.
+
+
+### P03b hosted verification receipt
+
+[Run 48623888878](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48623888878), job 149429230252, commit b7fc9a133c3539bd84bdb3f2189bd518114e606f: success. Node v22.23.5, 164639 assertions across 60 suites, 68315 ms summed subprocess elapsed, 127700 KiB maximum individual RSS. P03b 407 assertions, 41 ms, 54728 KiB.
+
+## 84. P03c — invariant electronic threshold kinematics
+
+[Electronic kinematics](particle-p03c-electronic-kinematics.md) · [Module](../../tools/q-plane/atomic-channel-kinematics.mjs) · [Regression](../../tests/q-plane-particle-p03c.test.mjs). Ionic/excited rest energy accounting, stable COM available energy, nominal channel margin, two-body final kinetic magnitudes, explicit multi-body allocation gap. 392 in-session checks across 72 fixtures and controls. No transition dynamics or probabilities. Independent pending.
