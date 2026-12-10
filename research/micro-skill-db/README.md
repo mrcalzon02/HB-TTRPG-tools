@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.20. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.21. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -305,6 +305,25 @@ The four-unit XOR/XNOR fixture compressed from 22 to 7 parameters (68.18% reduct
 
 Native v0.18 vector qualification passed on Windows and Ubuntu ([run 48468141373](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48468141373)). Concurrent scalar structural evolution v0.19 is retained separately; this module addresses experimental cosine/vector compression rather than replacing it.
 
+## v0.21 persistent vector capability library
+
+```sh
+node research/micro-skill-db/msdb-vector-library.mjs --selftest
+node research/micro-skill-db/msdb-vector-library.mjs --preview ./vectors ./local-extensions vec.example@1 vector.json original-report.json
+node research/micro-skill-db/msdb-vector-library.mjs --publish ./vectors ./local-extensions original-report.json
+node research/micro-skill-db/msdb-vector-library.mjs --compress-preview ./vectors ./local-extensions vec.example@2 vector.json compressed-report.json
+node research/micro-skill-db/msdb-vector-library.mjs --publish ./vectors ./local-extensions compressed-report.json
+node research/micro-skill-db/msdb-vector-library.mjs --inspect ./vectors ./local-extensions vec.example@2
+node research/micro-skill-db/msdb-vector-library.mjs --run ./vectors ./local-extensions vec.example@2 '[true,false]'
+node research/micro-skill-db/msdb-vector-library.mjs --audit ./vectors ./local-extensions
+```
+
+A separate experimental vector catalog preserves immutable versioned configuration reports, coordinate names and contracts, pinned reference identities, full joint qualification evidence, and SHA-256 report integrity. Explicit publication reruns qualification; a changed report cannot overwrite an existing identity. Compression preview produces a qualified successor candidate and a separate structural compression receipt, without publishing either automatically. Save the compression receipt separately if lineage is needed: it is returned by preview but not embedded in the candidate record. Publication uses exclusive temporary-file creation, file fsync and hard-link publication; directory fsync is skipped on Windows. Audit identifies blocked or pending records; every execution requalifies and compares the joint result against all scalar program references. The adapter pin includes the established engine pin and scalar cosine, vector and vector-library sources. Reports are limited to 1 MiB; audit to 1,024 entries. This is a trusted local catalog, not signed distribution or production LCI integration. Exact evidence equality can reject platform-dependent residual changes. Hard-link support is required, and actual power-loss durability is not established.
+
+The native selftest is designed to retain original and compressed XOR/XNOR variants (17 and 7 parameters), execute the successor across all four inputs, and reject identity conflicts, altered evidence, reference mismatches and changed adapter pins. Implementation at dd0d170487b1b5f5e2a0acb3a87e617151628a45; function-body syntax checked with module URL substituted, native execution pending. No new assertions counted until execution succeeds. Existing runtime fingerprints unchanged.
+
+Native v0.20 compression verification: [run 48468568675](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48468568675) passed on Windows and Ubuntu, including all preceding regression tests.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -355,7 +374,7 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
 4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). Next add deeper polynomial synthesis, population-based evolutionary search, and independently scoped holdout verification; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification passed; next vector publication, evolutionary generation and broader analytical error bounds.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication implemented, native qualification pending. Next population-based evolutionary generation and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
