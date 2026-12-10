@@ -129,3 +129,6 @@ jobs:
       - name: Resource-aware policy successor lineage and guarded execution
         if: ${{ !cancelled() }}
         run: node research/micro-skill-db/msdb-policy-successor.mjs --selftest
+      - name: Strict cross-index selection policy migration
+        if: ${{ !cancelled() }}
+        run: node research/micro-skill-db/msdb-policy-migrate.mjs --selftest
