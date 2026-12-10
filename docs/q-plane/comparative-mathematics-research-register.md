@@ -657,3 +657,12 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 75. P02a — interchangeable atomic and particle references
 
 [Pair mechanics](particle-p02a-pair-interactions.md) · [Module](../../tools/q-plane/particle-pair-interaction.mjs) · [Regression](../../tests/q-plane-particle-p02a.test.mjs). 1038 checks across 144 ordered pairs, copper isotope controls, reciprocal kinematics, explicit central force models. No full atom interaction or detector validation. Independent pending.
+
+
+### P02a hosted verification receipt
+
+[Run 48481076727](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48481076727), job 148928547221, commit 4bb0738b03a768fc792f9093ffb831bb7ee30916: success. Node v22.23.5, 161178 assertions across 52 suites, 70786 ms summed subprocess elapsed, 126904 KiB maximum individual RSS. P02a 1038 assertions, 46 ms, 55116 KiB. Synthetic model only.
+
+## 76. P02b — reciprocal two-body trajectory evolution
+
+[Pair evolution](particle-p02b-pair-evolution.md) · [Module](../../tools/q-plane/particle-pair-evolution.mjs) · [Regression](../../tests/q-plane-particle-p02b.test.mjs). Direct pair versus reduced-mass kick-drift-kick, moving copper reference and transit, role exchange, recoil, relative Delta and heading diagnostics, conservation and guards. 108 in-session checks across 9 copper fixtures and controls. Shared force law, no continuous clearance or physical validation. Independent pending.
