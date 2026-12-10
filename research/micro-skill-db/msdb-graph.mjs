@@ -1,4 +1,4 @@
-/** MSDB v0.34 — typed heterogeneous execution graphs.
+/** MSDB v0.35 — typed heterogeneous execution graphs.
  * Bounded sequential local DAG; explicit vector coordinates and guarded range narrowing.
  * Revalidate complete graph and each invocation against live identities; stop on first failure.
  * No automatic publication, transaction or distributed execution claim.
