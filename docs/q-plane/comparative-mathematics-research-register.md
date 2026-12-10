@@ -653,3 +653,7 @@ N02 independent run [48223821569](https://github.com/mrcalzon02/HB-TTRPG-tools/a
 ## 74. P01 — multi-particle Q measurement benchmark
 
 [Particle benchmark](particle-p01-measurement-benchmark.md) · [Module](../../tools/q-plane/particle-measurement-benchmark.mjs) · [Regression](../../tests/q-plane-particle-p01.test.mjs). Six species, relativistic vacuum magnetic trajectories, operational Delta/heading adherence, transit time, signed rotation and alias diagnostics, matched-rigidity/neutral ambiguity controls. 1773 in-session checks across 216 tracks. No detector, material or physical validation. P02–P04 and N09p–q/N10/S04/E08 open. N09o hosted verification pending at base read.
+
+## 75. P02a — interchangeable atomic and particle references
+
+[Pair mechanics](particle-p02a-pair-interactions.md) · [Module](../../tools/q-plane/particle-pair-interaction.mjs) · [Regression](../../tests/q-plane-particle-p02a.test.mjs). 1038 checks across 144 ordered pairs, copper isotope controls, reciprocal kinematics, explicit central force models. No full atom interaction or detector validation. Independent pending.
