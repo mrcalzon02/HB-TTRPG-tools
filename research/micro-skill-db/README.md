@@ -1,5 +1,5 @@
 # Micro-Skill Database — Ars Minima
-Status: experimental research, v0.26. This is the consolidated local entry point, not a production LCI integration.
+Status: experimental research, v0.27. This is the consolidated local entry point, not a production LCI integration.
 
 ## Run
 Node.js 22 or compatible, no npm packages needed. From the repository root on the ars-minima branch:
@@ -411,6 +411,26 @@ Bounds: 8 MiB envelope, up to eight unique scalar roots and 64 combined records,
 
 Native verification: [run 48472067570](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472067570) passed on Windows and Ubuntu, including 55 capability characterization assertions and 17 checkpoint replay/continuation assertions. The ledger incorporates both without counting earlier tests twice.
 
+## v0.27 neural substructure isolation and source equivalence
+
+The [isolation engine](msdb-isolate.mjs) automatically extracts original-input ancestor closures for individual internal neural units. It follows nonzero incoming weights backward, preserves the relevant original input contracts and layer activations, and checks that the extracted network reproduces the source unit on every declared source input. This is an original-input projection, not a claim that correlated intermediate activations can be treated as freely independent inputs. Supported extracted outputs are bounded integers and threshold bits; constant-only closures and fractional targets are explicitly skipped.
+
+```sh
+node research/micro-skill-db/msdb-isolate.mjs --selftest
+node research/micro-skill-db/msdb-isolate.mjs --scan network.json
+node research/micro-skill-db/msdb-isolate.mjs --isolate network.json 0 0
+node research/micro-skill-db/msdb-isolate.mjs --prepare ./local-extensions macro.ext.isolated_sum@1 network.json 0 0 options.json isolated-report.json
+node research/micro-skill-db/msdb-candidate.mjs --publish ./local-extensions isolated-report.json
+```
+
+Layer and unit indices are zero-based. Scan considers hidden units, groups characterized results by complete declared behavior hash, and records skipped targets and stop conditions. Direct isolation can also target the final unit. Preparation requires the same explicit hypothesis or external reference/examples as v0.24. The published definition retains source network hash, target indices, ancestor units, original input mapping, source and projected coverage, and evidence scope. Generic metadata is not authenticated. No automatic publication or fingerprinted runtime change.
+
+Bounds: eight original scalar inputs, 4,096 source input combinations, 2 million estimated parameter-case work per isolation; scan defaults to 32 targets and supports up to 64, with an 8 million estimated work cap. These estimates cover source-prefix and extracted-network evaluations, not all characterization/reference overhead. Output bounds are inferred from complete declared finite source coverage, not proven outside it. No arbitrary trained-model loading, continuous/vector extraction, independently specified internal-cut domains or semantic novelty proof.
+
+Implementation at 8420717d0106867ef77056478c2bc41090f38303: 51 assertions passed using retrieved actual neural, discovery and candidate modules, a memory-backed store and synthetic digest. A 49-parameter network was scanned across 125 source inputs; seven of nine hidden targets were characterized, two skipped, and six distinct behavior groups found. A three-parameter addition closure was extracted with original inputs [0,1], qualified across 25 projected inputs, explicitly published and executed across its full domain. Final module at 5961dd0deacdd66c6a13ab4b9737f71f3c0cb44c also enforces the scan input budget. Native workflow step added at 129e6ff386037b510e474f66721f52a8f0d67057; latest native result pending.
+
+Native verification update: [run 48472056531](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472056531) passed v0.24 discovery on Ubuntu and Windows; [run 48472067570](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48472067570) also passed v0.25 vector checkpoint replay and continuation.
+
 ## Evidence ledger
 | Module | Assertions per selftest |
 |---|---:|
@@ -442,7 +462,8 @@ Native verification: [run 48472067570](https://github.com/mrcalzon02/HB-TTRPG-to
 | v0.23 vector population fixture assertions | 21 |
 | v0.24 capability characterization fixture assertions | 55 |
 | v0.25 checkpoint native assertions | 17 |
-| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,240 |
+| v0.27 isolation fixture assertions | 51 |
+| Cumulative recorded research assertions (excluding v0.6 filesystem fixture and native harness) | 44,291 |
 | Native cross-process harness checks | 57 |
 
 Checkpoint 62f61abc0183db3de70882478a49f988b85c9787. All five selftest bodies ran against GitHub-retrieved source in an isolated JavaScript environment with imports/CLI wrappers removed and dependencies explicitly bound. 41,839 assertions passed. Earlier module Node CLI/ESM entry points and CI remain unverified. v0.6 source at 5495e1958f1738620caaa73a4b5c5a30705d28b5 was syntax-checked and imported in Node.js v22.16.0. Its 22 filesystem assertions passed using an injected fixture facade; the tested local Git blob f9f2a280a8cd2ee0f459bd7c7b514e5aff053c78 matches GitHub readback. Real v0.5 facade plus v0.6 store CLI integration was not run because the container cannot resolve GitHub. The extraction experiment tested 1,331 input combinations against the selected original output, plus 1,331 registered-macro executions.
@@ -465,8 +486,8 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 1. [Initial implementation complete] Unified discovery/execution facade and single test entry point; native Node/CI verification passed for v0.1–v0.9.
 2. [Initial implementation complete] Selected-output subgraph extraction and in-memory macro registration. Persistent registry and exact-byte SHA-256 IDs implemented in v0.6; recursive stored macro composition and strict runtime source pinning implemented in v0.7. Dependency-aware portability implemented in v0.8. Native combined CLI and filesystem/SHA integration passed. Next add explicit version migration and independently verify artifact provenance.
 3. [Initial implementation complete] Exact bounded Boolean/threshold equivalence in v0.9. v0.10 adds bounded wide-domain counterexample search; next add multi-layer threshold reasoning, stronger polynomial budgets and adversarial tests.
-4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization and discovery preparation implemented. Next add automatic subnetwork isolation, broader catalog matching, independent specification/holdout protocols and deeper polynomial synthesis; preserve domain contracts.
-5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. Next vector portability, lineage persistence and broader analytical error bounds.
+4. [Dynamic expansion foundation implemented v0.11] Unify extension/legacy discovery and composition, v0.12 extension bundle transport native passed; v0.13 explicit engine migration passed native tests with distinct test pins; v0.14 candidate qualification and affine synthesis passed native CI; v0.16 quadratic synthesis passed native CI; v0.17 architecture selection and bounded Boolean synthesis native passed. v0.19 bounded structural evolution native passed (77 assertions; run 48468347968). v0.22 seeded population search native passed. v0.24 finite-domain characterization native passed; v0.27 original-input ancestor isolation implemented. Next add broader catalog matching, independent specification/holdout protocols, internal boundary characterization and deeper polynomial synthesis; preserve domain contracts.
+5. [Cosine adapter v0.15 and persistent library v0.17 native passed] v0.18 adds initial shared-layer discrete vector qualification. Native vector verification and v0.20 compression passed; v0.21 persistent vector publication native passed; v0.23 vector population search native passed. v0.25 vector checkpoint replay native passed; v0.26 portable checkpoints implemented, native qualification pending. Next lineage persistence and broader analytical error bounds.
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
