@@ -1,0 +1,47 @@
+name: Ars Minima controlled neural interventions
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_intervention*'
+      - 'research/micro-skill-db/tools/qwen_pulse_trace.py'
+      - '.github/workflows/ars-minima-qwen-intervention.yml'
+permissions:
+  contents: read
+jobs:
+  intervention:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoder
+        run: pip install gguf numpy
+      - name: Acquire immutable specimen
+        run: |
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Execute six-arm controlled study
+        run: |
+          python research/micro-skill-db/tools/qwen_intervention_study.py model.gguf proof
+          python - <<'PY'
+          import json
+          a=json.load(open('proof/study.json'))
+          assert a['baselineShamRestoredExact']
+          assert len(a['arms'])==6
+          assert [v['arm'] for v in a['arms']]==['baseline','sham','ablation','inversion','random-control','restored']
+          assert a['arms'][0]['chosenToken']==19
+          assert a['arms'][0]['expectedTokenRank']>1
+          print('INTERVENTION_VERIFIED',[(v['arm'],v['chosenToken'],v['expectedTokenRank'],v['output']['jensenShannonNats']) for v in a['arms']])
+          PY
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-controlled-intervention-evidence
+          path: proof/
