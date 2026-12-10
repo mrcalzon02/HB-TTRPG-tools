@@ -78,3 +78,5 @@ jobs:
         run: node research/micro-skill-db/msdb-state-native-test.mjs
       - name: Unified live-checked invocation across all five catalog sources
         run: node research/micro-skill-db/msdb-dispatch.mjs --selftest
+      - name: Bounded worker assignments and independent receipt verification
+        run: node research/micro-skill-db/msdb-work.mjs --selftest
