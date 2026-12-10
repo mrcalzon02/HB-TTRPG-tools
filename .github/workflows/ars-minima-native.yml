@@ -58,3 +58,5 @@ jobs:
         run: node research/micro-skill-db/msdb-population.mjs --selftest
       - name: Seeded vector cosine population evolution
         run: node research/micro-skill-db/msdb-vector-population.mjs --selftest
+      - name: Isolated neural capability characterization and discovery
+        run: node research/micro-skill-db/msdb-discovery.mjs --selftest
