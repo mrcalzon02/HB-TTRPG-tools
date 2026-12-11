@@ -1128,3 +1128,9 @@ v0.9 checkpoint 5d17e7b5b47ffece6e9fa8bb6c3c5b3422e21d9c: 55 assertions passed u
 6. Evaluate learned subnetworks, DNWLE/InterLat adapters, and LCI distribution only after independent execution tests.
 
 Keep this queue updated rather than creating parallel roadmaps. Do not promote experimental configurations solely on successful sample tests.
+
+## Optional DNWLE continuous FP64 backend
+
+[msdb-dnwle-fp64.mjs](msdb-dnwle-fp64.mjs) is an opt-in external catalog/execution wrapper, not a change to the integer/Boolean graph or native catalog contracts. It accepts an existing verified MSDB index and dispatcher plus a caller-supplied qualified DNWLE FP64 adapter and explicitly trusted model receipt digests. Continuous requests require source-qualified `dnwle-fp64:<id>:<modelDigest>`, backend `dnwle-fp64`, explicit experimental opt-in and exact eight-coordinate little-endian FP64 hex input; output is one FP64 hex scalar. Native requests remain routed to the existing dispatcher. Manifest/index/plan hashes and model snapshot are bound and rechecked; no implicit coercion, catalog mutation, registration into the six-source native index or execution authorization. The external adapter cannot be used as a native graph node.
+
+Cross-project V8 qualification executed actual pinned MSDB discovery/dispatcher and DNWLE model/adapter bodies: 768 exact continuous outputs, four native typed invocations, six admitted and two blocked models, 37 refusal controls, 1580 assertions per replay, two identical replays. [DNWLE evidence](https://github.com/mrcalzon02/Dens-Mortis/commit/bf3c698e60bbe9767570245653d11c0c93386ebb). Native cross-repository import/CLI and physical runtime resource qualification remain separate; this does not install a live LCI backend or alter engine pins. Independent trusted task identity, authorization and continuous reference semantics remain required. Existing version and roadmap are preserved.
