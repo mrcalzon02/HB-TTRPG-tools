@@ -7,30 +7,39 @@ on:
       - '.github/workflows/ars-minima-neural-scale-transfer.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   source:
+    name: Verify and reuse captured reference handoff (fidelity verdict separate)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env:
-      OPENBLAS_NUM_THREADS: '2'
-      OMP_NUM_THREADS: '2'
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: '3.12'
-      - name: Source specimen and reference
+          name: scale-source-0.5b
+          run-id: 48713191610
+          github-token: ${{ github.token }}
+          path: proof
+      - name: Validate completed source evidence without changing its failed numerical verdict
         run: |
-          pip install gguf numpy matplotlib
-          pip install --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.16 || CMAKE_BUILD_PARALLEL_LEVEL=2 CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_CUDA=OFF" pip install llama-cpp-python==0.3.16
-          curl -fL --retry 2 --max-time 300 https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf -o model.gguf
-          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
-      - name: Capture common baseline corpus and actual handoff text
-        run: |
-          python research/micro-skill-db/tools/neural_scale_transfer.py model.gguf proof
-          pip freeze > proof/environment.txt
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          d=Path('proof');h='1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32'
+          r=json.loads((d/'scale-transfer.json').read_text());p=json.loads((d/'plan.json').read_text());c=json.loads((d/'handoff.json').read_text())
+          assert r['schema']=='neural.scale-transfer@1' and c['schema']=='neural.text-handoff@1'
+          assert r['modelSha256']==p['modelSha256']==c['modelSha256']==h
+          assert r['planSha256']==c['planSha256']==hashlib.sha256((d/'plan.json').read_bytes()).hexdigest()
+          assert r['instrumentationPassed'] is False and len(r['cases'])==12 and len(r['transfer'])==2
+          rows={x['id']:x for x in r['cases']}
+          assert [x['id'] for x in c['cases']]==['raw-add','raw-sub']
+          for x in c['cases']:
+              y=rows[x['id']]
+              assert x['prompt']==y['prompt'] and x['continuation']==y['output'] and x['sourceInputTokens']==y['inputTokens'] and x['sourceContinuationTokens']==y['generatedTokens']
+          print('SOURCE_HANDOFF_AVAILABLE; ORIGINAL_FIDELITY_FAILED')
+          PY
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: scale-source-0.5b
           path: proof/
@@ -78,3 +87,18 @@ jobs:
         with:
           name: scale-target-${{ matrix.id }}
           path: proof/
+  fidelity-gate:
+    name: Preserve all numerical qualification verdicts
+    if: always()
+    needs: [source, larger]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Do not promote a failed source or target gate
+        env:
+          SOURCE: ${{ needs.source.result }}
+          LARGER: ${{ needs.larger.result }}
+        run: |
+          echo "Source reference handoff availability: $SOURCE; larger job status: $LARGER"
+          echo "Original source expanded fidelity is FAILED (run 48713191610). Research acquisition does not waive this gate."
+          exit 2
