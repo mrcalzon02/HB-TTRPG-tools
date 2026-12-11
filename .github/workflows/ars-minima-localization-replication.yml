@@ -1,0 +1,53 @@
+name: Ars Minima frozen localization replication
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_localization_replication.py'
+      - '.github/workflows/ars-minima-localization-replication.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-localization-dose-evidence
+          run-id: 48679663620
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Acquire pinned specimen and tokenizer
+        run: |
+          pip install gguf numpy tokenizers
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+          curl -fL --retry 2 --max-time 120 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/resolve/main/tokenizer.json' -o tokenizer.json
+      - name: Fixed region and dose replication
+        run: |
+          python research/micro-skill-db/tools/qwen_localization_replication.py model.gguf tokenizer.json evidence/study.json proof
+          python - <<'PY'
+          import json
+          a=json.load(open('proof/replication.json'))
+          assert a['traces']==30 and a['controlsExact']
+          assert len(a['cases'])==6 and len(a['totals'])==3
+          for c in a['cases']:
+              assert len(c['arms'])==5
+              assert all(x['deltaExpectedProbability']==x['jsNats']==0 for x in c['arms'] if x['arm'] in ('baseline','sham','restored'))
+          print('FROZEN_REPLICATION_VERIFIED')
+          PY
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-frozen-localization-replication-evidence
+          path: proof/
