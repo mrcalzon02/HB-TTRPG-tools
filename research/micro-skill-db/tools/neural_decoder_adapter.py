@@ -12,7 +12,11 @@ from qwen_intervention_study import write
 
 QWEN="1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32"
 SMOL="ed5fa30c487b282ec156c29062f1222e5c20875a944ac98289dbd242e947f747"
+QWEN15="cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+QWEN3="724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7"
 SPECS={
+ QWEN15:{"id":"qwen2.5-coder-1.5b-instruct-q4_k_m","architecture":"qwen2","blocks":28,"hidden":1536,"heads":12,"kvHeads":2,"ffn":8960,"vocab":151936,"headDim":128,"epsilon":1e-6,"theta":1e6,"rope":"split-half","qkvBias":True,"tied":True},
+ QWEN3:{"id":"qwen2.5-coder-3b-instruct-q4_k_m","architecture":"qwen2","blocks":36,"hidden":2048,"heads":16,"kvHeads":2,"ffn":11008,"vocab":151936,"headDim":128,"epsilon":1e-6,"theta":1e6,"rope":"split-half","qkvBias":True,"tied":True},
  QWEN:{"id":"qwen2.5-coder-0.5b-instruct-q4_k_m","architecture":"qwen2","blocks":24,"hidden":896,"heads":14,"kvHeads":2,"ffn":4864,"vocab":151936,"headDim":64,"epsilon":1e-6,"theta":1e6,"rope":"split-half","qkvBias":True,"tied":False},
  SMOL:{"id":"smollm2-135m-instruct-q4_k_m","architecture":"llama","blocks":30,"hidden":576,"heads":9,"kvHeads":3,"ffn":1536,"vocab":49152,"headDim":64,"epsilon":1e-5,"theta":100000.,"rope":"interleaved","qkvBias":False,"tied":True}
 }
@@ -53,9 +57,24 @@ def rotate(x,spec):
     if spec["rope"]=="split-half":
         a,b=np.split(x,2,axis=-1);return np.concatenate([a*c-b*s,b*c+a*s],axis=-1)
     a,b=x[...,0::2],x[...,1::2];out=np.empty_like(x);out[...,0::2]=a*c-b*s;out[...,1::2]=b*c+a*s;return out
-def execute(model,ids,focus,out):
+def chunk_projection(t,x,focus,row_chunk):
+    """Bound decoded matrix scratch; preserve complete partial group vectors."""
+    nr,nc=shape(t);require(x.shape[1]==nc and type(row_chunk) is int and 64<=row_chunk<=512,"row chunk")
+    ib=np.arange(17)*nc//16;ob=np.arange(17)*nr//16
+    v=np.empty((len(x),nr),dtype=np.float32);parts=np.empty((nr,16),dtype=np.float32);expected=np.empty(nr,dtype=np.float32)
+    for a in range(0,nr,row_chunk):
+        z=min(a+row_chunk,nr);w=np.asarray(dequantize(t.data[a:z],t.tensor_type),dtype=np.float32).reshape(z-a,nc)
+        v[:,a:z]=x@w.T;expected[a:z]=w@x[focus]
+        for j,(c,d) in enumerate(zip(ib[:-1],ib[1:])):parts[a:z,j]=w[:,c:d]@x[focus,c:d]
+    reconstructed=parts.sum(axis=1);err=float(np.max(np.abs(reconstructed-expected)))
+    require(np.allclose(reconstructed,expected,rtol=2e-4,atol=5e-4),"chunk group reconstruction")
+    return v,{"inputBounds":ib.tolist(),"outputBounds":ob.tolist(),"rms":[rms(parts[a:z],axis=0).tolist() for a,z in zip(ob[:-1],ob[1:])],"mean":[parts[a:z].mean(axis=0,dtype=np.float64).tolist() for a,z in zip(ob[:-1],ob[1:])],"reconstructionMaxError":err}
+def execute(model,ids,focus,out,*,row_chunk=None):
     h,spec,reader,ts,output=open_adapter(model)
     H=spec["hidden"];D=spec["headDim"];Q=spec["heads"];K=spec["kvHeads"];F=spec["ffn"];V=spec["vocab"]
+    if row_chunk is None and h in (QWEN15,QWEN3):row_chunk=256
+    require(row_chunk is None or type(row_chunk) is int and 64<=row_chunk<=512,"row chunk budget")
+    require(Q*D==H and Q%K==0,"head geometry")
     require(1<=len(ids)<=32 and all(type(x) is int and 0<=x<V for x in ids) and type(focus) is int and 0<=focus<len(ids),"tokens/focus")
     require(not out.exists(),"immutable trace output")
     raw={};stages=[]
@@ -71,7 +90,11 @@ def execute(model,ids,focus,out):
     for i in range(spec["blocks"]):
         p=f"blk.{i}."
         def lin(role,x,parent):
-            n=p+role+".weight";weight=w(n);v=x@weight.T;extra={"tensor":n,"contribution":contribution(weight,x[focus])}
+            n=p+role+".weight"
+            if row_chunk is None:
+                weight=w(n);v=x@weight.T;c=contribution(weight,x[focus])
+            else:v,c=chunk_projection(ts[n],x,focus,row_chunk)
+            extra={"tensor":n,"contribution":c}
             if p+role+".bias" in ts:
                 bias=w(p+role+".bias");v+=bias;extra["biasGroups"]=groupstats(bias)
             return v,record(i,role,v,[parent],extra)
@@ -94,9 +117,9 @@ def execute(model,ids,focus,out):
     stages.append({"id":key,"block":spec["blocks"],"name":"logits","parents":[end],"width":V,"rms":float(rms(logits)),"groups":groupstats(logits),"tensor":output,"topTokens":[{"id":int(i),"logit":float(logits[i])} for i in top]})
     require(len(stages)==15*spec["blocks"]+3 and sha(model)==h,"stage/source integrity")
     out.mkdir(parents=True,exist_ok=False);np.savez_compressed(out/"activations.npz",**raw)
-    report={"schema":"neural.decoder-trace@1","modelSha256":h,"adapter":spec,"tokenIds":ids,"focusToken":focus,"storedTensorCount":len(ts),"storedScalars":sum(int(t.n_elements) for t in ts.values()),"outputTensor":output,"stages":stages,"activationArchiveSha256":sha(out/"activations.npz"),"scope":"Source-pinned dequantized float32 prefill. Focus-position activations, grouped linear contributions, actual attention; explicit adapter only. Independent verification is a separate receipt."}
+    report={"schema":"neural.decoder-trace@1","modelSha256":h,"adapter":spec,"tokenIds":ids,"focusToken":focus,"storedTensorCount":len(ts),"storedScalars":sum(int(t.n_elements) for t in ts.values()),"outputTensor":output,"projectionRowChunk":row_chunk,"stages":stages,"activationArchiveSha256":sha(out/"activations.npz"),"scope":"Source-pinned dequantized float32 prefill. Focus-position activations, grouped linear contributions, actual attention; explicit adapter only. Independent verification is a separate receipt."}
     write(out/"trace.json",report);return report,logits
-def qualify(model,out):
+def qualify(model,out,*,row_chunk=None):
     import llama_cpp
     from llama_cpp import Llama
     h=sha(model);require(h in SPECS and not out.exists(),"source or output")
@@ -105,7 +128,7 @@ def qualify(model,out):
     rows=[]
     for i,prompt in enumerate(["1+1=","1+2=","The cat sat"]):
         ids=llm.tokenize(prompt.encode(),add_bos=False,special=False);require(1<=len(ids)<=32,"token budget")
-        trace,actual=execute(model,ids,len(ids)-1,out/f"case-{i}")
+        trace,actual=execute(model,ids,len(ids)-1,out/f"case-{i}",row_chunk=row_chunk)
         llm.reset();llm.eval(ids);ref=np.asarray(llm.scores[len(ids)-1],dtype=np.float64).copy();require(ref.shape==actual.shape and np.isfinite(ref).all(),"reference shape")
         m=metrics(ref,actual.astype(np.float64));d=distribution(ref,actual.astype(np.float64));overlap=len(set(np.argsort(ref)[-10:])&set(np.argsort(actual)[-10:]))
         checks={"max":m["deltaMax"]<=.5,"rms":m["deltaRms"]<=.1,"cosine":m["cosine"] is not None and m["cosine"]>=.999,"top10":overlap>=8,"argmax":d["sameArgmax"]}
@@ -115,6 +138,6 @@ def qualify(model,out):
     report={"schema":"neural.decoder-fidelity@1","modelSha256":h,"adapter":SPECS[h],"reference":{"runtime":"llama-cpp-python","version":llama_cpp.__version__,"platform":platform.platform(),"tokenization":"reference tokenizer, explicit IDs, no BOS"},"limits":LIMITS,"cases":rows,"passed":all(r["passes"] for r in rows),"scope":"Three limited source-specific fixtures, original quantized model, not general architecture support."}
     write(out/"fidelity.json",report);print("ADAPTER_FIDELITY",json.dumps({"adapter":SPECS[h]["id"],"passed":report["passed"],"cases":len(rows),"passedCases":sum(r["passes"] for r in rows)}),flush=True);return report
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("model",type=Path);p.add_argument("output",type=Path);p.add_argument("--tokens",nargs="+",type=int);p.add_argument("--qualify",action="store_true");a=p.parse_args()
-    if a.qualify:raise SystemExit(0 if qualify(a.model,a.output)["passed"] else 2)
-    require(a.tokens,"explicit token IDs required");execute(a.model,a.tokens,len(a.tokens)-1,a.output)
+    p=argparse.ArgumentParser();p.add_argument("model",type=Path);p.add_argument("output",type=Path);p.add_argument("--tokens",nargs="+",type=int);p.add_argument("--qualify",action="store_true");p.add_argument("--row-chunk",type=int);a=p.parse_args()
+    if a.qualify:raise SystemExit(0 if qualify(a.model,a.output,row_chunk=a.row_chunk)["passed"] else 2)
+    require(a.tokens,"explicit token IDs required");execute(a.model,a.tokens,len(a.tokens)-1,a.output,row_chunk=a.row_chunk)
