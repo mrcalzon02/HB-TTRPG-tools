@@ -18,7 +18,7 @@ def matrix_features(w,a,b,ya,yb,bias):
     scale=max(float(np.linalg.norm(ya)),float(np.linalg.norm(yb)),1e-12)
     for j,(c,d) in enumerate(zip(cb[:-1],cb[1:])):
         chunk=w[:,c:d].astype(np.float64)
-        q=chunk@x;sums+=q
+        q=chunk@x[c:d];sums+=q
         sq=np.add.reduceat(np.sum(chunk*chunk,axis=1),rb[:-1])
         f[:,j,0]=np.sqrt(sq/(np.diff(rb)*(d-c)))
         for k in range(2):f[:,j,k+1]=np.sqrt(np.add.reduceat(q[:,k]**2,rb[:-1]))
@@ -32,6 +32,20 @@ def entry(name,f,rb,cb,i,j):
     bounds=[int(rb[i]),int(rb[i+1]),int(cb[j]),int(cb[j+1])]
     a,b,c,d=bounds
     return {"tensor":name,"tile":[int(i),int(j)],"range":bounds,"scalars":(b-a)*(d-c),**{k:float(f[i,j,z]) for z,k in enumerate(FEATURES)}}
+def selftest():
+    rng=np.random.default_rng(42);w=rng.normal(size=(83,91)).astype(np.float32)
+    a,b=rng.normal(size=(2,91));bias=rng.normal(size=83)
+    f,rb,cb,scale,err=matrix_features(w,a,b,w@a+bias,w@b+bias,bias)
+    checks=0
+    for i,j in [(0,0),(12,7),(39,39),(10,22)]:
+        q=w[rb[i]:rb[i+1],cb[j]:cb[j+1]].astype(np.float64)
+        u=q@a[cb[j]:cb[j+1]];v=q@b[cb[j]:cb[j+1]]
+        expected=[np.sqrt(np.mean(q*q)),np.linalg.norm(u),np.linalg.norm(v),np.linalg.norm(v-u),np.linalg.norm(v-u)/scale]
+        require(np.allclose(f[i,j],expected,rtol=1e-12,atol=1e-12),"tile arithmetic");checks+=5
+    require(err<1e-10,"full reconstruction");checks+=1
+    same,*_=matrix_features(w,a,a,w@a+bias,w@a+bias,bias)
+    require(np.all(same[:,:,3:]==0),"identical inputs");checks+=1
+    print("LOCALIZATION_SELFTEST",checks,flush=True)
 def scan(model,left,right,out):
     require(sha(model)==MODEL_SHA and not out.exists(),"model identity or existing output")
     a,av,ap=read_pulse(left);b,bv,bp=read_pulse(right)
@@ -72,4 +86,4 @@ def scan(model,left,right,out):
     require(report["matrixCount"]==168 and report["tiles"]==268800,"projection coverage")
     write(out/"localization.json",report);print("LOCALIZATION_COMPLETE",json.dumps({k:report[k] for k in ("matrixCount","tiles","scalars","target","control","wallSeconds")}),flush=True);return report
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("model",type=Path);p.add_argument("left",type=Path);p.add_argument("right",type=Path);p.add_argument("output",type=Path);a=p.parse_args();scan(a.model,a.left,a.right,a.output)
+    p=argparse.ArgumentParser();p.add_argument("model",type=Path,nargs="?");p.add_argument("left",type=Path,nargs="?");p.add_argument("right",type=Path,nargs="?");p.add_argument("output",type=Path,nargs="?");p.add_argument("--selftest",action="store_true");a=p.parse_args();selftest() if a.selftest else scan(a.model,a.left,a.right,a.output)
