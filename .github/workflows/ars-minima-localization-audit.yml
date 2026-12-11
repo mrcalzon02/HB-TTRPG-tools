@@ -3,7 +3,8 @@ on:
   push:
     branches: [ars-minima]
     paths:
-      - 'research/micro-skill-db/tools/qwen_localization_audit.py'
+      - 'research/micro-skill-db/tools/qwen_localization_audit*'
+      - 'research/micro-skill-db/tools/qwen_localization_viewer.html'
       - '.github/workflows/ars-minima-localization-audit.yml'
 permissions:
   contents: read
@@ -55,6 +56,14 @@ jobs:
               raise AssertionError('mismatch accepted')
           print('CAPTURE_AUDIT_VERIFIED')
           PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Headed attention pathway audit inspector
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/qwen_localization_audit_test.mjs research/micro-skill-db/tools/qwen_localization_viewer.html proof/audit.json proof
       - uses: actions/upload-artifact@v4
         if: always()
         with:
