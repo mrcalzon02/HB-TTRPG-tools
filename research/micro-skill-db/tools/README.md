@@ -88,3 +88,14 @@ python neural_decoder_adapter.py smollm2.gguf smollm-proof --qualify
 The localization study accepts the verified original aligned 1+1= and 1+2= discovery pulses, measures all 168 block projections at 40×40 tile resolution, selects one descriptive target and matched control, then evaluates three fixed factors on two prespecified holdout inputs. See the roadmap for the ranking, normalization, exact reconstruction, matching and bounded 18-trace protocol. Retain null or negative effects.
 
 The new separate decoder adapter accepts only the two source-pinned exact GGUF files in its SPECS table. Install gguf, numpy and llama-cpp-python==0.3.16 for independent qualification. The neutral trace schema captures actual operations for each supported specimen, while the independent gate retains full reference logits and all error metrics. The Qwen-specific workstation and runtime are unchanged in architecture support; neutral-schema rendering and second-family intervention support are subsequent tasks. Native qualification pending.
+
+## Architecture-neutral inspection and numerical fidelity diagnostics
+
+Open the existing pulse explorer, import a neutral adapter case's trace.json, then load its associated fidelity.json via the independent receipt control. The viewer checks the exact trace file digest and displays case-specific numerical acceptance or failure. Qwen neutral traces passed; SmolLM2 trace captures are inspectable but failed the RMS and max-absolute logit gates. Neutral imports cannot use the Qwen live scalar endpoint. No acceptance thresholds changed.
+
+```sh
+python qwen_localization_scan.py --selftest
+python neural_fidelity_diagnostics.py smollm2.gguf smollm-diagnostics
+```
+
+The localization scanner's original activation-slicing defect has been corrected and its non-square arithmetic fixture now precedes the real-model study. Diagnostics compare prefix length, single-token positions, reference batch size and raw/centered/affine residual metrics; this does not substitute adjusted values for actual logits or prove the origin of the discrepancy. The 28-trace matched campaign passed and produced no accuracy improvement, with discovery gains reversing on holdout inputs. See the roadmap for exact results and evidence links. New regression and diagnostic runs pending.
