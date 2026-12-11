@@ -52,6 +52,9 @@ def audit(root,kind):
             p=arm["overlay"];applied=t["intervention"];require(applied==a["intervention"],"intervention receipt")
             if p is None:require(applied["overlaySha256"] is None and applied["affectedScalars"]==0 and not applied["applied"],"original identity")
             else:
+                expected_region=CONTROL if name.startswith("control") else TARGET
+                expected_factor=1 if name=="sham" else DOSES[int(name.rsplit("-",1)[1])] if dose else -1
+                edit=p["edits"][0];require(len(p["edits"])==1 and p["modelSha256"]==MODEL_SHA and edit["tensor"]==expected_region["tensor"] and [edit["row"],edit["col"]]==expected_region["tile"] and edit["range"]==expected_region["range"] and edit["factor"]==expected_factor,"frozen arm specification")
                 actual=load(d/(name+"-overlay.json"),65536);require(actual==p and applied["overlaySha256"]==hashlib.sha256(canonical(p)).hexdigest() and applied["affectedScalars"]==p["affectedScalars"]==92 and len(applied["applied"])==1,"overlay identity")
                 e=applied["applied"][0];edit=p["edits"][0];require(e["tensor"]==edit["tensor"] and e["tile"]==[edit["row"],edit["col"]] and e["range"]==edit["range"] and e["factor"]==edit["factor"] and e["scalarCount"]==92,"applied coordinates")
             cp=d/(name+"-comparison.json");require(sha(cp)==a["comparisonSha256"],"comparison digest");comp=load(cp)
@@ -84,6 +87,22 @@ def audit(root,kind):
             final_margin,competitor=margin(v["24:logits"],case["expected"])
             rows.append({"case":case,"arm":name,"factor":None if p is None else p["edits"][0]["factor"],"region":None if p is None else p["edits"][0]["range"],**sc,"deltaExpectedProbability":delta,"deltaCorrectLogitMargin":final_margin-base_margin,"correctLogitMargin":final_margin,"highestCompetitor":competitor,"jsNats":dist["jensenShannonNats"],"firstExactFocusedChange":first_exact,"firstThresholdChange":first,"block11AttentionDeltaL1":np.sum(np.abs(diff),axis=1).tolist(),"block11AttentionDeltaMax":float(np.max(np.abs(diff))),"trace":prov,"comparisonSha256":a["comparisonSha256"]})
     require(len(rows)==report["traces"]==(18 if dose else 30),"execution coverage")
+    # Independently recompute the published aggregates from the audited rows.
+    if dose:
+        for factor,aggregate in zip(DOSES,report["totals"]):
+            require(aggregate["factor"]==factor,"dose order")
+            u=[x for x in rows if x["arm"].startswith("target-") and x["factor"]==factor];v=[x for x in rows if x["arm"].startswith("control-") and x["factor"]==factor]
+            require(len(u)==len(v)==2,"dose group")
+            require(aggregate["targetCorrect"]==sum(x["correct"] for x in u) and aggregate["controlCorrect"]==sum(x["correct"] for x in v),"dose correct totals")
+            for key,val in [("targetMeanDeltaP",np.mean([x["deltaExpectedProbability"] for x in u])),("controlMeanDeltaP",np.mean([x["deltaExpectedProbability"] for x in v])),("pairedMeanContrast",np.mean([x["deltaExpectedProbability"]-y["deltaExpectedProbability"] for x,y in zip(u,v)])),("targetMeanJs",np.mean([x["jsNats"] for x in u])),("controlMeanJs",np.mean([x["jsNats"] for x in v]))]:eqnum(aggregate[key],float(val),"dose aggregate "+key)
+    else:
+        for group,aggregate in zip(("addition","subtraction","all"),report["totals"]):
+            require(aggregate["group"]==group,"replication group")
+            subset=[x for x in rows if group=="all" or x["case"]["group"]==group];require(len(subset)==aggregate["cases"]*5,"replication aggregate count")
+            for name,ar in zip(expected_arms,aggregate["arms"]):
+                vals=[x for x in subset if x["arm"]==name];require(ar["arm"]==name and ar["correct"]==sum(x["correct"] for x in vals),"replication correct totals")
+                eqnum(ar["meanDeltaP"],float(np.mean([x["deltaExpectedProbability"] for x in vals])),"replication mean probability");eqnum(ar["meanJs"],float(np.mean([x["jsNats"] for x in vals])),"replication mean JS")
+            u=[x for x in subset if x["arm"]=="target"];v=[x for x in subset if x["arm"]=="control"];eqnum(aggregate["targetControlMeanContrast"],float(np.mean([x["deltaExpectedProbability"]-y["deltaExpectedProbability"] for x,y in zip(u,v)])),"replication contrast")
     return {"kind":kind,"reportSha256":sha(report_path),"planSha256":sha(root/"plan.json"),"traces":len(rows),"stageMetricsChecked":stage_count,"exactControlExecutions":exact_controls,"editedHeadChecks":head_checks,"rows":rows}
 def main(dose,replication,out):
     a=audit(dose,"dose");b=audit(replication,"replication")
