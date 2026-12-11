@@ -1,0 +1,49 @@
+name: Ars Minima captured position attention arithmetic audit
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_position_attention_audit.py'
+      - '.github/workflows/ars-minima-position-attention-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  attention-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse mechanism study artifact without repeating inference
+        run: |
+          for i in $(seq 1 24); do
+            status=$(gh run view 48699442038 --json status --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 15
+          done
+          test "$(gh run view 48699442038 --json conclusion --jq .conclusion)" = success
+          gh run download 48699442038 -n qwen-key-position-mechanism-evidence -D evidence
+      - name: Reconstruct actual rotary, score, probability and context arrays
+        run: |
+          pip install gguf numpy tokenizers
+          mkdir proof
+          python research/micro-skill-db/tools/qwen_position_attention_audit.py evidence proof/attention-audit.json
+          python - <<'PY'
+          import json
+          a=json.load(open('proof/attention-audit.json'))
+          assert a['captures']==22 and len(a['cases'])==2
+          assert all(a['maxErrors'][k]<=a['limits'][k] for k in a['limits'])
+          assert a['maxDirectScoreDeltaError']<=1e-11
+          print('CAPTURED_ATTENTION_ARITHMETIC_VERIFIED')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-position-attention-arithmetic-audit
+          path: proof/
