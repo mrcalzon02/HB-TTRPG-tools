@@ -44,7 +44,7 @@ def run(model,tokenizer_path,prompt,steps,out,chat=False,overlay=None):
 
 def serve(model,tokenizer,root,port):
     root.mkdir(parents=True,exist_ok=True)
-    pages={"/": "qwen_pulse_viewer.html","/index.html":"qwen_pulse_viewer.html","/workstation":"neural_workstation.html",**{"/"+name:name for name in ("qwen_proximal_viewer.html","qwen_pulse_viewer.html","qwen_comparison_viewer.html","qwen_scalar_viewer.html","qwen_campaign_viewer.html","qwen_localization_viewer.html")}}
+    pages={"/": "qwen_pulse_viewer.html","/index.html":"qwen_pulse_viewer.html","/workstation":"neural_workstation.html",**{"/"+name:name for name in ("qwen_proximal_viewer.html","qwen_pulse_viewer.html","qwen_comparison_viewer.html","qwen_scalar_viewer.html","qwen_campaign_viewer.html","qwen_localization_viewer.html","neural_scale_comparison_viewer.html")}}
     pages={key:Path(__file__).with_name(name).read_bytes() for key,name in pages.items()}
     completed=set() # only sessions created successfully during this server lifetime
     class Handler(BaseHTTPRequestHandler):
