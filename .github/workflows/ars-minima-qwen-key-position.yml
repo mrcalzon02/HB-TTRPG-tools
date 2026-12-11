@@ -1,0 +1,55 @@
+name: Ars Minima position-scoped key mechanism study
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_key_position_study.py'
+      - '.github/workflows/ars-minima-qwen-key-position.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  position-study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-frozen-operator-pairs-evidence
+          run-id: 48694534846
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Acquire exact model
+        run: |
+          pip install gguf numpy tokenizers
+          curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Position-isolated mechanism and exact controls
+        run: |
+          python research/micro-skill-db/tools/qwen_key_position_study.py model.gguf evidence/operator-study.json proof
+          python - <<'PY'
+          import json
+          a=json.load(open('proof/position-study.json'))
+          assert a['traces']==22 and a['controlsExact'] and len(a['cases'])==2
+          for c in a['cases']:
+              assert len(c['arms'])==11
+              for row in c['arms']:
+                  assert all(v==0 for h in row['attentionDeltaL1ByHeadAndQuery'][:7] for v in h)
+                  if row['arm'].startswith('position-'):
+                      assert set(row['changedKeyPositions'])<=set(row['positions'])
+          print('POSITION_CONTROLS_VERIFIED')
+          PY
+          if python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf proof/4-1-addition/position-0 proof/invalid.json --stage 11:attn_k --overlay proof/4-1-addition/position-0-overlay.json; then echo 'scoped trace incorrectly accepted by global inspector'; exit 1; fi
+          echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-key-position-mechanism-evidence
+          path: proof/
