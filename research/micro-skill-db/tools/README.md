@@ -122,3 +122,13 @@ python qwen_operator_pairs.py model.gguf tokenizer.json extracted-dose/study.jso
 ```
 
 The audit reopens actual stored vectors, verifies stage and output metrics, overlay and comparison identities, reported aggregates, and tests same-block GQA head isolation. Import audit.json independently in the Localization inspector to view per-head measured probability changes and correct-token logit margin. The new operator-paired study freezes the same target/control/dose and changes only the operator for each of four new matched operand pairs. Both new workflows are pending native results. See the roadmap for exact historical evidence and confounds. No source model writes or capability publication.
+
+## Position-specific key projection mechanism study
+
+The 40-trace operator-paired study passed but did not reproduce a uniform addition-specific effect: two positive/two negative probability interactions, 0/8 correct in baseline and both modified arms, mean margin interaction near zero. The nine-check attention inspector also passed. See the roadmap for exact results.
+
+```sh
+python qwen_key_position_study.py model.gguf extracted-operator-study/operator-study.json position-study
+```
+
+The new study probes the same frozen key tile at individual token positions for two previously measured contrasting cases, not a new holdout. Load position-study/position-study.json in the Localization inspector's Token-position mechanism section. Full block-11 arrays are stored in each trace's block11.npz; the receipt identifies the selected positions, attention changes, output effects and interaction residual. Position-scoped traces are explicitly labeled and cannot use the existing global-weight scalar inspector. Native results pending; original GGUF remains immutable.
