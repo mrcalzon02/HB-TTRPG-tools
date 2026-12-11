@@ -3,7 +3,7 @@ on:
   push:
     branches: [ars-minima]
     paths:
-      - 'research/micro-skill-db/tools/qwen_key_position_study.py'
+      - 'research/micro-skill-db/tools/qwen_key_position*'
       - '.github/workflows/ars-minima-qwen-key-position.yml'
 permissions:
   contents: read
@@ -48,6 +48,14 @@ jobs:
           PY
           if python research/micro-skill-db/tools/qwen_scalar_inspect.py model.gguf proof/4-1-addition/position-0 proof/invalid.json --stage 11:attn_k --overlay proof/4-1-addition/position-0-overlay.json; then echo 'scoped trace incorrectly accepted by global inspector'; exit 1; fi
           echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Headed position mechanism inspector
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/qwen_key_position_test.mjs research/micro-skill-db/tools/qwen_localization_viewer.html proof/position-study.json proof
       - uses: actions/upload-artifact@v4
         if: always()
         with:
