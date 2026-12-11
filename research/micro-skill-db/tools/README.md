@@ -143,3 +143,13 @@ python qwen_position_attention_audit.py position-study attention-audit.json
 ```
 
 Import the scalar receipt in the microscope, where the inspected position and original trace focus are distinguished. Position-scoped inspection requires the exact captured block-11 archive and overlay, and uses original weights outside selected positions. Only the block-11 key projection has full-position support in this capture format. The attention audit separately reconstructs rotary, causal scores, probabilities and context; inspect its signed direct score changes and redistributed probability changes. Both new qualification gates are pending. Previously qualified global inference, intervention and Windows/Linux MSDB regressions passed after the optional scope extension.
+
+## Attention arithmetic inspector and independent operator-position holdout
+
+Position-specific scalar reconstruction passed 44 checks and 1104 scalar products; both headed inspectors passed 20 combined checks. All 22 captured attention arithmetic reconstructions passed their numerical limits. Import attention-audit.json from run 48700435917 in the Localization tab's Attention arithmetic section to inspect signed score differences, softmax redistribution and masked positions. New headed arithmetic-view qualification pending.
+
+```sh
+python qwen_operator_position_holdout.py model.gguf tokenizer.json extracted-position-study/position-study.json operator-position-holdout
+```
+
+Eight unused inputs, frozen operator-position inversion and controls at the same or different positions. Two pairs share an expected answer despite a changed operator; two pairs have different answers. The new 48-trace study is separate from the previously selected mechanism examples. Native results pending. See the roadmap for all assumptions, numerical gates and confounds.
