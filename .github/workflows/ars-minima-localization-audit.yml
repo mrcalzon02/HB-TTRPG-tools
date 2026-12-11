@@ -1,0 +1,62 @@
+name: Ars Minima captured localization evidence audit
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_localization_audit.py'
+      - '.github/workflows/ars-minima-localization-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-localization-dose-evidence
+          run-id: 48679663620
+          github-token: ${{ github.token }}
+          path: evidence/dose
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-frozen-localization-replication-evidence
+          run-id: 48682339706
+          github-token: ${{ github.token }}
+          path: evidence/replication
+      - name: Recompute captured execution metrics and head isolation
+        run: |
+          pip install gguf numpy
+          mkdir proof
+          python research/micro-skill-db/tools/qwen_localization_audit.py evidence/dose evidence/replication proof/audit.json
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'research/micro-skill-db/tools')
+          from qwen_localization_audit import eqnum
+          a=json.load(open('proof/audit.json'))
+          assert a['traces']==48 and a['stageMetricsChecked']==17424
+          assert a['exactControlExecutions']==24 and a['editedHeadChecks']==24
+          for study in a['studies']:
+              for row in study['rows']:
+                  assert all(v==0 for v in row['block11AttentionDeltaL1'][:7])
+          try:
+              eqnum(0.25,0.30,'injected discrepancy')
+          except ValueError:
+              print('Numerical mismatch rejection verified')
+          else:
+              raise AssertionError('mismatch accepted')
+          print('CAPTURE_AUDIT_VERIFIED')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-captured-localization-audit
+          path: proof/
