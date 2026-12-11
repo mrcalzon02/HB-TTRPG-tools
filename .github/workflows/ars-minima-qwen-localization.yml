@@ -31,6 +31,8 @@ jobs:
           pip install gguf numpy
           curl -fL --retry 2 --max-time 240 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' -o model.gguf
           echo '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32  model.gguf' | sha256sum --check
+      - name: Non-square partial contribution arithmetic fixture
+        run: python research/micro-skill-db/tools/qwen_localization_scan.py --selftest
       - name: All projection scan and matched dose response
         run: |
           A=$(find evidence -path '*/sessions/*/pulse-00' -type d | head -n 1)
