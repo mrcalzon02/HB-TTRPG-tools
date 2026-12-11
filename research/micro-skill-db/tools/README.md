@@ -99,3 +99,15 @@ python neural_fidelity_diagnostics.py smollm2.gguf smollm-diagnostics
 ```
 
 The localization scanner's original activation-slicing defect has been corrected and its non-square arithmetic fixture now precedes the real-model study. Diagnostics compare prefix length, single-token positions, reference batch size and raw/centered/affine residual metrics; this does not substitute adjusted values for actual logits or prove the origin of the discrepancy. The 28-trace matched campaign passed and produced no accuracy improvement, with discovery gains reversing on holdout inputs. See the roadmap for exact results and evidence links. New regression and diagnostic runs pending.
+
+## Measured localization atlas inspector
+
+Download the actual [localization study evidence](https://github.com/mrcalzon02/HB-TTRPG-tools/actions/runs/48679663620/artifacts/16471083466), extract it into a directory and run:
+
+```sh
+python qwen_localization_pack.py extracted-study localization-view.json
+```
+
+Open the Localization workstation tab (or qwen_localization_viewer.html) and import localization-view.json. View all five measured metrics, global matrix maxima, selected 40×40 tile atlas, exact coordinates and target/control dose results. Export a draft overlay for the selected tile, then explicitly opt into experimental execution in the existing Qwen pulse viewer. No automatic intervention or original model edits. The packer rechecks actual archive hashes, ranking and matching arithmetic; this is not a signed external evidence service. New headed proof pending.
+
+The actual localization scan passed and found a 92-position target in block 11 key projection. Held-out probability contrast favored the target at all three doses, but top-one correctness did not improve. SmolLM2 diagnostics showed single-token error and one reference batch-size discrepancy; the original numerical fidelity gate remains failed. See the roadmap for exact measurements and limitations.
