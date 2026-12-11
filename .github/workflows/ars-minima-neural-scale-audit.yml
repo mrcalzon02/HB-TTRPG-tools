@@ -1,0 +1,59 @@
+name: Ars Minima scale transfer audit and headed workstation
+on:
+  workflow_dispatch:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/neural_scale_audit.py'
+      - 'research/micro-skill-db/tools/neural_scale_*viewer*'
+      - 'research/micro-skill-db/tools/neural_scale_comparison_test.mjs'
+      - '.github/workflows/ars-minima-neural-scale-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for bounded exact upstream evidence dependency
+        run: |
+          for i in $(seq 1 80); do
+            status=$(gh run view 48713191610 --json status --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 15
+          done
+          test "$(gh run view 48713191610 --json status --jq .status)" = completed
+          # A failed numerical gate is still research evidence. Missing source
+          # artifacts or incomplete captures fail explicitly in subsequent steps.
+          gh run download 48713191610 -n scale-source-0.5b -D evidence/0.5b
+          gh run download 48713191610 -n scale-target-1.5b -D evidence/1.5b
+          gh run download 48713191610 -n scale-target-3b -D evidence/3b
+      - name: Audit full-logit transfer and atlas coverage
+        run: |
+          pip install gguf numpy matplotlib
+          mkdir proof
+          python research/micro-skill-db/tools/neural_scale_audit.py evidence proof/scale-comparison.json
+      - name: Headed larger atlas and inference import proof
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/neural_scale_viewer_test.mjs research/micro-skill-db/tools/neural_workstation.html research/micro-skill-db/tools/qwen_pulse_viewer.html evidence proof
+      - name: Headed cross-scale comparison proof
+        run: xvfb-run -a node research/micro-skill-db/tools/neural_scale_comparison_test.mjs research/micro-skill-db/tools/neural_scale_comparison_viewer.html proof/scale-comparison.json proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-scale-audit-and-headed-proof
+          path: proof/
