@@ -22,6 +22,7 @@ def inspect(model,pulse,stage,row,col,rows,cols,overlay=None):
     require(all(type(i) is int for i in [row,col,rows,cols]) and 1<=rows<=64 and 1<=cols<=64 and rows*cols<=4096 and 0<=row<=len(y)-rows and 0<=col<=len(x)-cols,"slice bounds")
     reader=GGUFReader(str(model));ts={t.name:t for t in reader.tensors};w=ts[name]
     require(tuple(int(i) for i in reversed(w.shape))==(len(y),len(x)),"projection shape")
+    require("keyPositionScope" not in t,"position-scoped projection requires position-aware scalar inspection; use block11 capture")
     provenance=t.get("intervention") or {};overlay_hash=provenance.get("overlaySha256")
     require(bool(overlay_hash)==(overlay is not None),"intervened pulse requires its exact overlay; original pulse does not accept overlay")
     full=np.asarray(dequantize(w.data[row:row+rows],w.tensor_type),dtype=np.float32).reshape(rows,len(x)).copy()
