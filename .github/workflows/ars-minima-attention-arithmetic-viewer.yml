@@ -1,0 +1,36 @@
+name: Ars Minima attention arithmetic inspector
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_attention_arithmetic_viewer_test.mjs'
+      - 'research/micro-skill-db/tools/qwen_localization_viewer.html'
+      - '.github/workflows/ars-minima-attention-arithmetic-viewer.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  arithmetic-viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-position-attention-arithmetic-audit
+          run-id: 48700435917
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Headed actual arithmetic audit inspection
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/qwen_attention_arithmetic_viewer_test.mjs research/micro-skill-db/tools/qwen_localization_viewer.html evidence/attention-audit.json proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-attention-arithmetic-viewer-proof
+          path: proof/
