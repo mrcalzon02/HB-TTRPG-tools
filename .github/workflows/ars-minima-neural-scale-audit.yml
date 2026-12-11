@@ -30,16 +30,16 @@ jobs:
       - name: Wait for bounded exact upstream evidence dependency
         run: |
           for i in $(seq 1 80); do
-            status=$(gh run view 48713191610 --json status --jq .status)
+            status=$(gh run view 48714171568 --json status --jq .status)
             if [ "$status" = completed ]; then break; fi
             sleep 15
           done
-          test "$(gh run view 48713191610 --json status --jq .status)" = completed
+          test "$(gh run view 48714171568 --json status --jq .status)" = completed
           # A failed numerical gate is still research evidence. Missing source
           # artifacts or incomplete captures fail explicitly in subsequent steps.
-          gh run download 48713191610 -n scale-source-0.5b -D evidence/0.5b
-          gh run download 48713191610 -n scale-target-1.5b -D evidence/1.5b
-          gh run download 48713191610 -n scale-target-3b -D evidence/3b
+          gh run download 48714171568 -n scale-source-0.5b -D evidence/0.5b
+          gh run download 48714171568 -n scale-target-1.5b -D evidence/1.5b
+          gh run download 48714171568 -n scale-target-3b -D evidence/3b
       - name: Audit full-logit transfer and atlas coverage
         run: |
           pip install gguf numpy matplotlib
