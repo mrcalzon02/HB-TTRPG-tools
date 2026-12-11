@@ -132,3 +132,14 @@ python qwen_key_position_study.py model.gguf extracted-operator-study/operator-s
 ```
 
 The new study probes the same frozen key tile at individual token positions for two previously measured contrasting cases, not a new holdout. Load position-study/position-study.json in the Localization inspector's Token-position mechanism section. Full block-11 arrays are stored in each trace's block11.npz; the receipt identifies the selected positions, attention changes, output effects and interaction residual. Position-scoped traces are explicitly labeled and cannot use the existing global-weight scalar inspector. Native results pending; original GGUF remains immutable.
+
+## Exact position-scoped scalar inspection
+
+For an existing mechanism capture, explicitly select a token position:
+
+```sh
+python qwen_scalar_inspect.py model.gguf position-study/4-1-addition/position-1 scalar-position-1.json --stage 11:attn_k --row 124 --col 828 --rows 4 --cols 23 --overlay position-study/4-1-addition/position-1-overlay.json --token-position 1
+python qwen_position_attention_audit.py position-study attention-audit.json
+```
+
+Import the scalar receipt in the microscope, where the inspected position and original trace focus are distinguished. Position-scoped inspection requires the exact captured block-11 archive and overlay, and uses original weights outside selected positions. Only the block-11 key projection has full-position support in this capture format. The attention audit separately reconstructs rotary, causal scores, probabilities and context; inspect its signed direct score changes and redistributed probability changes. Both new qualification gates are pending. Previously qualified global inference, intervention and Windows/Linux MSDB regressions passed after the optional scope extension.
