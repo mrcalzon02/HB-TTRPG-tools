@@ -153,3 +153,17 @@ python qwen_operator_position_holdout.py model.gguf tokenizer.json extracted-pos
 ```
 
 Eight unused inputs, frozen operator-position inversion and controls at the same or different positions. Two pairs share an expected answer despite a changed operator; two pairs have different answers. The new 48-trace study is separate from the previously selected mechanism examples. Native results pending. See the roadmap for all assumptions, numerical gates and confounds.
+
+## Larger Qwen models and text-mediated inference transfer
+
+The latest 48-trace position holdout passed, with 5/8 positive target operator probability effects but 0/8 correct across all arms. The direct-score/probability viewer passed 11 headed checks. See the roadmap for measured results and limitations.
+
+```sh
+python neural_scale_transfer.py qwen-0.5b.gguf source-proof
+python neural_scale_transfer.py qwen-1.5b.gguf target-proof --source source-proof/handoff.json --map-all
+python neural_scale_transfer.py qwen-3b.gguf target-3b-proof --source source-proof/handoff.json --map-all
+# Arrange the three proof directories as evidence/0.5b, evidence/1.5b, evidence/3b:
+python neural_scale_audit.py evidence scale-comparison.json
+```
+
+Install gguf, numpy, matplotlib and llama-cpp-python==0.3.16. Exact model hashes and configurations are in the neutral adapter; 3B is research-only under the publisher's source terms. The larger specimens default to 256 decoded rows per projection chunk. Import their atlas.json into the 3D network overview and neutral trace.json into Live Execution for read-only inspection; the actual live server and overlay editor remain 0.5B-only. Import scale-comparison.json into the Scale transfer tab. Reference-generated source text is retokenized and evaluated in each target; no raw weights or activations are transferred. Native larger-model and headed evidence gates are pending. Unchanged numerical acceptance limits; no general quality or capability-transfer claim.
