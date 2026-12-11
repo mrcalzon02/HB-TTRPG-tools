@@ -111,3 +111,14 @@ python qwen_localization_pack.py extracted-study localization-view.json
 Open the Localization workstation tab (or qwen_localization_viewer.html) and import localization-view.json. View all five measured metrics, global matrix maxima, selected 40×40 tile atlas, exact coordinates and target/control dose results. Export a draft overlay for the selected tile, then explicitly opt into experimental execution in the existing Qwen pulse viewer. No automatic intervention or original model edits. The packer rechecks actual archive hashes, ranking and matching arithmetic; this is not a signed external evidence service. New headed proof pending.
 
 The actual localization scan passed and found a 92-position target in block 11 key projection. Held-out probability contrast favored the target at all three doses, but top-one correctness did not improve. SmolLM2 diagnostics showed single-token error and one reference batch-size discrepancy; the original numerical fidelity gate remains failed. See the roadmap for exact measurements and limitations.
+
+## Frozen localization replication and attention pathway audit
+
+The frozen 30-trace replication passed: all three new addition prompts increased correct-token probability under target inversion, while all three subtraction prompts decreased it. Top-one accuracy remained 2/6. The localization and neutral trace viewers both passed headed qualification; SmolLM2 inference itself remains numerically unqualified.
+
+```sh
+python qwen_localization_audit.py extracted-dose extracted-replication audit.json
+python qwen_operator_pairs.py model.gguf tokenizer.json extracted-dose/study.json extracted-replication/replication.json operator-study
+```
+
+The audit reopens actual stored vectors, verifies stage and output metrics, overlay and comparison identities, reported aggregates, and tests same-block GQA head isolation. Import audit.json independently in the Localization inspector to view per-head measured probability changes and correct-token logit margin. The new operator-paired study freezes the same target/control/dose and changes only the operator for each of four new matched operand pairs. Both new workflows are pending native results. See the roadmap for exact historical evidence and confounds. No source model writes or capability publication.
