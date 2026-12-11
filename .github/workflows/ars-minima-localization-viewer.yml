@@ -1,0 +1,76 @@
+name: Ars Minima localization and neutral trace inspectors
+on:
+  push:
+    branches: [ars-minima]
+    paths:
+      - 'research/micro-skill-db/tools/qwen_localization_pack.py'
+      - 'research/micro-skill-db/tools/qwen_localization_viewer*'
+      - 'research/micro-skill-db/tools/neural_adapter_viewer_test.mjs'
+      - 'research/micro-skill-db/tools/qwen_pulse_viewer.html'
+      - '.github/workflows/ars-minima-localization-viewer.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  localization-viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-localization-dose-evidence
+          run-id: 48679663620
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Recheck real localization evidence and export atlas
+        run: |
+          pip install gguf numpy
+          mkdir proof
+          python research/micro-skill-db/tools/qwen_localization_pack.py evidence proof/localization-view.json
+      - name: Headed localization inspector
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/qwen_localization_viewer_test.mjs research/micro-skill-db/tools/qwen_localization_viewer.html proof/localization-view.json proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measured-localization-viewer-proof
+          path: proof/
+  neutral-viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: neural-adapter-qwen2-evidence
+          run-id: 48676100439
+          github-token: ${{ github.token }}
+          path: evidence/qwen
+      - uses: actions/download-artifact@v4
+        with:
+          name: neural-adapter-smollm2-evidence
+          run-id: 48676100439
+          github-token: ${{ github.token }}
+          path: evidence/smol
+      - name: Requalify previously cancelled neutral viewer job
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          xvfb-run -a node research/micro-skill-db/tools/neural_adapter_viewer_test.mjs research/micro-skill-db/tools/qwen_pulse_viewer.html evidence/qwen evidence/smol proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neutral-decoder-viewer-requalification
+          path: proof/
