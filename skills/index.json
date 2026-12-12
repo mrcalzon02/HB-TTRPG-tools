@@ -1518,6 +1518,412 @@
         "Run generator.world_detail.selfTest() before invoking",
         "Host supplies authorized campaign context and token limits"
       ]
+    },
+    {
+      "name": "general-task-execution",
+      "path": "skills/general-task-execution/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "general assistant",
+        "execute task",
+        "plan and implement",
+        "resume project"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "text-editing",
+      "path": "skills/text-editing/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "text editor",
+        "edit text",
+        "Markdown",
+        "find replace",
+        "notes"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "document-authoring",
+      "path": "skills/document-authoring/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "Word document",
+        "PDF",
+        "document editing",
+        "report",
+        "letter"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "spreadsheet-operations",
+      "path": "skills/spreadsheet-operations/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "spreadsheet",
+        "Excel",
+        "CSV",
+        "formulas",
+        "data analysis"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "presentation-authoring",
+      "path": "skills/presentation-authoring/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "slides",
+        "PowerPoint",
+        "presentation",
+        "deck"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "file-system-operations",
+      "path": "skills/file-system-operations/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "files",
+        "folders",
+        "file manager",
+        "copy files",
+        "archive"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "web-research",
+      "path": "skills/web-research/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "web search",
+        "research",
+        "browse web",
+        "read website",
+        "sources"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "browser-interaction",
+      "path": "skills/browser-interaction/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "browser automation",
+        "web page interaction",
+        "web forms",
+        "click website",
+        "HTML DOM"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "desktop-editor-interaction",
+      "path": "skills/desktop-editor-interaction/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "desktop editor",
+        "GUI",
+        "native application",
+        "window interaction",
+        "visual automation"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "native-scene-editor",
+      "path": "skills/native-scene-editor/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "level editor",
+        "scene editor",
+        "map editor",
+        "native scene",
+        "terrain editor",
+        "3D editor"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "source-code-development",
+      "path": "skills/source-code-development/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "coding",
+        "programming",
+        "software development",
+        "code editor",
+        "implement feature",
+        "debug"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "version-control",
+      "path": "skills/version-control/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "Git",
+        "GitHub",
+        "commit",
+        "push",
+        "branch",
+        "merge",
+        "pull request"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "build-test-debug",
+      "path": "skills/build-test-debug/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "build",
+        "compile",
+        "unit test",
+        "integration test",
+        "debugging",
+        "regression testing"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "shell-and-system-administration",
+      "path": "skills/shell-and-system-administration/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "terminal",
+        "shell",
+        "PowerShell",
+        "Linux",
+        "system administration",
+        "service logs"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "api-and-data-integration",
+      "path": "skills/api-and-data-integration/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "REST API",
+        "JSON",
+        "XML",
+        "API integration",
+        "HTTP",
+        "data import"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "database-operations",
+      "path": "skills/database-operations/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "SQL",
+        "database",
+        "SQLite",
+        "query data",
+        "schema migration"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "image-and-media-editing",
+      "path": "skills/image-and-media-editing/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "image editor",
+        "photo editing",
+        "audio editing",
+        "video editing",
+        "media conversion"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "asset-and-model-production",
+      "path": "skills/asset-and-model-production/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "Blender",
+        "3D modeling",
+        "mesh editing",
+        "UV mapping",
+        "texture",
+        "asset pipeline"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "execution-verification",
+      "path": "skills/execution-verification/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "verify execution",
+        "acceptance evidence",
+        "runtime proof",
+        "test report",
+        "artifact verification"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
+    },
+    {
+      "name": "knowledge-ingestion",
+      "path": "skills/knowledge-ingestion/SKILL.md",
+      "status": "onboardable",
+      "capabilityIds": [],
+      "resourceIds": [],
+      "laboratoryIds": [],
+      "useFor": [
+        "ingest skills",
+        "skill library",
+        "knowledge archive",
+        "learning procedures",
+        "skill acquisition"
+      ],
+      "personalityPolicy": "inherit-default",
+      "personalityEngramIds": [
+        "blacklight.charles"
+      ],
+      "category": "general-purpose"
     }
   ]
 }
