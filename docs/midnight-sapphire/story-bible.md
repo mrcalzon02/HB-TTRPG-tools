@@ -211,3 +211,7 @@ Charles settles into his chair, permitting the silence to become uncomfortable. 
 - Player decides actions. Charles may notice things, record evidence and assist; keep his suggestions succinct and avoid redundant confirmations. Portray each witness through their own knowledge, interests and manners.
 
 **Resume phrase:** “Charles, resume The Midnight Sapphire, checkpoint 001.”
+
+## 10. Subsequent approved series canon (2026-12-14)
+
+The player has approved the enduring identities of the investigators: Christopher Michael Calder (born 18 May 1904) and Charles Edward Finch (born 9 October 1907), equal partners of Calder & Finch, Private Enquiries, established 1930 in fictional Malford, Surrey. Their families, childhood friendship, travels, professional backgrounds and earlier cases are recorded in the [Calder & Finch series bible](../calder-and-finch/series-bible.md). This later-approved canon supersedes the previously unspecified identity and age fields for future portrayals; the original checkpoint, observations, evidence and unsolved state above are retained unchanged. The completed literary adaptations remain separate from that original playable state.
