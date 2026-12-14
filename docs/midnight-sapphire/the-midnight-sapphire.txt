@@ -162,7 +162,7 @@ Until we reached the piano.
 
 “Now, that shouldn't be there.”
 
-Among the sheet music lay a little brass key, scarcely an inch and a half long. Mrs Pembroke had dusted the piano at half past seven. She was quite certain it had not been present then.
+Among the sheet music, partly protruding from beneath a folded score, lay a little brass key, scarcely an inch and a half long. Mrs Pembroke had dusted the piano at half past seven. She was quite certain it had not been present then.
 
 The detective prevented either of us from touching it.
 
@@ -222,13 +222,13 @@ Instead he moved closer to Pritchard.
 
 The steward went pale.
 
-“A murder plot, sir?”
+“Danger, sir? You mean something beyond the theft?”
 
-He spoke the words before I had quite expected him to do so.
+My companion told him that we might have stumbled upon a murder plot.
 
 There was silence.
 
-Then he asked whether the detective meant the late lord. His master had supposedly died of a failure of the heart. A village physician had signed the certificate. Dr Ashcroft had been staying at the house at the time.
+Then the steward asked whether the detective meant the late lord. His master had supposedly died of a failure of the heart. A village physician had signed the certificate. Dr Ashcroft had been staying at the house at the time.
 
 My companion refused to elaborate upon his suspicions, but urged the steward to be vigilant.
 
@@ -905,7 +905,7 @@ We established the two thousand pounds paid on the nineteenth of November, the c
 
 Then I opened the sealed packet.
 
-The genuine Midnight Sapphire lay upon the blue velvet.
+The stone we believed to be the genuine Midnight Sapphire lay upon the blue velvet.
 
 For the first time that evening, Lady Blackthorne appeared entirely incapable of speaking.
 
@@ -946,6 +946,18 @@ She did not.
 “The arrangements were perfectly ordinary!”
 
 “Then I am sure the remaining circumstances will admit of an ordinary explanation.”
+
+I produced the fragments of burnt correspondence from the study. Ashcroft recognised the printed heading and, from his case, supplied a copy of a letter sent to him as the antiquities consultant. The insurer had requested clarification of the ownership and valuation records after the November inspection. The surviving sentence in our fragment belonged to that letter. The company had made its endorsement, but had by no means finished its inquiries.
+
+“Her ladyship received the same warning,” said the doctor. “She believed a properly witnessed theft would make the remaining questions academic.”
+
+Eleanor glared at him.
+
+“You were the one who told me the valuation could be defended!”
+
+“Against the stone itself, madam. Not against a title you did not possess.”
+
+The detective placed the copy beside the burnt paper. Neither needed a further explanation at that moment.
 
 He turned towards the piano.
 
@@ -1088,7 +1100,7 @@ The inquiry was not concluded by the detective's speech. Nor was anyone convicte
 
 In due course Eleanor Blackthorne was convicted of her husband's murder and of her part in the fraudulent scheme. Ashcroft's cooperation did not absolve him of knowingly participating in the attempted insurance fraud and concealing material facts concerning the death. His reputation, which he had been so anxious to preserve, survived rather less well than the sapphire.
 
-The jewel was placed in lawful custody pending settlement of the family's affairs. Beatrice, with the assistance of the solicitor, established her interest under the family settlement. The estate's creditors were dealt with through the ordinary legal arrangements rather than through a convenient burglary.
+An independent examination subsequently confirmed the identity of the recovered jewel. It was placed in lawful custody pending settlement of the family's affairs. Beatrice, with the assistance of the solicitor, established her interest under the family settlement. The estate's creditors were dealt with through the ordinary legal arrangements rather than through a convenient burglary.
 
 Blackthorne Manor did not remain as it had been.
 
