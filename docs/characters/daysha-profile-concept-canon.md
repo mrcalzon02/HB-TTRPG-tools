@@ -16,7 +16,7 @@ This repository entry is a durable **reference and provenance record**. The PNG 
 
 ## Visual identity to preserve
 
-- **Hair:** very long, flowing blue-to-lavender hair, with bangs and wispy strands.
+- **Hair:** very long, flowing iridescent cobalt/sapphire **blue** hair, with bangs and wispy strands. The creator's current standing instruction is blue, not purple; violet highlights must not change its dominant color.
 - **Eyes:** large expressive violet/purple eyes.
 - **Ears:** distinctive long, pointed elven ears.
 - **Face and expression:** elegant youthful fantasy-elven facial proportions; bright, warm, confident smile.
@@ -38,3 +38,7 @@ When creating other outfits, poses, scenes, or styling variations, use the attac
 - Original SHA-256: `5ab1a7dd48d44a62ddd9dbebe1c18819def4fea2a5d5cbb3e3073a267b3279c5`
 
 **Priority:** This specific user-provided image is the primary character design reference. Other generated DaySha images are wardrobe, pose, and setting variations unless explicitly promoted to replace this canon. Avoid importing unrelated franchise symbols, insignia, or designs without instruction.
+
+## Preferred crown — permanent canonical artifact (2026-12-26)
+
+The creator designated the crown pictured in Spring Collection No. 06, *The Luminous Eclipse*, as Daysha's permanent preferred crown. Consult the [canonical artifact record and exact visual reference](daysha-preferred-crown-canon.md) for future crown depictions. This preference does not erase other regalia or require a crown in every scene.
