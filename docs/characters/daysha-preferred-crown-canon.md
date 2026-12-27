@@ -25,7 +25,7 @@ The exact design is drawn from the Gilded Spindle Spring Collection No. 06 portr
 
 Use this design as Daysha's default/preferred crown whenever a crown is appropriate, including formal portraits, royal appearances, and future Gilded Spindle catalog scenes. It may be omitted or replaced when an explicitly requested activity, occasion, or costume calls for another accessory; existing regalia are not erased or invalidated. Do not substitute a generic crown, change the central stone shape, or redesign the botanical silhouette merely to coordinate with a new gown. Preserve Daysha's unmistakable cobalt/sapphire-blue hair, violet eyes, and existing identity independently of the crown.
 
-No specific gemstone species, metal composition, maker, enchantment, powers, history, monetary value, or ceremonial office beyond its preferred status has been established by the creator. Visual descriptions above are appearance observations, not claims of magical mechanics or provenance.
+**Nonmagical:** The creator explicitly confirmed that this is simply a crown. It has no enchantments, supernatural powers, or magical effects. No specific gemstone species, metal composition, maker, history, monetary value, or ceremonial office beyond its preferred status has been established by the creator. Visual descriptions above are appearance observations, not claims of magical mechanics or provenance.
 
 ## Source integrity
 
