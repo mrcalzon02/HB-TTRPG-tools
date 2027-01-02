@@ -1,6 +1,6 @@
 {
   "schema": "station-console-development-track.v1",
-  "updated_at_utc": "2027-01-02T01:46:44.277Z",
+  "updated_at_utc": "2027-01-02T03:50:09.893Z",
   "architect": "Rook",
   "version_track": "Independent semantic releases; tenth patch stable milestone after native qualification",
   "current_release": "0.1.6-preview",
@@ -44,5 +44,21 @@
     }
   },
   "native_launch_qualification": "Pending compatible native build and actual owner operation; no host changed",
-  "completed_release": "20 packaged modules; 177 offline tests; scoped CSV, portable profile export/preview, sanitized connectivity details"
+  "completed_release": "20 packaged modules; 177 offline tests; scoped CSV, portable profile export/preview, sanitized connectivity details",
+  "queued_owner_requirements": {
+    "native_saved_map_preview": {
+      "status": "planned; existing native schematic source present; native visual/saved-snapshot parity outstanding",
+      "source": "src/station_maps.py",
+      "owner_request": "Static preview must pull from actual native files and show the map as saved",
+      "lanes": {
+        "B27": "discover native registered and saved maps with exact provenance",
+        "B38": "sprite/resource-aware static visual preview and snapshot navigation",
+        "B43": "SS14 native rendering parity and grid transforms",
+        "B44": "BYOND/OpenDream DMM and DMI fidelity",
+        "B46": "read-only cache invalidation and save custody",
+        "B29": "actual saved-map edit, profile isolation, real-map comparative fixtures"
+      },
+      "acceptance": "Matching real engine/editor render, refresh after save edits, separate static/live, no game start or file mutation"
+    }
+  }
 }
