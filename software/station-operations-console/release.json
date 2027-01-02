@@ -1,0 +1,47 @@
+{
+  "schema": "station-operations-console-release.v1",
+  "version": "0.1.0-preview",
+  "application": "station_operations_console.pyz",
+  "bytes": 63798,
+  "sha256": "0aff9f0dcfaf6d1357edad10b5678f87741154ea73506f44676b335b880740ec",
+  "git_blob": "c729064e0b8af8a177ed3948d73d50b8bc10740e",
+  "source": [
+    {
+      "path": "software/station-operations-console/src/__main__.py",
+      "git_blob": "ffd00313c75399609d469daec190c985d5eb7386"
+    },
+    {
+      "path": "software/station-operations-console/src/station_catalog.py",
+      "git_blob": "5dbda04bc43782eee2924837187c98122a6f0af0"
+    },
+    {
+      "path": "software/station-operations-console/src/station_acquisition.py",
+      "git_blob": "305bedd19800f9a2fa4da7fcedc03a8c0c2048be"
+    },
+    {
+      "path": "software/station-operations-console/src/station_byond.py",
+      "git_blob": "66354589b01fa17fc3684524df8bc9bd1e067c06"
+    },
+    {
+      "path": "software/station-operations-console/src/station_opendream.py",
+      "git_blob": "9ad999db128010b50599e49df1d00f118d506ce8"
+    },
+    {
+      "path": "software/station-operations-console/src/station_runtime_ops.py",
+      "git_blob": "a8fa427d930666868cb6ae7c1cf5a6bb4d9c7765"
+    },
+    {
+      "path": "software/station-operations-console/src/station_ui.py",
+      "git_blob": "b01b6ccf47bd554f68a79b7239b5486eb6e5626b"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_acquisition.py",
+      "git_blob": "00193b9c4cf6b70cb9c58679459a588b031f9fea"
+    }
+  ],
+  "qualification": {
+    "python_modules": 7,
+    "offline_acquisition_checks_passed": 5,
+    "native_engine_hosting_verified": false
+  }
+}

@@ -1,0 +1,522 @@
+#!/usr/bin/env python3
+"""Universal Station Operations Console. Local Linux desktop. Python 3.11+."""
+from __future__ import annotations
+import argparse, concurrent.futures, fcntl, hashlib, http.server, hmac, ipaddress, json, os, re, secrets, shlex
+import shutil, signal, socket, subprocess, sys, threading, time, tomllib, urllib.parse, urllib.request, webbrowser
+from pathlib import Path
+import station_acquisition as acquisition
+import station_catalog as catalog
+import station_byond as byond
+import station_opendream as opendream
+import station_runtime_ops as ops
+from station_ui import PAGE
+
+HOME=Path.home()
+OLD=HOME/".local/share/aster-reach-manager"
+STATE=HOME/".local/share/station-operations-console"
+LEGACY=HOME/".local/share/LCIArchive/projects/aster-reach/runtime"
+INSTALLS=STATE/"installations"
+PROFILES=STATE/"profiles.json"
+TOKEN=secrets.token_urlsafe(32)
+MUTEX=threading.RLock()
+JOBS={}
+POOL=concurrent.futures.ThreadPoolExecutor(max_workers=3,thread_name_prefix="station-job")
+PROJECTS={p["id"]:p for p in catalog.PROJECTS}
+ENGINES={"byond":byond,"opendream":opendream}
+LOCK=None
+
+def run(*args,timeout=10):
+    return subprocess.run(args,capture_output=True,text=True,timeout=timeout)
+def put(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_name(path.name+".tmp-"+secrets.token_hex(5));tmp.write_text(data,encoding="utf-8");tmp.replace(path)
+def load():
+    return json.loads(PROFILES.read_text()) if PROFILES.exists() else {}
+def save_all(p):
+    put(PROFILES,json.dumps(p,indent=2,ensure_ascii=False))
+def unit(key):
+    return "station-console-"+key+".service"
+def valid_key(key):
+    if not re.fullmatch(r"[a-z0-9-]{1,64}",key):raise ValueError("Invalid profile ID")
+    return key
+def path(v):
+    return Path(str(v)).expanduser().resolve()
+def inside(root,p):
+    if not p.is_relative_to(root):raise ValueError("Entry must be inside the selected installation")
+    return p
+def valid_port(v):
+    n=int(v)
+    if not 1024<=n<=65535:raise ValueError("Ports must be 1024–65535.")
+    return n
+def normalize(p):
+    q=dict(p);q["engine"]=str(p.get("engine","ss14")).lower()
+    if q["engine"] not in ("ss14","byond","opendream"):raise ValueError("Choose a supported engine.")
+    q["runtime"]=str(path(p["runtime"]))
+    if not Path(q["runtime"]).is_dir():raise ValueError("Installation directory does not exist.")
+    q["data"]=str(path(p.get("data") or Path(q["runtime"])/"data"))
+    q["name"]=str(p.get("name","Station"))[:100];q["entry"]=str(p.get("entry","") or "")
+    q["executable"]=str(p.get("executable","") or "");q["args"]=p.get("args","") or ""
+    if isinstance(q["args"],list):q["args"]=shlex.join([str(a) for a in q["args"]])
+    shlex.split(q["args"])
+    q["port"]=valid_port(p.get("port",12143));q["status_port"]=valid_port(p.get("status_port",q["port"]))
+    q["bind"]=str(ipaddress.IPv4Address(p.get("bind","127.0.0.1")))
+    for k in ("map","preset"):
+        q[k]=str(p.get(k,"") or "")
+        if q[k] and not re.fullmatch(r"[A-Za-z0-9_.-]{1,150}",q[k]):raise ValueError("Invalid "+k)
+    q["auth"]=int(p.get("auth",1));q["connect"]=str(p.get("connect","") or "")
+    if q["auth"] not in (0,1,2):raise ValueError("Invalid SS14 auth mode.")
+    for k in ("whitelist","advertise","persistence","autosave","pause","rotation"):q[k]=bool(p.get(k,False))
+    for k in ("cpus","memory"):
+        q[k]=int(p.get(k,0) or 0)
+        if q[k]<0:raise ValueError("Resource limits must be nonnegative.")
+    return q
+
+def ss14_layout(p,need_binary=True):
+    d=path(p["runtime"]);src=d/"source" if (d/"source").is_dir() else d
+    candidates=[]
+    if p.get("entry"):candidates.append(inside(d,(d/p["entry"]).resolve()))
+    for sub in ("bin/Content.Server","Content.Server/bin/Release/net10.0","Content.Server/bin/Debug/net10.0",""):
+        for name in ("Content.Server","Content.Server.dll","Robust.Server","Robust.Server.dll"):
+            candidates.append(src/sub/name)
+    for name in ("Content.Server","Content.Server.dll","Robust.Server","Robust.Server.dll"):
+        candidates.append(d/name)
+    entry=next((x for x in candidates if x.is_file() and (x.suffix==".dll" or os.access(x,os.X_OK))),None)
+    if need_binary and not entry:raise ValueError("No SS14 or Robust server executable in this installation. Select the actual entry, or Build a source checkout.")
+    exe=Path(p["executable"]).expanduser() if p.get("executable") else d/"sdk/dotnet"
+    exe=str(exe) if os.access(exe,os.X_OK) else shutil.which("dotnet")
+    if entry and entry.suffix==".dll" and not exe:
+        native=entry.with_suffix("")
+        if native.is_file() and os.access(native,os.X_OK):entry=native
+        else:raise ValueError("Microsoft .NET runtime/SDK is missing. Select installed dotnet.")
+    config=next((x for x in (d/"server_config.toml",src/"server_config.toml",src/"bin/Content.Server/server_config.toml") if x.is_file()),None)
+    return d,src,entry,exe,config
+
+def ss14_base(p):
+    d,src,entry,exe,cfg=ss14_layout(p,False)
+    c=tomllib.loads(cfg.read_text()) if cfg else {}
+    n=c.get("net",{});g=c.get("game",{});s=c.get("status",{})
+    port=int(n.get("port",12143));status_port=port
+    try:status_port=int(str(s.get("bind","127.0.0.1:"+str(port))).rsplit(":",1)[1])
+    except (TypeError,ValueError,IndexError):pass
+    return dict(name=g.get("hostname","Space Station 14"),runtime=str(d),data=str(d/"data"),engine="ss14",
+        entry=str(entry.relative_to(d)) if entry and entry.is_relative_to(d) else "",
+        executable="",args="",port=port,status_port=status_port,bind=n.get("bindto","127.0.0.1"),
+        map=g.get("map",""),preset=g.get("defaultpreset",""),auth=c.get("auth",{}).get("mode",1),
+        whitelist=c.get("whitelist",{}).get("enabled",False),advertise=False,persistence=g.get("usepersistence",False),
+        autosave=g.get("autosaveenabled",False),pause=g.get("auto_pause_empty",False),rotation=g.get("map_rotation",False),connect=s.get("connectaddress",""),cpus=0,memory=0)
+
+def patch_toml(raw,updates):
+    parsed=tomllib.loads(raw);lines=raw.splitlines();current=None;sections={}
+    for i,l in enumerate(lines):
+        m=re.match(r"^\s*\[([A-Za-z0-9_-]+)\]\s*(?:#.*)?$",l)
+        if m:current=m.group(1);sections[current]=i;continue
+        m=re.match(r"^\s*([A-Za-z0-9_-]+)\s*=",l)
+        if current and m and (current,m.group(1)) in updates:
+            lines[i]=m.group(1)+" = "+json.dumps(updates[(current,m.group(1))],ensure_ascii=False)
+    for section in reversed(list(dict.fromkeys(s for s,k in updates))):
+        new=[k+" = "+json.dumps(v,ensure_ascii=False) for (s,k),v in updates.items() if s==section and k not in parsed.get(s,{})]
+        if not new:continue
+        if section in sections:
+            i=sections[section]+1;lines[i:i]=new
+            sections={m.group(1):i for i,l in enumerate(lines) if (m:=re.match(r"^\s*\[([A-Za-z0-9_-]+)\]\s*(?:#.*)?$",l))}
+        else:lines+=["","["+section+"]"]+new
+    result="\n".join(lines)+"\n";final=tomllib.loads(result)
+    for (s,k),v in updates.items():
+        if final.get(s,{}).get(k)!=v:raise ValueError("Failed to set "+s+"."+k)
+    return result
+
+def ss14_command(key,p):
+    d,src,entry,exe,base=ss14_layout(p);directory=STATE/"instances"/key
+    raw=base.read_text() if base else "";c=tomllib.loads(raw)
+    db=c.get("database",{})
+    if db.get("engine")=="sqlite" and Path(str(db.get("sqlite_dbpath","db.sqlite"))).is_absolute() and path(p["data"])!=d/"data":
+        raise ValueError("Absolute database path is shared; choose a separate database before starting another save.")
+    host=p["bind"] if p["bind"]!="0.0.0.0" else "127.0.0.1"
+    update={("net","bindto"):p["bind"],("net","port"):p["port"],("net","upnp"):False,("status","bind"):p["bind"]+":"+str(p["status_port"]),("status","connectaddress"):p["connect"] or "udp://"+host+":"+str(p["port"]),("auth","mode"):p["auth"],("whitelist","enabled"):p["whitelist"],("hub","advertise"):p["advertise"],("log","path"):str(directory/"logs")}
+    for field,cvar in (("persistence","usepersistence"),("autosave","autosaveenabled"),("pause","auto_pause_empty"),("rotation","map_rotation")):
+        if cvar in c.get("game",{}) or p[field]:update[("game",cvar)]=p[field]
+    if p["map"]:update[("game","map")]=p["map"]
+    if p["preset"]:update[("game","defaultpreset")]=p["preset"]
+    (directory/"logs").mkdir(parents=True,exist_ok=True);config=directory/"server_config.toml";put(config,patch_toml(raw,update))
+    argv=([exe,str(entry)] if entry.suffix==".dll" else [str(entry)])+["--config-file",str(config),"--data-dir",p["data"]]
+    extras=shlex.split(p["args"])
+    if any(x in ("--config-file","--data-dir") for x in extras):raise ValueError("Extra arguments cannot override managed config/data paths.")
+    env={}
+    if (d/"sdk").is_dir():env["DOTNET_ROOT"]=str(d/"sdk")
+    return argv,str(src),env
+
+def maps(p):
+    if p.get("engine","ss14")!="ss14":return []
+    d,src,_,_,_=ss14_layout(p,False);root=src/"Resources/Prototypes";found=set()
+    for folder in (root/"Maps",root/"_AsterReach",root/"AsterReach"):
+        if not folder.is_dir():continue
+        for f in folder.rglob("*.yml"):
+            try:
+                if f.stat().st_size>2*1024*1024:continue
+                for block in re.split(r"(?m)^(?=-\s*type:)",f.read_text(errors="replace")):
+                    if re.match(r"-\s*type:\s*gameMap\b",block):
+                        m=re.search(r"(?m)^\s+id:\s*([A-Za-z0-9_.-]+)\s*(?:#.*)?$",block)
+                        if m:found.add(m.group(1))
+            except OSError:pass
+    if p.get("map"):found.add(p["map"])
+    return sorted(found)
+
+def available_ss14():
+    return {"available":bool(shutil.which("dotnet")) or any((d/"sdk/dotnet").is_file() for d in LEGACY.glob("*")),
+            "dotnet":shutil.which("dotnet"),"notes":"Packaged server or installed .NET runtime; source builds require .NET SDK and matching client."}
+
+def build_ss14(p,emit):
+    d,src,entry,exe,_=ss14_layout(p,False)
+    if not exe:raise ValueError("Install the .NET SDK required by this project, or point to an existing SDK.")
+    if (src/".gitmodules").is_file() and (src/".git").exists():
+        command_output(["git","-C",str(src),"submodule","update","--init","--recursive"],src,emit)
+    projects=[src/"Content.Server/Content.Server.csproj",src/"Content.Client/Content.Client.csproj"]
+    if not all(x.is_file() for x in projects):raise ValueError("This is not a full source checkout; use its packaged executable.")
+    for x in projects:command_output([str(exe),"build",str(x),"-c","Release","--nologo"],src,emit)
+    # Respect the project's actual bin layout, including custom target frameworks.
+    matches=sorted(src.glob("Content.Server/bin/Release/**/Content.Server.dll"),key=lambda x:x.stat().st_mtime,reverse=True)
+    fixed=src/"bin/Content.Server/Content.Server.dll"
+    if fixed.is_file():matches.insert(0,fixed)
+    if not matches:raise RuntimeError("Build finished without a recognizable Content.Server.dll.")
+    return {"entry":str(matches[0].relative_to(d)),"message":"Server and matching client compiled."}
+
+def command_output(argv,cwd,emit):
+    with subprocess.Popen([str(x) for x in argv],cwd=str(cwd),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1) as proc:
+        for line in proc.stdout:emit(line.rstrip()[:1500])
+        code=proc.wait()
+        if code:raise RuntimeError("Command exited "+str(code))
+
+def acquired_od_tools():
+    result={}
+    for f in INSTALLS.glob("*/station-acquisition.json"):
+        try:
+            m=json.loads(f.read_text())
+            if m.get("engine")!="opendream":continue
+            root=f.parent/"payload"
+            for field,names in (("executable",("OpenDreamServer","Robust.Server","OpenDreamServer.dll","Robust.Server.dll")),("compiler",("DMCompiler","DMCompiler.dll"))):
+                if field in result:continue
+                for name in names:
+                    matches=[x for x in root.rglob(name) if x.is_file() and (x.suffix==".dll" or os.access(x,os.X_OK))]
+                    if len(matches)==1:result[field]=str(matches[0]);break
+        except (OSError,ValueError):continue
+    return result
+
+def manifest(d):
+    for f in (d/"station-runtime-acquisition.json",d/"station-acquisition.json",d/"acquisition.json",d/".station-acquisition.json",d.parent/"station-runtime-acquisition.json",d.parent/"station-acquisition.json"):
+        try:
+            o=json.loads(f.read_text())
+            if isinstance(o,dict) and str(o.get("schema","")).startswith("station-runtime-acquisition"):return o
+        except (OSError,ValueError):pass
+    return {}
+
+def installed():
+    out=[]
+    # Legacy routines: identify current/stable versions, and use the existing profile as authoritative.
+    for d in sorted(LEGACY.glob("*"),key=lambda x:x.stat().st_mtime,reverse=True):
+        try:
+            p=ss14_base({"runtime":str(d)})
+            if not p["entry"]:continue
+            v=ops.inspect_version(d);p.update({k:v.get(k) for k in ("version","stable")});out.append(p)
+        except (OSError,ValueError,TypeError):pass
+    # Acquired source or release payload is recorded independently of the old SS14 tree.
+    for f in list(INSTALLS.glob("*/station-acquisition.json"))+list(INSTALLS.glob("*/station-runtime-acquisition.json")):
+        if len(f.relative_to(INSTALLS).parts)>5:continue
+        try:
+            o=json.loads(f.read_text())
+            if not isinstance(o,dict) or not str(o.get("schema","")).startswith("station-runtime-acquisition"):continue
+            pointer=o.get("runtime") or o.get("runtime_relative") or "payload"
+            r=path(pointer) if Path(str(pointer)).is_absolute() else (f.parent/str(pointer)).resolve()
+            if not r.is_relative_to(INSTALLS.resolve()) or not r.is_dir():continue
+            engine=o.get("engine","ss14");entry=o.get("entry") or o.get("entry_hint") or ""
+            p=ss14_base({"runtime":str(r)}) if engine=="ss14" else {"runtime":str(r),"data":str(r/"data"),"engine":engine}
+            p.update(name=o.get("project_name") or o.get("name") or o.get("project_id") or r.name,version=o.get("version"),stable=ops.inspect_version(r).get("stable"),entry=entry or p.get("entry",""))
+            p.setdefault("port",12143 if engine=="ss14" else 1337);p.setdefault("status_port",p["port"]);p.setdefault("bind","127.0.0.1");out.append(p)
+        except (OSError,ValueError,TypeError):continue
+    # The legacy dropdown is not an archive browser. Current, profile-linked and one per stable version remain visible.
+    saved={p["runtime"] for p in load().values()}; legacy=[]; ordinary=[]; stable_seen=set()
+    for p in out:
+        r=path(p["runtime"])
+        if not r.is_relative_to(LEGACY):ordinary.append(p);continue
+        v=p.get("version")
+        if not legacy or p["runtime"] in saved or external_ss14(p) or (p.get("stable") and v not in stable_seen):
+            legacy.append(p)
+            if p.get("stable") and v:stable_seen.add(v)
+    by_path={p["runtime"]:p for p in legacy+ordinary}
+    # Include manually registered installations even if not acquired by the console.
+    for p in load().values():by_path.setdefault(p["runtime"],p)
+    return list(by_path.values())
+
+def profile_from_acquired(project,result):
+    d=path(result["runtime"]);engine=str(result.get("engine") or project["engine"])
+    base=ss14_base({"runtime":str(d)}) if engine=="ss14" else {}
+    pp=load();used={int(p.get("port",0)) for p in pp.values()}
+    port=12143 if engine=="ss14" else 1337
+    while port in used:port+=1
+    entry=result.get("entry") or result.get("entry_hint") or base.get("entry","")
+    name=project["name"]+" "+str(result.get("version",""))[:45]
+    data_dir=d/"data"
+    if engine=="byond" and entry and Path(str(entry)).suffix.lower() in (".dme",".dmb"):
+        data_dir=(d/str(entry)).parent/"data"
+    p=normalize({**base,"runtime":str(d),"data":str(data_dir),"engine":engine,"entry":entry,"version":result.get("version"),
+                 "name":name,"port":port,"status_port":port,"bind":"127.0.0.1","advertise":False,"args":"","cpus":0,"memory":0})
+    key=project["id"]+"-"+hashlib.sha256(str(d).encode()).hexdigest()[:12];key=valid_key(key[:64])
+    with MUTEX:
+        pp=load();pp.setdefault(key,p);save_all(pp)
+    return key
+
+def external_ss14(p):
+    # Only exact owner-managed SS14 command lines, never infer from port or process name.
+    if p.get("engine","ss14")!="ss14":return []
+    try:d,src,entry,exe,cfg=ss14_layout(p)
+    except ValueError:return []
+    found=[]
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            if proc.stat().st_uid!=os.getuid():continue
+            args=proc.joinpath("cmdline").read_bytes().decode(errors="replace").split("\0")
+            if str(entry) not in args:continue
+            i=args.index("--data-dir")
+            if path(args[i+1])==path(p["data"]):found.append(int(proc.name))
+        except (OSError,ValueError,IndexError):continue
+    return found
+
+def info(key,p):
+    try:
+        r=run("systemctl","--user","show",unit(key),"-p","MainPID","-p","ActiveState","-p","SubState","-p","Result",timeout=3)
+        vals=dict(x.split("=",1) for x in r.stdout.splitlines() if "=" in x)
+        pid=int(vals.get("MainPID",0))
+    except (OSError,ValueError,subprocess.SubprocessError): vals={};pid=0
+    if pid<=0:
+        ext=external_ss14(p)
+        if len(ext)==1:pid=ext[0];vals["ActiveState"]="active";vals["external"]=True
+        elif len(ext)>1:vals["ambiguous"]=True
+    return pid or None,vals
+
+def status(p):
+    if p["engine"] in ENGINES:
+        fn=getattr(ENGINES[p["engine"]],"status",None)
+        if fn:
+            try:return fn(p)
+            except Exception:return None
+        return None
+    try:
+        host=p["bind"] if p["bind"]!="0.0.0.0" else "127.0.0.1"
+        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(f"http://{host}:{p['status_port']}/status",timeout=.85) as r:
+            data=json.loads(r.read(65536))
+            return {k:data.get(k) for k in ("name","players","map","run_level","soft_max_players")}
+    except Exception:return None
+
+def port_busy(port,protocol,ls):
+    return any(x.split() and x.split()[0].lower().startswith(protocol) and re.search(r":"+str(port)+r"(?:\s|$)",x) for x in ls)
+
+def launch(key,p):
+    with MUTEX:
+        r=path(p["runtime"])
+        if r.is_relative_to(LEGACY):
+            with ops.runtime_lock(LEGACY):return launch_locked(key,p)
+        if r.is_relative_to(INSTALLS):
+            with ops.runtime_lock(INSTALLS):return launch_locked(key,p)
+        return launch_locked(key,p)
+
+def launch_locked(key,p):
+    p=normalize(p);pid,meta=info(key,p)
+    if pid or meta.get("ambiguous"):raise ValueError("Instance is already running.")
+    if any(path(other["data"])==path(p["data"]) and info(k,other)[0] for k,other in load().items() if k!=key):
+        raise ValueError("Another running station uses this data directory.")
+    ls=ops.listeners();protocol="tcp" if p["engine"]=="byond" else "udp"
+    if port_busy(p["port"],protocol,ls) or (p["engine"]!="byond" and port_busy(p["status_port"],"tcp",ls)):
+        raise ValueError("Requested game/status port is already occupied.")
+    path(p["data"]).mkdir(parents=True,exist_ok=True)
+    if p["engine"]=="opendream":
+        for k,v in acquired_od_tools().items():
+            if not p.get(k):p[k]=v
+    argv,cwd,env=ss14_command(key,p) if p["engine"]=="ss14" else ENGINES[p["engine"]].command(p)
+    service=["systemd-run","--user","--quiet","--collect","--unit="+unit(key),"--service-type=exec",
+             "--working-directory="+str(cwd),"--property=TimeoutStopSec=90","--property=KillSignal=SIGTERM","--property=Restart=no"]
+    if p["cpus"]:service+=["--property=CPUQuota="+str(p["cpus"]*100)+"%"]
+    if p["memory"]:service+=["--property=MemoryMax="+str(p["memory"])+"M"]
+    service+=["--setenv="+str(k)+"="+str(v) for k,v in env.items()]
+    r=run(*service,"--",*[str(x) for x in argv],timeout=20)
+    if r.returncode:raise RuntimeError(r.stderr.strip() or "Could not launch server.")
+    return "Start requested. Actual process and listener status will update."
+
+def stop(key,p):
+    pid,meta=info(key,p)
+    if meta.get("ambiguous"):raise ValueError("Multiple exact external processes; stop from their original terminal.")
+    if not pid:return "Already stopped."
+    if meta.get("external"):
+        if pid not in external_ss14(p):raise ValueError("External process changed; refresh.")
+        os.kill(pid,signal.SIGTERM)
+    else:
+        r=run("systemctl","--user","stop","--no-block",unit(key))
+        if r.returncode:raise RuntimeError(r.stderr.strip() or "Stop request failed.")
+    return "Graceful stop requested."
+
+def logs(key,p):
+    r=run("journalctl","--user","-u",unit(key),"-n","150","--no-pager","-o","short-iso",timeout=5)
+    if r.stdout.strip() and "-- No entries --" not in r.stdout:return r.stdout[-28000:]
+    for f in (path(p["runtime"])/"logs/server.stdout",path(p["runtime"])/"logs/server.stderr"):
+        if f.is_file():
+            with f.open("rb") as stream:stream.seek(max(0,f.stat().st_size-28000));return stream.read().decode(errors="replace")
+    return "No recorded server output."
+
+def emit_job(jid,msg):
+    with MUTEX:
+        j=JOBS[jid];j["message"]=str(msg)[:2000];j["log"]=(j.get("log","")+str(msg)+"\n")[-16000:]
+
+def job(action,label,fn):
+    jid=secrets.token_hex(8)
+    with MUTEX:
+        if any(j["state"]=="running" and j["label"]==label for j in JOBS.values()):raise ValueError("An operation is already running for "+label)
+        JOBS[jid]={"state":"running","action":action,"label":label,"message":"Working…","log":"","started":time.time()}
+        # Only terminal jobs are evicted.
+        for k,j in list(JOBS.items())[:-40]:
+            if j["state"]!="running":JOBS.pop(k,None)
+    def worker():
+        try:
+            v=fn(lambda m:emit_job(jid,m))
+            with MUTEX:JOBS[jid].update(state="succeeded",result=v,message=(v.get("message") if isinstance(v,dict) else str(v)) or "Done",finished=time.time())
+        except Exception as e:
+            with MUTEX:JOBS[jid].update(state="failed",message=str(e),finished=time.time())
+    POOL.submit(worker)
+    return {"job_id":jid,"message":action+" started: "+label}
+
+def snapshot():
+    with MUTEX:pp=load();jobs={k:dict(v) for k,v in JOBS.items()}
+    ls=ops.listeners();rows={}
+    for key,p in pp.items():
+        pid,meta=info(key,p);st=status(p) if pid else None;ps=ops.process_stats(pid) if pid else {}
+        rows[key]={"pid":pid,"running":bool(pid),"status":st,"cpu":ps.get("cpu"),"ram":ps.get("ram"),
+                   "udp":port_busy(p["port"],"udp",ls),"tcp":port_busy(p["port"] if p["engine"]=="byond" else p["status_port"],"tcp",ls),
+                   "service":meta,"ambiguous":bool(meta.get("ambiguous"))}
+    return {"profiles":pp,"instances":rows,"host":ops.host_stats(),"services":ops.services(),"listeners":ls,
+        "processes":[{"pid":v["pid"],"profile":k,"data":pp[k]["data"]} for k,v in rows.items() if v["pid"]],"jobs":jobs}
+
+def api(action,data):
+    if action=="snapshot":return snapshot()
+    if action=="discover":return {"runtimes":installed()}
+    if action=="catalog":return {"projects":list(PROJECTS.values()),"engine_references":getattr(catalog,"ENGINE_REFERENCES",{})}
+    if action=="choices":return {"choices":acquisition.choices(PROJECTS[data["project_id"]])}
+    if action=="acquire":
+        project=PROJECTS[data["project_id"]];choice=data["choice_id"]
+        def acquire_now(emit):
+            result=acquisition.acquire(project,choice,INSTALLS,emit)
+            key=profile_from_acquired(project,result)
+            return {**result,"profile_id":key,"message":"Acquired "+project["name"]+"; profile created. Build source if needed, then Start."}
+        return job("Acquire",project["name"],acquire_now)
+    if action=="engine_status":
+        e={"ss14":available_ss14(),**{k:eng.detect() for k,eng in ENGINES.items()}}
+        tools=acquired_od_tools()
+        if tools:e["opendream"].update({"available":bool(tools.get("executable")),**tools})
+        return {"engines":e}
+    if action=="maps":return {"maps":maps(data["profile"])}
+    if action=="cleanup":
+        def clean(emit):
+            results=[ops.cleanup(r,load(),emit) for r in (LEGACY,INSTALLS) if r.is_dir()]
+            removed=sum(len(r.get("removed",[])) for r in results);archived=sum(len(r.get("archived",[])) for r in results)
+            freed=sum(r.get("bytes_freed",0) for r in results)
+            return {"message":f"Removed {removed} obsolete builds, archived {archived} unidentified builds; {freed/1024**3:.2f} GiB freed. Saves not removed.","results":results}
+        return job("Cleanup","Development runtimes",clean)
+    key=valid_key(data["key"])
+    if action=="save":
+        p=normalize(data["profile"])
+        with MUTEX:
+            pp=load()
+            if key in pp and info(key,pp[key])[0] and p!=pp[key]:raise ValueError("Stop the instance before changing startup options.")
+            pp[key]=p;save_all(pp)
+        return {"profile":p}
+    with MUTEX:p=load()[key]
+    if action=="start":return {"message":launch(key,p)}
+    if action=="stop":return {"message":stop(key,p)}
+    if action=="logs":return {"log":logs(key,p)}
+    if action=="restart":
+        def restart(emit):
+            emit(stop(key,p));deadline=time.monotonic()+90
+            while info(key,p)[0] and time.monotonic()<deadline:time.sleep(.5)
+            if info(key,p)[0]:raise RuntimeError("Server still stopping; retry when fully stopped.")
+            return {"message":launch(key,p)}
+        return job("Restart",p["name"],restart)
+    if action=="build":
+        if info(key,p)[0]:raise ValueError("Stop this instance before compiling.")
+        def build(emit):
+            bp=dict(p)
+            if bp["engine"]=="opendream":
+                for k,v in acquired_od_tools().items():
+                    if not bp.get(k):bp[k]=v
+            r=build_ss14(bp,emit) if bp["engine"]=="ss14" else ENGINES[bp["engine"]].build(bp,emit)
+            if isinstance(r,dict) and r.get("ok") is False:raise RuntimeError(str(r.get("error") or "Build failed"))
+            entry=(r.get("entry") or r.get("artifact") or r.get("output_path") or r.get("output")) if isinstance(r,dict) else None
+            if entry:
+                with MUTEX:
+                    pp=load();pp[key]["entry"]=str(entry);save_all(pp)
+            return r if isinstance(r,dict) else {"message":"Build completed."}
+        return job("Build",p["name"],build)
+    raise ValueError("Unknown operation")
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def samehost(self):return self.headers.get("Host")==f"127.0.0.1:{self.server.server_port}"
+    def reply(self,code,obj):
+        b=json.dumps(obj,ensure_ascii=False,default=str).encode();self.send_response(code);self.send_header("Content-Type","application/json; charset=utf-8");self.send_header("Cache-Control","no-store");self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)
+    def do_GET(self):
+        u=urllib.parse.urlsplit(self.path)
+        if not self.samehost() or u.path!="/" or not hmac.compare_digest(urllib.parse.parse_qs(u.query).get("token",[""])[0],TOKEN):
+            self.send_error(403);return
+        b=PAGE.replace("__TOKEN__",TOKEN).encode()
+        self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Cache-Control","no-store");self.send_header("Referrer-Policy","no-referrer");self.send_header("X-Frame-Options","DENY");self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)
+    def do_POST(self):
+        if not self.samehost() or not hmac.compare_digest(self.headers.get("X-Aster-Token",""),TOKEN):self.reply(403,{"error":"Local session required"});return
+        try:
+            length=int(self.headers.get("Content-Length","0"))
+            if not 0<=length<=65536:raise ValueError("Request too large.")
+            data=json.loads(self.rfile.read(length))
+            if not isinstance(data,dict):raise ValueError("Expected JSON object.")
+            self.reply(200,api(self.path.removeprefix("/api/"),data))
+        except Exception as e:self.reply(400,{"error":str(e)})
+
+def install():
+    src=Path(sys.argv[0]).resolve();dest=STATE/"station_console.pyz"
+    if src!=dest:shutil.copy2(src,dest)
+    desktop=run("xdg-user-dir","DESKTOP").stdout.strip() or str(HOME/"Desktop")
+    body="[Desktop Entry]\nType=Application\nName=Station Operations Console\nExec=/usr/bin/python3 \""+str(dest)+"\"\nTerminal=false\nIcon=network-server\nCategories=Game;System;\n"
+    for p in (HOME/".local/share/applications/station-console.desktop",Path(desktop)/"Station-Operations-Console.desktop"):
+        put(p,body);p.chmod(0o755)
+        if p.parent==Path(desktop) and shutil.which("gio"):run("gio","set",str(p),"metadata::trusted","true")
+    # Replace the old manager shortcut only; never touch the independent Start SS14 launcher.
+    for p in (HOME/".local/share/applications/aster-reach-manager.desktop",Path(desktop)/"Aster-Reach-Manager.desktop"):
+        if p.is_file():
+            try:
+                if "aster_reach_manager.py" in p.read_text():p.unlink()
+            except OSError:pass
+    print("Installed Station Operations Console.",flush=True)
+
+def main():
+    global LOCK
+    if os.getuid()==0:raise SystemExit("Run as the desktop user, not root.")
+    parser=argparse.ArgumentParser(description="Universal Station Operations Console");parser.add_argument("--install",action="store_true");args=parser.parse_args()
+    os.umask(0o077);STATE.mkdir(parents=True,exist_ok=True);INSTALLS.mkdir(exist_ok=True)
+    if args.install:install()
+    LOCK=(STATE/"manager.lock").open("a")
+    try:fcntl.flock(LOCK,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+        webbrowser.open((STATE/"session").read_text().strip());return
+    if not PROFILES.exists():
+        pp={}
+        if (OLD/"profiles.json").is_file():
+            try:
+                for k,p in json.loads((OLD/"profiles.json").read_text()).items():
+                    pp[valid_key(k)]=normalize({**p,"engine":"ss14"})
+            except (OSError,ValueError,TypeError):pass
+        if not pp:
+            for p in installed():
+                if p.get("engine")=="ss14":
+                    pp["aster-reach"]=normalize(p);break
+        save_all(pp)
+    with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
+        url=f"http://127.0.0.1:{server.server_port}/?token="+TOKEN
+        put(STATE/"session",url);print("Station console ready.",flush=True);webbrowser.open(url)
+        try:server.serve_forever()
+        except KeyboardInterrupt:pass
+        finally:(STATE/"session").unlink(missing_ok=True)
+if __name__=="__main__":main()
