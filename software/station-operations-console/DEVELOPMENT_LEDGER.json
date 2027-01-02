@@ -1,35 +1,48 @@
 {
   "schema": "station-console-development-track.v1",
-  "updated_at_utc": "2027-01-02T01:08:26.178Z",
+  "updated_at_utc": "2027-01-02T01:11:51.692Z",
   "architect": "Rook",
   "version_track": "Independent semantic releases; tenth patch stable milestone after native qualification",
-  "current_release": "0.1.1-preview",
-  "active_target": "Map selection/static previews + actual native live tracking (next preview)",
+  "current_release": "0.1.2-preview",
+  "active_target": "Independent operator QoL wave: map catalogue, resumable acquisition, backup/recovery, native integration and engine capability parity",
   "lanes": {
     "B27": {
-      "active": "Native loaded-map grid terrain feed and reader parity",
-      "next": "Official acquisition/map catalogue and per-fork map configuration."
+      "completed": "Native live grid source, bounded geometry",
+      "active": "Cached searchable map catalogue and exact selectable ID validation",
+      "next": "Complete exact source and integrate after readback",
+      "status": "active"
     },
     "B29": {
-      "active": "Native telemetry reader fixtures and source acquisition",
-      "next": "Resumable download/source checkout and hardening."
+      "completed": "Offline acquisition + live-reader validation; 16 combined checks passed",
+      "active": "Resumable download staging with exact digest verification",
+      "next": "Complete exact source and integrate after readback",
+      "status": "active"
     },
     "B38": {
-      "active": "Map tab and centered live player tracking UI",
-      "next": "Operator configuration, log and responsive navigation."
+      "completed": "Static/live map browser and actual data follow/cycle UI",
+      "active": "Backup/Recovery and log filter/export controls",
+      "next": "Complete exact source and integrate after readback",
+      "status": "active"
     },
     "B43": {
-      "active": "Native SS14 private read-only live telemetry publisher",
-      "next": "Actual native build/run/owner feed proof; BYOND hosting."
+      "completed": "Native SS14 private publisher source, held game composition81",
+      "active": "Native API/compile parity and fixture; no host job",
+      "next": "Complete exact source and integrate after readback",
+      "status": "active"
     },
     "B44": {
-      "active": "Optional DM telemetry and OpenDream engine integration",
-      "next": "Native compatibility and configuration capabilities."
+      "completed": "Optional native DM read-only publisher and OpenDream adapter",
+      "active": "Engine capability diagnostics",
+      "next": "Complete exact source and integrate after readback",
+      "status": "active"
     },
     "B46": {
-      "active": "Fresh same-PID live map/player snapshot validation",
-      "next": "Process/resource supervision and stable runtime recovery."
+      "completed": "Same-owner PID-bound freshness/geometry reader; 11 tests pass",
+      "active": "Native-safe backup and recovery to a new save",
+      "next": "Complete exact source and integrate after readback",
+      "status": "active"
     }
   },
-  "native_launch_qualification": "Pending; no new host jobs started"
+  "native_launch_qualification": "Pending; no new host jobs started",
+  "completed_release": "Map tab, actual static SS14/DMM geometry, private native snapshot reader, live map/players/follow UI, native SS14 and optional DM publisher source"
 }

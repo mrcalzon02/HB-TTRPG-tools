@@ -88,6 +88,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
 <nav aria-label="Console views">
   <button id="nav-servers" class="active" data-view="servers">Servers</button>
   <button id="nav-projects" data-view="projects">Projects &amp; releases</button>
+  <button id="nav-maps" data-view="maps">Maps</button>
   <button id="nav-operations" data-view="operations">Operations &amp; jobs</button>
 </nav>
 <main class="shell">
@@ -195,6 +196,40 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
       </section>
       <section class="panel"><h2>Acquisition and build activity</h2><div id="project-jobs"><div class="empty">No recorded jobs.</div></div></section>
     </section>
+    <section id="view-maps" hidden>
+      <section class="panel"><h2>Maps &amp; player tracking</h2>
+      <div class="grid">
+        <label class="twothirds">Server profile <select id="map-profile"></select></label>
+        <label>Map source <select id="map-mode"><option value="live">Live server feed</option><option value="static">Installed map preview</option></select></label>
+      </div>
+      <p id="map-active" class="hint">No active map reported.</p>
+      <div id="map-live-controls">
+        <div class="row"><span id="live-map-status" class="pill">Waiting for live feed</span><button id="live-map-refresh">Refresh live map</button></div>
+        <div class="grid">
+          <label>Loaded map <select id="live-map-choice"></select></label>
+          <label class="twothirds">Loaded grid <select id="live-grid-choice"></select></label>
+        </div>
+        <div class="row"><button id="live-overview" class="minor">Overview</button><button id="live-follow" class="primary">Follow selected player</button></div>
+        <div class="grid">
+          <label class="wide">Tracked players (use arrow keys to select) <select id="live-player-list" size="5" aria-label="Tracked players"></select></label>
+        </div>
+        <div class="row"><button id="live-player-prev" class="minor">Previous player</button><button id="live-player-next" class="minor">Next player</button><span id="live-player-info" class="muted" aria-live="polite">No tracked player selected.</span></div>
+        <p class="hint">Live geometry and player positions come from the selected server's native feed. Follow centers the schematic on one reported position and automatically selects its grid. Unavailable or stale feeds do not display old tracking data.</p>
+      </div>
+      <div id="map-static-controls" hidden>
+        <div class="row"><button id="map-scan">Scan installed maps</button><small>Installed files are previews; registered SS14 maps can be selected for the next start.</small></div>
+        <div class="row"><label style="flex:1">Available map <select id="map-choice"></select></label><button id="map-preview-load">Preview</button><button id="map-use">Use for next start</button></div>
+        <div class="row"><label style="flex:1">Grid / Z-level <select id="map-grid"></select></label></div>
+        <p class="hint">Static file preview. Floor/turf geometry is decoded from the selected file and never shows live positions or changes.</p>
+      </div>
+      <div class="row"><button id="map-plus" aria-label="Zoom map in">Zoom +</button><button id="map-minus" aria-label="Zoom map out">Zoom −</button><button id="map-fit">Fit / Center</button></div>
+      <p id="map-info" class="hint" aria-live="polite">Select a profile and source.</p>
+      <div style="overflow:auto;max-height:75vh;border:1px solid #526274;border-radius:8px;background:#101622" id="map-scroll">
+      <canvas id="map-canvas" width="1000" height="650" role="img" aria-label="Station overhead schematic" style="display:block;max-width:none"></canvas></div>
+      <div id="map-legend" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"></div>
+      <p id="map-caption" class="hint">Schematic terrain and reported locations, not native sprite art. Choose the map-world overview or a loaded grid. World geometry is drawn only from reported transforms.</p>
+      </section>
+    </section>
     <section id="view-operations" hidden>
       <section class="panel"><h2>Background jobs</h2><div class="hint">Acquisition, build and cleanup status is polled here without blocking the rest of the console.</div><div id="jobs"><div class="empty">No recorded jobs.</div></div></section>
       <section class="panel"><h2>Local services</h2><div id="services"></div></section>
@@ -255,9 +290,10 @@ function metrics(target,rows){
 function normalize(p){return Object.assign({},defaultProfile,p||{},{engine:engineKey(p&&p.engine)})}
 function showView(view){
  state.activeView=view;
- for(const name of ["servers","projects","operations"]){E("view-"+name).hidden=name!==view;E("nav-"+name).classList.toggle("active",view===name)}
+ for(const name of ["servers","projects","maps","operations"]){E("view-"+name).hidden=name!==view;E("nav-"+name).classList.toggle("active",view===name)}
  if(view==="projects"&&!state.projects.length&&!state.catalogBusy)refreshCatalog();
  if(view==="operations")refresh();
+ if(view==="maps"){mapProfiles();activateMapMode(false)}
 }
 function fillForm(p){
  const value=normalize(p);state.formBase=Object.assign({},value);
@@ -403,7 +439,7 @@ async function refresh(){
   state.snapshot=snapshot;state.profiles=object(snapshot.profiles);state.instances=object(snapshot.instances);
   const status=E("dashboard-status");status.textContent="Local console connected";status.className="pill ok";
   if(!state.selected&&!state.draft&&Object.keys(state.profiles).length){selectProfile(Object.keys(state.profiles).find(k=>isRunning(state.instances[k]||{}))||Object.keys(state.profiles)[0])}
-  renderProfiles();renderSelected();renderHost();renderJobs();
+  renderProfiles();renderSelected();renderHost();renderJobs();if(state.activeView==="maps")mapActive();
  }catch(error){
   const status=E("dashboard-status");status.textContent="Connection interrupted";status.className="pill bad";
   if(state.snapshot.host===undefined)notice(error.message,"error");
@@ -573,6 +609,416 @@ async function copy(value){
  try{await navigator.clipboard.writeText(value);notice("Copied to clipboard.","success")}
  catch(_){notice("Clipboard unavailable. Copy this value manually:\n"+value)}
 }
+
+const mapState={catalog:[],preview:null,zoom:1,request:0,profile:"",mode:"live",
+ live:null,liveKey:"",liveRequest:0,liveBusy:false,liveMap:"",liveGrid:"",player:"",following:false,liveZoom:1};
+function idText(id){return id===undefined||id===null?"":String(id)}
+function mapProfiles(){
+ const selector=E("map-profile"),old=selector.value||state.selected;
+ selector.replaceChildren(...Object.entries(state.profiles).map(([k,p])=>new Option(displayName(p,k),k)));
+ if(old&&state.profiles[old])selector.value=old;
+ mapActive();
+}
+function mapActive(){
+ const key=E("map-profile").value||state.selected,i=state.instances[key]||{},p=state.profiles[key],actual=i.status?.map??i.map;
+ E("map-active").textContent=actual?"Active server map: "+actual+" (native status name)":isRunning(i)?"Server running; active map name unavailable.":"Server stopped or no active map reported."+(p?.map?" Configured next map: "+p.map:"");
+}
+function clearMapCanvas(message){
+ const cv=E("map-canvas"),ctx=cv.getContext("2d");
+ cv.width=Math.max(300,Math.min(1000,(E("map-scroll").clientWidth||700)-4));cv.height=280;
+ ctx.fillStyle="#0c111a";ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.fillStyle="#a1b1c1";ctx.font="14px system-ui";ctx.textAlign="center";
+ ctx.fillText(message,cv.width/2,cv.height/2,cv.width-20);
+ E("map-legend").replaceChildren();
+}
+function resetLive(key){
+ mapState.live=null;mapState.liveKey=key;mapState.liveRequest++;mapState.liveBusy=false;
+ mapState.liveMap="";mapState.liveGrid="";mapState.player="";mapState.following=false;mapState.liveZoom=1;
+ E("live-map-choice").replaceChildren();E("live-grid-choice").replaceChildren();E("live-player-list").replaceChildren();
+ E("live-map-status").textContent="Waiting for live feed";E("live-map-status").className="pill";E("live-map-refresh").disabled=false;
+ E("live-player-info").textContent="No tracked player selected.";
+ updateLiveButtons();
+}
+function activateMapMode(explicit){
+ const key=E("map-profile").value;
+ mapState.mode=E("map-mode").value==="static"?"static":"live";
+ const live=mapState.mode==="live";
+ E("map-live-controls").hidden=!live;E("map-static-controls").hidden=live;
+ E("map-caption").textContent=live?"Live terrain schematic and observed player locations. This is not native sprite art.":"Installed map file schematic only — not the current running world, player positions or live damage.";
+ E("map-canvas").setAttribute("aria-label",live?"Live station and observed player overhead schematic":"Static installed map terrain schematic");
+ if(live){
+  // Never show an installed file or a previous profile's players as live data.
+  if(mapState.liveKey!==key||explicit)resetLive(key);
+  clearMapCanvas("Waiting for a fresh live map snapshot");
+  E("map-info").textContent="Reading native live map feed…";
+  pollLiveMap(true);
+ }else{
+  // Invalidate any response from the previous mode before starting the static preview.
+  mapState.liveRequest++;mapState.liveBusy=false;mapState.live=null;
+  if(mapState.profile!==key||!mapState.catalog.length){scanMapTab()}
+  else if(mapState.preview){renderMapCanvas()}
+  else{clearMapCanvas("Choose an installed map file");E("map-info").textContent="Select an installed map file to decode."}
+ }
+}
+async function scanMapTab(){
+ const key=E("map-profile").value,p=state.profiles[key];mapState.profile=key;mapState.preview=null;mapState.catalog=[];
+ E("map-choice").replaceChildren();E("map-grid").replaceChildren();E("map-info").textContent="Scanning installed map files…";E("map-scan").disabled=true;
+ clearMapCanvas("Scanning installed map files");
+ const n=++mapState.request;
+ try{
+  if(!p)throw Error("Choose a saved server profile.");
+  const result=await api("map_catalog",{profile:p});
+  if(n!==mapState.request||mapState.mode!=="static"||E("map-profile").value!==key)return;
+  mapState.catalog=result.maps||[];
+  E("map-choice").replaceChildren(...mapState.catalog.map(m=>new Option((m.selectable?"":"[Preview only] ")+m.name,m.id)));
+  const active=state.instances[key]?.status?.map;
+  const pick=mapState.catalog.find(m=>m.id===active||m.name===active)||mapState.catalog.find(m=>m.id===p.map);
+  if(pick)E("map-choice").value=pick.id;
+  E("map-info").textContent=mapState.catalog.length+" actual local map files/registered maps.";
+  E("map-use").disabled=!mapState.catalog.find(m=>String(m.id)===E("map-choice").value)?.selectable;
+  if(mapState.catalog.length)await loadMapPreview();
+  else clearMapCanvas("No installed maps reported");
+ }catch(e){if(n===mapState.request&&mapState.mode==="static"){E("map-info").textContent=e.message;clearMapCanvas("Static preview unavailable")}}
+ finally{E("map-scan").disabled=false}
+}
+async function loadMapPreview(){
+ const key=E("map-profile").value,p=state.profiles[key],id=E("map-choice").value;
+ if(!p||!id)return;
+ const n=++mapState.request;mapState.preview=null;E("map-preview-load").disabled=true;E("map-info").textContent="Decoding local map geometry…";
+ clearMapCanvas("Decoding installed map file");
+ try{const d=await api("map_preview",{profile:p,map_id:id});
+  if(n!==mapState.request||mapState.mode!=="static"||E("map-profile").value!==key)return;
+  mapState.preview=d;mapState.zoom=1;
+  E("map-grid").replaceChildren(...(d.grids||[]).map(g=>new Option(g.name+" · "+g.tiles+" terrain tiles",g.id)));
+  renderMapCanvas();
+ }catch(e){if(n===mapState.request&&mapState.mode==="static"){E("map-info").textContent=e.message;clearMapCanvas("Static preview unavailable")}}
+ finally{E("map-preview-load").disabled=false;E("map-use").disabled=!mapState.catalog.find(m=>String(m.id)===id)?.selectable}
+}
+function renderMapCanvas(){
+ if(mapState.mode==="live"){renderLiveCanvas();return}
+ const d=mapState.preview,g=d?.grids?.find(x=>String(x.id)===E("map-grid").value);
+ if(!g){clearMapCanvas("Select an installed map grid");return}
+ const [x0,y0,x1,y1]=g.bounds,w=Math.max(1,x1-x0),h=Math.max(1,y1-y0);
+ const holder=E("map-scroll"),cv=E("map-canvas"),fit=Math.min(Math.max(300,holder.clientWidth-16)/w,650/h,22);
+ const scale=Math.max(.1,Math.min(64,fit*mapState.zoom,7000/w,7000/h));
+ cv.width=Math.max(1,Math.ceil(w*scale));cv.height=Math.max(1,Math.ceil(h*scale));
+ const ctx=cv.getContext("2d");ctx.fillStyle="#0c111a";ctx.fillRect(0,0,cv.width,cv.height);
+ const used=new Set();
+ for(const [y,left,right,tile] of g.runs){const style=d.legend[String(tile)];used.add(String(tile));ctx.fillStyle=style?.color||"#666";ctx.fillRect((left-x0)*scale,(y1-y-1)*scale,Math.max(1,(right-left)*scale),Math.max(1,scale))}
+ for(const e of (g.markers||[])){
+  const x=(e.x-x0)*scale,y=(y1-e.y)*scale;if(x<0||y<0||x>cv.width||y>cv.height)continue;
+  const w2=e.kind==="wall"?Math.max(1,scale*.85):e.kind==="door"||e.kind==="window"?Math.max(1,scale*.65):Math.max(1,scale*.20);
+  ctx.fillStyle=e.kind==="wall"?"#dbe0e6":e.kind==="door"?"#ffc86c":e.kind==="window"?"#75d8df":"#d1d9e0";
+  ctx.fillRect(x-w2/2,y-w2/2,w2,w2);
+ }
+ E("map-info").textContent=d.map.name+" · "+g.name+" · "+w+" × "+h+" tiles · "+g.tiles+" non-space tiles. "+d.note;
+ E("map-legend").replaceChildren(...[...used].slice(0,60).map(key=>{const data=d.legend[key];const span=el("span",data?.name||"Unknown tile","pill");span.style.borderLeft="7px solid "+(data?.color||"#666");return span}));
+}
+function useMap(){
+ const key=E("map-profile").value,m=mapState.catalog.find(x=>String(x.id)===E("map-choice").value);
+ if(mapState.mode!=="static"||!m?.selectable||!state.profiles[key])return;
+ if(isRunning(state.instances[key]||{})){notice("Stop this instance before changing the next-start map.","error");return;}
+ selectProfile(key);E("map").value=m.id;state.dirty=true;renderSelected();notice("Map selected for next start. Save profile to apply.");
+}
+function liveMaps(){return Array.isArray(mapState.live?.maps)?mapState.live.maps:[]}
+function liveMap(){return liveMaps().find(m=>idText(m.id)===mapState.liveMap)}
+const WORLD_OVERVIEW="__map_world_overview__";
+function liveGrid(){return (liveMap()?.grids||[]).find(g=>idText(g.id)===mapState.liveGrid)}
+function livePlayers(){
+ // Keep every reported identity, including EVA and unplaced sessions.
+ const result=[],seen=new Set();
+ for(const p of (Array.isArray(mapState.live?.players)?mapState.live.players:[])){
+  const id=idText(p.id);
+  if(!id||seen.has(id))continue;
+  seen.add(id);result.push(p);
+ }
+ return result;
+}
+function playerPlacement(p){
+ if(!p)return {space:"unplaced",plot:false};
+ const map=liveMaps().find(m=>idText(m.id)===idText(p.map_id));
+ const grid=(map?.grids||[]).find(g=>idText(g.id)===idText(p.grid_id));
+ const coordinates=p.position_available!==false&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+ const space=String(p.coordinate_space|| (grid&&coordinates?"grid":"unplaced")).toLowerCase();
+ if(space==="grid"&&map&&grid&&coordinates){
+  const tileSize=p.tile_size??grid.tile_size;
+  if(Number.isFinite(tileSize)&&tileSize>0)return {space,map,grid,x:p.x/tileSize,y:p.y/tileSize,plot:true};
+ }
+ if(space==="map"&&map&&coordinates)return {space,map,grid,x:p.x,y:p.y,plot:true};
+ return {space,map,grid,x:p.x,y:p.y,plot:false};
+}
+function gridTransform(g){
+ const o=g?.origin,x=Array.isArray(o)?o[0]:o?.x,y=Array.isArray(o)?o[1]:o?.y;
+ const rotation=g?.rotation??g?.rotation_radians??g?.rotation_rad,tile=g?.tile_size;
+ if(![x,y,rotation,tile].every(Number.isFinite)||tile<=0)return null;
+ return {x,y,tile,cos:Math.cos(rotation),sin:Math.sin(rotation)};
+}
+function worldPoint(t,x,y){
+ return {x:t.x+t.tile*(t.cos*x-t.sin*y),y:t.y+t.tile*(t.sin*x+t.cos*y)};
+}
+function playerWorld(p,map){
+ const place=playerPlacement(p);
+ if(!place.plot||idText(place.map.id)!==idText(map.id))return null;
+ if(place.space==="map")return {x:place.x,y:place.y};
+ const transform=gridTransform(place.grid);
+ return transform?worldPoint(transform,place.x,place.y):null;
+}
+function truncationNote(m,g){
+ return [mapState.live,m,g].some(x=>x?.truncated===true||x?.tiles_truncated===true||x?.markers_truncated===true||x?.players_truncated===true||x?.positions_truncated===true||x?.grids_truncated===true||x?.maps_truncated===true)?" · Snapshot truncated; display is incomplete":"";
+}
+function selectedLivePlayer(){return livePlayers().find(p=>idText(p.id)===mapState.player)}
+function chooseOptions(select,values,preferred,label){
+ const ids=values.map(x=>idText(x.id));
+ // Keep keyboard focus while the native snapshots arrive. Rebuild options only
+ // when identities or names actually changed, then restore the exact choice.
+ const items=values.map(x=>[idText(x.id),label(x)]);
+ const existing=Array.from(select.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(existing)!==JSON.stringify(items))select.replaceChildren(...items.map(([value,text])=>new Option(text,value)));
+ select.value=ids.includes(idText(preferred))?idText(preferred):ids[0]||"";
+ select.disabled=ids.length===0;
+ return select.value;
+}
+function updateLiveButtons(){
+ const p=selectedLivePlayer(),available=mapState.live?.available===true,players=livePlayers(),hasGrid=Boolean(liveMap());
+ E("live-map-choice").disabled=!available||!liveMaps().length;
+ E("live-grid-choice").disabled=!available||!liveMap();
+ E("live-player-list").disabled=!available||!players.length;
+ E("live-player-prev").disabled=!available||!players.length;
+ E("live-player-next").disabled=!available||!players.length;
+ E("live-follow").disabled=!available||!playerPlacement(p).plot;
+ E("live-overview").disabled=!available||!hasGrid;
+ E("live-follow").textContent=mapState.following?"Following selected player":"Follow selected player";
+ E("live-follow").setAttribute("aria-pressed",String(mapState.following));
+ E("live-overview").setAttribute("aria-pressed",String(!mapState.following));
+}
+function synchronizeLive(){
+ const maps=liveMaps(),players=livePlayers();
+ const previousPlayer=mapState.player,nextPlayer=players.find(p=>idText(p.id)===previousPlayer);
+ // Never silently move the user's follow camera to another player.
+ if(mapState.following&&!nextPlayer){mapState.following=false;mapState.player="";E("live-player-info").textContent="The followed player is no longer present in this snapshot."}
+ if(mapState.following&&nextPlayer){
+  const placement=playerPlacement(nextPlayer);
+  if(placement.plot){mapState.liveMap=idText(placement.map.id);mapState.liveGrid=placement.space==="grid"?idText(placement.grid.id):WORLD_OVERVIEW}
+  else mapState.following=false;
+ }
+ mapState.liveMap=chooseOptions(E("live-map-choice"),maps,mapState.liveMap,m=>displayName(m,idText(m.id)));
+ const grids=liveMap()?[{id:WORLD_OVERVIEW,name:"All loaded grids / map-world overview"},...(liveMap().grids||[])]:[];
+ mapState.liveGrid=chooseOptions(E("live-grid-choice"),grids,mapState.liveGrid,g=>g.id===WORLD_OVERVIEW?g.name:displayName(g,idText(g.id))+" · "+fmt(Array.isArray(g.tiles)?g.tiles.length:g.tiles)+" tiles");
+ mapState.player=chooseOptions(E("live-player-list"),players,mapState.player,p=>{
+  const m=maps.find(m=>idText(m.id)===idText(p.map_id));
+  const g=m?.grids?.find(g=>idText(g.id)===idText(p.grid_id));
+  const place=playerPlacement(p);
+  const location=place.plot?displayName(m,idText(p.map_id))+(place.space==="grid"?" / "+displayName(g,idText(p.grid_id)):" / map-world"):"unplaced / no matching coordinates";
+  return displayName(p,idText(p.id))+" · "+location;
+ });
+ if(!players.length)E("live-player-info").textContent="No tracked player positions in this snapshot.";
+ else if(previousPlayer&&!nextPlayer)E("live-player-info").textContent="Previous player no longer reported. Choose a player to follow.";
+ else playerInfo();
+ updateLiveButtons();
+ renderLiveCanvas();
+}
+function playerInfo(){
+ const p=selectedLivePlayer();
+ const place=playerPlacement(p);
+ E("live-player-info").textContent=p?(mapState.following?"Following ":"Selected ")+displayName(p,idText(p.id))+(place.plot?" at "+place.x.toFixed(1)+", "+place.y.toFixed(1)+" ("+(place.space==="grid"?"grid tiles":"map-world units")+")":" · No plottable native position reported."):"No tracked player selected.";
+}
+function liveUnavailable(reason){
+ mapState.live=null;mapState.following=false;mapState.player="";mapState.liveMap="";mapState.liveGrid="";
+ for(const id of ["live-map-choice","live-grid-choice","live-player-list"])E(id).replaceChildren();
+ E("live-map-status").textContent="Live feed unavailable";E("live-map-status").className="pill warn";
+ E("live-player-info").textContent="No live positions available.";
+ E("map-info").textContent=String(reason||"The native live map feed has not reported data. Select Installed map preview to inspect local files.");
+ updateLiveButtons();clearMapCanvas("No fresh live map data");
+}
+async function pollLiveMap(manual=false){
+ if(state.activeView!=="maps"||mapState.mode!=="live"||mapState.liveBusy)return;
+ const key=E("map-profile").value;
+ if(!key||!state.profiles[key]){liveUnavailable("Choose a saved server profile.");return}
+ if(mapState.liveKey!==key)resetLive(key);
+ const request=++mapState.liveRequest;mapState.liveBusy=true;
+ E("live-map-refresh").disabled=true;
+ try{
+  const data=await api("live_map",{key});
+  if(request!==mapState.liveRequest||state.activeView!=="maps"||mapState.mode!=="live"||E("map-profile").value!==key)return;
+  if(data.available!==true){liveUnavailable(data.reason);return}
+  mapState.live=data;
+  const age=Number.isFinite(data.age_seconds)&&data.age_seconds>=0?data.age_seconds.toFixed(1)+" s ago":"Age not reported";
+  E("live-map-status").textContent="Live snapshot · "+age+truncationNote();E("live-map-status").className="pill ok";
+  synchronizeLive();
+ }catch(e){
+  if(request===mapState.liveRequest&&mapState.mode==="live"&&E("map-profile").value===key)liveUnavailable(e.message);
+ }finally{
+  if(request===mapState.liveRequest){mapState.liveBusy=false;E("live-map-refresh").disabled=false}
+ }
+}
+function boundsOf(g){
+ const b=g?.bounds;if(!b)return null;
+ const values=Array.isArray(b)?b:[b.min_x,b.min_y,b.max_x,b.max_y];
+ if(values.length!==4||!values.every(Number.isFinite)||values[2]<=values[0]||values[3]<=values[1])return null;
+ return values;
+}
+function terrainRuns(g){
+ if(Array.isArray(g.runs)&&g.runs.length)return g.runs.map(r=>Array.isArray(r)?r:[r.y,r.x,r.x+r.length,r.tile]);
+ if(Array.isArray(g.tiles))return g.tiles.map(t=>Array.isArray(t)?[t[1],t[0],t[0]+1,t[2]]:[t.y,t.x,t.x+1,t.tile]);
+ return [];
+}
+function tileColor(value,fallback="#69717c"){
+ return typeof value==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(value)?value:fallback;
+}
+function renderLiveCanvas(){
+ if(mapState.mode!=="live"||!mapState.live?.available)return;
+ let m=liveMap(),g=liveGrid(),target=mapState.following?selectedLivePlayer():null;
+ if(m&&mapState.liveGrid===WORLD_OVERVIEW){renderWorldCanvas(m,target);return}
+ if(!m||!g){E("map-info").textContent="The live snapshot contains no selected loaded grid.";clearMapCanvas("No loaded grid reported");return}
+ const b=boundsOf(g);
+ if(!b){E("map-info").textContent="Selected loaded grid has no valid terrain bounds.";clearMapCanvas("Grid terrain unavailable");return}
+ let [x0,y0,x1,y1]=b;
+ const w=x1-x0,h=y1-y0,holder=E("map-scroll"),cv=E("map-canvas"),viewWidth=Math.max(300,(holder.clientWidth||700)-12),viewHeight=650;
+ let scale,ox=x0,top=y1,width,height;
+ if(target){
+  // Grid-local floating point coordinates from the live feed; camera is
+  // centered even if the player is outside the known terrain bounds.
+  scale=Math.max(2,Math.min(64,16*mapState.liveZoom));
+  width=Math.min(1500,Math.floor(viewWidth));height=viewHeight;
+  const focus=playerPlacement(target);ox=focus.x-width/(2*scale);top=focus.y+height/(2*scale);
+ }else{
+  const fit=Math.min(viewWidth/w,viewHeight/h,22);
+  scale=Math.max(.01,Math.min(64,fit*mapState.liveZoom,3500/w,3500/h));
+  width=Math.max(1,Math.ceil(w*scale));height=Math.max(1,Math.ceil(h*scale));
+ }
+ cv.width=width;cv.height=height;
+ let ctx=cv.getContext("2d");ctx.fillStyle="#0c111a";ctx.fillRect(0,0,width,height);
+ const legend=Object.assign({},mapState.live.legend||{},m.legend||{},g.legend||{}),used=new Set();
+ for(const r of terrainRuns(g)){
+  const [y,left,right,tile]=r;
+  if(!Number.isFinite(y)||!Number.isFinite(left)||!Number.isFinite(right)||right<=left)continue;
+  const x=(left-ox)*scale,py=(top-y-1)*scale,rw=(right-left)*scale;
+  if(x+rw<0||x>width||py+scale<0||py>height)continue;
+  let style=legend[idText(tile)];used.add(idText(tile));ctx.fillStyle=tileColor(typeof style==="string"?style:style?.color);
+  ctx.fillRect(x,py,Math.max(1,rw),Math.max(1,scale));
+ }
+ for(const e of (Array.isArray(g.markers)?g.markers:[])){
+  if(!Number.isFinite(e.x)||!Number.isFinite(e.y))continue;
+  const x=(e.x-ox)*scale,y=(top-e.y)*scale;
+  if(x<0||y<0||x>width||y>height)continue;
+  const size=e.kind==="wall"?Math.max(1,scale*.85):e.kind==="door"||e.kind==="window"?Math.max(1,scale*.65):Math.max(1,scale*.20);
+  ctx.fillStyle=e.kind==="wall"?"#dbe0e6":e.kind==="door"?"#ffc86c":e.kind==="window"?"#75d8df":"#d1d9e0";
+  ctx.fillRect(x-size/2,y-size/2,size,size);
+ }
+ const here=livePlayers().filter(p=>{const place=playerPlacement(p);return place.plot&&place.space==="grid"&&idText(p.map_id)===mapState.liveMap&&idText(p.grid_id)===mapState.liveGrid});
+ // Draw observed players only. No guessed position from a name or player count.
+ for(const p of here){
+  const place=playerPlacement(p),x=(place.x-ox)*scale,y=(top-place.y)*scale;
+  if(x<0||y<0||x>width||y>height)continue;
+  const focus=target&&idText(p.id)===idText(target.id);
+  const radius=focus?7:5;
+  ctx.fillStyle=focus?"#52dfb8":"#64a9ff";
+  ctx.strokeStyle="#0c111a";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+  if(focus){ctx.strokeStyle="#52dfb8";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,radius+4,0,Math.PI*2);ctx.stroke()}
+  if(target||scale>=4){
+   const label=displayName(p,idText(p.id)).slice(0,80);
+   ctx.font="12px system-ui";ctx.textAlign="left";ctx.lineWidth=3;ctx.strokeStyle="#0c111a";ctx.fillStyle="#f1f7ff";
+   const tx=Math.max(2,Math.min(width-10,x+radius+4)),ty=Math.max(12,Math.min(height-4,y-8));
+   ctx.strokeText(label,tx,ty,Math.max(10,width-tx));ctx.fillText(label,tx,ty,Math.max(10,width-tx));
+  }
+ }
+ E("map-info").textContent=displayName(m,idText(m.id))+" · "+displayName(g,idText(g.id))+" · "+w+" × "+h+" terrain bounds · "+fmt(Array.isArray(g.tiles)?g.tiles.length:g.tiles)+" reported tiles · "+here.length+" tracked player position(s) on this grid · "+(target?"Centered follow":"Grid overview")+truncationNote(m,g);
+ const items=[...used].slice(0,60).map(key=>{const data=legend[key],span=el("span",typeof data==="string"?"Tile "+key:data?.name||"Tile "+key,"pill");span.style.borderLeft="7px solid "+tileColor(typeof data==="string"?data:data?.color);return span});
+ if(here.length){const mark=el("span","Reported player","pill");mark.style.borderLeft="7px solid #64a9ff";items.push(mark)}
+ if(target){const mark=el("span","Followed player","pill");mark.style.borderLeft="7px solid #52dfb8";items.push(mark)}
+ E("map-legend").replaceChildren(...items);
+}
+function renderWorldCanvas(m,target){
+ const grids=(Array.isArray(m.grids)?m.grids:[]).map(g=>({g,t:gridTransform(g),b:boundsOf(g)})).filter(o=>o.t&&o.b);
+ const observed=livePlayers().map(p=>({p,position:playerWorld(p,m)})).filter(x=>x.position);
+ const points=[];
+ for(const {t,b} of grids)for(const x of [b[0],b[2]])for(const y of [b[1],b[3]])points.push(worldPoint(t,x,y));
+ for(const {position} of observed)points.push(position);
+ const camera=target?playerWorld(target,m):null;
+ if(!points.length){E("map-info").textContent="No world-positioned grid geometry or player locations reported. Choose a loaded grid for its local schematic.";clearMapCanvas("Map-world geometry unavailable");return}
+ let x0=Math.min(...points.map(p=>p.x)),y0=Math.min(...points.map(p=>p.y)),x1=Math.max(...points.map(p=>p.x)),y1=Math.max(...points.map(p=>p.y));
+ x0-=1;y0-=1;x1+=1;y1+=1;
+ const w=x1-x0,h=y1-y0,holder=E("map-scroll"),cv=E("map-canvas"),vw=Math.max(300,(holder.clientWidth||700)-12),vh=650;
+ let scale,ox=x0,top=y1,width,height;
+ if(camera){scale=Math.max(2,Math.min(64,16*mapState.liveZoom));width=Math.min(1500,Math.floor(vw));height=vh;ox=camera.x-width/(2*scale);top=camera.y+height/(2*scale)}
+ else{const fit=Math.min(vw/w,vh/h,22);scale=Math.max(.01,Math.min(64,fit*mapState.liveZoom,3500/w,3500/h));width=Math.max(1,Math.ceil(w*scale));height=Math.max(1,Math.ceil(h*scale))}
+ cv.width=width;cv.height=height;
+ const ctx=cv.getContext("2d"),used=new Map();
+ ctx.fillStyle="#0c111a";ctx.fillRect(0,0,width,height);
+ for(const {g,t} of grids){
+  const legend=Object.assign({},mapState.live.legend||{},m.legend||{},g.legend||{});
+  // Local grid tile units -> actual map-world coordinates -> screen pixels.
+  const factor=scale*t.tile;
+  ctx.setTransform(factor*t.cos,-factor*t.sin,-factor*t.sin,-factor*t.cos,(t.x-ox)*scale,(top-t.y)*scale);
+  for(const r of terrainRuns(g)){
+   const [y,left,right,tile]=r;if(![y,left,right].every(Number.isFinite)||right<=left)continue;
+   const style=legend[idText(tile)],color=tileColor(typeof style==="string"?style:style?.color);
+   used.set(idText(tile),[typeof style==="object"?style?.name||"Tile "+idText(tile):"Tile "+idText(tile),color]);
+   ctx.fillStyle=color;ctx.fillRect(left,y,right-left,1);
+  }
+  for(const e of (Array.isArray(g.markers)?g.markers:[])){
+   if(!Number.isFinite(e.x)||!Number.isFinite(e.y))continue;
+   const size=e.kind==="wall"?.85:e.kind==="door"||e.kind==="window"?.65:.20;
+   ctx.fillStyle=e.kind==="wall"?"#dbe0e6":e.kind==="door"?"#ffc86c":e.kind==="window"?"#75d8df":"#d1d9e0";
+   ctx.fillRect(e.x-size/2,e.y-size/2,size,size);
+  }
+ }
+ ctx.setTransform(1,0,0,1,0,0);
+ for(const {p,position} of observed){
+  const x=(position.x-ox)*scale,y=(top-position.y)*scale;
+  if(x<0||y<0||x>width||y>height)continue;
+  const focused=target&&idText(p.id)===idText(target.id),radius=focused?7:5;
+  ctx.fillStyle=focused?"#52dfb8":"#64a9ff";ctx.strokeStyle="#0c111a";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+  if(focused){ctx.strokeStyle="#52dfb8";ctx.beginPath();ctx.arc(x,y,radius+4,0,Math.PI*2);ctx.stroke()}
+  if(camera||scale>=4){
+   const label=displayName(p,idText(p.id)).slice(0,80);ctx.font="12px system-ui";ctx.textAlign="left";ctx.lineWidth=3;ctx.strokeStyle="#0c111a";ctx.fillStyle="#f1f7ff";
+   const tx=Math.max(2,Math.min(width-10,x+radius+4)),ty=Math.max(12,Math.min(height-4,y-8));ctx.strokeText(label,tx,ty,Math.max(10,width-tx));ctx.fillText(label,tx,ty,Math.max(10,width-tx));
+  }
+ }
+ const total=(m.grids||[]).length;
+ E("map-info").textContent=displayName(m,idText(m.id))+" · Map-world "+(camera?"centered follow":"overview")+" · "+grids.length+"/"+total+" grids with reported transforms · "+observed.length+" world-positioned players"+(grids.length<total?" · Other grids are omitted because their native transforms are unavailable.":"")+truncationNote(m);
+ const items=[...used.values()].slice(0,60).map(([name,color])=>{const span=el("span",name,"pill");span.style.borderLeft="7px solid "+color;return span});
+ if(observed.length){const mark=el("span","Reported player","pill");mark.style.borderLeft="7px solid #64a9ff";items.push(mark)}
+ if(camera){const mark=el("span","Followed player","pill");mark.style.borderLeft="7px solid #52dfb8";items.push(mark)}
+ E("map-legend").replaceChildren(...items);
+}
+function chooseLiveMap(){
+ mapState.liveMap=E("live-map-choice").value;mapState.liveGrid="";mapState.following=false;mapState.liveZoom=1;
+ synchronizeLive();
+}
+function chooseLiveGrid(){
+ mapState.liveGrid=E("live-grid-choice").value;mapState.following=false;mapState.liveZoom=1;
+ updateLiveButtons();playerInfo();renderLiveCanvas();
+}
+function chooseLivePlayer(){
+ mapState.player=E("live-player-list").value;playerInfo();
+ if(mapState.following){mapState.liveZoom=1;synchronizeLive()}
+ else updateLiveButtons();
+}
+function startFollowing(){
+ const p=selectedLivePlayer();if(!p)return;
+ if(!playerPlacement(p).plot){mapState.following=false;playerInfo();updateLiveButtons();renderLiveCanvas();return}
+ mapState.following=true;mapState.liveZoom=1;synchronizeLive();
+}
+function stepPlayer(direction){
+ const players=livePlayers();if(!players.length)return;
+ const at=players.findIndex(p=>idText(p.id)===mapState.player);
+ const next=at<0?(direction>0?0:players.length-1):(at+direction+players.length)%players.length;
+ mapState.player=idText(players[next].id);startFollowing();
+}
+E("map-profile").addEventListener("change",()=>{mapState.request++;activateMapMode(true);mapActive()});
+E("map-mode").addEventListener("change",()=>{mapState.request++;activateMapMode(true)});
+E("map-scan").onclick=scanMapTab;E("map-preview-load").onclick=loadMapPreview;E("map-choice").onchange=loadMapPreview;E("map-grid").onchange=renderMapCanvas;E("map-use").onclick=useMap;
+E("live-map-refresh").onclick=()=>pollLiveMap(true);E("live-map-choice").onchange=chooseLiveMap;E("live-grid-choice").onchange=chooseLiveGrid;
+E("live-player-list").onchange=chooseLivePlayer;E("live-player-list").ondblclick=startFollowing;
+E("live-player-list").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();startFollowing()}});
+E("live-follow").onclick=startFollowing;
+E("live-overview").onclick=()=>{mapState.following=false;mapState.liveZoom=1;playerInfo();updateLiveButtons();renderLiveCanvas()};
+E("live-player-prev").onclick=()=>stepPlayer(-1);E("live-player-next").onclick=()=>stepPlayer(1);
+E("map-plus").onclick=()=>{if(mapState.mode==="live")mapState.liveZoom=Math.min(16,mapState.liveZoom*1.4);else mapState.zoom=Math.min(16,mapState.zoom*1.4);renderMapCanvas()};
+E("map-minus").onclick=()=>{if(mapState.mode==="live")mapState.liveZoom=Math.max(.2,mapState.liveZoom/1.4);else mapState.zoom=Math.max(.2,mapState.zoom/1.4);renderMapCanvas()};
+E("map-fit").onclick=()=>{mapState.zoom=1;mapState.liveZoom=1;renderMapCanvas()};
+setInterval(()=>{if(state.activeView==="maps"&&mapState.mode==="live")pollLiveMap()},2500);
 for(const button of document.querySelectorAll("[data-view]"))button.addEventListener("click",()=>showView(button.dataset.view));
 E("profile-form").addEventListener("submit",event=>event.preventDefault());
 for(const k of [...strFields,...numberFields,...boolFields,"engine","args"]){

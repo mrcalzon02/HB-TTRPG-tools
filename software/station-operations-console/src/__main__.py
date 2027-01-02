@@ -9,6 +9,8 @@ import station_catalog as catalog
 import station_byond as byond
 import station_opendream as opendream
 import station_runtime_ops as ops
+import station_maps as mapops
+import station_live as liveops
 from station_ui import PAGE
 
 HOME=Path.home()
@@ -431,9 +433,11 @@ def launch_locked(key,p):
             if not p.get(k):p[k]=v
     argv,cwd,env=ss14_command(key,p) if p["engine"]=="ss14" else ENGINES[p["engine"]].command(p)
     service=["systemd-run","--user","--quiet","--collect","--unit="+unit(key),"--service-type=exec",
-             "--working-directory="+str(cwd),"--property=TimeoutStopSec=90","--property=KillSignal=SIGTERM","--property=Restart=no"]
+             "--working-directory="+str(cwd),"--property=TimeoutStopSec=90","--property=KillSignal=SIGTERM","--property=Restart=no","--property=UMask=0077"]
     if p["cpus"]:service+=["--property=CPUQuota="+str(p["cpus"]*100)+"%"]
     if p["memory"]:service+=["--property=MemoryMax="+str(p["memory"])+"M"]
+    # Native adapters are opt-in and write only to this server\'s private user-data directory.
+    if p["engine"]=="ss14":env={**env,"ASTER_REACH_STATION_CONSOLE_LIVE":"1"}
     service+=["--setenv="+str(k)+"="+str(v) for k,v in env.items()]
     r=run(*service,"--",*[str(x) for x in argv],timeout=20)
     if r.returncode:raise RuntimeError(r.stderr.strip() or "Could not launch server.")
@@ -514,6 +518,15 @@ def api(action,data):
         if tools:e["opendream"].update({"available":bool(tools.get("executable")),**tools})
         return {"engines":e}
     if action=="maps":return {"maps":maps(data["profile"])}
+    if action=="map_catalog":return {"maps":mapops.catalog(data["profile"])}
+    if action=="map_preview":return mapops.preview(data["profile"],data["map_id"])
+    if action=="live_map":
+        key=valid_key(data["key"]);p=load()[key];pid,meta=info(key,p)
+        if not pid:return {"available":False,"reason":"Server is not running.","maps":[],"players":[],"legend":{}}
+        result=liveops.read(p,pid)
+        if not result.get("available") and p["engine"]=="ss14":
+            result["reason"]=str(result.get("reason","No fresh telemetry."))+" The native private map/player feed must be included in the server build."
+        return result
     if action=="cleanup":
         def clean(emit):
             results=[ops.cleanup(r,load(),emit) for r in (LEGACY,INSTALLS) if r.is_dir()]

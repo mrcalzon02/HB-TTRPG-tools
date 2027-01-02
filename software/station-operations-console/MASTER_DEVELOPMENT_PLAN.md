@@ -60,7 +60,7 @@
 
 ## Current implementation boundary
 
-Initial downloadable preview includes local profiles, native launch adapters, nine official project entries, publisher build acquisition, host telemetry, version retention, and logs. External SS14 process detection has been repaired in public source and package. Static map previews and native live feed are under the next iteration. Actual SS14/SS13/OpenDream player positions require a compiled and enabled native publisher; existing unmodified official packages do not provide that feed. This status must remain explicit until native tests and owner operation prove otherwise.
+Initial downloadable preview includes local profiles, native launch adapters, nine official project entries, publisher build acquisition, host telemetry, version retention, and logs. External SS14 process detection has been repaired in public source and package. Static map preview, live-map browsing and player follow UI are implemented in the 0.1.2 preview. The native SS14 and optional DM publishers are source-only and require a native build and real operator qualification. Actual SS14/SS13/OpenDream player positions require a compiled and enabled native publisher; existing unmodified official packages do not provide that feed. This status must remain explicit until native tests and owner operation prove otherwise.
 
 ## Completion rule
 
