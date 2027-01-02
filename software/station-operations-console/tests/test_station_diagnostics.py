@@ -82,7 +82,7 @@ class DiagnosticTests(unittest.TestCase):
     def test_invalid_values_and_cap(self):
         src = {"profiles": [{"engine": {"bad": "SECRET"}, "state": "secret",
                              "version": "credential_123", "pid": True, "port": False,
-                             "process": {"ram": -10, "cpu": 101.5}}] * 200}
+                             "process": {"ram": -10, "cpu": 1000001}}] * 200}
         result = d.build_snapshot(src)
         self.assertTrue(result["profiles_truncated"])
         self.assertEqual(len(result["profiles"]), d.MAX_PROFILES)
@@ -94,6 +94,20 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIsNone(first["process"]["ram"])
         self.assertIsNone(first["process"]["cpu"])
         self.assertNotIn("port", first)
+
+    def test_multicore_process_cpu_and_connectivity_allowlist(self):
+        src={"host":{"cpu":101.5},"profiles":[{"engine":"ss14","process":{"cpu":101.5}}],
+             "local_connectivity":{"engine":"ss14","identity":"verified","external_reachability":"SECRET",
+                 "endpoints":[{"role":"game","port":12143,"protocol":"udp","category":"target-listener-observed",
+                               "configured_bind_scope":"loopback","table_complete":True,
+                               "observed":[{"scope":"loopback","family":4,"ownership":"target","bind_match":True,"address":"SECRET"}],"token":"SECRET"}],
+                 "auth":{"configured":1,"category":"actual-auth-unknown","password":"SECRET"}}}
+        result=d.build_snapshot(src)
+        self.assertIsNone(result["host"]["cpu"])
+        self.assertEqual(result["profiles"][0]["process"]["cpu"],101.5)
+        self.assertEqual(result["local_connectivity"]["external_reachability"],"not-tested")
+        self.assertEqual(result["local_connectivity"]["endpoints"][0]["observed"][0]["ownership"],"target")
+        self.assertNotIn("SECRET",json.dumps(result))
 
 if __name__ == "__main__":
     unittest.main()

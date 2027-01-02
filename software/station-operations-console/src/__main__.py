@@ -21,6 +21,8 @@ import station_activity as activityops
 import station_diagnostics as diagnosticsops
 import station_fork_capabilities as forkops
 import station_connectivity as connectivityops
+import station_metrics_export as metricexport
+import station_portable_profile as portableops
 from station_ui import PAGE
 
 HOME=Path.home()
@@ -670,7 +672,12 @@ def api(action,data):
         operator_receipt(operation,state,key)
     return result
 
+def explicit_local_output(value,suffix):
+    if not isinstance(value,str) or not Path(value).is_absolute() or ".." in Path(value).parts or Path(value).suffix.lower()!=suffix or any(ord(c)<32 for c in value):raise ValueError("Choose an explicit absolute "+suffix+" path in an owner-controlled directory.")
+    return value
+
 def _api(action,data):
+    if action=="profile_import_preview":return portableops.preview_import(explicit_local_output(data["source"],".json"))
     if action=="snapshot":return snapshot()
     if action=="activity":
         key=data.get("key") or None
@@ -721,6 +728,7 @@ def _api(action,data):
             pp[key]=p;save_all(pp)
         return {"profile":p}
     with MUTEX:p=load()[key]
+    if action=="profile_export":return portableops.export(p,explicit_local_output(data["destination"],".json"))
     if action=="fork_capabilities":return {"descriptors":forkops.fork_catalog(p["engine"]),"schema":"station-console-fork-capabilities.v1"}
     if action=="diagnostics_export":
         target=data["destination"]
@@ -736,9 +744,17 @@ def _api(action,data):
         if verified:
             if owned.get("game_port"):report["listeners"].append({"protocol":"tcp" if p["engine"]=="byond" else "udp","port":owned["game_port"]})
             if owned.get("status_port"):report["listeners"].append({"protocol":"tcp","port":owned["status_port"]})
+        pid,meta=info(key,p);ident,_=observed_process(pid,key,p,meta)
+        report["local_connectivity"]=connectivityops.diagnose(p,pid if ident else None,observed_identity=ident)
         return diagnosticsops.export(report,target)
     if action=="commands":return {"commands":commands_for(key,p,data.get("fork") or None),"forks":commandops.FORKS}
     if action=="command_action":return typed_command(key,p,data)
+    if action=="metrics_export":
+        target=data["destination"];view=data.get("view")
+        if not isinstance(target,str) or not Path(target).is_absolute() or ".." in Path(target).parts or any(ord(c)<32 for c in target):raise ValueError("Choose a new absolute .csv path in an owner-controlled directory.")
+        result=metricsops.history(None,data.get("range_seconds",3600),4000)
+        series={k:v for k,v in result["series"].items() if k.startswith("host.") or k.startswith("profile."+key+".")}
+        return metricexport.export_snapshot(target,{**result,"series":series,"keys":list(series)},view=view)
     if action=="metrics":
         result=metricsops.history(None,data.get("range_seconds",3600),720)
         series={k:v for k,v in result["series"].items() if k.startswith("host.") or k.startswith("profile."+key+".")}

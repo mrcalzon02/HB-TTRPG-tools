@@ -202,6 +202,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
         </fieldset>
         </form>
       </section>
+      <section class="panel" id="portable-profile">
+        <div class="banner"><div><h2>Portable profile settings</h2><small>Export sanitized settings or preview a local profile file without applying it.</small></div></div>
+        <div class="fieldgroup">
+          <h3>Export selected saved profile</h3>
+          <p id="portable-export-profile" class="hint">Select a saved profile.</p>
+          <label>New absolute JSON file<input id="portable-export-path" autocomplete="off" placeholder="/home/you/Downloads/server-settings.json"></label>
+          <div class="actions"><button id="portable-export" disabled>Export portable profile</button></div>
+          <p class="hint">Export excludes local runtime/save paths, executables, raw arguments, exact bind addresses, advertised connection strings and other unspecified fields. A new owner-private file is created; existing files are not overwritten.</p>
+          <div id="portable-export-result" role="status" aria-live="polite"></div>
+        </div>
+        <div class="fieldgroup">
+          <h3>Read-only import preview</h3>
+          <label>Existing absolute JSON file<input id="portable-preview-path" autocomplete="off" placeholder="/home/you/Downloads/server-settings.json"></label>
+          <div class="actions"><button id="portable-preview" disabled>Preview imported settings</button></div>
+          <p class="hint">This reads an owner-private portable profile file. It does not create or change a server profile, copy a save, install a runtime or start a server. Choose local resources and review the settings manually.</p>
+          <div id="portable-preview-result" role="status" aria-live="polite"></div>
+        </div>
+      </section>
       <section class="panel">
         <div class="banner"><div><h2>Selected server log</h2><small id="log-count">No log loaded.</small></div><div class="row"><button id="logs" class="minor">Refresh log</button><button id="copy-log" class="minor">Copy displayed</button><button id="download-log" class="minor">Download displayed</button></div></div>
         <div class="grid">
@@ -354,6 +372,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
         </div>
         <div class="row"><button id="stats-refresh" class="minor">Refresh statistics</button><small id="stats-note">Waiting for the local sampler.</small></div>
         <p class="hint" id="stats-persistence">History persistence status not yet reported.</p>
+        <div id="stats-sample-coverage" class="hint">No sample coverage reported.</div>
+      </section>
+      <section class="panel">
+        <div class="banner"><div><h2>Export statistics CSV</h2><small>Export the currently selected profile and time range to a new local file.</small></div></div>
+        <div class="grid">
+          <label>Report view<select id="stats-export-view"><option value="history">Recorded sample history</option><option value="summary">Aggregate summary</option></select></label>
+          <label class="wide">New absolute CSV path<input id="stats-export-destination" autocomplete="off" placeholder="/home/you/Downloads/station-statistics.csv"></label>
+        </div>
+        <p class="hint" id="stats-export-scope">No selected scope.</p>
+        <div class="actions"><button id="stats-export" class="primary" disabled>Export CSV</button></div>
+        <p class="hint">Local file only. Existing files are not overwritten. Missing telemetry is not replaced with zero. The exported row count and sample coverage are reported after completion.</p>
+        <div id="stats-export-result" role="status" aria-live="polite"></div>
+        <div id="stats-export-coverage"></div>
       </section>
       <section class="panel"><h2>Host resources over time</h2><div class="chartgrid">
         <div class="chartcard"><h3>Host CPU</h3><canvas id="graph-host-cpu" aria-label="Host CPU history" role="img"></canvas><small id="graph-host-cpu-note"></small></div>
@@ -555,7 +586,7 @@ function renderSelected(){
  E("build").disabled=state.profileBusy||!available||running||state.dirty;
  E("save").disabled=state.profileBusy||!editing;
  E("diagnostics").disabled=!available||state.diagnosticsPending.has(state.selected);
- renderDiagnosticsTools();
+ renderDiagnosticsTools();renderPortableControls();
  E("logs").disabled=!available||state.logPending.has(state.selected);
  const s=i.status&&typeof i.status==="object"?i.status:{};
  if(available){
@@ -849,6 +880,82 @@ async function fetchProfileLog(){
   state.logPending.delete(key);if(state.selected===key)renderProfileLog(key);
  }
 }
+// Portable profiles are a closed metadata schema, not a settings application
+// shortcut. Preview never feeds fillForm, save, launch or any native command.
+const portableState={key:"",exportPending:false,previewPending:false,exportRequest:0,previewRequest:0};
+const portableSchema="station-console-portable-profile.v1";
+const portableFlagLabels={whitelist:"Whitelist",advertise:"Public hub advertising",persistence:"Persistence",autosave:"Autosave",pause:"Pause when empty",rotation:"Map rotation",admin_control:"Private native administrator control",operator_control:"Native operator control"};
+const portableChoices={"select-runtime":"Choose an installed local runtime / executable.","select-data-directory":"Choose the local save/data directory.","select-local-bind":"Choose this computer's actual bind address.","review-auth-and-public-exposure":"Review authentication, advertised access and public exposure.","verify-local-map-and-preset":"Verify the map and preset IDs exist in the chosen local runtime.","review-local-control-authority":"Review native administrator and operator control authority before enabling it."};
+function renderPortableControls(){
+ const key=state.selected,p=state.profiles[key];
+ if(key!==portableState.key){portableState.key=key;portableState.exportRequest++;portableState.exportPending=false;E("portable-export-path").value="";E("portable-export-result").replaceChildren()}
+ E("portable-export-profile").textContent=p?"Saved profile: "+displayName(p,key)+(state.dirty?" · Unsaved form edits are not included.":""):"Select a saved profile. Import preview does not require one.";
+ E("portable-export").disabled=!p||portableState.exportPending||!explicitDiagnosticPath(E("portable-export-path").value);
+ E("portable-export-path").disabled=portableState.exportPending;
+ E("portable-preview").disabled=portableState.previewPending||!explicitDiagnosticPath(E("portable-preview-path").value);
+ E("portable-preview-path").disabled=portableState.previewPending;
+}
+function portableSettingRows(profile){
+ if(!profile||typeof profile!=="object"||!["ss14","byond","opendream"].includes(profile.engine))return [];
+ const rows=[["Engine",labelEngine(profile.engine)]],num=(key,label,min,max,integer=true)=>{
+  const value=profile[key];if(typeof value==="number"&&Number.isFinite(value)&&(!integer||Number.isSafeInteger(value))&&value>=min&&value<=max)rows.push([label,String(value)]);
+ };
+ num("port","Game port",1,65535);num("status_port","Status port",1,65535);num("memory","RAM limit (MiB; 0 unrestricted)",0,1048576);num("cpus","CPU limit (0 unrestricted)",0,4096,false);
+ if(profile.engine==="ss14"&&[0,1,2].includes(profile.auth))rows.push(["Native authentication mode",String(profile.auth)]);
+ if(["loopback","wildcard","specific","unknown"].includes(profile.bind_scope))rows.push(["Bind scope only",profile.bind_scope]);
+ for(const [key,label] of Object.entries(portableFlagLabels))if(typeof profile[key]==="boolean")rows.push([label,profile[key]?"Requested on":"Requested off"]);
+ for(const [key,label] of [["map","Map prototype"],["preset","Game preset"]])if(typeof profile[key]==="string"&&/^[A-Za-z][A-Za-z0-9_-]{0,95}$/.test(profile[key]))rows.push([label,profile[key]]);
+ return rows;
+}
+function portableReceipt(result,destination){
+ return result&&result.status==="exported"&&result.schema===portableSchema&&explicitDiagnosticPath(result.path)===destination&&Number.isSafeInteger(result.bytes)&&result.bytes>=0&&result.bytes<=16384;
+}
+function renderPortablePreview(result){
+ const target=E("portable-preview-result");target.replaceChildren();
+ const rows=portableSettingRows(result?.profile);
+ if(result?.schema!==portableSchema||result.status!=="preview-only"||result.saved!==false||result.started!==false||!Array.isArray(result.required_local_choices)||!rows.length){
+  target.append(el("p","No valid read-only portable profile preview was reported. Nothing was applied by this interface.","warn"));return;
+ }
+ target.append(el("p","Preview only · not saved · not started.","ok"));
+ for(const [label,value] of rows){const div=el("div",null,"stat");div.append(el("span",label),el("span",value));target.append(div)}
+ target.append(el("h3","Local choices still required"));
+ const local=result.required_local_choices.filter(code=>typeof code==="string"&&own(portableChoices,code));
+ if(local.length){const list=el("ul");for(const code of local)list.append(el("li",portableChoices[code]));target.append(list)}
+ if(result.required_local_choices.some(code=>typeof code!=="string"||!own(portableChoices,code)))target.append(el("p","Additional local review requirements were reported; inspect the source file and settings manually."));
+ target.append(el("p","No automatic apply action is available. Use the ordinary profile settings to configure a new or existing server after review.","hint"));
+}
+async function exportPortableProfile(){
+ const key=portableState.key,destination=explicitDiagnosticPath(E("portable-export-path").value);
+ if(!state.profiles[key]||!destination||portableState.exportPending)return;
+ const n=++portableState.exportRequest;portableState.exportPending=true;renderPortableControls();
+ E("portable-export-result").textContent="Exporting saved portable settings…";
+ try{
+  const result=await api("profile_export",{key,destination});
+  if(n!==portableState.exportRequest||key!==portableState.key)return;
+  const target=E("portable-export-result");target.replaceChildren();
+  if(!portableReceipt(result,destination)){target.append(el("p","No matching export receipt was reported. Check the destination before retrying.","warn"));return}
+  target.append(el("p","Portable profile exported locally.","ok"));
+  for(const [label,value] of [["Path",result.path],["Schema",result.schema],["Size",byteLabel(result.bytes)]]){const div=el("div",null,"stat");div.append(el("span",label),el("span",value));target.append(div)}
+ }catch(error){if(n===portableState.exportRequest)E("portable-export-result").textContent=error.message}
+ finally{if(n===portableState.exportRequest){portableState.exportPending=false;renderPortableControls()}}
+}
+async function previewPortableProfile(){
+ const source=explicitDiagnosticPath(E("portable-preview-path").value);
+ if(!source||portableState.previewPending)return;
+ const n=++portableState.previewRequest;portableState.previewPending=true;renderPortableControls();
+ E("portable-preview-result").textContent="Reading portable profile metadata…";
+ try{
+  const result=await api("profile_import_preview",{source});
+  if(n!==portableState.previewRequest)return;
+  renderPortablePreview(result);
+ }catch(error){if(n===portableState.previewRequest)E("portable-preview-result").textContent=error.message}
+ finally{if(n===portableState.previewRequest){portableState.previewPending=false;renderPortableControls()}}
+}
+E("portable-export-path").addEventListener("input",()=>{E("portable-export-result").replaceChildren();renderPortableControls()});
+E("portable-preview-path").addEventListener("input",()=>{E("portable-preview-result").replaceChildren();renderPortableControls()});
+E("portable-export").addEventListener("click",exportPortableProfile);
+E("portable-preview").addEventListener("click",previewPortableProfile);
+
 const diagnosticTools={key:"",destination:"",pending:false,request:0,receipt:null,capabilityPending:false,capabilityRequest:0,capabilities:null};
 function explicitDiagnosticPath(raw){
  const value=String(raw||"").trim();
@@ -917,7 +1024,7 @@ function capabilityEvidence(parent,label,rows){
  parent.append(list);
 }
 function descriptorList(result){
- const raw=result?.descriptors??result?.FORK_DESCRIPTORS??result;
+ const raw=result?.descriptors??result?.forks??result?.FORK_DESCRIPTORS??result;
  return Array.isArray(raw)?raw:raw&&typeof raw==="object"?Object.entries(raw).filter(([,value])=>value&&typeof value==="object"&&typeof value.id==="string"&&typeof value.engine==="string").map(([,value])=>value):[];
 }
 function renderForkCapabilities(result){
@@ -1509,6 +1616,7 @@ E("bans-more").addEventListener("click",()=>readAccess(true,"bans"));
 
 // Statistics consume only actual sampled history. Every null remains a gap.
 const statisticsState={key:null,range:900,request:0,reading:false,lastRead:0,history:null};
+const statisticsExport={scope:"",pending:false,request:0};
 const seriesSpecs=[
  {id:"graph-host-cpu",unit:"%",color:"#63d6b6",keys:["host.cpu","host.cpu_percent","host_cpu","host_cpu_percent","host_cpu_pct"]},
  {id:"graph-host-ram",unit:" MiB",color:"#8ac6ff",keys:["host.ram_used","host.ram_used_mib","host.memory_used_mib","host_ram_used","host_ram_used_mib","host_ram_mib","host.ram_used_mb","host_ram_used_mb","host_ram"]},
@@ -1595,7 +1703,7 @@ function statsProfiles(reset=true){
  const old=Array.from(select.options).map(o=>[o.value,o.textContent]);
  if(JSON.stringify(old)!==JSON.stringify(items))select.replaceChildren(...items.map(([key,label])=>new Option(label,key)));
  if(items.some(([key])=>key===prior))select.value=prior;
- if(select.value!==statisticsState.key){statisticsState.key=select.value;statisticsState.history=null;statisticsState.request++;statisticsState.reading=false;statisticsState.lastRead=0;if(reset)readMetrics(true)}
+ if(select.value!==statisticsState.key){statisticsState.key=select.value;statisticsState.history=null;statisticsState.request++;statisticsState.reading=false;statisticsState.lastRead=0;renderStatisticsExport();renderSampleCoverage(null);if(reset)readMetrics(true)}
 }
 function graphValue(value,unit){
  if(value===null)return "—";
@@ -1650,9 +1758,81 @@ function drawStatChart(spec,points){
  const lastMeasured=values[values.length-1];
  note.textContent=(current.value===null?"Latest sample missing; last measured "+graphValue(lastMeasured.value,spec.unit)+" at "+graphTime(lastMeasured.time):"Latest "+graphValue(current.value,spec.unit))+" · "+values.length+"/"+points.length+" measured"+(missing?" · "+missing+" missing":"");
 }
+function explicitStatisticsPath(raw){
+ const value=String(raw||"").trim();
+ if(!value.startsWith("/")||!value.endsWith(".csv")||value.length>4096||/[\u0000-\u001f\u007f]/.test(value)||value.split("/").some(part=>part===".."||part==="."))return "";
+ const parts=value.split("/").filter(Boolean);
+ return parts.length&&parts[parts.length-1]!==".csv"?"/"+parts.join("/"):"";
+}
+function statisticsScope(){
+ const key=statisticsState.key,range=Number(E("stats-range").value),view=E("stats-export-view").value;
+ if(key===null||!(key===""||own(state.profiles,key))||!Number.isSafeInteger(range)||range<60||range>86400||!["history","summary"].includes(view))return null;
+ return {key,range_seconds:range,view};
+}
+function renderStatisticsExport(){
+ const scope=statisticsScope(),sig=JSON.stringify(scope);
+ if(sig!==statisticsExport.scope){
+  statisticsExport.scope=sig;statisticsExport.request++;statisticsExport.pending=false;
+  E("stats-export-result").replaceChildren();E("stats-export-coverage").replaceChildren();
+ }
+ E("stats-export").disabled=!scope||statisticsExport.pending||!explicitStatisticsPath(E("stats-export-destination").value);
+ E("stats-export-destination").disabled=statisticsExport.pending;
+ E("stats-export-view").disabled=statisticsExport.pending;E("stats-profile").disabled=statisticsExport.pending;E("stats-range").disabled=statisticsExport.pending;
+ E("stats-export-scope").textContent=scope?(scope.key?displayName(state.profiles[scope.key],scope.key)+" and host":"Host only")+" · "+Math.round(scope.range_seconds/60)+" minutes · "+(scope.view==="history"?"History":"Summary"):"No selected scope.";
+}
+function renderSampleCoverage(history){
+ const target=E("stats-sample-coverage");target.replaceChildren();
+ if(!history){target.textContent="No sample coverage reported.";return}
+ const bySeries=normalizeHistory(history),labels={"graph-host-cpu":"Host CPU","graph-host-ram":"Host RAM","graph-host-rx":"Network receive","graph-host-tx":"Network transmit","graph-host-disk":"Available disk","graph-instance-cpu":"Server CPU","graph-instance-ram":"Server RAM","graph-instance-players":"Player count","graph-instance-tick":"Tick rate","graph-instance-uptime":"Uptime"};
+ const rows=seriesSpecs.filter(spec=>statisticsState.key||!spec.id.startsWith("graph-instance-")).map(spec=>{
+  const points=bySeries[spec.id]||[],valid=points.filter(x=>x.value!==null).length,missing=points.length-valid;
+  return labels[spec.id]+": "+valid+" observed / "+missing+" missing";
+ });
+ target.append(el("p","Graph sample coverage"+(history.downsampled===true?" (downsampled response)":"")+"; absent series have no samples, not invented zero."),el("p",rows.join(" · ")));
+}
+function exportCoverageRows(data,key){
+ const raw=data?.aggregates;if(!raw||typeof raw!=="object"||Array.isArray(raw))return [];
+ return Object.entries(raw).filter(([name,row])=>typeof name==="string"&&row&&typeof row==="object"&&(name.startsWith("host.")||key&&name.startsWith("profile."+key+"."))).map(([name,row])=>{
+  const valid=row.observed_count;
+  const missing=row.missing_count;
+  const total=row.exported_rows;
+  const safe=n=>Number.isSafeInteger(n)&&n>=0?n:null;
+  return {name:name.startsWith("host.")?"Host "+name.slice(5):"Server "+name.slice(("profile."+key+".").length),valid:safe(valid),missing:safe(missing),nonfinite:safe(row.nonfinite_count),total:safe(total),coverage:row.coverage==="full_retained_range"?"Full retained range":row.coverage==="exported_observations_only"?"Exported observations only":"Coverage not reported"};
+ });
+}
+function renderStatisticsReceipt(result,scope,destination){
+ const wrap=E("stats-export-result"),coverage=E("stats-export-coverage");wrap.replaceChildren();coverage.replaceChildren();
+ if(!result||typeof result!=="object"||result.view!==scope.view||explicitStatisticsPath(result.file)!==destination||typeof result.schema!=="string"||!Number.isSafeInteger(result.exported_rows)||result.exported_rows<0){
+  wrap.append(el("p","No matching CSV export receipt was reported. Check the local destination before retrying.","warn"));return;
+ }
+ wrap.append(el("p","Local CSV export receipt reported.","ok"));
+ const rows=[["File",result.file],["Format",result.view],["Schema",result.schema],["History sample rows",result.exported_rows],["CSV data rows",scope.view==="summary"?result.metric_count:result.exported_rows],["Metrics",result.metric_count],["Retained samples",result.retained_sample_count],["Downsampled",result.downsampled===true?"Yes":result.downsampled===false?"No":"Not reported"],["Aggregate scope",result.aggregate_scope]];
+ for(const [label,value] of rows)if(typeof value==="string"||typeof value==="number"&&Number.isFinite(value)){const div=el("div",null,"stat");div.append(el("span",label),el("span",String(value)));wrap.append(div)}
+ const data=exportCoverageRows(result,scope.key);
+ if(data.length){
+  coverage.append(el("h3","Reported aggregate sample coverage"));
+  for(const row of data){const div=el("div",null,"stat");div.append(el("span",row.name),el("span",(row.valid===null?"—":row.valid)+" observed · "+(row.missing===null?"—":row.missing)+" missing · "+(row.nonfinite===null?"—":row.nonfinite)+" nonfinite"+(row.total===null?"":" · "+row.total+" sample rows")+" · "+row.coverage));coverage.append(div)}
+ }else coverage.append(el("p","No per-metric aggregate coverage reported.","hint"));
+}
+async function exportStatistics(){
+ const scope=statisticsScope(),destination=explicitStatisticsPath(E("stats-export-destination").value);
+ if(!scope||!destination||statisticsExport.pending)return;
+ const n=++statisticsExport.request;statisticsExport.pending=true;renderStatisticsExport();
+ E("stats-export-result").textContent="Preparing local CSV report…";E("stats-export-coverage").replaceChildren();
+ try{
+  const result=await api("metrics_export",{...scope,destination});
+  if(n!==statisticsExport.request||JSON.stringify(scope)!==statisticsExport.scope)return;
+  renderStatisticsReceipt(result,scope,destination);
+ }catch(error){if(n===statisticsExport.request)E("stats-export-result").textContent=error.message}
+ finally{if(n===statisticsExport.request){statisticsExport.pending=false;renderStatisticsExport()}}
+}
+E("stats-export-view").addEventListener("change",renderStatisticsExport);
+E("stats-export-destination").addEventListener("input",()=>{E("stats-export-result").replaceChildren();E("stats-export-coverage").replaceChildren();renderStatisticsExport()});
+E("stats-export").addEventListener("click",exportStatistics);
 function renderStatistics(){
  const history=statisticsState.history,series=history?normalizeHistory(history):{};
  for(const spec of seriesSpecs)drawStatChart(spec,series[spec.id]||[]);
+ renderStatisticsExport();renderSampleCoverage(history);
 }
 async function readMetrics(force=false){
  if(state.activeView!=="stats"||statisticsState.reading||(!force&&Date.now()-statisticsState.lastRead<4000))return;

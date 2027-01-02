@@ -80,3 +80,8 @@ Added the 133-record engine/fork command catalogue, fork filter, persistent priv
 ## 0.1.5 preview checkpoint
 
 Implemented sanitized diagnostics export, local PID/socket-ownership connectivity classification, an 11-fork × 28-capability source-pinned descriptor manifest, and exact-account native kick source with fresh PID/boot/account-correlated private receipts. Manager and UI expose only typed operations; the native kick is disabled until a compatible server is compiled and opt-in. 150 offline tests passed; no native game or host changed. Next: CSV metrics export and native runtime qualification, followed by further compatible engine management tools.
+
+
+## 0.1.6 preview checkpoint
+
+Added per-profile and host CSV graph history/summary export, observed/missing sample coverage and finite-value aggregates; portable settings JSON export and strictly preview-only import; sanitized connectivity details in diagnostic JSON and valid multicore process CPU. All 177 offline regression tests passed, including thirteen independent scoped export/dispatch acceptance checks. No live changes. Native connected-account roster source materialized as held game composition 85; manager integration, native qualification, threshold alerts and exact publisher-specific BYOND status queries remain next.

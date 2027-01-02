@@ -66,7 +66,7 @@ def _version(value):
 def _metrics(row, fields):
     if not isinstance(row, dict):
         return {}
-    return {key: _number(row[key], 100.0 if key == "cpu" else 10**15)
+    return {key: _number(row[key], (100.0 if fields==HOST_FIELDS else 10**6) if key == "cpu" else 10**15)
             for key in fields if key in row}
 
 
@@ -121,6 +121,25 @@ def _profile(row, index):
     return result
 
 
+def _local_connectivity(row):
+    if not isinstance(row,dict):return None
+    pick=lambda v,allowed:v if isinstance(v,str) and v in allowed else None
+    identities={"verified","no-target","unverified","different-owner","identity-not-pinned","different-network-namespace","process-changed","fd-observation-incomplete"}
+    categories={"endpoint-not-configured","bind-not-verifiable","target-bound-differently","target-and-other-local-sockets","target-listener-observed","local-port-occupied-target-not-proven","no-local-socket-observed","socket-observation-incomplete"}
+    scopes={"wildcard","loopback","link-local","private","other"}
+    ownership={"target","not-target","different-owner","unattributed"}
+    endpoints=[]
+    for ep in row.get("endpoints",[])[:8] if isinstance(row.get("endpoints"),list) else []:
+        if not isinstance(ep,dict):continue
+        observed=[]
+        for m in ep.get("observed",[])[:64] if isinstance(ep.get("observed"),list) else []:
+            if not isinstance(m,dict):continue
+            observed.append({"scope":pick(m.get("scope"),scopes),"family":m.get("family") if type(m.get("family")) is int and m["family"] in (4,6) else None,"ownership":pick(m.get("ownership"),ownership),"bind_match":m.get("bind_match") if type(m.get("bind_match")) is bool else None})
+        endpoints.append({"role":pick(ep.get("role"),{"game","status"}),"port":_port(ep.get("port")),"protocol":pick(ep.get("protocol"),{"tcp","udp"}),"category":pick(ep.get("category"),categories),"configured_bind_scope":pick(ep.get("configured_bind_scope"),scopes),"table_complete":ep.get("table_complete") is True,"observed":observed,"observations_truncated":ep.get("observations_truncated") is True})
+    auth=row.get("auth") if isinstance(row.get("auth"),dict) else {}
+    def mode(v):return v if type(v) is int and v in (0,1,2) else pick(v,{"unknown","disabled","optional","required","none","enabled"})
+    return {"engine":_engine(row.get("engine")),"identity":pick(row.get("identity"),identities),"endpoints":endpoints,"auth":{"configured":mode(auth.get("configured")),"observed":mode(auth.get("observed")),"category":pick(auth.get("category"),{"actual-auth-unknown","auth-mode-match","auth-mode-mismatch"}),"whitelist_configured":auth.get("whitelist_configured") if type(auth.get("whitelist_configured")) is bool else None},"external_reachability":"not-tested","application_handshake":"not-tested"}
+
 def build_snapshot(snapshot):
     """Export only fixed typed data. The caller supplies actual observed manager snapshot."""
     if not isinstance(snapshot, dict):
@@ -152,6 +171,8 @@ def build_snapshot(snapshot):
         "profiles_truncated": len(profiles) > MAX_PROFILES,
         "services": service_states,
     }
+    connectivity=_local_connectivity(snapshot.get("local_connectivity"))
+    if connectivity is not None:result["local_connectivity"]=connectivity
     return result
 
 

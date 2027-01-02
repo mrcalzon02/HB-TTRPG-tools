@@ -1,48 +1,48 @@
 {
   "schema": "station-console-development-track.v1",
-  "updated_at_utc": "2027-01-02T01:42:35.106Z",
+  "updated_at_utc": "2027-01-02T01:46:44.277Z",
   "architect": "Rook",
   "version_track": "Independent semantic releases; tenth patch stable milestone after native qualification",
-  "current_release": "0.1.5-preview",
-  "active_target": "Native moderation/connection qualification; CSV metrics export",
+  "current_release": "0.1.6-preview",
+  "active_target": "Private account roster, threshold alerts, engine-specific publisher/status parity",
   "lanes": {
     "B27": {
-      "completed": "11×28 fork capabilities and corrected 133-record catalogue; tests passed",
-      "active": "Complete",
-      "next": "Native runtime requirement alignment for next compatible forks",
-      "status": "completed"
+      "completed": "11×28 fork descriptors and 133 reference records integrated",
+      "active": "Exact BYOND status query and /vg OpenDream publisher source audit",
+      "next": "Integrate fork-specific readiness without mixing publishers",
+      "status": "active"
     },
     "B29": {
-      "completed": "Persistent graph history passed; standalone CSV source authored",
-      "active": "CSV fixture and integration",
-      "next": "Validate bounded export and summary",
+      "completed": "CSV export and finite summaries; seven tests passed",
+      "active": "Local threshold evaluator with observed-only rules",
+      "next": "Integrate dashboard alerts after tests",
       "status": "active"
     },
     "B38": {
-      "completed": "Diagnostics export and fork capability UI; JavaScript parse passed",
+      "completed": "CSV graph export and portable profile controls; JavaScript parse passed",
       "active": "Complete",
-      "next": "CSV export and further operator controls",
+      "next": "Private connected-account roster and threshold display",
       "status": "completed"
     },
     "B43": {
-      "completed": "Native exact-account kick source held comp84; no native build",
-      "active": "Native compile and real runtime qualification pending",
-      "next": "Verify compatible server when authorized/idle",
+      "completed": "Native roster held composition85, source parity audited",
+      "active": "Native compile pending, explicit Unix platform guards identified",
+      "next": "Apply source-only guard correction and qualify compatible server when idle",
       "status": "active"
     },
     "B44": {
-      "completed": "13 native-kick protocol cases passed offline",
+      "completed": "13 scoped export and typed-dispatch cases pass",
       "active": "Complete",
-      "next": "Review next integration and qualify native operation",
+      "next": "Roster/alert acceptance fixtures",
       "status": "completed"
     },
     "B46": {
-      "completed": "Sanitized diagnostics and listener ownership classification; 12 offline tests passed",
+      "completed": "Portable profile export/import preview; six tests passed",
       "active": "Complete",
-      "next": "Further operator diagnostics and recovery features",
+      "next": "Additional operator recovery and diagnostic tools",
       "status": "completed"
     }
   },
   "native_launch_qualification": "Pending compatible native build and actual owner operation; no host changed",
-  "completed_release": "18 packaged modules; 150 offline tests; 11 fork capability descriptors, typed native kick source, sanitized diagnostics and local listener checks"
+  "completed_release": "20 packaged modules; 177 offline tests; scoped CSV, portable profile export/preview, sanitized connectivity details"
 }
