@@ -1,0 +1,35 @@
+{
+  "schema": "station-console-development-track.v1",
+  "updated_at_utc": "2027-01-02T01:08:26.178Z",
+  "architect": "Rook",
+  "version_track": "Independent semantic releases; tenth patch stable milestone after native qualification",
+  "current_release": "0.1.1-preview",
+  "active_target": "Map selection/static previews + actual native live tracking (next preview)",
+  "lanes": {
+    "B27": {
+      "active": "Native loaded-map grid terrain feed and reader parity",
+      "next": "Official acquisition/map catalogue and per-fork map configuration."
+    },
+    "B29": {
+      "active": "Native telemetry reader fixtures and source acquisition",
+      "next": "Resumable download/source checkout and hardening."
+    },
+    "B38": {
+      "active": "Map tab and centered live player tracking UI",
+      "next": "Operator configuration, log and responsive navigation."
+    },
+    "B43": {
+      "active": "Native SS14 private read-only live telemetry publisher",
+      "next": "Actual native build/run/owner feed proof; BYOND hosting."
+    },
+    "B44": {
+      "active": "Optional DM telemetry and OpenDream engine integration",
+      "next": "Native compatibility and configuration capabilities."
+    },
+    "B46": {
+      "active": "Fresh same-PID live map/player snapshot validation",
+      "next": "Process/resource supervision and stable runtime recovery."
+    }
+  },
+  "native_launch_qualification": "Pending; no new host jobs started"
+}
