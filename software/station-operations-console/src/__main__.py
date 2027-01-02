@@ -17,6 +17,7 @@ import station_access as accessops
 import station_operator as operatorops
 import station_metrics as metricsops
 import station_commands as commandops
+import station_activity as activityops
 from station_ui import PAGE
 
 HOME=Path.home()
@@ -486,6 +487,10 @@ def emit_job(jid,msg):
     with MUTEX:
         j=JOBS[jid];j["message"]=str(msg)[:2000];j["log"]=(j.get("log","")+str(msg)+"\n")[-16000:]
 
+def operator_receipt(operation,status,key=None):
+    try:activityops.record(STATE/"activity",operation,status,key)
+    except (OSError,ValueError):pass # Logging cannot misreport or prevent an already-authorized operator action.
+
 def job(action,label,fn,profile_key=None):
     jid=secrets.token_hex(8)
     with MUTEX:
@@ -494,12 +499,16 @@ def job(action,label,fn,profile_key=None):
         # Only terminal jobs are evicted.
         for k,j in list(JOBS.items())[:-40]:
             if j["state"]!="running":JOBS.pop(k,None)
+    receipt_name={"Acquire":"acquire","Build":"build","Restart":"restart","Backup":"backup","Restore":"restore","Verify backup":"verify-backup","Backup retention":"retention-apply","Cleanup":"cleanup"}.get(action)
     def worker():
+        if receipt_name:operator_receipt(receipt_name,"started",profile_key)
         try:
             v=fn(lambda m:emit_job(jid,m))
             with MUTEX:JOBS[jid].update(state="succeeded",result=v,message=(v.get("message") if isinstance(v,dict) else str(v)) or "Done",finished=time.time())
+            if receipt_name:operator_receipt(receipt_name,"succeeded",profile_key)
         except Exception as e:
             with MUTEX:JOBS[jid].update(state="failed",message=str(e),finished=time.time())
+            if receipt_name:operator_receipt(receipt_name,"failed",profile_key)
     POOL.submit(worker)
     return {"job_id":jid,"message":action+" started: "+label}
 
@@ -578,8 +587,8 @@ def _snapshot():
     return {"profiles":pp,"instances":rows,"host":host,"services":ops.services(),"listeners":ls,
         "processes":records+[{"pid":v["pid"],"profile":k,"engine":pp[k]["engine"],"name":pp[k]["name"],"data":pp[k]["data"]} for k,v in rows.items() if v["pid"] and not any(r["pid"]==v["pid"] for r in records)],"jobs":jobs}
 
-def commands_for(key,p):
-    rows=commandops.command_catalog(engine=p["engine"])
+def commands_for(key,p,fork=None):
+    rows=commandops.command_catalog(engine=p["engine"],fork=fork)
     pid,meta=info(key,p)
     if not observed_process(pid,key,p,meta)[0]:pid=None
     access_ready=False
@@ -589,7 +598,8 @@ def commands_for(key,p):
     except (OSError,ValueError,TypeError,AttributeError):pass
     opstatus=operatorops.status(p,pid)
     for row in rows:
-        operation=row.get("operation") or ""
+        operation=row.get("operation") or row.get("typed_operation") or ""
+        row["operation"]=operation or None
         if operation.startswith("access:") and not access_ready:
             row.update(supported=False,availability="native-adapter-required")
         if operation=="save":
@@ -631,12 +641,38 @@ def typed_command(key,p,data):
         action=op.split(":",1)[1];pid,meta=info(key,p)
         if not observed_process(pid,key,p,meta)[0]:pid=None
         if action=="status":return operatorops.status(p,pid)
-        return operatorops.request(p,pid,action,params.get("message"),confirm=True)
+        operator_receipt("operator-"+action,"requested",key)
+        result=operatorops.request(p,pid,action,params.get("message"),confirm=True)
+        operator_receipt("operator-"+action,result.get("status","unavailable") if result.get("available") else "unavailable",key)
+        return result
     if op not in {"snapshot","start","stop","restart","logs","engine_status","map_catalog","map_preview","live_map","build","cleanup","discover","acquire"}:raise ValueError("No typed handler.")
     return api(op,params)
 
 def api(action,data):
+    receipt_ops={"start":"start","stop":"stop","save":"save-profile","pin_backup":"pin-backup","access_action":"native-request"}
+    operation=receipt_ops.get(action)
+    key=data.get("key")
+    if operation:
+        try:key=valid_key(key)
+        except (ValueError,TypeError):key=None
+        if key:operator_receipt(operation,"requested",key)
+    try:result=_api(action,data)
+    except Exception:
+        if operation and key:operator_receipt(operation,"failed",key)
+        raise
+    if operation and key:
+        state="dispatched" if action in ("start","stop") else "unavailable" if isinstance(result,dict) and result.get("available") is False else "rejected" if isinstance(result,dict) and result.get("ok") is False else "applied"
+        operator_receipt(operation,state,key)
+    return result
+
+def _api(action,data):
     if action=="snapshot":return snapshot()
+    if action=="activity":
+        key=data.get("key") or None
+        if key is not None:
+            key=valid_key(key)
+            if key not in load():raise ValueError("Unknown profile.")
+        return {"events":activityops.list_events(STATE/"activity",min(500,data.get("limit",100)),key),"summary":activityops.activity_summary(STATE/"activity",key)}
     if action=="discover":return {"runtimes":installed()}
     if action=="catalog":return {"projects":list(PROJECTS.values()),"engine_references":getattr(catalog,"ENGINE_REFERENCES",{})}
     if action=="choices":return {"choices":acquisition.choices(PROJECTS[data["project_id"]])}
@@ -680,12 +716,12 @@ def api(action,data):
             pp[key]=p;save_all(pp)
         return {"profile":p}
     with MUTEX:p=load()[key]
-    if action=="commands":return {"commands":commands_for(key,p)}
+    if action=="commands":return {"commands":commands_for(key,p,data.get("fork") or None),"forks":commandops.FORKS}
     if action=="command_action":return typed_command(key,p,data)
     if action=="metrics":
         result=metricsops.history(None,data.get("range_seconds",3600),720)
         series={k:v for k,v in result["series"].items() if k.startswith("host.") or k.startswith("profile."+key+".")}
-        return {**result,"series":series,"keys":list(series)}
+        return {**result,"series":series,"keys":list(series),"persistence":metricsops.persistence_status()}
     if action=="backup_inventory":return backupsops.backup_inventory(STATE/"backups",{**p,"key":key})
     if action=="verify_backup":return job("Verify backup",p["name"],lambda emit:backupsops.verify_backup({**p,"key":key},STATE/"backups",data["backup_id"],emit),profile_key=key)
     if action=="pin_backup":
@@ -857,6 +893,7 @@ def main():
                 if p.get("engine")=="ss14":
                     pp["aster-reach"]=normalize(p);break
         save_all(pp)
+    metricsops.configure_persistence(STATE/"metrics-history.json")
     def sample_metrics():
         while True:
             try:snapshot()

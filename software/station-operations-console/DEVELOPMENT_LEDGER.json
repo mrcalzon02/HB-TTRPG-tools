@@ -1,48 +1,48 @@
 {
   "schema": "station-console-development-track.v1",
-  "updated_at_utc": "2027-01-02T01:33:31.593Z",
+  "updated_at_utc": "2027-01-02T01:37:15.946Z",
   "architect": "Rook",
   "version_track": "Independent semantic releases; tenth patch stable milestone after native qualification",
-  "current_release": "0.1.3-preview",
-  "active_target": "Live statistics, typed administration, recovery and continued engine-specific command parity",
+  "current_release": "0.1.4-preview",
+  "active_target": "Native moderation, engine-specific capabilities, sanitized operator diagnostics",
   "lanes": {
     "B27": {
-      "completed": "66 reference entries and cached map catalogue integrated",
-      "active": "133-record fork-aware expansion authored; source + fixtures exact readback",
-      "next": "Integrate expansion and run catalogue tests",
+      "completed": "133 catalogue records; five offline tests passed",
+      "active": "Native fork capability descriptor manifest",
+      "next": "Integrate exact source and tests",
       "status": "active"
     },
     "B29": {
-      "completed": "Bounded statistics history and verified resumable acquisition integrated",
-      "active": "Optional durable statistics persistence implementation",
-      "next": "Verify persistence and integrate",
-      "status": "active"
+      "completed": "Durable bounded metrics history; 11 tests passed",
+      "active": "Completed",
+      "next": "Further live metrics UX and qualified sample capture",
+      "status": "completed"
     },
     "B38": {
-      "completed": "Graph/command/retention UI integrated; JS parse passed",
-      "active": "Complete",
-      "next": "Next interaction polish and engine-specific command discovery",
+      "completed": "Fork filters, activity tab, persistence status integrated; JS passed",
+      "active": "Completed",
+      "next": "Diagnostics and moderation UI when backend ready",
       "status": "completed"
     },
     "B43": {
-      "completed": "Native access and operator bridge source materialized; held composition 83",
-      "active": "Native compilation pending",
-      "next": "Compile matching build when separately authorized/idle; actual native access and operator tests",
+      "completed": "Native private access/operator source held comp83",
+      "active": "Exact-account native kick adapter source",
+      "next": "Review and integrate only after actual matching native compile",
       "status": "active"
     },
     "B44": {
-      "completed": "Engine capabilities integrated; 16 additional synthetic acceptance cases authored",
-      "active": "Review process identity and command boundaries",
-      "next": "Adapt and execute tests against current package",
-      "status": "active"
+      "completed": "21 process/dispatch acceptance cases passed",
+      "active": "Completed",
+      "next": "Independent native adapter review and actual acceptance when available",
+      "status": "completed"
     },
     "B46": {
-      "completed": "Backup/restore and selected retention integrated, fixtures passed",
-      "active": "Bounded operator activity receipts implementation",
-      "next": "Integrate offline-tested receipt module",
+      "completed": "Operator activity logging integrated; seven tests passed",
+      "active": "Sanitized diagnostics export",
+      "next": "Integrate export and tests",
       "status": "active"
     }
   },
   "native_launch_qualification": "Pending compatible native build and actual owner operation; no host changed",
-  "completed_release": "14 packaged modules; 76 offline tests; actual graph UI, typed operations, native access/operator source, backups and retention"
+  "completed_release": "15 packaged modules; 120 offline tests; persistent graph history, 133 reference records, operator activity receipts and fork scope UI"
 }

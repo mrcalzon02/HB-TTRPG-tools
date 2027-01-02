@@ -97,6 +97,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
   <button id="nav-stats" data-view="stats">Statistics</button>
   <button id="nav-commands" data-view="commands">Commands</button>
   <button id="nav-operations" data-view="operations">Operations &amp; jobs</button>
+  <button id="nav-activity" data-view="activity">Operator activity</button>
 </nav>
 <main class="shell">
   <aside>
@@ -339,6 +340,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
           <label>Time range<select id="stats-range"><option value="300">Last 5 minutes</option><option value="900" selected>Last 15 minutes</option><option value="3600">Last hour</option><option value="10800">Last 3 hours</option><option value="86400">Last 24 hours</option></select></label>
         </div>
         <div class="row"><button id="stats-refresh" class="minor">Refresh statistics</button><small id="stats-note">Waiting for the local sampler.</small></div>
+        <p class="hint" id="stats-persistence">History persistence status not yet reported.</p>
       </section>
       <section class="panel"><h2>Host resources over time</h2><div class="chartgrid">
         <div class="chartcard"><h3>Host CPU</h3><canvas id="graph-host-cpu" aria-label="Host CPU history" role="img"></canvas><small id="graph-host-cpu-note"></small></div>
@@ -359,12 +361,31 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
       <section class="panel">
         <div class="banner"><div><h2>Common server commands</h2><small>Typed operations advertised by the selected engine and its available native adapter.</small></div><span id="command-status" class="pill">Choose a profile</span></div>
         <label>Server profile<select id="command-profile"></select></label>
-        <label>Filter command names and descriptions<input id="command-filter" autocomplete="off" placeholder="Example: restart, whitelist, status"></label>
+        <div class="grid">
+          <label>Filter command names and descriptions<input id="command-filter" autocomplete="off" placeholder="Example: restart, whitelist, status"></label>
+          <label>Fork / project scope<select id="command-fork"><option value="">All reported scopes</option></select></label>
+        </div>
+        <p class="hint" id="command-fork-hint">The selected server still determines actual support. Fork-specific reference entries do not imply compatibility or permission.</p>
         <button id="command-refresh" class="minor">Refresh command catalogue</button>
         <p class="hint">Unsupported functions are shown as unavailable. Only listed, supported operations can be submitted; this is not a raw shell or unrestricted server console.</p>
       </section>
       <section class="panel"><h2>Command groups</h2><div id="command-groups"><div class="empty">No command records loaded.</div></div></section>
       <section class="panel"><h2>Most recent command result</h2><pre id="command-result">No command submitted.</pre></section>
+    </section>
+    <section id="view-activity" hidden>
+      <section class="panel">
+        <div class="banner"><div><h2>Operator activity</h2><small>Retained local operator action receipts, not game chat or console logs.</small></div><span id="activity-status" class="pill">Not loaded</span></div>
+        <div class="grid">
+          <label>Scope<select id="activity-profile"><option value="">All managed profiles</option></select></label>
+          <label>Recent receipt limit<select id="activity-limit"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="500">500</option></select></label>
+          <label>Operation<select id="activity-operation"><option value="">All operations</option></select></label>
+          <label>Outcome<select id="activity-outcome"><option value="">All outcomes</option></select></label>
+        </div>
+        <div class="actions"><button id="activity-refresh">Refresh activity</button></div>
+        <div id="activity-summary" class="metrics"></div>
+        <p class="hint" id="activity-scope-note">Counts describe retained records only, not all-time operation statistics. Profile and job references are hashed.</p>
+      </section>
+      <section class="panel"><h2>Recent operator receipts</h2><div id="activity-events"><div class="empty">No activity loaded.</div></div></section>
     </section>
     <section id="view-operations" hidden>
       <section class="panel"><h2>Background jobs</h2><div class="hint">Acquisition, build and cleanup status is polled here without blocking the rest of the console.</div><div id="jobs"><div class="empty">No recorded jobs.</div></div></section>
@@ -426,7 +447,7 @@ function metrics(target,rows){
 function normalize(p){return Object.assign({},defaultProfile,p||{},{engine:engineKey(p&&p.engine)})}
 function showView(view){
  state.activeView=view;
- for(const name of ["servers","projects","maps","backups","access","stats","commands","operations"]){E("view-"+name).hidden=name!==view;E("nav-"+name).classList.toggle("active",view===name)}
+ for(const name of ["servers","projects","maps","backups","access","stats","commands","operations","activity"]){E("view-"+name).hidden=name!==view;E("nav-"+name).classList.toggle("active",view===name)}
  if(view==="projects"&&!state.projects.length&&!state.catalogBusy)refreshCatalog();
  if(view==="operations")refresh();
  if(view==="maps"){mapProfiles();activateMapMode(false)}
@@ -434,6 +455,7 @@ function showView(view){
  if(view==="access"){accessProfiles();readAccess(true)}
  if(view==="stats"){statsProfiles();readMetrics(true)}
  if(view==="commands"){commandProfiles();readCommands(true)}
+ if(view==="activity"){activityProfiles();readActivity(true)}
 }
 function fillForm(p){
  const value=normalize(p);state.formBase=Object.assign({},value);
@@ -580,7 +602,7 @@ async function refresh(){
   state.snapshot=snapshot;state.profiles=object(snapshot.profiles);state.instances=object(snapshot.instances);
   const status=E("dashboard-status");status.textContent="Local console connected";status.className="pill ok";
   if(!state.selected&&!state.draft&&Object.keys(state.profiles).length){selectProfile(Object.keys(state.profiles).find(k=>isRunning(state.instances[k]||{}))||Object.keys(state.profiles)[0])}
-  renderProfiles();renderSelected();renderHost();renderJobs();if(state.activeView==="maps")mapActive();if(state.activeView==="backups"){backupProfiles(false);renderBackupStatus();readBackups(false);renderRetentionStatus()}if(state.activeView==="access"){accessProfiles(false);renderAccessActions();readAccess(false)}if(state.activeView==="stats"){statsProfiles(false);readMetrics(false)}if(state.activeView==="commands"){commandProfiles(false);readCommands(false)}
+  renderProfiles();renderSelected();renderHost();renderJobs();if(state.activeView==="maps")mapActive();if(state.activeView==="backups"){backupProfiles(false);renderBackupStatus();readBackups(false);renderRetentionStatus()}if(state.activeView==="access"){accessProfiles(false);renderAccessActions();readAccess(false)}if(state.activeView==="stats"){statsProfiles(false);readMetrics(false)}if(state.activeView==="commands"){commandProfiles(false);readCommands(false)}if(state.activeView==="activity"){activityProfiles();readActivity(false)}
  }catch(error){
   const status=E("dashboard-status");status.textContent="Connection interrupted";status.className="pill bad";
   if(state.snapshot.host===undefined)notice(error.message,"error");
@@ -1502,12 +1524,14 @@ async function readMetrics(force=false){
  try{
   const result=await api("metrics",{key,range_seconds});
   if(n!==statisticsState.request||key!==statisticsState.key||range_seconds!==Number(E("stats-range").value))return;
-  statisticsState.history=result;const points=normalizeHistory(result),total=Math.max(0,...seriesSpecs.map(s=>points[s.id].length));
+  statisticsState.history=result;const persistence=result?.persistence;
+  E("stats-persistence").textContent=persistence?.enabled===true?"Local history persistence enabled"+(persistence.last_saved_utc?" · Last saved "+String(persistence.last_saved_utc):" · Save not yet reported")+(persistence.last_error?" · Persistence needs attention":""):persistence?.enabled===false?"Local history persistence disabled.":"History persistence status not reported.";
+  const points=normalizeHistory(result),total=Math.max(0,...seriesSpecs.map(s=>points[s.id].length));
   E("stats-status").textContent=total?"Sample history loaded":"No samples in range";E("stats-status").className="pill "+(total?"ok":"warn");
   E("stats-note").textContent=total?total+" recorded time points in selected range. Host and process measurements may have individual gaps.":"No samples have been recorded for this selection.";
   renderStatistics();
  }catch(error){
-  if(n===statisticsState.request){statisticsState.history=null;E("stats-status").textContent="History unavailable";E("stats-status").className="pill warn";E("stats-note").textContent=error.message;renderStatistics()}
+  if(n===statisticsState.request){statisticsState.history=null;E("stats-status").textContent="History unavailable";E("stats-status").className="pill warn";E("stats-note").textContent=error.message;E("stats-persistence").textContent="History persistence status unavailable.";renderStatistics()}
  }finally{if(n===statisticsState.request){statisticsState.reading=false;E("stats-refresh").disabled=false}}
 }
 E("stats-profile").addEventListener("change",()=>{statisticsState.key=E("stats-profile").value;statisticsState.request++;statisticsState.reading=false;statisticsState.history=null;statisticsState.lastRead=0;renderStatistics();readMetrics(true)});
@@ -1518,7 +1542,7 @@ window.addEventListener("resize",()=>{if(state.activeView==="stats")renderStatis
 // Common commands are catalogue-defined typed operations. Unknown descriptor
 // types or unsupported native operations remain disabled; there is no raw input
 // that can become a shell or unrestricted console command.
-const commandState={key:"",commands:[],values:Object.create(null),reading:false,submitting:false,request:0,lastRead:0,signature:"",openGroups:new Set()};
+const commandState={key:"",commands:[],values:Object.create(null),reading:false,submitting:false,request:0,lastRead:0,signature:"",forks:[],openGroups:new Set()};
 function commandProfiles(reset=true){
  const select=E("command-profile"),prior=select.value||commandState.key||state.selected;
  const items=Object.entries(state.profiles).map(([key,p])=>[key,displayName(p,key)]);
@@ -1526,10 +1550,35 @@ function commandProfiles(reset=true){
  if(JSON.stringify(existing)!==JSON.stringify(items))select.replaceChildren(...items.map(([key,label])=>new Option(label,key)));
  if(items.some(([key])=>key===prior))select.value=prior;
  select.disabled=!items.length;
- if(select.value!==commandState.key){commandState.key=select.value;commandState.commands=[];commandState.signature="";commandState.request++;commandState.reading=false;commandState.lastRead=0;commandState.values=Object.create(null);E("command-result").textContent="No command submitted for this profile.";renderCommands();if(reset)readCommands(true)}
+ if(select.value!==commandState.key){commandState.key=select.value;commandState.commands=[];commandState.forks=[];commandState.signature="";commandState.request++;commandState.reading=false;commandState.lastRead=0;commandState.values=Object.create(null);E("command-result").textContent="No command submitted for this profile.";renderCommands();if(reset)readCommands(true)}
  E("command-refresh").disabled=!commandState.key||commandState.reading;
 }
 function commandId(command){return command?.id===undefined||command?.id===null?"":String(command.id)}
+function commandForks(command){
+ const legacy={byond_goon_start:"goonstation",byond_goon_map:"goonstation",byond_tg_config:"tgstation",byond_tg_data_backup:"tgstation"};
+ const raw=command?.forks??command?.fork??command?.project_ids??command?.project_id??command?.fork_scope??command?.scope??legacy[command?.id];
+ const entries=Array.isArray(raw)?raw:raw===undefined||raw===null?[]:[raw];
+ const seen=new Set();
+ return entries.flatMap(value=>{
+  let key=typeof value==="object"&&value!==null?String(value.id??value.key??value.name??""):String(value);
+  const label=typeof value==="object"&&value!==null?String(value.label??value.name??key):key;
+  key=key.trim().toLowerCase();if(!key||seen.has(key))return [];seen.add(key);
+  return [{key,label:typeof value==="string"?forkLabel(key):label.trim()||key}];
+ });
+}
+function forkLabel(key){return ({tgstation:"/tg/station",paradise:"Paradise Station",goonstation:"Goonstation",baystation12:"Baystation 12",vgstation13:"/vg/station 13","ss14-persistence":"SS14 Persistence"})[key]||key;}
+function refreshCommandForks(){
+ const select=E("command-fork"),prior=select.value,scopes=new Map();
+ const engine=state.profiles[commandState.key]?.engine;
+ for(const fork of commandState.forks)if(typeof fork==="string"&&(engine==="ss14"?fork==="ss14-persistence":engine==="byond"?fork!=="ss14-persistence":false))scopes.set(fork,forkLabel(fork));
+ for(const row of commandState.commands)for(const fork of commandForks(row))if(!scopes.has(fork.key))scopes.set(fork.key,fork.label);
+ const opts=[["","All reported scopes"],...Array.from(scopes).sort((a,b)=>a[1].localeCompare(b[1])),["__unspecified__","Generic / no fork scope reported"]];
+ const old=Array.from(select.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(old)!==JSON.stringify(opts))select.replaceChildren(...opts.map(([v,l])=>new Option(l,v)));
+ select.value=opts.some(([v])=>v===prior)?prior:"";
+ select.disabled=!commandState.commands.length;
+ E("command-fork-hint").textContent=scopes.size?"Filter reported fork/project scope; the selected runtime still determines actual executable support.":"No fork scope metadata was reported by this catalogue. Engine-specific and documented-only rows remain distinct.";
+}
 function commandCategory(command){
  const explicit=command.category||command.group;
  const kind=String(command.kind||"");
@@ -1624,10 +1673,13 @@ function makeParameter(command,p,button){
  return label;
 }
 function renderCommands(){
- const query=E("command-filter").value.trim().toLowerCase(),groups=new Map();
+ refreshCommandForks();
+ const query=E("command-filter").value.trim().toLowerCase(),scope=E("command-fork").value,groups=new Map();
  for(const command of commandState.commands){
   const category=commandCategory(command);
-  const searchable=[displayName(command),command.description,category,command.engine,command.operation,command.id].filter(Boolean).join(" ").toLowerCase();
+  const forks=commandForks(command);
+  if(scope==="__unspecified__"?forks.length:scope&&forks.length&&!forks.some(f=>f.key===scope))continue;
+  const searchable=[displayName(command),command.description,category,command.engine,command.operation,command.id,...forks.map(f=>f.label)].filter(Boolean).join(" ").toLowerCase();
   if(query&&!searchable.includes(query))continue;
   if(!groups.has(category))groups.set(category,[]);groups.get(category).push(command);
  }
@@ -1640,7 +1692,8 @@ function renderCommands(){
    const card=el("div",null,"commandcard"),bar=el("div",null,"banner");
    bar.append(el("h3",displayName(command,commandId(command)||"Command")),el("span",command.supported===true?"Supported":"Unavailable","pill "+(command.supported===true?"ok":"warn")));card.append(bar);
    if(command.description)card.append(el("p",command.description));
-   const detail=[command.engine?labelEngine(command.engine):"",command.operation?"Operation: "+command.operation:""].filter(Boolean).join(" · ");
+   const scopeLabels=commandForks(command).map(f=>f.label);
+   const detail=[command.engine?labelEngine(command.engine):"",scopeLabels.length?"Scope: "+scopeLabels.join(", "):"Fork scope not reported",command.availability?"Availability: "+String(command.availability):"",command.operation?"Operation: "+command.operation:""].filter(Boolean).join(" · ");
    if(detail)card.append(el("small",detail));
    if(command.evidence||command.reason)card.append(el("small",typeof (command.evidence||command.reason)==="object"?JSON.stringify(command.evidence||command.reason):command.evidence||command.reason));
    const button=el("button",command.action_label||"Run typed command",command.supported===true?"primary":"minor");
@@ -1652,7 +1705,7 @@ function renderCommands(){
   }
   output.push(section);
  }
- E("command-groups").replaceChildren(...(output.length?output:[el("div",query?"No matching commands.":"No typed command records reported.","empty")]));
+ E("command-groups").replaceChildren(...(output.length?output:[el("div",(query||scope)?"No matching commands.":"No typed command records reported.","empty")]));
  E("command-refresh").disabled=!commandState.key||commandState.reading;
 }
 async function readCommands(force=false){
@@ -1663,11 +1716,12 @@ async function readCommands(force=false){
   const result=await api("commands",{key});
   if(n!==commandState.request||key!==commandState.key)return;
   const list=array(result.commands).filter(command=>commandId(command));
-  const signature=JSON.stringify(list);
-  commandState.commands=list;E("command-status").textContent=list.length+" reported · "+list.filter(x=>x.supported===true).length+" supported";E("command-status").className="pill "+(list.some(x=>x.supported===true)?"ok":"warn");
+  const forks=Array.isArray(result.forks)?result.forks.filter(x=>typeof x==="string"):[];
+  const signature=JSON.stringify([list,forks]);
+  commandState.commands=list;commandState.forks=forks;E("command-status").textContent=list.length+" reported · "+list.filter(x=>x.supported===true).length+" supported";E("command-status").className="pill "+(list.some(x=>x.supported===true)?"ok":"warn");
   if(signature!==commandState.signature||force){commandState.signature=signature;renderCommands()}
  }catch(error){
-  if(n===commandState.request){commandState.commands=[];commandState.signature="";E("command-status").textContent="Catalogue unavailable";E("command-status").className="pill warn";E("command-result").textContent=error.message;renderCommands()}
+  if(n===commandState.request){commandState.commands=[];commandState.forks=[];commandState.signature="";E("command-status").textContent="Catalogue unavailable";E("command-status").className="pill warn";E("command-result").textContent=error.message;renderCommands()}
  }finally{if(n===commandState.request){commandState.reading=false;E("command-refresh").disabled=false}}
 }
 async function runCommand(command){
@@ -1686,7 +1740,81 @@ async function runCommand(command){
 }
 E("command-profile").addEventListener("change",()=>{commandProfiles();readCommands(true)});
 E("command-filter").addEventListener("input",renderCommands);
+E("command-fork").addEventListener("change",renderCommands);
 E("command-refresh").addEventListener("click",()=>readCommands(true));
+
+// Receipt display is deliberately allowlisted. Never render arbitrary event
+// payloads, raw identifiers, error strings, game chat, commands or paths.
+const activityState={key:"",events:[],summary:null,request:0,loading:false,lastRead:0,loaded:false};
+const activityOperations=new Set("start stop restart save-profile remove-profile create-profile acquire build backup verify-backup restore pin-backup unpin-backup retention-preview retention-apply cleanup announce pause-lobby resume-lobby operator-announce operator-pause-lobby operator-resume-lobby operator-status connectivity-check launch-client install update map-select export-config import-config runtime-select native-request save delete-profile profile-save download install-release acquisition backup-verify backup-pin backup-retention retention-plan operator-request launch connect start-server stop-server restart-server".split(" "));
+const activityStatuses=new Set("requested started succeeded failed held cancelled applied dispatched rejected error complete verified restored archived removed retained running stopped unavailable pending ok success done queued in_progress ready".split(" "));
+const activityOrigins=new Set("manager native backup acquisition adapter retention installer".split(" "));
+const activityDetails=new Set("completed not-available identity-mismatch port-in-use stale busy failed-verification permission-denied cancelled-by-owner not-qualified invalid-input held-by-native io-error unsupported partial no-change already-running not-running not-authorized pending unknown timed-out checksum-mismatch capacity-limit source-retained no-native-response".split(" "));
+const activityMetrics=new Set("bytes bytes_freed files elapsed_seconds pid udp_port status_port items removed retained archived count attempt exit_code".split(" "));
+function validReceipt(r){
+ return r&&r.schema==="station-operator-activity.v1"&&Number.isSafeInteger(r.sequence)&&r.sequence>0&&typeof r.created_at_utc==="string"&&r.created_at_utc.length<=64&&Number.isFinite(Date.parse(r.created_at_utc))&&activityOperations.has(r.operation)&&activityStatuses.has(r.status)&&activityOrigins.has(r.origin);
+}
+function safeReceipt(r){
+ if(!validReceipt(r))return null;
+ const metric={};for(const [k,v] of Object.entries(r.metrics||{}))if(activityMetrics.has(k)&&typeof v==="number"&&Number.isFinite(v))metric[k]=v;
+ const ref=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v)?v.slice(0,12):"";
+ return {sequence:r.sequence,created_at_utc:r.created_at_utc,operation:r.operation,status:r.status,origin:r.origin,detail_code:activityDetails.has(r.detail_code)?r.detail_code:null,profile_ref:ref(r.profile_ref),correlation_ref:ref(r.correlation_ref),metrics:metric};
+}
+function activityProfiles(){
+ const select=E("activity-profile"),prior=select.value;
+ const items=[["","All managed profiles"],...Object.entries(state.profiles).map(([k,p])=>[k,displayName(p,k)])];
+ const old=Array.from(select.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(old)!==JSON.stringify(items))select.replaceChildren(...items.map(([k,v])=>new Option(v,k)));
+ if(items.some(([k])=>k===prior))select.value=prior;
+ if(select.value!==activityState.key){activityState.key=select.value;activityState.events=[];activityState.summary=null;activityState.request++;activityState.loading=false;activityState.loaded=false;activityState.lastRead=0;renderActivity();readActivity(true)}
+}
+function activityHuman(value){return String(value||"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
+function activitySelect(id,rows,set){
+ const select=E(id),prior=select.value,values=new Set(rows.filter(v=>set.has(v)));
+ const items=[["","All "+(id==="activity-operation"?"operations":"outcomes")],...Array.from(values).sort().map(v=>[v,activityHuman(v)])];
+ const old=Array.from(select.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(old)!==JSON.stringify(items))select.replaceChildren(...items.map(([k,v])=>new Option(v,k)));
+ select.value=items.some(([k])=>k===prior)?prior:"";
+}
+function renderActivity(){
+ const s=activityState.summary,rows=activityState.events;
+ const status=E("activity-status");status.textContent=activityState.loading?"Reading activity":activityState.loaded?"Local receipts":"Not available";status.className="pill "+(activityState.loaded?"ok":"warn");
+ E("activity-refresh").disabled=activityState.loading;
+ E("activity-summary").replaceChildren(...[["Retained receipts",Number.isSafeInteger(s?.retained_events)?String(s.retained_events):"—"],["History storage",byteLabel(s?.stored_bytes)],["Storage limit",byteLabel(s?.capacity_bytes)],["Retained segments",Number.isSafeInteger(s?.segments)?String(s.segments):"—"]].map(([name,val])=>{const div=el("div",null,"metric");div.append(el("small",name),el("strong",val));return div}));
+ activitySelect("activity-operation",rows.map(r=>r.operation),activityOperations);activitySelect("activity-outcome",rows.map(r=>r.status),activityStatuses);
+ const op=E("activity-operation").value,outcome=E("activity-outcome").value;
+ const list=rows.filter(r=>(!op||r.operation===op)&&(!outcome||r.status===outcome));
+ E("activity-scope-note").textContent=(activityState.loaded?list.length+" displayed of "+rows.length+" recent validated receipts. ":"")+"Counts describe retained records only, not all-time operation statistics. Profile and operation references are hashed.";
+ const nodes=list.map(row=>{
+  const card=el("div",null,"job"),header=el("div",null,"row"),success=/^(succeeded|complete|verified|restored|applied|ok|success|done|ready|archived|removed|retained|stopped)$/.test(row.status),failure=/^(failed|held|rejected|error|unavailable|cancelled)$/.test(row.status);
+  header.append(el("strong",activityHuman(row.operation)),el("span",activityHuman(row.status),"pill "+(success?"ok":failure?"warn":"info")));card.append(header);
+  card.append(el("small","Receipt "+row.sequence+" · "+new Date(row.created_at_utc).toLocaleString()+" · "+activityHuman(row.origin)));
+  if(row.detail_code)card.append(el("p",activityHuman(row.detail_code)));
+  const metrics=Object.entries(row.metrics);if(metrics.length){const details=el("div",null,"row");for(const [name,value] of metrics){const val=name==="bytes"||name==="bytes_freed"?byteLabel(value):name==="elapsed_seconds"?value+" s":String(value);details.append(el("span",activityHuman(name)+": "+val,"pill"))}card.append(details)}
+  const refs=[row.profile_ref?"Profile ref "+row.profile_ref:"",row.correlation_ref?"Operation ref "+row.correlation_ref:""].filter(Boolean);if(refs.length)card.append(el("small",refs.join(" · ")));
+  return card;
+ });
+ E("activity-events").replaceChildren(...(nodes.length?nodes:[el("div",activityState.loaded?"No matching retained receipts.":"Operator activity is not currently available.","empty")]));
+}
+async function readActivity(force=false){
+ if(state.activeView!=="activity"||activityState.loading||(!force&&Date.now()-activityState.lastRead<5000))return;
+ const key=activityState.key,limit=Number(E("activity-limit").value),n=++activityState.request;
+ activityState.loading=true;activityState.lastRead=Date.now();renderActivity();
+ try{
+  const result=await api("activity",{key,limit});
+  if(n!==activityState.request||key!==activityState.key)return;
+  if(!Array.isArray(result?.events)||!result.summary||typeof result.summary!=="object")throw Error("Activity receipts unavailable.");
+  activityState.events=result.events.map(safeReceipt).filter(Boolean).sort((a,b)=>b.sequence-a.sequence).slice(0,limit);
+  activityState.summary=result.summary;activityState.loaded=true;renderActivity();
+ }catch(_){
+  if(n===activityState.request){activityState.events=[];activityState.summary=null;activityState.loaded=false;renderActivity()}
+ }finally{if(n===activityState.request){activityState.loading=false;renderActivity()}}
+}
+E("activity-profile").addEventListener("change",activityProfiles);
+E("activity-limit").addEventListener("change",()=>{activityState.request++;activityState.loading=false;readActivity(true)});
+E("activity-operation").addEventListener("change",renderActivity);
+E("activity-outcome").addEventListener("change",renderActivity);
+E("activity-refresh").addEventListener("click",()=>readActivity(true));
 
 const mapState={catalog:[],preview:null,zoom:1,request:0,profile:"",mode:"live",
  live:null,liveKey:"",liveRequest:0,liveBusy:false,liveMap:"",liveGrid:"",player:"",following:false,liveZoom:1};

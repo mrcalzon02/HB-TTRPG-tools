@@ -1,14 +1,14 @@
 {
   "schema": "station-operations-console-release.v1",
-  "version": "0.1.3-preview",
+  "version": "0.1.4-preview",
   "application": "station_operations_console.pyz",
-  "bytes": 156358,
-  "sha256": "31b26757bafb895b21ae53b0257173558222ec177bdd6d6fdf1f21251b0905b2",
-  "git_blob": "f0ec3823357c7fa76d0c0c06f9c44a91bb0be36f",
+  "bytes": 175700,
+  "sha256": "d89e3f647c603cd075d4cce2d7455e0b4403d1e9b8ff00f14483ff6a43509430",
+  "git_blob": "587fdc77a539660116d815e86e43a0520c12ebee",
   "source": [
     {
       "path": "software/station-operations-console/src/station_commands.py",
-      "git_blob": "74ff2695bb11e39c7f72e11a628e9c722f5e0621"
+      "git_blob": "0edbe946f9c7f67d19aea910795ac39a7dde84d3"
     },
     {
       "path": "software/station-operations-console/src/station_acquisition.py",
@@ -16,7 +16,7 @@
     },
     {
       "path": "software/station-operations-console/src/__main__.py",
-      "git_blob": "13e151d1e0cc51830890384dd2c2a5c0a10e6cb8"
+      "git_blob": "1db89bfa6f24e9e7f6e7cff8529fb3141191d2c8"
     },
     {
       "path": "software/station-operations-console/src/station_backups.py",
@@ -52,7 +52,7 @@
     },
     {
       "path": "software/station-operations-console/src/station_ui.py",
-      "git_blob": "498e4895322e13fa041d9e370b92b74ef98d169f"
+      "git_blob": "7527c02737014cb12e3348610a439d659fe5bf5a"
     },
     {
       "path": "software/station-operations-console/src/station_operator.py",
@@ -64,7 +64,7 @@
     },
     {
       "path": "software/station-operations-console/src/station_metrics.py",
-      "git_blob": "71297be2d3daa4736f8ed122237b823fa8362caf"
+      "git_blob": "7adc0137935614594b759066b2c19c0f9db84b37"
     },
     {
       "path": "software/station-operations-console/src/station_maps.py",
@@ -97,11 +97,31 @@
     {
       "path": "software/station-operations-console/tests/test_station_acquisition.py",
       "git_blob": "00193b9c4cf6b70cb9c58679459a588b031f9fea"
+    },
+    {
+      "path": "software/station-operations-console/src/station_activity.py",
+      "git_blob": "a18ace7cfc4f0385a5a5f05f78e5a862886c3389"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_activity.py",
+      "git_blob": "8d6d76368ef558053523ca5c4f7ff3f216c81cb7"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_metrics_persistence.py",
+      "git_blob": "697d4fbf50a5987f4a7ae9cf2e9aa101dca8335e"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_commands.py",
+      "git_blob": "b8870ee0fabbb28323cdabeddfcc183e316e43b0"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_console_acceptance.py",
+      "git_blob": "e80a7850396ab3df4ad4fac338fba4f0d691cac0"
     }
   ],
   "qualification": {
-    "python_modules": 14,
-    "offline_regression_tests_passed": 76,
+    "python_modules": 15,
+    "offline_regression_tests_passed": 120,
     "javascript_syntax": true,
     "zipapp_help": true,
     "native_engine_hosting_verified": false,

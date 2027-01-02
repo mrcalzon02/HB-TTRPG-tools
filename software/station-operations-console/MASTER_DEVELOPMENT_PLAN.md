@@ -70,3 +70,8 @@ A feature is done when the operator can actually perform the intended action thr
 ## 0.1.3 preview checkpoint
 
 Integrated real process-scoped statistics and 10 live graph views, command catalogue with typed manager operations, native private SS14 access and operator adapter sources, exact map selection, resumable acquisition, verified backup/restore and selected retention. 76 offline tests pass; native compile and actual server/player/permission operation are outstanding. Next scope: durable graph history, fork-specific command coverage (133 source-evidenced catalogue records already authored, separate integration), activity receipts and process acceptance checks. No game restart or deployment by this release.
+
+
+## 0.1.4 preview checkpoint
+
+Added the 133-record engine/fork command catalogue, fork filter, persistent private bounded graph history, and operator activity receipts with an explicit retained history view. 120 offline tests passed including 21 process/dispatch acceptance cases. Native game adapters remain uncompiled; no live server was restarted. Next: native exact-account kick support, engine/fork capability descriptors, and sanitized diagnostics export. The stable checkpoint remains every tenth patch after actual qualification.

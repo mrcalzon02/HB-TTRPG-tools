@@ -4,6 +4,7 @@ Supported means a typed manager/native-adapter source path exists; it does not
 prove that a chosen installed build contains the adapter or passed native tests.
 Documented-only rows MUST remain non-executable until a dedicated typed handler
 is implemented. Native command labels are references, never interpolated commands.
+Fork-specific DM verb labels refer to the native in-game UI, not a server shell.
 """
 import copy
 import json
@@ -32,8 +33,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "snapshot",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "snapshot"
+    "availability": "manager-wired"
   },
   {
     "id": "instance_start",
@@ -64,8 +64,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "start",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "start"
+    "availability": "manager-wired"
   },
   {
     "id": "instance_stop",
@@ -96,8 +95,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "stop",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "stop"
+    "availability": "manager-wired"
   },
   {
     "id": "instance_restart",
@@ -128,8 +126,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "restart",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "restart"
+    "availability": "manager-wired"
   },
   {
     "id": "instance_logs",
@@ -160,8 +157,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "logs",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "logs"
+    "availability": "manager-wired"
   },
   {
     "id": "engine_status",
@@ -184,8 +180,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "engine_status",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "engine_status"
+    "availability": "manager-wired"
   },
   {
     "id": "instance_profile",
@@ -221,8 +216,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "save",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "save"
+    "availability": "manager-wired"
   },
   {
     "id": "map_catalog",
@@ -253,8 +247,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "map_catalog",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "map_catalog"
+    "availability": "manager-wired"
   },
   {
     "id": "map_preview",
@@ -290,8 +283,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "map_preview",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "map_preview"
+    "availability": "manager-wired"
   },
   {
     "id": "map_live",
@@ -323,8 +315,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "live_map",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "live_map"
+    "availability": "manager-wired"
   },
   {
     "id": "instance_build",
@@ -355,8 +346,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "build",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "build"
+    "availability": "manager-wired"
   },
   {
     "id": "instance_cleanup",
@@ -380,8 +370,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "cleanup",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "cleanup"
+    "availability": "manager-wired"
   },
   {
     "id": "runtime_discover",
@@ -404,8 +393,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "discover",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "discover"
+    "availability": "manager-wired"
   },
   {
     "id": "runtime_acquire",
@@ -443,8 +431,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "acquire",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired",
-    "operation": "acquire"
+    "availability": "manager-wired"
   },
   {
     "id": "access_list",
@@ -500,8 +487,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:list",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:list"
+    "availability": "native-adapter-source"
   },
   {
     "id": "whitelist_add",
@@ -532,8 +518,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_add",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:whitelist_add"
+    "availability": "native-adapter-source"
   },
   {
     "id": "whitelist_remove",
@@ -564,8 +549,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_remove",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:whitelist_remove"
+    "availability": "native-adapter-source"
   },
   {
     "id": "blacklist_add",
@@ -596,8 +580,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:blacklist_add",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:blacklist_add"
+    "availability": "native-adapter-source"
   },
   {
     "id": "blacklist_remove",
@@ -628,8 +611,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:blacklist_remove",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:blacklist_remove"
+    "availability": "native-adapter-source"
   },
   {
     "id": "server_ban",
@@ -675,8 +657,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:ban",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:ban"
+    "availability": "native-adapter-source"
   },
   {
     "id": "server_unban",
@@ -707,8 +688,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:unban",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:unban"
+    "availability": "native-adapter-source"
   },
   {
     "id": "whitelist_enable",
@@ -731,8 +711,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_enable",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:whitelist_enable"
+    "availability": "native-adapter-source"
   },
   {
     "id": "whitelist_disable",
@@ -755,8 +734,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_disable",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source",
-    "operation": "access:whitelist_disable"
+    "availability": "native-adapter-source"
   },
   {
     "id": "round_start",
@@ -779,8 +757,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_end",
@@ -803,8 +780,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_restart_normal",
@@ -827,8 +803,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_restart_now",
@@ -851,8 +826,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_delay",
@@ -868,10 +842,7 @@ COMMANDS = json.loads(r'''[
           "type": "integer",
           "description": "Signed non-zero delay adjustment in seconds",
           "minimum": -86400,
-          "maximum": 86400,
-          "not": {
-            "const": 0
-          }
+          "maximum": 86400
         }
       },
       "required": [
@@ -887,8 +858,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_force_preset",
@@ -919,13 +889,12 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_set_preset",
     "label": "Set preset rotation",
-    "description": "Set a native game preset for an optional number of rounds and optional decoy prototype.",
+    "description": "Set game preset for finite or ongoing round count and optional decoy prototype.",
     "engine": "ss14",
     "category": "round",
     "kind": "mutation",
@@ -962,8 +931,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_latejoin",
@@ -993,8 +961,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "round_ready_all",
@@ -1024,8 +991,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_map_select",
@@ -1056,8 +1022,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_map_list",
@@ -1080,8 +1045,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_map_load",
@@ -1119,8 +1083,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_map_save",
@@ -1158,8 +1121,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_grid_save",
@@ -1196,8 +1158,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_maps",
@@ -1220,8 +1181,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_grids",
@@ -1244,8 +1204,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_player_list",
@@ -1268,8 +1227,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_kick",
@@ -1305,8 +1263,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_admin_who",
@@ -1329,8 +1286,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_player_panel",
@@ -1355,15 +1311,13 @@ COMMANDS = json.loads(r'''[
     },
     "native_command": "playerpanel",
     "evidence": [
-      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/PlayerPanelCommand.cs",
-      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Shared/Administration/AdminCommandSyntax.cs"
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/PlayerPanelCommand.cs"
     ],
     "native_api": null,
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_role_ban",
@@ -1412,8 +1366,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_role_unban",
@@ -1445,8 +1398,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_panic_bunker",
@@ -1476,8 +1428,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_chat_toggle",
@@ -1517,8 +1468,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_announcement",
@@ -1541,8 +1491,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_clock",
@@ -1565,8 +1514,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_network_audit",
@@ -1589,8 +1537,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_memory",
@@ -1613,8 +1560,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_gc",
@@ -1637,8 +1583,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_save_config",
@@ -1661,8 +1606,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "native_safe_shutdown",
@@ -1691,8 +1635,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "byond_compile",
@@ -1724,8 +1667,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "build",
     "requires": "Matching installed BYOND toolchain and stopped managed instance.",
-    "availability": "manager-wired",
-    "operation": "build"
+    "availability": "manager-wired"
   },
   {
     "id": "byond_host",
@@ -1757,8 +1699,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "start",
     "requires": "Compiled artifact and matching installed BYOND runtime.",
-    "availability": "manager-wired",
-    "operation": "start"
+    "availability": "manager-wired"
   },
   {
     "id": "byond_port",
@@ -1795,8 +1736,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "save",
     "requires": "Stopped managed instance.",
-    "availability": "manager-wired",
-    "operation": "save"
+    "availability": "manager-wired"
   },
   {
     "id": "byond_goon_start",
@@ -1819,8 +1759,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Goonstation only; in-game host/admin permission.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "byond_goon_map",
@@ -1851,8 +1790,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Goonstation source build; deliberate owner edit and rebuild.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "byond_tg_config",
@@ -1876,8 +1814,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "/tg/ or verified derivative; no universal config mutation.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "byond_tg_data_backup",
@@ -1900,8 +1837,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Stopped or consistent backup; fork-specific data and SQL awareness.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "byond_connect_url",
@@ -1924,8 +1860,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Use observed server host/port and native BYOND client.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "opendream_compile",
@@ -1956,8 +1891,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "build",
     "requires": "Compatible DM source and installed OpenDream compiler.",
-    "availability": "manager-wired",
-    "operation": "build"
+    "availability": "manager-wired"
   },
   {
     "id": "opendream_host",
@@ -1988,8 +1922,7 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "start",
     "requires": "Compiled JSON and installed OpenDream runtime.",
-    "availability": "manager-wired",
-    "operation": "start"
+    "availability": "manager-wired"
   },
   {
     "id": "opendream_connect",
@@ -2012,8 +1945,7 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native compatible client; no interchangeability claim.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
   },
   {
     "id": "opendream_map_settings",
@@ -2037,14 +1969,1944 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Fork-specific compatible game source and native administrative bridge.",
-    "availability": "documented-only",
-    "operation": null
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_player_panel",
+    "label": "/tg/ player panel",
+    "description": "Open the in-game player management panel.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "players",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel",
+    "native_api": "cmd_player_panel",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/admingame.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_kick",
+    "label": "/tg/ disconnect player",
+    "description": "Native player-panel boot operation; requires in-game moderation authority.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "description": "Operator reason",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel: Boot",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/topic.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_mute",
+    "label": "/tg/ mute a player",
+    "description": "Native player-panel mute operation with fork-specific mute flags. Not a universal BYOND mute command.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel: Mute",
+    "native_api": "cmd_admin_mute",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/topic.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_ban_panel",
+    "label": "/tg/ ban panel",
+    "description": "Open the native banning panel; fields and policies are managed by the game.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Banning Panel",
+    "native_api": "ban_panel",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_unban_panel",
+    "label": "/tg/ unban panel",
+    "description": "Open the native ban-history/pardon panel.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Unbanning Panel",
+    "native_api": "unban_panel",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_admin_roles",
+    "label": "/tg/ admin permissions",
+    "description": "Open native permissions and rank management. Changes require specific in-game permissions.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "settings",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Permissions Panel",
+    "native_api": "edit_admin_permissions",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/permissionedit.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_round_start",
+    "label": "/tg/ start round",
+    "description": "Start the current lobby immediately via native server verb.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Start Now",
+    "native_api": "start_now",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/server.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_round_end",
+    "label": "/tg/ end round",
+    "description": "End the current round using its native restart flow.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "End Round",
+    "native_api": "end_round",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/server.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_round_delay",
+    "label": "/tg/ delay round end",
+    "description": "Toggle the game-specific round-end restart delay.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Delay Round End",
+    "native_api": "delay_round_end",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/server.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_respawn",
+    "label": "/tg/ respawn ghost",
+    "description": "Native admin respawn-character action for a ghost removed from the round.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "players",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Respawn Character",
+    "native_api": "respawn_character",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/admingame.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_respawn_toggle",
+    "label": "/tg/ toggle respawn",
+    "description": "Toggle native server respawn policy.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "settings",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Toggle Respawn",
+    "native_api": "toggle_respawn",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/server.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_next_map",
+    "label": "/tg/ change next map",
+    "description": "Set next map through the native map rotation selector.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "maps",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "map_id": {
+          "type": "string",
+          "description": "Native fork-specific map identifier",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "map_id"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Change Map",
+    "native_api": "admin_change_map",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/maprotation.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_map_revote",
+    "label": "/tg/ revert map vote",
+    "description": "Revert the native map vote, permitting a new one.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "maps",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Revert Map Vote",
+    "native_api": "admin_revert_map",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/maprotation.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_round_notice",
+    "label": "/tg/ set admin notice",
+    "description": "Set a temporary current-round notice shown to joining players.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "announcements",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Announcement text",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Set Admin Notice",
+    "native_api": "set_admin_notice",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/server.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_current_logs",
+    "label": "/tg/ current round logs",
+    "description": "Open logged data for current round using native admin UI.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "diagnostics",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Get Current Logs",
+    "native_api": "get_current_logs",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/getlogs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "tgstation_server_logs",
+    "label": "/tg/ server logs",
+    "description": "View or retrieve server logs through the game-admin interface.",
+    "engine": "byond",
+    "fork": "tgstation",
+    "category": "diagnostics",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Get Server Logs",
+    "native_api": "get_server_logs",
+    "evidence": [
+      "https://github.com/tgstation/tgstation/blob/b8bdbb9a81532823e4fa8504bef3fa7efa4463fb/code/modules/admin/verbs/getlogs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "tgstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_player_panel",
+    "label": "Paradise player panel",
+    "description": "Open native player panel; viewing or invoking linked actions requires the appropriate rights.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "players",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel",
+    "native_api": "player_panel_new",
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/player_panel.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_kick_lobby",
+    "label": "Paradise lobby kick",
+    "description": "Native player panel offers kicking lobby occupants or AFK lobby occupants; it is not the manager's OS stop.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "afk_only": {
+          "type": "boolean",
+          "description": "Limit to AFK lobby occupants"
+        }
+      },
+      "required": [
+        "afk_only"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel: Kick lobby",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/player_panel.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_mute",
+    "label": "Paradise mute account",
+    "description": "Native ckey mute data supports checking, toggling, adding and removing mute flags. No external manager handler.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Mute",
+    "native_api": "toggle_mute",
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/admin_verbs.dm",
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/mute.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_ban_panel",
+    "label": "Paradise ban panel",
+    "description": "Native banning UI requires game moderator authority.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Ban Panel",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_admin_permissions",
+    "label": "Paradise admin permissions",
+    "description": "Native permission editor supports role and rank administration under its own authorization.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "settings",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Admin permissions",
+    "native_api": "edit_admin_permissions",
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/topic.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_round_end",
+    "label": "Paradise end round",
+    "description": "End the round and display scoreboard after an administrator-supplied announcement.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Announcement text",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "End Round",
+    "native_api": "end_round",
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/server_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_respawn_toggle",
+    "label": "Paradise toggle respawn",
+    "description": "Toggle native respawn policy; this does not spawn a particular player.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "settings",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Toggle Respawn",
+    "native_api": "toggle_respawn",
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/server_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_world_reboot",
+    "label": "Paradise world reboot",
+    "description": "Native reboot UI offers different reboot methods; manager process restart is distinct.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Reboot World",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/server_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_round_status",
+    "label": "Paradise round status",
+    "description": "Native player-panel round status includes elapsed round duration and restart delay.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "round",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Round Status",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/player_panel.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "paradise_href_logging",
+    "label": "Paradise href logging",
+    "description": "Toggle native client href diagnostic logging under server rights; not an external log reader.",
+    "engine": "byond",
+    "fork": "paradise",
+    "category": "diagnostics",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Toggle href logging",
+    "native_api": "toggle_log_hrefs",
+    "evidence": [
+      "https://github.com/ParadiseSS13/Paradise/blob/d18f07cfe26e641e9f02234bacc3411c20f9f223/code/modules/admin/server_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "paradise native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_player_panel",
+    "label": "Goonstation player panel",
+    "description": "Open the native player list and moderation UI.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "players",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel",
+    "native_api": "player_panel",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_kick",
+    "label": "Goonstation kick account",
+    "description": "Native game moderators can remove connected players. Use native player moderation UI; no external dispatch.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "description": "Operator reason",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": null,
+    "native_api": null,
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm",
+      "https://wiki.ss13.co/Admin"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_mute",
+    "label": "Goonstation mute player",
+    "description": "Native admin verbs support mute and temporary mute.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Mute",
+    "native_api": "cmd_admin_mute",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_mute_temp",
+    "label": "Goonstation temporary mute",
+    "description": "Native temporary mute is distinct from ordinary server ban.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Temporary Mute",
+    "native_api": "cmd_admin_mute_temp",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_ban_panel",
+    "label": "Goonstation banning panel",
+    "description": "Open native account banning UI.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Ban Panel",
+    "native_api": "ban_panel",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_jobban_panel",
+    "label": "Goonstation job restrictions",
+    "description": "Inspect native job-ban controls; no universal cross-fork job identifiers.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Job Bans",
+    "native_api": "jobbans",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_round_restart",
+    "label": "Goonstation restart round",
+    "description": "Native restart procedure, not an explicit manager process restart.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Restart",
+    "native_api": "restart",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm",
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_respawn_self",
+    "label": "Goonstation respawn as self",
+    "description": "Use native respawn-as-self admin verb under native state checks.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "players",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Respawn as self",
+    "native_api": "respawn_as_self",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_respawn_job",
+    "label": "Goonstation respawn as job",
+    "description": "Native admin respawn-as-job action; available job types are fork-specific.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "players",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Respawn as job",
+    "native_api": "respawn_as_job",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_map_vote",
+    "label": "Goonstation map voting",
+    "description": "Toggle native map voting.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "maps",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Toggle map voting",
+    "native_api": "toggle_map_voting",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_announce",
+    "label": "Goonstation announce",
+    "description": "Native announcement action through the game admin interface.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "announcements",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Announcement text",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Announce",
+    "native_api": "announce",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm",
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "goonstation_minimap",
+    "label": "Goonstation admin minimap",
+    "description": "Open the native game minimap; not a live manager-feed guarantee.",
+    "engine": "byond",
+    "fork": "goonstation",
+    "category": "maps",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Admin minimap",
+    "native_api": "admin_minimap",
+    "evidence": [
+      "https://github.com/goonstation/goonstation/blob/226bdb2c6b2c22dbde5af63b305fc5845b31436a/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "goonstation native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_player_panel",
+    "label": "Baystation player panel",
+    "description": "Native per-player panel; linked operations require further game rights.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "players",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Show Player Panel",
+    "native_api": "show_player_panel",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_kick",
+    "label": "Baystation kick player",
+    "description": "Native player panel boot action. Requires native operator moderation rights.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "description": "Operator reason",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel: Boot",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/topic.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_admin_roles",
+    "label": "Baystation admin permissions",
+    "description": "Native permissions management is separate from local manager login.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "settings",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Edit admin permissions",
+    "native_api": "edit_admin_permissions",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_jobban_panel",
+    "label": "Baystation job restrictions",
+    "description": "Open native job-ban controls.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Job bans",
+    "native_api": "jobbans",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_unban_panel",
+    "label": "Baystation unban panel",
+    "description": "Open native ban review/pardon panel.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Unban panel",
+    "native_api": "unban_panel",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_round_restart",
+    "label": "Baystation restart",
+    "description": "Native round/world restart command, distinct from manager process restart.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Restart",
+    "native_api": "restart",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_round_length",
+    "label": "Baystation round length",
+    "description": "Native round-length adjustment verb; no assumed universal unit or arbitrary setter.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Set round length",
+    "native_api": "SetRoundLength",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_respawn",
+    "label": "Baystation allow character respawn",
+    "description": "Allow a ghost to respawn through native game authority.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "players",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Allow character respawn",
+    "native_api": "allow_character_respawn",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_announce",
+    "label": "Baystation announce",
+    "description": "Native priority announcement to clients.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "announcements",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Announcement text",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Announce",
+    "native_api": "announce",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "baystation12_map_template",
+    "label": "Baystation map template",
+    "description": "Open native map-template loading verb. Can modify live world; no manager mutation.",
+    "engine": "byond",
+    "fork": "baystation12",
+    "category": "maps",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Map template load",
+    "native_api": "map_template_load",
+    "evidence": [
+      "https://github.com/Baystation12/Baystation12/blob/2c440766d58b06ce92a579d69bcdefc0cd38ee7b/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "baystation12 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_player_panel",
+    "label": "/vg/ player panel",
+    "description": "Native all-player interface with links to other panels.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "players",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Player panel",
+    "native_api": "player_panel_new",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_admin_roles",
+    "label": "/vg/ admin permissions",
+    "description": "Native permissions editor; no blanket cross-engine role mutation.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "settings",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Edit admin permissions",
+    "native_api": "edit_admin_permissions",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_unban_panel",
+    "label": "/vg/ unban panel",
+    "description": "Open native ban review panel.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Unban panel",
+    "native_api": "unban_panel",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_jobban_panel",
+    "label": "/vg/ job restrictions",
+    "description": "Open native job-ban controls.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Job bans",
+    "native_api": "jobbans",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_round_restart",
+    "label": "/vg/ restart round",
+    "description": "Native server restart action, distinct from manager process control.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "round",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Restart",
+    "native_api": "restart",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_respawn",
+    "label": "/vg/ respawn character",
+    "description": "Use native respawn-character admin action, subject to state checks.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "players",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Respawn character",
+    "native_api": "respawn_character",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_next_map",
+    "label": "/vg/ force next map",
+    "description": "Select next native map through the fork's own map selector.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "maps",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "map_id": {
+          "type": "string",
+          "description": "Native fork-specific map identifier",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "map_id"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Force next map",
+    "native_api": "force_next_map",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_announce",
+    "label": "/vg/ announce",
+    "description": "Send a native priority announcement to clients.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "announcements",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Announcement text",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Announce",
+    "native_api": "announce",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_current_logs",
+    "label": "/vg/ current server logs",
+    "description": "View today's native server log through admin tool.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "diagnostics",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "View text log",
+    "native_api": "view_txt_log",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "vgstation13_runtime_logs",
+    "label": "/vg/ runtime logs",
+    "description": "Open native runtime diagnostics with appropriate in-game permissions.",
+    "engine": "byond",
+    "fork": "vgstation13",
+    "category": "diagnostics",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "Get runtime log",
+    "native_api": "getruntimelog",
+    "evidence": [
+      "https://github.com/vgstation-coders/vgstation13/blob/8ddd9927d0fa31bb921ddac76673d0cb293141d9/code/modules/admin/admin_verbs.dm"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "vgstation13 native game admin authority; not an external command interface.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "native_respawn",
+    "label": "Native respawn",
+    "description": "Native respawn may wipe the offline target's mind; no external execution until persistence and arrivals are qualified.",
+    "engine": "ss14",
+    "category": "players",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "respawn",
+    "native_api": "GameTicker.Respawn",
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/GameTicking/Commands/RespawnCommand.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "native_admin_permissions",
+    "label": "Native permissions panel",
+    "description": "Open in-game admin permissions UI; cannot be treated as ordinary manager account access.",
+    "engine": "ss14",
+    "category": "settings",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "permissions",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/OpenPermissionsCommand.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "native_admin_notes",
+    "label": "Native admin notes",
+    "description": "Open in-game notes interface for exact account target; no raw notes exposed to external manager.",
+    "engine": "ss14",
+    "category": "moderation",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "adminnotes",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/OpenAdminNotesCommand.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "native_admin_logs",
+    "label": "Native admin action logs",
+    "description": "Open game-client admin logs panel; separate from manager process logs.",
+    "engine": "ss14",
+    "category": "diagnostics",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "native_command": "adminlogs",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/OpenAdminLogsCommand.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "native_playtime",
+    "label": "Read overall playtime",
+    "description": "Read account's overall game playtime using native command.",
+    "engine": "ss14",
+    "category": "players",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "playtime_getoverall",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/PlayTimeCommands.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "native_role_playtime",
+    "label": "Read role playtime",
+    "description": "Query native role-specific playtime, subject to game admin authorization.",
+    "engine": "ss14",
+    "category": "players",
+    "kind": "read-only",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Account name or UUID",
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "description": "Optional game role ID",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "playtime_getrole",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/PlayTimeCommands.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "native_player_freeze_mute",
+    "label": "Freeze and mute player",
+    "description": "In-game player panel can freeze and mute a character; no external target mutation is wired.",
+    "engine": "ss14",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": "Player Panel: Freeze & Mute",
+    "native_api": null,
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/PlayerPanelEui.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "persistence_looc_mute",
+    "label": "Persistence LOOC mute",
+    "description": "Persistence fork game system mutes LOOC for an account, with duration or until removed; requires native map mute manager. It is not an OOC or universal chat ban.",
+    "engine": "ss14",
+    "fork": "ss14-persistence",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Account UUID",
+          "maxLength": 128
+        },
+        "duration_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 525600,
+          "description": "Optional duration; null until removed"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": null,
+    "native_api": "LoocMuteSystem.MutePlayer",
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/_Persistence14/Admin/LoocMuteSystem.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
+  },
+  {
+    "id": "persistence_looc_unmute",
+    "label": "Persistence LOOC unmute",
+    "description": "Remove permanent and timed LOOC mute records through Persistence game system; no console bridge.",
+    "engine": "ss14",
+    "fork": "ss14-persistence",
+    "category": "moderation",
+    "kind": "mutation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Exact native account ckey or player identity",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "native_command": null,
+    "native_api": "LoocMuteSystem.UnmutePlayer",
+    "evidence": [
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/_Persistence14/Admin/LoocMuteSystem.cs"
+    ],
+    "supported": false,
+    "typed_operation": null,
+    "operation": null,
+    "requires": "Native game admin session; no manager dispatch exists.",
+    "availability": "documented-only"
   }
 ]''')
 COMMAND_BY_ID = {row["id"]: row for row in COMMANDS}
+# Older reference rows keep their exact schema; these hints distinguish them
+# during optional fork filtering without rewriting their original records.
+_LEGACY_FORK = {
+    "byond_goon_start":"goonstation", "byond_goon_map":"goonstation",
+    "byond_tg_config":"tgstation", "byond_tg_data_backup":"tgstation",
+}
+FORKS = sorted({r["fork"] for r in COMMANDS if r.get("fork")} | set(_LEGACY_FORK.values()))
 
-def command_catalog(engine=None, query="", category=None, supported_only=False):
-    """Return copy-isolated records; all-engine manager actions remain visible."""
+def command_catalog(engine=None, query="", category=None, supported_only=False, fork=None):
+    """Return copy-isolated records; generic engine actions remain visible."""
     if engine not in (None,"all","ss14","byond","opendream"):
         raise ValueError("Unknown station engine.")
     if not isinstance(query,str) or len(query)>256:
@@ -2053,13 +3915,22 @@ def command_catalog(engine=None, query="", category=None, supported_only=False):
         raise ValueError("Unknown operation category.")
     if type(supported_only) is not bool:
         raise ValueError("Invalid availability filter.")
+    if fork is not None and fork not in FORKS:
+        raise ValueError("Unknown station fork.")
+    if fork is not None:
+        implied = "ss14" if fork=="ss14-persistence" else "byond"
+        if engine in (None,"all"):
+            engine=implied
+        elif engine!=implied:
+            raise ValueError("Fork does not match selected engine.")
     term=query.strip().casefold()
     return [copy.deepcopy(row) for row in COMMANDS
         if (engine in (None,"all") or row["engine"] in (engine,"all"))
+        and (fork is None or row.get("fork",_LEGACY_FORK.get(row["id"])) in (None,fork))
         and (category is None or row["category"]==category)
         and (not supported_only or row["supported"])
-        and (not term or any(term in str(row[k] or "").casefold() for k in
-                             ("id","label","description","native_command","category")))]
+        and (not term or any(term in str(row.get(k) or "").casefold() for k in
+                             ("id","label","description","native_command","category","fork")))]
 
 def get_command(command_id):
     """Return one reference record or None. This function does not dispatch."""

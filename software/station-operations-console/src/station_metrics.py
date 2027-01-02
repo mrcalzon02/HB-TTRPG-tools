@@ -7,12 +7,18 @@ monotonic clock controls cadence/retention even across UTC clock changes.
 """
 from __future__ import annotations
 
+import atexit
 from collections import Counter, deque
 from datetime import datetime, timezone
+import json
 import math
+import os
+from pathlib import Path
+import stat
+import tempfile
 import threading
 import time
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 MIN_INTERVAL_SECONDS = 2.0
 RETENTION_SECONDS = 24 * 60 * 60
@@ -24,6 +30,10 @@ MAX_PROFILES = 128
 MAX_HISTORY_VALUES = 200_000
 DEFAULT_HISTORY_POINTS = 720
 MAX_HISTORY_POINTS = 4000
+MAX_PERSIST_BYTES = 64 * 1024**2
+MAX_QUARANTINES = 2
+DEFAULT_SAVE_INTERVAL_SECONDS = 30.0
+_PERSIST_SCHEMA = "station-metrics-persistence.v1"
 
 # Existing native sampling units: process CPU may exceed 100% on multicore.
 _HOST_METRICS = {
@@ -275,6 +285,258 @@ def _downsample(rows, limit):
     return [rows[i] for i in sorted(chosen)]
 
 
+
+class PersistenceError(RuntimeError):
+    """Optional disk history unavailable; in-memory metrics still operate."""
+
+
+class MalformedHistory(PersistenceError):
+    """A private history file failed bounded schema validation."""
+
+
+def _private_directory(path):
+    if path.resolve(strict=False)!=path:
+        raise PersistenceError("Metrics history directory is redirected.")
+    path.mkdir(parents=True, mode=0o700, exist_ok=True)
+    if path.resolve(strict=True) != path:
+        raise PersistenceError("Metrics history directory is redirected.")
+    st = path.lstat()
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o022:
+        raise PersistenceError("Metrics history directory is not owner-controlled.")
+
+
+def _private_file_status(path):
+    st = path.lstat()
+    if (not stat.S_ISREG(st.st_mode) or st.st_uid != os.getuid() or
+            st.st_nlink != 1 or st.st_mode & 0o077):
+        raise PersistenceError("Metrics history file is not a private owner-controlled regular file.")
+    return st
+
+
+def _same_inode(a,b):
+    return (a.st_dev,a.st_ino)==(b.st_dev,b.st_ino)
+
+
+def _history_path(value):
+    if os.name!="posix" or not hasattr(os,"getuid") or not hasattr(os,"O_NOFOLLOW"):
+        raise PersistenceError("Private disk history ownership is not verified on this platform; memory history remains available.")
+    path=Path(value).expanduser().absolute()
+    if path.name in ("",".",".."):
+        raise PersistenceError("Choose a file for optional metrics history.")
+    _private_directory(path.parent)
+    if os.path.lexists(path):
+        _private_file_status(path)
+    return path
+
+
+def _acquire_history_lock(path):
+    import fcntl
+    lock=path.with_name("."+path.name+".lock")
+    fd=os.open(lock,os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
+    try:
+        opened=os.fstat(fd)
+        actual=_private_file_status(lock)
+        if not _same_inode(opened,actual):
+            raise PersistenceError("Metrics persistence lock identity changed.")
+        try:
+            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise PersistenceError("Another manager owns this metrics history; memory history remains available.") from exc
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def _sync_directory(path):
+    fd=os.open(path,os.O_RDONLY|getattr(os,"O_DIRECTORY",0)|os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _json_pairs(items):
+    result={}
+    for key,value in items:
+        if key in result:
+            raise MalformedHistory("Duplicate metrics history property.")
+        result[key]=value
+    return result
+
+
+def _reject_constant(_):
+    raise MalformedHistory("Non-finite metrics history value.")
+
+
+def _read_history_file(path):
+    original=_private_file_status(path)
+    if not 0<original.st_size<=MAX_PERSIST_BYTES:
+        raise MalformedHistory("Metrics history file size exceeds limits.")
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    try:
+        opened=os.fstat(fd)
+        if not _same_inode(original,opened) or opened.st_nlink!=1 or opened.st_uid!=os.getuid() or opened.st_mode&0o077:
+            raise PersistenceError("Metrics history file identity changed.")
+        with os.fdopen(fd,"rb",closefd=False) as stream:
+            raw=stream.read(MAX_PERSIST_BYTES+1)
+        after=os.fstat(fd)
+        current=_private_file_status(path)
+        if (len(raw)!=opened.st_size or len(raw)>MAX_PERSIST_BYTES or not _same_inode(opened,current) or
+                (opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)!=(after.st_size,after.st_mtime_ns,after.st_ctime_ns)):
+            raise PersistenceError("Metrics history changed while reading.")
+        try:
+            return json.loads(raw,object_pairs_hook=_json_pairs,parse_constant=_reject_constant),original
+        except (ValueError,UnicodeError,RecursionError,OverflowError) as exc:
+            if isinstance(exc,MalformedHistory):
+                raise
+            raise MalformedHistory("Malformed metrics history JSON.") from exc
+    finally:
+        os.close(fd)
+
+
+def _known_metric(key):
+    if not isinstance(key,str) or not key or len(key)>2048:
+        return False
+    if key.startswith("host."):
+        return key[5:] in _HOST_METRICS
+    if not key.startswith("profile.") or "." not in key[8:]:
+        return False
+    encoded,metric=key[8:].rsplit(".",1)
+    try:
+        identifier=unquote(encoded,errors="strict")
+        return _profile_id(identifier) is not None and metric in _PROFILE_METRICS and profile_key(identifier,metric)==key
+    except (ValueError,UnicodeError):
+        return False
+
+
+def _valid_measurement(key,value):
+    if value is None:
+        return True
+    if key.startswith("host."):
+        return _number(value,_HOST_METRICS[key[5:]][1]) is not None
+    metric=key.rsplit(".",1)[-1]
+    limit=_PROFILE_METRICS[metric][1]
+    if metric=="pid":
+        return _integer(value,limit,positive=True) is not None
+    if metric in ("players","maps","unplaced_players"):
+        return _integer(value,limit) is not None
+    return _number(value,limit) is not None
+
+
+def _persist_timestamp(value):
+    if not isinstance(value,str) or not value.endswith(("Z","+00:00")):
+        return None
+    return _utcstamp(value)
+
+
+def _decode_history(document,now_mono,now_utc,retention):
+    if (not isinstance(document,dict) or set(document)!={"schema","saved_at_utc","keys","samples"} or
+            document.get("schema")!=_PERSIST_SCHEMA or _persist_timestamp(document.get("saved_at_utc")) is None):
+        raise MalformedHistory("Unknown or invalid metrics history schema.")
+    keys=document["keys"]
+    rows=document["samples"]
+    if (not isinstance(keys,list) or len(keys)>MAX_SERIES or
+            not all(_known_metric(k) for k in keys) or len(set(keys))!=len(keys) or
+            not isinstance(rows,list) or len(rows)>MAX_SAMPLES):
+        raise MalformedHistory("Metrics history catalogue exceeds bounds.")
+    # A backwards UTC jump may leave actual previous readings future-dated;
+    # discard those individual readings, rather than forge a current time.
+    samples=[];filtered=0;total=0
+    for row in rows:
+        if not isinstance(row,list) or len(row)!=3 or type(row[2]) is not bool:
+            raise MalformedHistory("Invalid metrics history sample.")
+        timestamp=_persist_timestamp(row[0])
+        if timestamp is None:
+            raise MalformedHistory("Metrics history contains an invalid sample timestamp.")
+        entries=row[1]
+        if not isinstance(entries,list) or not 1<=len(entries)<=len(keys):
+            raise MalformedHistory("Metrics history sample exceeds catalogue.")
+        values={}
+        total+=len(entries)
+        if total>MAX_VALUES:
+            raise MalformedHistory("Metrics history value count exceeds bounds.")
+        for item in entries:
+            if (not isinstance(item,list) or len(item)!=2 or type(item[0]) is not int or
+                    not 0<=item[0]<len(keys)):
+                raise MalformedHistory("Invalid metrics history value index.")
+            key=keys[item[0]]
+            if key in values or not _valid_measurement(key,item[1]):
+                raise MalformedHistory("Invalid or duplicate persisted measurement.")
+            values[key]=item[1]
+        age=(now_utc-timestamp).total_seconds()
+        if not math.isfinite(age) or age<0 or age>retention:
+            filtered+=1;continue
+        samples.append((now_mono-age,row[0],values,row[2]))
+    return sorted(samples,key=lambda row:row[0]),filtered
+
+
+def _encode_history(samples,saved_at):
+    keys=sorted({key for _,_,values,_ in samples for key in values})
+    indices={key:i for i,key in enumerate(keys)}
+    return {"schema":_PERSIST_SCHEMA,"saved_at_utc":saved_at,"keys":keys,
+            "samples":[[timestamp,[[indices[key],value] for key,value in values.items()],truncated]
+                       for _,timestamp,values,truncated in samples]}
+
+
+def _atomic_save_history(path,document):
+    _private_directory(path.parent)
+    expected=_private_file_status(path) if os.path.lexists(path) else None
+    fd,name=tempfile.mkstemp(prefix="."+path.name+".tmp-",dir=path.parent)
+    temporary=Path(name)
+    try:
+        with os.fdopen(fd,"wb") as out:
+            total=0
+            encoder=json.JSONEncoder(ensure_ascii=False,allow_nan=False,separators=(",",":"))
+            for chunk in encoder.iterencode(document):
+                data=chunk.encode("utf-8")
+                total+=len(data)
+                if total>MAX_PERSIST_BYTES:
+                    raise PersistenceError("Metrics history serialization exceeds file limit.")
+                out.write(data)
+            out.write(b"\n")
+            if total+1>MAX_PERSIST_BYTES:
+                raise PersistenceError("Metrics history serialization exceeds file limit.")
+            out.flush();os.fsync(out.fileno())
+        if expected is None:
+            if os.path.lexists(path):
+                raise PersistenceError("Metrics history destination appeared during save.")
+        elif not _same_inode(expected,_private_file_status(path)):
+            raise PersistenceError("Metrics history destination changed during save.")
+        os.replace(temporary,path)
+        _sync_directory(path.parent)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+
+
+def _quarantine_history(path,expected):
+    original=_private_file_status(path)
+    if not _same_inode(expected,original) or (expected.st_size,expected.st_mtime_ns,expected.st_ctime_ns)!=(original.st_size,original.st_mtime_ns,original.st_ctime_ns):
+        raise PersistenceError("Malformed metrics history changed before recovery.")
+    count=0
+    for entry in path.parent.iterdir():
+        if not entry.name.startswith(path.name+".corrupt-"):
+            continue
+        count+=1
+        if count>=MAX_QUARANTINES:
+            raise PersistenceError("Malformed history retained; recovery quarantine limit reached.")
+    fd,name=tempfile.mkstemp(prefix=path.name+".corrupt-",dir=path.parent)
+    os.close(fd)
+    quarantine=Path(name)
+    moved=False
+    try:
+        if not _same_inode(original,_private_file_status(path)):
+            raise PersistenceError("Malformed metrics history changed before recovery.")
+        # Only replace our own exclusive empty placeholder. Preserve all
+        # malformed user bytes, never unlink the original as a recovery shortcut.
+        os.replace(path,quarantine);moved=True
+        _sync_directory(path.parent)
+    finally:
+        if not moved and quarantine.exists():
+            quarantine.unlink()
+
+
 class MetricsHistory:
     """Bounded local history. Fake clocks can be supplied to offline fixtures."""
     def __init__(self, *, retention_seconds=RETENTION_SECONDS, max_samples=MAX_SAMPLES,
@@ -297,10 +559,24 @@ class MetricsHistory:
         self._keys = Counter()
         self._last = None
         self._dropped = 0
+        self._revision = 0
+        self._persist_lock = threading.RLock()
+        self._persist_path = None
+        self._persist_fd = None
+        self._persist_interval = DEFAULT_SAVE_INTERVAL_SECONDS
+        self._saved_revision = -1
+        self._saved_mono = None
+        self._attempted_mono = None
+        self._saved_utc = None
+        self._loaded_samples = 0
+        self._filtered_samples = 0
+        self._recovered = False
+        self._persist_error = None
 
     def _drop(self):
         _, _, values, _ = self._samples.popleft()
         self._value_count -= len(values)
+        self._revision += 1
         for key in values:
             self._keys[key] -= 1
             if self._keys[key] == 0:
@@ -316,6 +592,155 @@ class MetricsHistory:
                 self._value_count > self.max_values or len(self._keys) > self.max_series):
             self._drop()
             self._dropped += 1
+
+
+    def _persistence_status_locked(self):
+        return {
+            "enabled":self._persist_path is not None,
+            "save_interval_seconds":self._persist_interval,
+            "last_saved_utc":self._saved_utc,
+            "last_error":self._persist_error,
+            "loaded_samples":self._loaded_samples,
+            "filtered_samples":self._filtered_samples,
+            "recovered_malformed":self._recovered,
+        }
+
+    def persistence_status(self):
+        with self._lock:
+            return self._persistence_status_locked()
+
+    def _merge_loaded(self,samples,now):
+        # Do not duplicate exact samples if a previously configured history is
+        # disabled/re-enabled in the same manager. Distinct actual readings
+        # sharing a UTC time across a clock correction remain distinct.
+        current={}
+        for _,stamp,values,truncated in self._samples:
+            current.setdefault(stamp,[]).append((values,truncated))
+        added=[]
+        for row in samples:
+            _,stamp,values,truncated=row
+            if any(old==values and flag==truncated for old,flag in current.get(stamp,())):
+                continue
+            added.append(row)
+        merged=sorted([*self._samples,*added],key=lambda row:row[0])
+        self._samples=deque(merged)
+        self._keys=Counter(key for _,_,values,_ in merged for key in values)
+        self._value_count=sum(len(values) for _,_,values,_ in merged)
+        if merged:
+            latest=merged[-1][0]
+            self._last=latest if self._last is None else max(self._last,latest)
+        self._revision+=1
+        self._prune(now)
+        added_ids={id(row) for row in added}
+        return sum(id(row) in added_ids for row in self._samples)
+
+    def configure_persistence(self,path,save_interval_seconds=DEFAULT_SAVE_INTERVAL_SECONDS):
+        """Opt in to a private retained local file; return explicit status."""
+        if (type(save_interval_seconds) not in (int,float) or not math.isfinite(save_interval_seconds) or
+                not MIN_INTERVAL_SECONDS<=save_interval_seconds<=600):
+            raise ValueError("Invalid metrics persistence interval.")
+        with self._persist_lock:
+            fd=None
+            try:
+                target=_history_path(path)
+                with self._lock:
+                    if self._persist_path==target:
+                        self._persist_interval=float(save_interval_seconds)
+                        return self._persistence_status_locked()
+                    if self._persist_path is not None:
+                        raise PersistenceError("A metrics history is already configured; disable it before changing paths.")
+                fd=_acquire_history_lock(target)
+                now=self._clock()
+                stamp=_utcstamp(self._utc())
+                if type(now) not in (int,float) or not math.isfinite(now) or stamp is None:
+                    raise PersistenceError("Local metrics clock unavailable.")
+                loaded=[];filtered=0;recovered=False
+                if os.path.lexists(target):
+                    original=_private_file_status(target)
+                    try:
+                        document,_=_read_history_file(target)
+                        loaded,filtered=_decode_history(document,now,stamp,self.retention_seconds)
+                    except MalformedHistory:
+                        # Only structurally malformed *private* history is
+                        # quarantined. Permission/link/identity failures are
+                        # not interpreted as permission to move someone's file.
+                        _quarantine_history(target,original)
+                        recovered=True
+                with self._lock:
+                    count=self._merge_loaded(loaded,now)
+                    self._persist_path=target
+                    self._persist_fd=fd
+                    fd=None
+                    self._persist_interval=float(save_interval_seconds)
+                    self._saved_revision=-1
+                    self._saved_mono=None
+                    self._attempted_mono=None
+                    self._saved_utc=None
+                    self._loaded_samples=count
+                    self._filtered_samples=filtered
+                    self._recovered=recovered
+                    self._persist_error=None
+                    return self._persistence_status_locked()
+            except (PersistenceError,OSError,TypeError) as exc:
+                with self._lock:
+                    self._persist_error=(str(exc) if isinstance(exc,PersistenceError)
+                        else getattr(exc,"strerror",None) or "Metrics persistence path or IO unavailable.")
+                    return self._persistence_status_locked()
+            finally:
+                if fd is not None:
+                    os.close(fd)
+
+    def flush_persistence(self):
+        """Atomic save if configured and dirty; no native/server side effect."""
+        if not self._persist_lock.acquire(blocking=False):
+            return False
+        try:
+            with self._lock:
+                path=self._persist_path
+                if path is None:
+                    return False
+                now=self._clock()
+                stamp=_utcstamp(self._utc())
+                if type(now) not in (int,float) or not math.isfinite(now) or stamp is None:
+                    self._persist_error="Local metrics clock unavailable."
+                    return False
+                self._prune(now)
+                self._attempted_mono=now
+                if self._revision==self._saved_revision:
+                    return True
+                revision=self._revision
+                samples=tuple(self._samples)
+                saved_at=stamp.isoformat().replace("+00:00","Z")
+            # Serialisation and fsync do not hold the live sampling lock.
+            try:
+                document=_encode_history(samples,saved_at)
+                _atomic_save_history(path,document)
+            except (PersistenceError,OSError,ValueError,UnicodeError,RecursionError) as exc:
+                with self._lock:
+                    self._persist_error=(str(exc) if isinstance(exc,PersistenceError)
+                        else getattr(exc,"strerror",None) or "Metrics history save failed.")
+                return False
+            with self._lock:
+                self._saved_revision=revision
+                self._saved_mono=now
+                self._saved_utc=saved_at
+                self._persist_error=None
+            return True
+        finally:
+            self._persist_lock.release()
+
+    def disable_persistence(self,flush=True):
+        """Release optional file ownership; retained memory remains unchanged."""
+        with self._persist_lock:
+            if flush and self._persist_path is not None and not self.flush_persistence():
+                return self.persistence_status()
+            with self._lock:
+                fd=self._persist_fd
+                self._persist_fd=None
+                self._persist_path=None
+                if fd is not None:
+                    os.close(fd)
+                return self._persistence_status_locked()
 
     def record(self, snapshot):
         if not isinstance(snapshot, dict):
@@ -338,11 +763,18 @@ class MetricsHistory:
                 return False
             timestamp = stamp.isoformat().replace("+00:00", "Z")
             self._samples.append((now, timestamp, values, truncated))
+            self._revision+=1
             self._last = now
             self._value_count += len(values)
             self._keys.update(values.keys())
             self._prune(now)
-            return True
+            due=self._persist_path is not None and (
+                self._attempted_mono is None or now-self._attempted_mono>=self._persist_interval)
+        if due:
+            # Optional durability failure must not turn a valid live reading
+            # into a failed sample. Status exposes the actual disk failure.
+            self.flush_persistence()
+        return True
 
     def history(self, key=None, range_seconds=3600, max_points=DEFAULT_HISTORY_POINTS):
         if (type(range_seconds) not in (int,float) or not math.isfinite(range_seconds) or range_seconds <= 0 or
@@ -360,6 +792,7 @@ class MetricsHistory:
             dropped = self._dropped
             stored_samples = len(self._samples)
             stamp = _utcstamp(self._utc())
+            persistence=self._persistence_status_locked()
         # Construct mutable return data outside the lock, from a frozen sample
         # tuple and private dicts never mutated or exposed by record().
         limit = min(max_points, max(1, MAX_HISTORY_VALUES//max(1,len(keys))))
@@ -385,6 +818,7 @@ class MetricsHistory:
             "keys":keys,
             "units":{metric:_unit(metric) for metric in keys},
             "series":series,
+            "persistence":persistence,
         }
         if key is not None:
             result["key"] = key
@@ -394,6 +828,24 @@ class MetricsHistory:
 
 
 _HISTORY = MetricsHistory()
+atexit.register(_HISTORY.flush_persistence)
+
+
+def configure_persistence(path,save_interval_seconds=DEFAULT_SAVE_INTERVAL_SECONDS):
+    """Enable optional local persistence without changing sample semantics."""
+    return _HISTORY.configure_persistence(path,save_interval_seconds)
+
+
+def persistence_status():
+    return _HISTORY.persistence_status()
+
+
+def flush_persistence():
+    return _HISTORY.flush_persistence()
+
+
+def disable_persistence(flush=True):
+    return _HISTORY.disable_persistence(flush)
 
 
 def record(snapshot):
