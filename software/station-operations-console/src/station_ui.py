@@ -134,6 +134,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
         <div id="live" class="metrics" aria-live="polite"></div>
         <div class="hint" id="profile-hint">Build and Host act on the saved profile. Status is observed independently of the command result.</div>
         <pre id="diagnostics-result" hidden aria-label="Server connectivity and configuration diagnostics"></pre>
+        <details id="diagnostics-export-panel" hidden class="fieldgroup">
+          <summary>Export a local diagnostics report</summary>
+          <label>New absolute JSON output path<input id="diagnostics-destination" autocomplete="off" placeholder="/home/you/Downloads/station-diagnostics.json"></label>
+          <div class="actions"><button id="diagnostics-export" disabled>Export diagnostics JSON</button></div>
+          <p class="hint">The report is a separate local file. Existing files are not overwritten. Export does not upload or share the report.</p>
+          <div id="diagnostics-export-result" role="status" aria-live="polite"></div>
+        </details>
+        <details id="fork-capability-panel" hidden class="fieldgroup">
+          <summary>Engine and fork capabilities</summary>
+          <div class="actions"><button id="fork-capability-refresh" class="minor">Read capability descriptors</button></div>
+          <div id="fork-capability-status" class="hint">No capability descriptors loaded.</div>
+          <div id="fork-capability-results"></div>
+        </details>
       </section>
       <section class="panel" id="configuration">
         <h2>Profile configuration</h2>
@@ -542,6 +555,7 @@ function renderSelected(){
  E("build").disabled=state.profileBusy||!available||running||state.dirty;
  E("save").disabled=state.profileBusy||!editing;
  E("diagnostics").disabled=!available||state.diagnosticsPending.has(state.selected);
+ renderDiagnosticsTools();
  E("logs").disabled=!available||state.logPending.has(state.selected);
  const s=i.status&&typeof i.status==="object"?i.status:{};
  if(available){
@@ -835,6 +849,130 @@ async function fetchProfileLog(){
   state.logPending.delete(key);if(state.selected===key)renderProfileLog(key);
  }
 }
+const diagnosticTools={key:"",destination:"",pending:false,request:0,receipt:null,capabilityPending:false,capabilityRequest:0,capabilities:null};
+function explicitDiagnosticPath(raw){
+ const value=String(raw||"").trim();
+ if(!value.startsWith("/")||!value.endsWith(".json")||value.length>4096||/[\u0000-\u001f\u007f]/.test(value)||value.split("/").some(part=>part===".."||part==="."))return "";
+ const parts=value.split("/").filter(Boolean);
+ return parts.length&&parts[parts.length-1]!==".json"?"/"+parts.join("/"):"";
+}
+function renderDiagnosticsTools(){
+ const key=state.selected,p=state.profiles[key];
+ E("diagnostics-export-panel").hidden=!p;E("fork-capability-panel").hidden=!p;
+ if(key!==diagnosticTools.key){
+  diagnosticTools.key=key;diagnosticTools.request++;diagnosticTools.capabilityRequest++;diagnosticTools.pending=false;diagnosticTools.capabilityPending=false;diagnosticTools.receipt=null;diagnosticTools.capabilities=null;
+  E("diagnostics-destination").value="";E("diagnostics-export-result").replaceChildren();E("diagnostics-export-panel").open=false;
+  E("fork-capability-panel").open=false;E("fork-capability-results").replaceChildren();E("fork-capability-status").textContent="No capability descriptors loaded.";
+ }
+ E("diagnostics-export").disabled=!p||diagnosticTools.pending||!explicitDiagnosticPath(E("diagnostics-destination").value);
+ E("diagnostics-destination").disabled=!p||diagnosticTools.pending;
+ E("fork-capability-refresh").disabled=!p||diagnosticTools.capabilityPending;
+}
+function showDiagnosticsExport(result,destination){
+ const wrap=E("diagnostics-export-result");wrap.replaceChildren();
+ if(!result||typeof result!=="object"){wrap.append(el("p","No export receipt was reported.","warn"));return}
+ const receipt=result.receipt&&typeof result.receipt==="object"?result.receipt:result;
+ const actual=receipt.destination??receipt.path??receipt.file;
+ if(typeof actual!=="string"||explicitDiagnosticPath(actual)!==destination){wrap.append(el("p","Export returned no matching destination receipt. Check the local directory before retrying.","warn"));return}
+ if(receipt.status!=="exported"||typeof receipt.schema!=="string"||!Number.isSafeInteger(receipt.bytes)||receipt.bytes<0){wrap.append(el("p","Export was not reported complete.","warn"));return}
+ wrap.append(el("p","Local export receipt reported.","ok"));
+ const rows=[["Destination",actual],["Status",receipt.status],["Schema",receipt.schema],["Size",receipt.bytes]];
+ for(const [name,val] of rows)if(typeof val==="string"||typeof val==="number"){const div=el("div",null,"stat");div.append(el("span",name),el("span",name==="Size"&&typeof val==="number"?byteLabel(val):String(val)));wrap.append(div)}
+}
+async function exportDiagnostics(){
+ const key=diagnosticTools.key,destination=explicitDiagnosticPath(E("diagnostics-destination").value);
+ if(!key||!state.profiles[key]||!destination||diagnosticTools.pending)return;
+ const n=++diagnosticTools.request;diagnosticTools.pending=true;renderDiagnosticsTools();
+ E("diagnostics-export-result").textContent="Preparing local diagnostics export…";
+ try{
+  const result=await api("diagnostics_export",{key,destination});
+  if(n!==diagnosticTools.request||key!==diagnosticTools.key)return;
+  diagnosticTools.receipt=result;showDiagnosticsExport(result,destination);
+ }catch(error){if(n===diagnosticTools.request)E("diagnostics-export-result").textContent=error.message}
+ finally{if(n===diagnosticTools.request){diagnosticTools.pending=false;renderDiagnosticsTools()}}
+}
+E("diagnostics-destination").addEventListener("input",()=>{E("diagnostics-export-result").replaceChildren();renderDiagnosticsTools()});
+E("diagnostics-export").addEventListener("click",exportDiagnostics);
+
+function capabilityText(value){
+ if(typeof value==="string")return value;
+ if(typeof value==="boolean")return value?"Yes":"No";
+ if(typeof value==="number"&&Number.isFinite(value))return String(value);
+ if(Array.isArray(value))return value.filter(v=>typeof v==="string").join(", ");
+ return "";
+}
+function addCapabilityField(parent,label,value){
+ const content=capabilityText(value);if(!content)return;
+ const item=el("div",null,"stat");item.append(el("span",label),el("span",content));parent.append(item);
+}
+function capabilityEvidence(parent,label,rows){
+ if(!Array.isArray(rows)||!rows.length)return;
+ const list=el("div",null,"fieldgroup");list.append(el("small",label));
+ for(const entry of rows){
+  if(!entry||typeof entry!=="object"||typeof entry.url!=="string")continue;
+  const line=el("div",null,"row");link(line,entry.url,"Source reference");
+  const pins=[typeof entry.revision==="string"?"Revision "+entry.revision:"",typeof entry.blob_sha==="string"?"Blob "+entry.blob_sha:""].filter(Boolean);
+  if(pins.length)line.append(el("small",pins.join(" · ")));list.append(line);
+ }
+ parent.append(list);
+}
+function descriptorList(result){
+ const raw=result?.descriptors??result?.FORK_DESCRIPTORS??result;
+ return Array.isArray(raw)?raw:raw&&typeof raw==="object"?Object.entries(raw).filter(([,value])=>value&&typeof value==="object"&&typeof value.id==="string"&&typeof value.engine==="string").map(([,value])=>value):[];
+}
+function renderForkCapabilities(result){
+ const wrap=E("fork-capability-results");wrap.replaceChildren();
+ const rows=descriptorList(result).filter(r=>r&&typeof r==="object"&&typeof r.id==="string"&&typeof r.engine==="string");
+ if(!rows.length){E("fork-capability-status").textContent="No capability descriptors reported. Actual availability is unknown.";return}
+ E("fork-capability-status").textContent=rows.length+" source descriptor(s). None of these descriptors alone verifies support in this installed runtime.";
+ for(const row of rows){
+  const card=el("details",null,"commandgroup");
+  card.append(el("summary",(capabilityText(row.name??row.id)||"Fork")+" · "+labelEngine(row.engine)));
+  addCapabilityField(card,"Descriptor ID",row.id);
+  addCapabilityField(card,"Engine",labelEngine(row.engine));
+  addCapabilityField(card,"Repository",row.repository);
+  addCapabilityField(card,"Source revision",row.source_revision);
+  const tc=row.toolchain;
+  if(tc&&typeof tc==="object"){
+   card.append(el("h3","Toolchain"));
+   for(const [label,key] of [["Kind","kind"],["Source version","source_version"],["Minimum version","minimum_version"],["Requirement","requirement"]])addCapabilityField(card,label,tc[key]);
+   capabilityEvidence(card,"Toolchain source evidence",tc.evidence);
+  }
+  capabilityEvidence(card,"Fork source evidence",row.source_evidence);
+  const entries=row.capabilities&&typeof row.capabilities==="object"&&!Array.isArray(row.capabilities)?Object.entries(row.capabilities):[];
+  card.append(el("h3","Feature capability matrix"));
+  for(const [feature,entry] of entries){
+   if(!entry||typeof entry!=="object")continue;
+   const section=el("div",null,"commandcard"),head=el("div",null,"banner");
+   head.append(el("strong",feature.replace(/[-_]+/g," ").replace(/\b\w/g,v=>v.toUpperCase())),el("span","Runtime unverified","pill warn"));section.append(head);
+   addCapabilityField(section,"Source state",entry.state);
+   addCapabilityField(section,"Reported availability",entry.availability);
+   addCapabilityField(section,"Adapter",entry.adapter);
+   addCapabilityField(section,"Protocols",entry.protocols);
+   addCapabilityField(section,"Requirements",entry.requirements);
+   addCapabilityField(section,"Notes",entry.notes);
+   capabilityEvidence(section,"Feature source evidence",entry.evidence);
+   card.append(section);
+  }
+  if(!entries.length)card.append(el("p","No feature matrix reported."));
+  wrap.append(card);
+ }
+}
+async function readForkCapabilities(){
+ const key=diagnosticTools.key;if(!key||!state.profiles[key]||diagnosticTools.capabilityPending)return;
+ const n=++diagnosticTools.capabilityRequest;diagnosticTools.capabilityPending=true;renderDiagnosticsTools();
+ E("fork-capability-status").textContent="Reading capability descriptors…";E("fork-capability-results").replaceChildren();
+ try{
+  const result=await api("fork_capabilities",{key});
+  if(n!==diagnosticTools.capabilityRequest||key!==diagnosticTools.key)return;
+  diagnosticTools.capabilities=result;renderForkCapabilities(result);
+ }catch(error){
+  if(n===diagnosticTools.capabilityRequest){diagnosticTools.capabilities=null;E("fork-capability-status").textContent=error.message}
+ }finally{if(n===diagnosticTools.capabilityRequest){diagnosticTools.capabilityPending=false;renderDiagnosticsTools()}}
+}
+E("fork-capability-refresh").addEventListener("click",readForkCapabilities);
+E("fork-capability-panel").addEventListener("toggle",()=>{if(E("fork-capability-panel").open&&!diagnosticTools.capabilities)readForkCapabilities()});
+
 async function runDiagnostics(){
  const key=state.selected;if(!own(state.profiles,key)||state.diagnosticsPending.has(key))return;
  state.diagnosticsPending.add(key);renderSelected();

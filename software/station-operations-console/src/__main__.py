@@ -18,6 +18,9 @@ import station_operator as operatorops
 import station_metrics as metricsops
 import station_commands as commandops
 import station_activity as activityops
+import station_diagnostics as diagnosticsops
+import station_fork_capabilities as forkops
+import station_connectivity as connectivityops
 from station_ui import PAGE
 
 HOME=Path.home()
@@ -609,11 +612,12 @@ def commands_for(key,p,fork=None):
             schema["properties"].pop(reserved,None)
             if reserved in schema["required"]:schema["required"].remove(reserved)
     if p["engine"]=="ss14":
-        for action,label in (("status","Native round status"),("announce","Announce to server"),("pause-lobby","Pause lobby countdown"),("resume-lobby","Resume lobby countdown")):
-            props={"message":{"type":"string","maxLength":512}} if action=="announce" else {}
+        for action,label in (("status","Native round status"),("announce","Announce to server"),("pause-lobby","Pause lobby countdown"),("resume-lobby","Resume lobby countdown"),("kick","Kick exact native account")):
+            props={"message":{"type":"string","description":"Reason" if action=="kick" else "Announcement","maxLength":512}} if action in ("announce","kick") else {}
+            if action=="kick":props["account_id"]={"type":"string","description":"Exact hyphenated native account UUID (not character name)","maxLength":36}
             ok=opstatus.get("available") and (action=="status" or action in opstatus.get("capabilities",[]) and not opstatus.get("request_held"))
             if action in ("pause-lobby","resume-lobby"):ok=ok and opstatus.get("run_level")=="PreRoundLobby" and not opstatus.get("founder_admission_held")
-            rows.append({"id":"operator_"+action,"label":label,"description":"Private native operator bridge; compatible server build and opt-in required.","engine":"ss14","category":"round","kind":"read-only" if action=="status" else "mutation","parameters":{"type":"object","properties":props,"required":list(props),"additionalProperties":False},"supported":bool(ok),"operation":"operator:"+action,"availability":"native-ready" if ok else "native-adapter-required"})
+            rows.append({"id":"operator_"+action,"label":label,"description":"Private native operator bridge; compatible server build and opt-in required.","engine":"ss14","category":"players" if action=="kick" else "round","kind":"read-only" if action=="status" else "mutation","parameters":{"type":"object","properties":props,"required":list(props),"additionalProperties":False},"supported":bool(ok),"operation":"operator:"+action,"availability":"native-ready" if ok else "native-adapter-required"})
     return rows
 
 def typed_command(key,p,data):
@@ -642,7 +646,8 @@ def typed_command(key,p,data):
         if not observed_process(pid,key,p,meta)[0]:pid=None
         if action=="status":return operatorops.status(p,pid)
         operator_receipt("operator-"+action,"requested",key)
-        result=operatorops.request(p,pid,action,params.get("message"),confirm=True)
+        if action=="kick":result=operatorops.request(p,pid,action,params.get("message"),confirm=True,account_id=params.get("account_id"))
+        else:result=operatorops.request(p,pid,action,params.get("message"),confirm=True)
         operator_receipt("operator-"+action,result.get("status","unavailable") if result.get("available") else "unavailable",key)
         return result
     if op not in {"snapshot","start","stop","restart","logs","engine_status","map_catalog","map_preview","live_map","build","cleanup","discover","acquire"}:raise ValueError("No typed handler.")
@@ -716,6 +721,22 @@ def _api(action,data):
             pp[key]=p;save_all(pp)
         return {"profile":p}
     with MUTEX:p=load()[key]
+    if action=="fork_capabilities":return {"descriptors":forkops.fork_catalog(p["engine"]),"schema":"station-console-fork-capabilities.v1"}
+    if action=="diagnostics_export":
+        target=data["destination"]
+        if not isinstance(target,str) or not Path(target).is_absolute() or ".." in Path(target).parts or any(ord(c)<32 for c in target):raise ValueError("Choose a new absolute .json path in an owner-controlled directory.")
+        actual=snapshot();row=actual["instances"].get(key,{})
+        verified=row.get("process_identity_verified") is True
+        status=row.get("status") or {};live=row.get("live") or {};operator=row.get("operator") or {}
+        count=live.get("connected_sessions") if live.get("available") else status.get("players") if status.get("verified") else None
+        state="running" if verified else "unknown" if row.get("pid") else "stopped"
+        process={"pid":row.get("pid") if verified else None,"cpu":row.get("cpu") if verified else None,"ram":row.get("ram") if verified else None,"uptime_seconds":row.get("uptime") if verified else None,"players":count if verified else None}
+        report={"host":actual["host"],"profiles":[{"engine":p["engine"],"state":state,"running":verified if state!="unknown" else None,"port":row.get("actual_port",p["port"]),"status_port":row.get("actual_status_port",p["status_port"]),"process":process,"native_ready":True if operator.get("available") or live.get("available") else None}],"listeners":[],"services":{}}
+        owned=row.get("owned_listeners") or {}
+        if verified:
+            if owned.get("game_port"):report["listeners"].append({"protocol":"tcp" if p["engine"]=="byond" else "udp","port":owned["game_port"]})
+            if owned.get("status_port"):report["listeners"].append({"protocol":"tcp","port":owned["status_port"]})
+        return diagnosticsops.export(report,target)
     if action=="commands":return {"commands":commands_for(key,p,data.get("fork") or None),"forks":commandops.FORKS}
     if action=="command_action":return typed_command(key,p,data)
     if action=="metrics":
@@ -738,8 +759,12 @@ def _api(action,data):
     if action=="stop":return {"message":stop(key,p)}
     if action=="logs":return {"log":logs(key,p)}
     if action=="diagnostics":
-        try:return {"diagnostics":capops.diagnostics(p,snapshot()["instances"].get(key))}
-        except TypeError:return {"diagnostics":capops.diagnostics(p)}
+        row=snapshot()["instances"].get(key,{})
+        pid,meta=info(key,p);ident,_=observed_process(pid,key,p,meta)
+        connectivity=connectivityops.diagnose(p,pid if ident else None,observed_identity=ident)
+        try:report=capops.diagnostics(p,row)
+        except TypeError:report=capops.diagnostics(p)
+        return {"diagnostics":report,"local_connectivity":connectivity}
     if action in ("access_status","access_action"):
         pid,meta=info(key,p)
         if not observed_process(pid,key,p,meta)[0]:pid=None

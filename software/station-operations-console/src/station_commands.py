@@ -33,7 +33,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "snapshot",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "snapshot"
   },
   {
     "id": "instance_start",
@@ -64,7 +65,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "start",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "start"
   },
   {
     "id": "instance_stop",
@@ -95,7 +97,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "stop",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "stop"
   },
   {
     "id": "instance_restart",
@@ -126,7 +129,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "restart",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "restart"
   },
   {
     "id": "instance_logs",
@@ -157,7 +161,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "logs",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "logs"
   },
   {
     "id": "engine_status",
@@ -180,7 +185,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "engine_status",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "engine_status"
   },
   {
     "id": "instance_profile",
@@ -216,7 +222,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "save",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "save"
   },
   {
     "id": "map_catalog",
@@ -247,7 +254,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "map_catalog",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "map_catalog"
   },
   {
     "id": "map_preview",
@@ -283,7 +291,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "map_preview",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "map_preview"
   },
   {
     "id": "map_live",
@@ -315,7 +324,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "live_map",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "live_map"
   },
   {
     "id": "instance_build",
@@ -346,7 +356,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "build",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "build"
   },
   {
     "id": "instance_cleanup",
@@ -370,7 +381,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "cleanup",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "cleanup"
   },
   {
     "id": "runtime_discover",
@@ -393,7 +405,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "discover",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "discover"
   },
   {
     "id": "runtime_acquire",
@@ -431,7 +444,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "acquire",
     "requires": "Selected locally managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "acquire"
   },
   {
     "id": "access_list",
@@ -487,7 +501,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:list",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:list"
   },
   {
     "id": "whitelist_add",
@@ -518,7 +533,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_add",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:whitelist_add"
   },
   {
     "id": "whitelist_remove",
@@ -549,7 +565,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_remove",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:whitelist_remove"
   },
   {
     "id": "blacklist_add",
@@ -580,7 +597,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:blacklist_add",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:blacklist_add"
   },
   {
     "id": "blacklist_remove",
@@ -611,7 +629,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:blacklist_remove",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:blacklist_remove"
   },
   {
     "id": "server_ban",
@@ -657,7 +676,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:ban",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:ban"
   },
   {
     "id": "server_unban",
@@ -688,7 +708,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:unban",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:unban"
   },
   {
     "id": "whitelist_enable",
@@ -711,7 +732,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_enable",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:whitelist_enable"
   },
   {
     "id": "whitelist_disable",
@@ -734,7 +756,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "access:whitelist_disable",
     "requires": "Requires the opt-in owner-local Linux Aster Reach native access adapter in the running build; availability is checked at runtime. Source implementation is not native qualification.",
-    "availability": "native-adapter-source"
+    "availability": "native-adapter-source",
+    "operation": "access:whitelist_disable"
   },
   {
     "id": "round_start",
@@ -757,7 +780,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_end",
@@ -780,7 +804,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_restart_normal",
@@ -803,7 +828,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_restart_now",
@@ -826,7 +852,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_delay",
@@ -842,7 +869,10 @@ COMMANDS = json.loads(r'''[
           "type": "integer",
           "description": "Signed non-zero delay adjustment in seconds",
           "minimum": -86400,
-          "maximum": 86400
+          "maximum": 86400,
+          "not": {
+            "const": 0
+          }
         }
       },
       "required": [
@@ -858,7 +888,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_force_preset",
@@ -889,12 +920,13 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_set_preset",
     "label": "Set preset rotation",
-    "description": "Set game preset for finite or ongoing round count and optional decoy prototype.",
+    "description": "Set a native game preset for an optional number of rounds and optional decoy prototype.",
     "engine": "ss14",
     "category": "round",
     "kind": "mutation",
@@ -931,7 +963,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_latejoin",
@@ -961,7 +994,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "round_ready_all",
@@ -991,7 +1025,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_map_select",
@@ -1022,7 +1057,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_map_list",
@@ -1045,7 +1081,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_map_load",
@@ -1083,7 +1120,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_map_save",
@@ -1121,7 +1159,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_grid_save",
@@ -1158,7 +1197,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_maps",
@@ -1181,7 +1221,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_grids",
@@ -1204,7 +1245,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_player_list",
@@ -1227,7 +1269,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_kick",
@@ -1263,7 +1306,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_admin_who",
@@ -1286,7 +1330,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_player_panel",
@@ -1311,13 +1356,15 @@ COMMANDS = json.loads(r'''[
     },
     "native_command": "playerpanel",
     "evidence": [
-      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/PlayerPanelCommand.cs"
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Server/Administration/Commands/PlayerPanelCommand.cs",
+      "https://github.com/michaelchessall/SS14-Persistence/blob/3dae72ba0a83256ee10097a3070ea09d5e63e9b9/Content.Shared/Administration/AdminCommandSyntax.cs"
     ],
     "native_api": null,
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_role_ban",
@@ -1366,7 +1413,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_role_unban",
@@ -1398,7 +1446,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_panic_bunker",
@@ -1428,7 +1477,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_chat_toggle",
@@ -1468,7 +1518,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_announcement",
@@ -1491,7 +1542,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_clock",
@@ -1514,7 +1566,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_network_audit",
@@ -1537,7 +1590,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_memory",
@@ -1560,7 +1614,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_gc",
@@ -1583,7 +1638,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_save_config",
@@ -1606,7 +1662,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "native_safe_shutdown",
@@ -1635,7 +1692,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native game admin authority; no manager dispatch exists.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "byond_compile",
@@ -1667,7 +1725,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "build",
     "requires": "Matching installed BYOND toolchain and stopped managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "build"
   },
   {
     "id": "byond_host",
@@ -1699,7 +1758,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "start",
     "requires": "Compiled artifact and matching installed BYOND runtime.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "start"
   },
   {
     "id": "byond_port",
@@ -1736,7 +1796,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "save",
     "requires": "Stopped managed instance.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "save"
   },
   {
     "id": "byond_goon_start",
@@ -1759,7 +1820,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Goonstation only; in-game host/admin permission.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "byond_goon_map",
@@ -1790,7 +1852,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Goonstation source build; deliberate owner edit and rebuild.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "byond_tg_config",
@@ -1814,7 +1877,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "/tg/ or verified derivative; no universal config mutation.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "byond_tg_data_backup",
@@ -1837,7 +1901,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Stopped or consistent backup; fork-specific data and SQL awareness.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "byond_connect_url",
@@ -1860,7 +1925,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Use observed server host/port and native BYOND client.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "opendream_compile",
@@ -1891,7 +1957,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "build",
     "requires": "Compatible DM source and installed OpenDream compiler.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "build"
   },
   {
     "id": "opendream_host",
@@ -1922,7 +1989,8 @@ COMMANDS = json.loads(r'''[
     "supported": true,
     "typed_operation": "start",
     "requires": "Compiled JSON and installed OpenDream runtime.",
-    "availability": "manager-wired"
+    "availability": "manager-wired",
+    "operation": "start"
   },
   {
     "id": "opendream_connect",
@@ -1945,7 +2013,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Native compatible client; no interchangeability claim.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "opendream_map_settings",
@@ -1969,7 +2038,8 @@ COMMANDS = json.loads(r'''[
     "supported": false,
     "typed_operation": null,
     "requires": "Fork-specific compatible game source and native administrative bridge.",
-    "availability": "documented-only"
+    "availability": "documented-only",
+    "operation": null
   },
   {
     "id": "tgstation_player_panel",

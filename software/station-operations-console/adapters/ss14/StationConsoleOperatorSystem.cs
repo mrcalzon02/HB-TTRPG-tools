@@ -7,10 +7,13 @@ using System.Text;
 using System.Text.Json;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
+using Robust.Server.Player;
 using Robust.Shared.ContentPack;
+using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
 using Robust.Shared.Map;
+using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
 namespace Content.Server._AsterReach.Telemetry;
@@ -26,6 +29,7 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly GameTicker _ticker = default!;
     [Dependency] private readonly IChatManager _chat = default!;
+    [Dependency] private readonly IPlayerManager _players = default!;
 
     private const string Schema = "station-console-operator.v1";
     private const string DirectoryName = ".station-console-operator";
@@ -119,7 +123,7 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
         target_ticks_per_second = _timing.TickRate,
         observed_ticks_per_second = _observedTicksPerSecond,
         request_held = _held,
-        capabilities = new[] { "status", "announce", "pause-lobby", "resume-lobby" },
+        capabilities = new[] { "status", "announce", "pause-lobby", "resume-lobby", "kick" },
         unavailable = new Dictionary<string, string>
         {
             ["end-round"] = "Persistent shift close requires an independently qualified owner continuity path.",
@@ -199,7 +203,7 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
         }
     }
 
-    private sealed record Request(Guid id, string operation, string? message, bool confirm);
+    private sealed record Request(Guid id, string operation, string? message, bool confirm, Guid? accountId);
 
     private Request ParseRequest(JsonElement root)
     {
@@ -210,7 +214,7 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
         {
             if (!keys.Add(prop.Name) || prop.Name is not
                 ("schema" or "pid" or "boot_nonce" or "request_id" or "issued_at_utc" or
-                 "operation" or "message" or "confirm"))
+                 "operation" or "message" or "confirm" or "account_id"))
                 throw new FormatException();
         }
 
@@ -232,7 +236,15 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
             throw new FormatException();
         var message = root.TryGetProperty("message", out var text) ? text.GetString() : null;
         var confirm = root.TryGetProperty("confirm", out var yes) && yes.GetBoolean();
-        return new Request(id, operation, message, confirm);
+        Guid? accountId = null;
+        if (root.TryGetProperty("account_id", out var account))
+        {
+            if (account.ValueKind != JsonValueKind.String ||
+                !Guid.TryParseExact(account.GetString(), "D", out var parsed) || parsed == Guid.Empty)
+                throw new FormatException();
+            accountId = parsed;
+        }
+        return new Request(id, operation, message, confirm, accountId);
     }
 
     private void ProcessOne(string root)
@@ -301,6 +313,7 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
             request_id = request.id.ToString("D"),
             generated_at_utc = UtcNow(),
             operation = request.operation,
+            account_id = request.operation == "kick" ? request.accountId?.ToString("D") : null,
             status,
             detail,
             round_id = _ticker.RoundId,
@@ -313,8 +326,12 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
 
     private (string Status, string Detail) Execute(Request request)
     {
+        if (request.operation != "kick" && request.accountId != null)
+            return ("rejected", "Account ID is accepted only for an exact typed kick operation.");
         switch (request.operation)
         {
+            case "kick":
+                return KickExactSession(request);
             case "status":
                 return ("applied", "Native round state read.");
             case "announce":
@@ -340,6 +357,46 @@ public sealed class StationConsoleOperatorSystem : EntitySystem
             default:
                 return ("rejected", "Unsupported typed operation.");
         }
+    }
+
+    // This uses the same native INetChannel.Disconnect operation as the
+    // server's own BanManager. It creates no ban and changes no access policy.
+    private (string Status, string Detail) KickExactSession(Request request)
+    {
+        if (!request.confirm || request.accountId is not { } account || !ValidMessage(request.message))
+            return ("rejected", "Kick requires explicit confirmation, exact account UUID and a 1–512 character plain-text reason.");
+
+        var user = new NetUserId(account);
+        if (!_players.TryGetSessionById(user, out var session) ||
+            session.UserId != user || session.ClientSide ||
+            session.Status == SessionStatus.Disconnected ||
+            session.Channel is not { } channel || channel.UserId != user || !channel.IsConnected)
+            return ("rejected", "Exact account has no current connected native session.");
+
+        // Reconcile with the actual networked session census. Never use names,
+        // entity IDs, or a stale row; duplicate/ambiguous identity fails closed.
+        var matches = 0;
+        foreach (var item in _players.NetworkedSessions)
+        {
+            if (item.UserId != user || item.ClientSide || item.Status == SessionStatus.Disconnected)
+                continue;
+            if (!ReferenceEquals(item, session) || !ReferenceEquals(item.Channel, channel))
+                return ("rejected", "Account session changed or is ambiguous; no kick dispatched.");
+            matches++;
+        }
+        if (matches != 1 || !channel.IsConnected ||
+            !_players.TryGetSessionById(user, out var current) || !ReferenceEquals(current, session) ||
+            !ReferenceEquals(session.Channel, channel))
+            return ("rejected", "Exact connected account session could not be reconciled.");
+
+        channel.Disconnect(request.message!);
+        // This private receipt proves only what this process directly observes.
+        // A request can dispatch asynchronously; no client receipt or subsequent
+        // persistent leave/return state is inferred, and no automatic retry.
+        Log.Info($"Local station console kick dispatched; request {request.id:D}");
+        return !channel.IsConnected
+            ? ("applied", "Exact native channel reports disconnected; client receipt and session cleanup were not verified.")
+            : ("dispatched", "Exact native channel disconnect requested; no immediate disconnection readback.");
     }
 
     private static bool ValidMessage(string? text)

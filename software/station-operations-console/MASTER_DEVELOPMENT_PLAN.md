@@ -75,3 +75,8 @@ Integrated real process-scoped statistics and 10 live graph views, command catal
 ## 0.1.4 preview checkpoint
 
 Added the 133-record engine/fork command catalogue, fork filter, persistent private bounded graph history, and operator activity receipts with an explicit retained history view. 120 offline tests passed including 21 process/dispatch acceptance cases. Native game adapters remain uncompiled; no live server was restarted. Next: native exact-account kick support, engine/fork capability descriptors, and sanitized diagnostics export. The stable checkpoint remains every tenth patch after actual qualification.
+
+
+## 0.1.5 preview checkpoint
+
+Implemented sanitized diagnostics export, local PID/socket-ownership connectivity classification, an 11-fork × 28-capability source-pinned descriptor manifest, and exact-account native kick source with fresh PID/boot/account-correlated private receipts. Manager and UI expose only typed operations; the native kick is disabled until a compatible server is compiled and opt-in. 150 offline tests passed; no native game or host changed. Next: CSV metrics export and native runtime qualification, followed by further compatible engine management tools.

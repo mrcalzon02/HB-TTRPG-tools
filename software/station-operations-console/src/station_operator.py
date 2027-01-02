@@ -4,7 +4,7 @@ from pathlib import Path
 from station_access import _read,_write,_start,_birth,_now
 
 SCHEMA="station-console-operator.v1"
-OPS={"announce","pause-lobby","resume-lobby"}
+OPS={"announce","pause-lobby","resume-lobby","kick"}
 
 def directory(profile):
     p=Path(profile["data"]).expanduser().absolute()/".station-console-operator";st=p.lstat()
@@ -33,14 +33,22 @@ def status(profile,pid):
         return {"available":True,"pid":pid,"boot_nonce":data["boot_nonce"],"round_id":data.get("round_id"),"run_level":data.get("run_level"),"default_map_id":data.get("default_map_id"),"lobby_paused":data.get("lobby_paused"),"founder_admission_held":data.get("founder_admission_held"),"request_held":data.get("request_held"),"observed_ticks_per_second":tick,"target_ticks_per_second":data.get("target_ticks_per_second"),"capabilities":[x for x in data.get("capabilities",[]) if x in OPS|{"status"}],"unavailable":data.get("unavailable",[]),"generated_at_utc":data.get("generated_at_utc")}
     except (OSError,ValueError,TypeError,KeyError,StopIteration):return unavailable("No fresh native operator status for this process; a compatible opt-in server build is required.")
 
-def request(profile,pid,operation,message=None,confirm=False,timeout=10):
+def request(profile,pid,operation,message=None,confirm=False,timeout=10,account_id=None):
     if operation not in OPS:raise ValueError("Unsupported typed native operator action.")
+    account=None
+    if operation=="kick":
+        if confirm is not True:raise ValueError("Choose the exact account and explicitly submit the kick.")
+        if not isinstance(account_id,str) or not re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",account_id):raise ValueError("Enter the exact hyphenated native account UUID.")
+        parsed=uuid.UUID(account_id)
+        if not parsed.int:raise ValueError("Zero account UUID is invalid.")
+        account=str(parsed)
+    elif account_id is not None:raise ValueError("Account selection is only valid for kick.")
     current=status(profile,pid)
     if not current.get("available"):return current
     if operation not in current.get("capabilities",[]):return unavailable("The actual native adapter does not expose that action.")
     if current.get("request_held"):return unavailable("Native operator mailbox held; reconcile before retrying.")
-    if operation=="announce":
-        if not isinstance(message,str) or not message.strip() or len(message.encode("utf-16-le"))//2>512 or any(ord(c)<32 or 127<=ord(c)<160 for c in message):raise ValueError("Announcement must be 1–512 characters, single-line and control-free.")
+    if operation in ("announce","kick"):
+        if not isinstance(message,str) or not message.strip() or len(message.encode("utf-16-le"))//2>512 or any(ord(c)<32 or 127<=ord(c)<160 or c=="\ufffd" for c in message):raise ValueError("Announcement or kick reason must be 1–512 characters, single-line and control-free.")
     else:message=None
     if operation in ("pause-lobby","resume-lobby") and (current.get("run_level")!="PreRoundLobby" or current.get("founder_admission_held")):
         return unavailable("Native pre-round lobby must be active and not held.")
@@ -53,8 +61,13 @@ def request(profile,pid,operation,message=None,confirm=False,timeout=10):
         except BlockingIOError:return unavailable("An operator request is in progress.")
         if req.exists() or req.is_symlink() or (p/"processing.json").exists():
             return unavailable("A prior native operator request is pending/held. Do not replay.")
+        fresh=status(profile,pid)
+        if not fresh.get("available") or fresh.get("boot_nonce")!=current["boot_nonce"] or _start(pid)!=start or fresh.get("request_held") or operation not in fresh.get("capabilities",[]):return unavailable("Native operator identity or availability changed; no request submitted.")
+        if operation in ("pause-lobby","resume-lobby") and (fresh.get("run_level")!="PreRoundLobby" or fresh.get("founder_admission_held")):return unavailable("Native pre-round lobby changed; no request submitted.")
         timestamp=_now().strftime("%Y-%m-%dT%H:%M:%S.%f")+"0+00:00"
-        _write(req,{"schema":SCHEMA,"pid":pid,"boot_nonce":current["boot_nonce"],"request_id":nonce,"issued_at_utc":timestamp,"operation":operation,"message":message,"confirm":bool(confirm)})
+        payload={"schema":SCHEMA,"pid":pid,"boot_nonce":current["boot_nonce"],"request_id":nonce,"issued_at_utc":timestamp,"operation":operation,"message":message,"confirm":bool(confirm)}
+        if account is not None:payload["account_id"]=account
+        _write(req,payload)
         deadline=time.monotonic()+timeout
         while time.monotonic()<deadline:
             if _start(pid)!=start:return unavailable("Server restarted; operation outcome unknown.")
@@ -62,10 +75,15 @@ def request(profile,pid,operation,message=None,confirm=False,timeout=10):
                 try:r=_read(resp)
                 except (OSError,ValueError):r={}
                 if r.get("schema")==SCHEMA and r.get("pid")==pid and r.get("boot_nonce")==current["boot_nonce"] and r.get("request_id")==nonce and r.get("operation")==operation:
-                    if not 0<=(_now()-_when(r.get("generated_at_utc"))).total_seconds()<=30:return unavailable("Stale native operator receipt; outcome unknown.")
+                    try:
+                        when=_when(r.get("generated_at_utc"))
+                        if not 0<=(_now()-when).total_seconds()<=30:return unavailable("Stale native operator receipt; outcome unknown.")
+                        if account is not None and (not re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",str(r.get("account_id"))) or str(uuid.UUID(str(r.get("account_id"))))!=account):return unavailable("Native kick receipt account mismatch; outcome unknown.")
+                        if account is None and r.get("account_id") is not None:return unavailable("Unexpected native receipt account; outcome unknown.")
+                    except (ValueError,TypeError,AttributeError):return unavailable("Malformed native operator receipt; outcome unknown.")
                     result=r.get("status")
                     if result not in ("applied","dispatched","rejected","error"):return unavailable("Invalid native result; outcome unknown.")
-                    return {"available":True,"ok":result in ("applied","dispatched"),"status":result,"message":str(r.get("detail",""))[:1024],"round_id":r.get("round_id"),"run_level":r.get("run_level")}
+                    return {"available":True,"ok":result in ("applied","dispatched"),"status":result,"message":str(r.get("detail",""))[:1024],"round_id":r.get("round_id"),"run_level":r.get("run_level"),**({"account_id":account} if account is not None else {})}
             time.sleep(.2)
         try:
             if _read(req).get("request_id")==nonce:req.unlink()

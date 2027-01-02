@@ -39,7 +39,7 @@ _OPERATIONS=frozenset({
     "start","stop","restart","save-profile","remove-profile","create-profile",
     "acquire","build","backup","verify-backup","restore","pin-backup","unpin-backup",
     "retention-preview","retention-apply","cleanup","announce","pause-lobby","resume-lobby",
-    "operator-announce","operator-pause-lobby","operator-resume-lobby","operator-status",
+    "operator-kick","operator-announce","operator-pause-lobby","operator-resume-lobby","operator-status",
     "connectivity-check","launch-client","install","update","map-select",
     "export-config","import-config","runtime-select","native-request","save","delete-profile","profile-save",
     "download","install-release","acquisition","backup-verify","backup-pin","backup-retention","retention-plan",

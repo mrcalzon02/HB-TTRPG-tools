@@ -1,48 +1,48 @@
 {
   "schema": "station-console-development-track.v1",
-  "updated_at_utc": "2027-01-02T01:37:15.946Z",
+  "updated_at_utc": "2027-01-02T01:42:35.106Z",
   "architect": "Rook",
   "version_track": "Independent semantic releases; tenth patch stable milestone after native qualification",
-  "current_release": "0.1.4-preview",
-  "active_target": "Native moderation, engine-specific capabilities, sanitized operator diagnostics",
+  "current_release": "0.1.5-preview",
+  "active_target": "Native moderation/connection qualification; CSV metrics export",
   "lanes": {
     "B27": {
-      "completed": "133 catalogue records; five offline tests passed",
-      "active": "Native fork capability descriptor manifest",
-      "next": "Integrate exact source and tests",
-      "status": "active"
-    },
-    "B29": {
-      "completed": "Durable bounded metrics history; 11 tests passed",
-      "active": "Completed",
-      "next": "Further live metrics UX and qualified sample capture",
+      "completed": "11×28 fork capabilities and corrected 133-record catalogue; tests passed",
+      "active": "Complete",
+      "next": "Native runtime requirement alignment for next compatible forks",
       "status": "completed"
     },
+    "B29": {
+      "completed": "Persistent graph history passed; standalone CSV source authored",
+      "active": "CSV fixture and integration",
+      "next": "Validate bounded export and summary",
+      "status": "active"
+    },
     "B38": {
-      "completed": "Fork filters, activity tab, persistence status integrated; JS passed",
-      "active": "Completed",
-      "next": "Diagnostics and moderation UI when backend ready",
+      "completed": "Diagnostics export and fork capability UI; JavaScript parse passed",
+      "active": "Complete",
+      "next": "CSV export and further operator controls",
       "status": "completed"
     },
     "B43": {
-      "completed": "Native private access/operator source held comp83",
-      "active": "Exact-account native kick adapter source",
-      "next": "Review and integrate only after actual matching native compile",
+      "completed": "Native exact-account kick source held comp84; no native build",
+      "active": "Native compile and real runtime qualification pending",
+      "next": "Verify compatible server when authorized/idle",
       "status": "active"
     },
     "B44": {
-      "completed": "21 process/dispatch acceptance cases passed",
-      "active": "Completed",
-      "next": "Independent native adapter review and actual acceptance when available",
+      "completed": "13 native-kick protocol cases passed offline",
+      "active": "Complete",
+      "next": "Review next integration and qualify native operation",
       "status": "completed"
     },
     "B46": {
-      "completed": "Operator activity logging integrated; seven tests passed",
-      "active": "Sanitized diagnostics export",
-      "next": "Integrate export and tests",
-      "status": "active"
+      "completed": "Sanitized diagnostics and listener ownership classification; 12 offline tests passed",
+      "active": "Complete",
+      "next": "Further operator diagnostics and recovery features",
+      "status": "completed"
     }
   },
   "native_launch_qualification": "Pending compatible native build and actual owner operation; no host changed",
-  "completed_release": "15 packaged modules; 120 offline tests; persistent graph history, 133 reference records, operator activity receipts and fork scope UI"
+  "completed_release": "18 packaged modules; 150 offline tests; 11 fork capability descriptors, typed native kick source, sanitized diagnostics and local listener checks"
 }
