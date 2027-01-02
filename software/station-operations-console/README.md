@@ -4,7 +4,7 @@ A local Linux desktop hosting and acquisition manager for **Space Station 14**, 
 
 ## Download and install
 
-[Download the executable Python archive](https://raw.githubusercontent.com/mrcalzon02/HB-TTRPG-tools/main/software/station-operations-console/station_operations_console.pyz) (63,798 bytes).
+[Download the executable Python archive](https://raw.githubusercontent.com/mrcalzon02/HB-TTRPG-tools/main/software/station-operations-console/station_operations_console.pyz) (66,387 bytes).
 
 Requirements: Linux with Python 3.11 or later, a desktop browser, and a working normal-user systemd session. Run as your desktop user, not root:
 
@@ -12,7 +12,7 @@ Requirements: Linux with Python 3.11 or later, a desktop browser, and a working 
 python3 ~/Downloads/station_operations_console.pyz --install
 ```
 
-Open **Station Operations Console** from the desktop or Applications. The console binds only to loopback; it does not open firewall or router ports. It does not install game engines automatically.
+Open **Station Operations Console** from the desktop or Applications. Re-running the installer replaces only a matching previous console process; running game services are not stopped. The console detects existing same-user SS14 processes, resolves their actual runtime, config and save directory, and creates a detected profile when those are identifiable. The console binds only to loopback; it does not open firewall or router ports. It does not install game engines automatically.
 
 ## Features
 
@@ -41,4 +41,4 @@ The checked-in package's SHA-256 is in [SHA256SUMS](SHA256SUMS). A repackage may
 
 ## Verification
 
-The seven packaged modules passed Python syntax and import checks, the ZIP application's help entry ran, and five offline acquisition tests passed. Native server operation on each supported fork and its dependencies has not yet been independently qualified. This is a local hosting development preview, not a claim that every SS13 fork builds or runs unchanged.
+The seven packaged modules passed Python syntax and import checks, the ZIP application's help entry ran, and five offline acquisition tests and an external-process discovery fixture passed. Native server operation on each supported fork and its dependencies has not yet been independently qualified. This is a local hosting development preview, not a claim that every SS13 fork builds or runs unchanged.

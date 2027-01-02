@@ -264,21 +264,117 @@ def profile_from_acquired(project,result):
         pp=load();pp.setdefault(key,p);save_all(pp)
     return key
 
-def external_ss14(p):
-    # Only exact owner-managed SS14 command lines, never infer from port or process name.
+def arg_value(argv,flag):
+    for i,a in enumerate(argv):
+        if a==flag and i+1<len(argv):return argv[i+1]
+        if a.startswith(flag+"="):return a.split("=",1)[1]
+    return None
+
+_OBS_CACHE=(0.0,[])
+_OBS_MUTEX=threading.Lock()
+def observed_ss14(fresh=False):
+    """Discover real same-owner servers independently of any manager profile."""
+    global _OBS_CACHE
+    with _OBS_MUTEX:
+        if not fresh and time.monotonic()-_OBS_CACHE[0]<1.2:return _OBS_CACHE[1]
+        roots=[path(p["runtime"]) for p in load().values()]
+        roots += [p.resolve() for p in LEGACY.glob("*") if p.is_dir()]
+        roots += [p.resolve() for p in INSTALLS.glob("*/payload") if p.is_dir()]
+        try:socket_lines=run("ss","-H","-lntup",timeout=3).stdout.splitlines()
+        except (OSError,subprocess.SubprocessError):socket_lines=[]
+        ports={}
+        for line in socket_lines:
+            f=line.split()
+            if len(f)<5:continue
+            try:n=int(f[4].rsplit(":",1)[-1])
+            except (ValueError,IndexError):continue
+            for pid in re.findall(r"\bpid=(\d+)",line):
+                ports.setdefault(int(pid),[]).append((f[0].lower(),n,f[4]))
+        names={"content.server","content.server.dll","robust.server","robust.server.dll"}
+        found=[]
+        for proc in Path("/proc").glob("[0-9]*"):
+            try:
+                if proc.stat().st_uid!=os.getuid():continue
+                ident=ops.process_identity(int(proc.name))
+                if not ident or ident["uid"]!=os.getuid() or not ident["cwd"]:continue
+                argv=ident["argv"];cwd=Path(ident["cwd"])
+                if not argv or any("opendream.json_path" in a for a in argv):continue
+                # dotnet <assembly> and self-contained server apphost, absolute or relative.
+                raw=next((a for a in argv[:6] if Path(a).name.casefold() in names),None)
+                if not raw and ident.get("exe") and Path(ident["exe"]).name.casefold() in names:raw=ident["exe"]
+                if not raw:continue
+                entry=(cwd/raw).resolve()
+                if not entry.is_file():continue
+                configarg=arg_value(argv,"--config-file")
+                config=(cwd/configarg).resolve() if configarg else None
+                candidates=[r for r in roots if entry.is_relative_to(r)]
+                if config and entry.is_relative_to(config.parent):candidates.append(config.parent)
+                if (cwd/"Resources").is_dir() and entry.is_relative_to(cwd):candidates.append(cwd)
+                if candidates:runtime=max(candidates,key=lambda r:len(r.parts))
+                elif entry.parent.name=="Content.Server" and entry.parent.parent.name=="bin":
+                    runtime=entry.parent.parent.parent
+                else:runtime=entry.parent
+                if runtime.name=="source" and (runtime.parent/"sdk").is_dir():runtime=runtime.parent
+                if not config:
+                    config=next((p for p in (runtime/"server_config.toml",cwd/"server_config.toml",entry.parent/"server_config.toml") if p.is_file()),None)
+                c={}
+                if config and config.is_file():
+                    try:c=tomllib.loads(config.read_text())
+                    except (OSError,ValueError):pass
+                dataarg=arg_value(argv,"--data-dir")
+                data=str((cwd/dataarg).resolve()) if dataarg else None
+                # No DATA cookie or filename heuristic is used for adoption.
+                net=c.get("net",{});st=c.get("status",{});g=c.get("game",{});a=c.get("auth",{})
+                override={}
+                for i,val in enumerate(argv):
+                    cv=argv[i+1] if val=="--cvar" and i+1<len(argv) else val.removeprefix("--cvar=") if val.startswith("--cvar=") else None
+                    if cv and "=" in cv:k,v=cv.split("=",1);override[k]=v
+                def number(v):
+                    try:n=int(v);return n if 1<=n<=65535 else None
+                    except (ValueError,TypeError):return None
+                configured_game=number(override.get("net.port",net.get("port")))
+                bind=str(override.get("net.bindto",net.get("bindto","127.0.0.1")))
+                status_bind=str(override.get("status.bind",st.get("bind","")))
+                configured_status=number(status_bind.rsplit(":",1)[-1]) if ":" in status_bind else None
+                sockets=ports.get(ident["pid"],[])
+                udp=sorted({n for proto,n,_ in sockets if proto.startswith("udp")})
+                tcp=sorted({n for proto,n,_ in sockets if proto.startswith("tcp")})
+                game_port=configured_game if configured_game in udp or not udp else udp[0] if len(udp)==1 else None
+                http_port=configured_status if configured_status in tcp or not tcp else tcp[0] if len(tcp)==1 else None
+                if game_port is None and len(udp)==1:game_port=udp[0]
+                if http_port is None and len(tcp)==1:http_port=tcp[0]
+                found.append({"pid":ident["pid"],"start_ticks":ident["start_ticks"],"engine":"ss14",
+                    "runtime":str(runtime),"entry":str(entry),"data":data,"config":str(config) if config else None,
+                    "port":game_port,"status_port":http_port,"bind":bind,"name":g.get("hostname") or "Detected SS14",
+                    "map":g.get("map",""),"preset":g.get("defaultpreset",""),"auth":a.get("mode",1),
+                    "whitelist":c.get("whitelist",{}).get("enabled",False),"advertise":c.get("hub",{}).get("advertise",False),
+                    "persistence":g.get("usepersistence",False),"autosave":g.get("autosaveenabled",False),
+                    "pause":g.get("auto_pause_empty",False),"rotation":g.get("map_rotation",False),
+                    "connect":st.get("connectaddress",""),"udp_ports":udp,"tcp_ports":tcp})
+            except (OSError,ValueError,TypeError,IndexError):continue
+        _OBS_CACHE=(time.monotonic(),found);return found
+
+def external_ss14(p,fresh=False):
     if p.get("engine","ss14")!="ss14":return []
-    try:d,src,entry,exe,cfg=ss14_layout(p)
-    except ValueError:return []
-    found=[]
-    for proc in Path("/proc").glob("[0-9]*"):
+    runtime=path(p["runtime"]);data=path(p["data"])
+    return [r["pid"] for r in observed_ss14(fresh) if r["data"] and path(r["runtime"])==runtime and path(r["data"])==data]
+
+def adopt_observed(pp,records):
+    """Register real, fully scoped running installations; incomplete rows stay visible but unmanaged."""
+    changed=False
+    for r in records:
+        if not r["data"] or not r["port"] or not r["status_port"]:continue
+        if r["port"]<1024 or r["status_port"]<1024:continue
+        if any(p.get("engine","ss14")=="ss14" and path(p["runtime"])==path(r["runtime"]) and path(p["data"])==path(r["data"]) for p in pp.values()):continue
         try:
-            if proc.stat().st_uid!=os.getuid():continue
-            args=proc.joinpath("cmdline").read_bytes().decode(errors="replace").split("\0")
-            if str(entry) not in args:continue
-            i=args.index("--data-dir")
-            if path(args[i+1])==path(p["data"]):found.append(int(proc.name))
-        except (OSError,ValueError,IndexError):continue
-    return found
+            p=normalize({**r,"name":r["name"]+" (detected)","cpus":0,"memory":0})
+            # Remove volatile process evidence from stored configuration.
+            for field in ("pid","start_ticks","udp_ports","tcp_ports","config"):p.pop(field,None)
+            key="detected-"+hashlib.sha256((p["runtime"]+"\0"+p["data"]).encode()).hexdigest()[:16]
+            pp[key]=p;changed=True
+        except (ValueError,TypeError,OSError):continue
+    if changed:save_all(pp)
+    return pp
 
 def info(key,p):
     try:
@@ -288,7 +384,9 @@ def info(key,p):
     except (OSError,ValueError,subprocess.SubprocessError): vals={};pid=0
     if pid<=0:
         ext=external_ss14(p)
-        if len(ext)==1:pid=ext[0];vals["ActiveState"]="active";vals["external"]=True
+        if len(ext)==1:
+            pid=ext[0];vals["ActiveState"]="active";vals["external"]=True
+            vals["observed"]=next((r for r in observed_ss14() if r["pid"]==pid),None)
         elif len(ext)>1:vals["ambiguous"]=True
     return pid or None,vals
 
@@ -346,7 +444,9 @@ def stop(key,p):
     if meta.get("ambiguous"):raise ValueError("Multiple exact external processes; stop from their original terminal.")
     if not pid:return "Already stopped."
     if meta.get("external"):
-        if pid not in external_ss14(p):raise ValueError("External process changed; refresh.")
+        before=next((r for r in observed_ss14(True) if r["pid"]==pid and r["data"] and path(r["runtime"])==path(p["runtime"]) and path(r["data"])==path(p["data"])),None)
+        ident=ops.process_identity(pid)
+        if not before or not ident or ident["start_ticks"]!=before["start_ticks"]:raise ValueError("External process changed; refresh.")
         os.kill(pid,signal.SIGTERM)
     else:
         r=run("systemctl","--user","stop","--no-block",unit(key))
@@ -383,15 +483,18 @@ def job(action,label,fn):
     return {"job_id":jid,"message":action+" started: "+label}
 
 def snapshot():
-    with MUTEX:pp=load();jobs={k:dict(v) for k,v in JOBS.items()}
+    records=observed_ss14(True)
+    with MUTEX:pp=adopt_observed(load(),records);jobs={k:dict(v) for k,v in JOBS.items()}
     ls=ops.listeners();rows={}
     for key,p in pp.items():
-        pid,meta=info(key,p);st=status(p) if pid else None;ps=ops.process_stats(pid) if pid else {}
+        pid,meta=info(key,p);actual=next((r for r in records if r["pid"]==pid),None);effective={**p,**{k:actual[k] for k in ("port","status_port","bind") if actual.get(k)}} if actual else p
+        st=status(effective) if pid and effective.get("status_port") else None;ps=ops.process_stats(pid) if pid else {}
         rows[key]={"pid":pid,"running":bool(pid),"status":st,"cpu":ps.get("cpu"),"ram":ps.get("ram"),
-                   "udp":port_busy(p["port"],"udp",ls),"tcp":port_busy(p["port"] if p["engine"]=="byond" else p["status_port"],"tcp",ls),
+                   "udp":port_busy(effective["port"],"udp",ls),"tcp":port_busy(effective["port"] if p["engine"]=="byond" else effective["status_port"],"tcp",ls),
+                   "actual_port":effective["port"],"actual_status_port":effective["status_port"],
                    "service":meta,"ambiguous":bool(meta.get("ambiguous"))}
     return {"profiles":pp,"instances":rows,"host":ops.host_stats(),"services":ops.services(),"listeners":ls,
-        "processes":[{"pid":v["pid"],"profile":k,"data":pp[k]["data"]} for k,v in rows.items() if v["pid"]],"jobs":jobs}
+        "processes":records+[{"pid":v["pid"],"profile":k,"engine":pp[k]["engine"],"name":pp[k]["name"],"data":pp[k]["data"]} for k,v in rows.items() if v["pid"] and not any(r["pid"]==v["pid"] for r in records)],"jobs":jobs}
 
 def api(action,data):
     if action=="snapshot":return snapshot()
@@ -491,6 +594,41 @@ def install():
             except OSError:pass
     print("Installed Station Operations Console.",flush=True)
 
+def replace_running_console():
+    """When explicitly installing, restart only the prior console, never game processes."""
+    lockpath=str(STATE/"manager.lock")
+    holders=[]
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            pid=int(proc.name)
+            if pid==os.getpid() or proc.stat().st_uid!=os.getuid():continue
+            if not any(os.readlink(fd)==lockpath for fd in (proc/"fd").iterdir()):continue
+            ident=ops.process_identity(pid)
+            if ident and any(re.fullmatch(r"station_operations_console(?: ?\(\d+\))?\.pyz",Path(a).name) for a in ident["argv"]):
+                holders.append(ident)
+        except (OSError,ValueError,TypeError):continue
+    if len(holders)!=1:return False
+    # Do not interrupt known ongoing acquisition/build work.
+    try:
+        url=(STATE/"session").read_text().strip();u=urllib.parse.urlsplit(url)
+        if u.hostname=="127.0.0.1" and u.scheme=="http":
+            token=urllib.parse.parse_qs(u.query).get("token",[""])[0]
+            endpoint=f"http://127.0.0.1:{u.port}/api/snapshot"
+            req=urllib.request.Request(endpoint,data=b"{}",headers={"Content-Type":"application/json","X-Aster-Token":token},method="POST")
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req,timeout=5) as response:
+                old=json.loads(response.read(2*1024*1024))
+            if any(j.get("state")=="running" for j in old.get("jobs",{}).values()):
+                print("A console job is running; finish it, then rerun the installer.",flush=True);return False
+    except Exception:
+        pass
+    ident=holders[0];now=ops.process_identity(ident["pid"])
+    if not now or now["uid"]!=ident["uid"] or now["start_ticks"]!=ident["start_ticks"]:return False
+    os.kill(ident["pid"],signal.SIGTERM)
+    for _ in range(50):
+        try:fcntl.flock(LOCK,fcntl.LOCK_EX|fcntl.LOCK_NB);return True
+        except BlockingIOError:time.sleep(.2)
+    return False
+
 def main():
     global LOCK
     if os.getuid()==0:raise SystemExit("Run as the desktop user, not root.")
@@ -500,7 +638,8 @@ def main():
     LOCK=(STATE/"manager.lock").open("a")
     try:fcntl.flock(LOCK,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError:
-        webbrowser.open((STATE/"session").read_text().strip());return
+        if not (args.install and replace_running_console()):
+            webbrowser.open((STATE/"session").read_text().strip());return
     if not PROFILES.exists():
         pp={}
         if (OLD/"profiles.json").is_file():

@@ -1,14 +1,14 @@
 {
   "schema": "station-operations-console-release.v1",
-  "version": "0.1.0-preview",
+  "version": "0.1.1-preview",
   "application": "station_operations_console.pyz",
-  "bytes": 63798,
-  "sha256": "0aff9f0dcfaf6d1357edad10b5678f87741154ea73506f44676b335b880740ec",
-  "git_blob": "c729064e0b8af8a177ed3948d73d50b8bc10740e",
+  "bytes": 66387,
+  "sha256": "e9adbccc19a961949e110bbc88772dc9fd8b321d8c957297511b5055fb0eeb30",
+  "git_blob": "cb325962dbc69d6d6f8687d7991b02bd179570cd",
   "source": [
     {
       "path": "software/station-operations-console/src/__main__.py",
-      "git_blob": "ffd00313c75399609d469daec190c985d5eb7386"
+      "git_blob": "6bd5540a9f798f826a934129d359524249c785f5"
     },
     {
       "path": "software/station-operations-console/src/station_catalog.py",
@@ -32,7 +32,7 @@
     },
     {
       "path": "software/station-operations-console/src/station_ui.py",
-      "git_blob": "b01b6ccf47bd554f68a79b7239b5486eb6e5626b"
+      "git_blob": "59017052a8c69db8331891b854ae5ee3d44c5338"
     },
     {
       "path": "software/station-operations-console/tests/test_station_acquisition.py",
@@ -42,6 +42,7 @@
   "qualification": {
     "python_modules": 7,
     "offline_acquisition_checks_passed": 5,
-    "native_engine_hosting_verified": false
+    "native_engine_hosting_verified": false,
+    "external_process_discovery_fixture": true
   }
 }

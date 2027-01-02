@@ -349,9 +349,9 @@ function renderSelected(){
   let listenUdp=own(i,"udp")?(i.udp?"Listening":"Not listening"):"—";
   let listenTcp=own(i,"tcp")?(i.tcp?"Listening":"Not listening"):"—";
   const ss14=engineKey(p.engine)==="ss14";
-  metrics("live",[["Server process",status],["Players",fmt(s.players??i.players)],["Current map",fmt(s.map??i.map)],["Process ID",fmt(i.pid)],["Process CPU",fmt(i.cpu,"%")],["Process RAM",fmt(i.ram??i.rss_mib," MiB")],[ss14?"Game UDP":"UDP listener",listenUdp],[ss14?"Launcher/status TCP":"Game TCP",listenTcp]]);
+  metrics("live",[["Server process",status],["Players",fmt(s.players??i.players)],["Current map",fmt(s.map??i.map)],["Process ID",fmt(i.pid)],["Process CPU",fmt(i.cpu,"%")],["Process RAM",fmt(i.ram??i.rss_mib," MiB")],[ss14?"Game UDP":"UDP listener",listenUdp],[ss14?"Launcher/status TCP":"Game TCP",listenTcp],["Actual game port",fmt(i.actual_port??p.port)],["Actual status port",fmt(i.actual_status_port??p.status_port)]]);
  }else E("live").replaceChildren(el("div","No saved server selected.","empty"));
- const connection=address(p);
+ const connection=p?address({...p,port:i.actual_port??p.port,status_port:i.actual_status_port??p.status_port}):address(p);
  E("copy-address").hidden=!connection;
  E("connect-link").hidden=!connection||engineKey(p.engine)==="opendream";
  if(connection&&engineKey(p.engine)!=="opendream"){
@@ -371,7 +371,7 @@ function renderHost(){
  const listeners=state.snapshot.listeners;
  E("listeners").textContent=Array.isArray(listeners)?listeners.map(l=>typeof l==="string"?l:JSON.stringify(l)).join("\n")||"No listening ports reported.":typeof listeners==="string"?listeners:"No data received.";
  const processes=array(state.snapshot.processes).filter(p=>!/(^|[-_. ])lci(?:[-_. ]|$)/i.test(typeof p==="string"?p.split(/\s+/)[0]:String(p.name||p.engine||"")));
- E("processes").textContent=processes.length?processes.map(p=>typeof p==="string"?p:[fmt(p.pid),labelEngine(p.engine),p.name||p.entry||p.dll||"",p.data||p.runtime||""].filter(Boolean).join("  ")).join("\n"):"No matching game process reported.";
+ E("processes").textContent=processes.length?processes.map(p=>typeof p==="string"?p:[fmt(p.pid),labelEngine(p.engine),p.name||p.entry||p.dll||"",p.data||p.runtime||"",p.port?"game :"+p.port:"",p.status_port?"status :"+p.status_port:""].filter(Boolean).join("  ")).join("\n"):"No matching game process reported.";
  if(filled(state.snapshot.cleanup_policy))E("cleanup-policy").textContent=typeof state.snapshot.cleanup_policy==="string"?state.snapshot.cleanup_policy:JSON.stringify(state.snapshot.cleanup_policy);
 }
 function jobStatus(j){return String(j.status||j.state||"unknown")}
@@ -402,7 +402,7 @@ async function refresh(){
   const snapshot=await api("snapshot");
   state.snapshot=snapshot;state.profiles=object(snapshot.profiles);state.instances=object(snapshot.instances);
   const status=E("dashboard-status");status.textContent="Local console connected";status.className="pill ok";
-  if(!state.selected&&!state.draft&&Object.keys(state.profiles).length){selectProfile(Object.keys(state.profiles)[0])}
+  if(!state.selected&&!state.draft&&Object.keys(state.profiles).length){selectProfile(Object.keys(state.profiles).find(k=>isRunning(state.instances[k]||{}))||Object.keys(state.profiles)[0])}
   renderProfiles();renderSelected();renderHost();renderJobs();
  }catch(error){
   const status=E("dashboard-status");status.textContent="Connection interrupted";status.className="pill bad";
