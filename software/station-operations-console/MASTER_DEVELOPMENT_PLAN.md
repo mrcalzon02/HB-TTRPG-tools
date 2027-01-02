@@ -65,3 +65,8 @@ Initial downloadable preview includes local profiles, native launch adapters, ni
 ## Completion rule
 
 A feature is done when the operator can actually perform the intended action through the Console on the supported engine, its observable effect is correct, failure/rollback behavior is practical, and the matching guide text is accurate. Complete work is recorded against the exact source/package version, native environment, result and remaining blocker. A broad source index or feature count alone is not completion.
+
+
+## 0.1.3 preview checkpoint
+
+Integrated real process-scoped statistics and 10 live graph views, command catalogue with typed manager operations, native private SS14 access and operator adapter sources, exact map selection, resumable acquisition, verified backup/restore and selected retention. 76 offline tests pass; native compile and actual server/player/permission operation are outstanding. Next scope: durable graph history, fork-specific command coverage (133 source-evidenced catalogue records already authored, separate integration), activity receipts and process acceptance checks. No game restart or deployment by this release.

@@ -21,6 +21,7 @@ import ipaddress
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 
@@ -82,10 +83,18 @@ def _entry(profile, root):
 
 def _args(profile, key="args"):
     value = _get(profile, key, [])
-    if value is None:
+    if value is None or value == "":
         return []
+    if isinstance(value, str):
+        # Current Station Operations Console profile normalization stores
+        # quoted argument text. Split it into literal argv; never invoke a
+        # shell. Subsequent engine option checks still enforce managed paths.
+        try:
+            value = shlex.split(value, posix=True)
+        except ValueError as exc:
+            raise ValueError(f"Invalid quoting in {key}") from exc
     if not isinstance(value, (list, tuple)):
-        raise ValueError(f"{key} must be an argument list, not a shell command")
+        raise ValueError(f"{key} must be an argument list or quoted argument text, not a shell command")
     return [_text(x, "argument") for x in value]
 
 
@@ -113,7 +122,7 @@ def _is_candidate(p, kind):
 def _find(kind, root=None, explicit=None):
     names = _COMPILER if kind == "compiler" else _SERVER
     directories = []
-    if explicit is not None:
+    if explicit not in (None, ""):
         p = _resolve_path(explicit, root or Path.cwd(), "OpenDream executable")
         if _kind(p) is None or not _is_candidate(p, _kind(p)):
             raise ValueError(f"Not a usable local OpenDream compiler/server executable: {p}")

@@ -75,6 +75,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
 [hidden]{display:none!important}
 @media(max-width:1100px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{grid-template-columns:250px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){header{padding:13px 14px}nav{padding:0 14px;gap:13px}.shell{padding:12px;grid-template-columns:1fr}.cardgrid{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.twothirds{grid-column:1/-1}h1{font-size:19px}}
+.chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chartcard{padding:11px;border:1px solid var(--border);background:var(--surface2);border-radius:8px;min-width:0}.chartcard h3{margin:0 0 5px}.chartcard canvas{display:block;width:100%;height:165px;background:#0c1420;border-radius:5px}.chartcard small{display:block;margin-top:6px;overflow-wrap:anywhere}
+.commandgroup{border:1px solid var(--border);border-radius:8px;background:var(--surface2);padding:10px;margin:10px 0}.commandgroup>summary{font-weight:650;cursor:pointer;padding:7px}.commandcard{border-top:1px solid var(--border);padding:13px 8px;overflow-wrap:anywhere}.commandcard:first-of-type{margin-top:5px}.commandcard .banner{margin-bottom:6px}.commandcard p{margin:6px 0}.commandcard small{display:block;margin:5px 0}
+@media(max-width:760px){.chartgrid{grid-template-columns:1fr}nav{flex-wrap:wrap;gap:8px}}
 </style>
 </head>
 <body>
@@ -89,6 +92,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
   <button id="nav-servers" class="active" data-view="servers">Servers</button>
   <button id="nav-projects" data-view="projects">Projects &amp; releases</button>
   <button id="nav-maps" data-view="maps">Maps</button>
+  <button id="nav-backups" data-view="backups">Backup &amp; recovery</button>
+  <button id="nav-access" data-view="access">Access control</button>
+  <button id="nav-stats" data-view="stats">Statistics</button>
+  <button id="nav-commands" data-view="commands">Commands</button>
   <button id="nav-operations" data-view="operations">Operations &amp; jobs</button>
 </nav>
 <main class="shell">
@@ -118,12 +125,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
           <button id="stop" class="danger">Stop</button>
           <button id="restart">Restart</button>
           <button id="build">Build</button>
+          <button id="diagnostics" class="minor">Diagnostics</button>
           <button id="save" class="minor">Save profile</button>
           <a id="connect-link" hidden>Connect</a>
           <button id="copy-address" class="minor" hidden>Copy address</button>
         </div>
         <div id="live" class="metrics" aria-live="polite"></div>
         <div class="hint" id="profile-hint">Build and Host act on the saved profile. Status is observed independently of the command result.</div>
+        <pre id="diagnostics-result" hidden aria-label="Server connectivity and configuration diagnostics"></pre>
       </section>
       <section class="panel" id="configuration">
         <h2>Profile configuration</h2>
@@ -155,7 +164,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
             <label>CPU core limit (0 = unrestricted)<input type="number" id="cpus" min="0" step="1"></label>
             <label>RAM limit MiB (0 = unrestricted)<input type="number" id="memory" min="0" step="1"></label>
           </div>
-          <small>Port listening and recorded server status are local observations. The console does not configure your router, change firewall rules or prove Internet reachability.</small>
+          <label class="wide" style="margin:8px 0"><input type="checkbox" id="admin_control">Enable private local native administrator control on next start (supported runtimes only)</label>
+          <label class="wide" style="margin:8px 0"><input type="checkbox" id="operator_control">Enable native operator actions and measured tick-rate feed on next start (supported runtimes only)</label>
+          <small>This opt-in enables the console's typed native access-control operations where installed and supported. It is not a public administrator service. Port listening and recorded server status are local observations; the console does not configure your router, change firewall rules or prove Internet reachability.</small>
         </fieldset>
         <fieldset id="ss14-config" class="fieldgroup"><legend>SS14 start conditions</legend>
           <div class="grid">
@@ -178,8 +189,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
         </form>
       </section>
       <section class="panel">
-        <div class="banner"><h2>Selected server log</h2><div class="row"><button id="logs" class="minor">Refresh log</button><button id="copy-log" class="minor">Copy</button></div></div>
-        <pre id="log">Select a profile and refresh its log.</pre>
+        <div class="banner"><div><h2>Selected server log</h2><small id="log-count">No log loaded.</small></div><div class="row"><button id="logs" class="minor">Refresh log</button><button id="copy-log" class="minor">Copy displayed</button><button id="download-log" class="minor">Download displayed</button></div></div>
+        <div class="grid">
+          <label class="twothirds">Filter text (case-insensitive)<input id="log-filter" placeholder="Find log lines…" autocomplete="off"></label>
+          <label>Severity<select id="log-severity"><option value="all">Any severity</option><option value="trace">Trace / debug</option><option value="info">Info</option><option value="warn">Warning</option><option value="error">Error / fatal</option><option value="unknown">Unclassified</option></select></label>
+        </div>
+        <div class="row"><button id="log-clear-filter" class="minor">Clear filters</button><small>Only explicitly labeled severity is classified; all other lines remain unclassified.</small></div>
+        <pre id="log" aria-label="Filtered server log">Select a profile and refresh its log.</pre>
       </section>
     </section>
     <section id="view-projects" hidden>
@@ -230,9 +246,129 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
       <p id="map-caption" class="hint">Schematic terrain and reported locations, not native sprite art. Choose the map-world overview or a loaded grid. World geometry is drawn only from reported transforms.</p>
       </section>
     </section>
+    <section id="view-backups" hidden>
+      <section class="panel">
+        <div class="banner"><div><h2>Backup &amp; recovery</h2><small>Keep a stopped save as a separate recoverable checkpoint.</small></div><span id="backup-status" class="pill">Select a profile</span></div>
+        <label>Server profile<select id="backup-profile"></select></label>
+        <p class="hint" id="backup-source">Select an existing server profile.</p>
+        <div class="fieldgroup">
+          <h3>Create checkpoint</h3>
+          <label>Checkpoint label (optional)<input id="backup-label" placeholder="Before playtest or new build" autocomplete="off"></label>
+          <div class="actions"><button id="backup-create" class="primary" disabled>Create checkpoint</button><button id="backup-refresh" class="minor" disabled>Refresh backups</button></div>
+          <p class="hint">Stop the selected instance first. A checkpoint is a copy of its saved data, not the live server process; wait for the background job to report success.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="banner"><div><h2>Retained backups</h2><small id="backup-list-status">Choose a profile to list its checkpoints.</small></div></div>
+        <label>Choose a checkpoint<select id="backup-list" size="5" aria-label="Retained checkpoints"></select></label>
+        <div id="backup-details" class="empty">No checkpoint selected.</div>
+      </section>
+      <section class="panel">
+        <h2>Restore to a new save location</h2>
+        <label>New absolute save directory<input id="restore-destination" autocomplete="off" placeholder="/path/to/new-save-directory"></label>
+        <div class="actions"><button id="restore-suggest" class="minor" disabled>Suggest new directory</button><button id="restore-submit" class="primary" disabled>Restore selected checkpoint</button></div>
+        <p class="hint">Choose a new, unused directory. The existing active save and the retained checkpoint are not overwritten. For SS14 and OpenDream, the console prepares a separate stopped profile using the restored save and available ports. BYOND restores only the separate data directory; review the engine's actual data layout before selecting that folder.</p>
+      </section>
+      <section class="panel" id="backup-retention">
+        <div class="banner"><div><h2>Backup inventory &amp; retention</h2><small>Inspect, verify or pin individual checkpoints. Removal is never automatic.</small></div><button id="retention-refresh" class="minor">Refresh inventory</button></div>
+        <div id="retention-capacity" class="metrics"></div>
+        <div id="retention-inventory-status" class="hint">Choose a server profile.</div>
+        <label>Inventory checkpoint<select id="retention-inventory" size="5" aria-label="Backup inventory" disabled></select></label>
+        <div id="retention-detail" class="empty">No checkpoint selected.</div>
+        <div class="actions"><button id="retention-verify" disabled>Verify full contents</button><button id="retention-pin" disabled>Pin selected checkpoint</button></div>
+        <div id="retention-unknown" class="hint"></div>
+        <hr>
+        <div class="grid">
+          <label>Keep at least this many newest backups<input id="retention-keep" type="number" min="1" max="1000" step="1" value="3"></label>
+          <div class="row"><button id="retention-preview" disabled>Preview retention</button></div>
+        </div>
+        <p class="hint">Newest checkpoints and manual pins are protected. Invalid or unknown backups are retained. A preview is read-only and initially selects nothing.</p>
+        <div id="retention-plan" class="empty">No retention preview yet.</div>
+        <div class="actions"><button id="retention-apply" class="danger" disabled>Remove selected backups</button><span id="retention-selected" class="hint">No backups selected.</span></div>
+        <p class="hint">Only checked backups in this exact preview can be removed. A changed backup or pin requires a fresh preview. This does not remove a live save or restore location.</p>
+      </section>
+      <section class="panel"><h2>Backup &amp; recovery jobs</h2><div id="backup-jobs"><div class="empty">No recorded backup or recovery jobs.</div></div></section>
+    </section>
+    <section id="view-access" hidden>
+      <section class="panel">
+        <div class="banner"><div><h2>Native access control</h2><small>Manage actual game whitelist and bans through the selected runtime’s private native adapter.</small></div><span class="pill" id="access-status">No selected profile</span></div>
+        <label>Server profile<select id="access-profile"></select></label>
+        <div class="row"><button id="access-refresh" class="minor">Refresh native state</button><button id="access-settings" class="minor">Open profile settings</button></div>
+        <p id="access-note" class="hint" aria-live="polite">Choose a server profile. Native management is unavailable until the adapter reports readiness.</p>
+        <label>Look up a specific native account (name or UUID)<input id="access-lookup" autocomplete="off" placeholder="Optional native account target"></label>
+        <div class="row"><button id="access-lookup-go" class="minor">Look up account</button><button id="access-lookup-clear" class="minor">Clear lookup</button></div>
+        <p class="hint">Without a complete native result, displayed lists cover only known connected or explicitly targeted accounts.</p>
+      </section>
+      <section class="panel">
+        <div class="banner"><div><h2>Whitelist</h2><small id="whitelist-state">Native state unavailable.</small></div><div class="row"><button id="whitelist-enable">Enable whitelist</button><button id="whitelist-disable">Disable whitelist</button></div></div>
+        <label>Native player name or UUID<input id="whitelist-target" autocomplete="off" placeholder="Enter a native player identity"></label>
+        <div class="actions"><button id="whitelist-add" class="primary">Add to whitelist</button></div>
+        <label>Reported whitelist entries<select id="whitelist-list" size="6" aria-label="Native whitelist entries"></select></label>
+        <div id="whitelist-detail" class="hint">No entry selected.</div>
+        <div class="actions"><button id="whitelist-more" class="minor">Load more whitelist</button><button id="whitelist-remove" class="danger">Remove selected entry</button></div>
+      </section>
+      <section class="panel">
+        <div class="banner"><div><h2>Manual blacklist</h2><small id="blacklist-state">Native blacklist unavailable.</small></div></div>
+        <p class="hint">The native manual blacklist is a separate access list, not the server's timed ban records. Blacklist entries have no reason or expiration field.</p>
+        <label>Native player name or UUID<input id="blacklist-target" autocomplete="off" placeholder="Enter a native account identity"></label>
+        <div class="actions"><button id="blacklist-add" class="primary">Add to blacklist</button></div>
+        <label>Reported manual blacklist entries<select id="blacklist-list" size="6" aria-label="Native manual blacklist entries"></select></label>
+        <div id="blacklist-detail" class="hint">No blacklist entry selected.</div>
+        <div class="actions"><button id="blacklist-more" class="minor">Load more blacklist</button><button id="blacklist-remove" class="danger">Remove selected blacklist entry</button></div>
+      </section>
+      <section class="panel">
+        <h2>Ban player</h2>
+        <label>Native player name or UUID<input id="ban-target" autocomplete="off" placeholder="Enter a native player identity"></label>
+        <label>Reason<input id="ban-reason" autocomplete="off" placeholder="Ban reason"></label>
+        <label>Duration in minutes (blank = permanent)<input type="number" id="ban-duration" min="1" step="1" placeholder="Blank for permanent"></label>
+        <button id="ban-submit" class="danger">Ban player</button>
+        <p class="hint">This is a typed native ban request. It is not an unrestricted console command. Review the target and reason before applying.</p>
+      </section>
+      <section class="panel">
+        <div class="banner"><div><h2>Reported native bans</h2><small id="ban-count">Native list unavailable.</small></div></div>
+        <label>Select reported ban<select id="ban-list" size="6" aria-label="Native ban records"></select></label>
+        <div id="ban-detail" class="empty">No ban selected.</div>
+        <div class="actions"><button id="bans-more" class="minor">Load more bans</button><button id="ban-remove" class="primary">Unban selected player</button></div>
+      </section>
+    </section>
+    <section id="view-stats" hidden>
+      <section class="panel">
+        <div class="banner"><div><h2>Live statistics</h2><small>Observed host and selected server history. Gaps remain visible; unavailable telemetry is never shown as zero.</small></div><span id="stats-status" class="pill">No data loaded</span></div>
+        <div class="grid">
+          <label class="twothirds">Server profile<select id="stats-profile"></select></label>
+          <label>Time range<select id="stats-range"><option value="300">Last 5 minutes</option><option value="900" selected>Last 15 minutes</option><option value="3600">Last hour</option><option value="10800">Last 3 hours</option><option value="86400">Last 24 hours</option></select></label>
+        </div>
+        <div class="row"><button id="stats-refresh" class="minor">Refresh statistics</button><small id="stats-note">Waiting for the local sampler.</small></div>
+      </section>
+      <section class="panel"><h2>Host resources over time</h2><div class="chartgrid">
+        <div class="chartcard"><h3>Host CPU</h3><canvas id="graph-host-cpu" aria-label="Host CPU history" role="img"></canvas><small id="graph-host-cpu-note"></small></div>
+        <div class="chartcard"><h3>Host RAM</h3><canvas id="graph-host-ram" aria-label="Host RAM usage history" role="img"></canvas><small id="graph-host-ram-note"></small></div>
+        <div class="chartcard"><h3>Network receive</h3><canvas id="graph-host-rx" aria-label="Network download rate history" role="img"></canvas><small id="graph-host-rx-note"></small></div>
+        <div class="chartcard"><h3>Network transmit</h3><canvas id="graph-host-tx" aria-label="Network upload rate history" role="img"></canvas><small id="graph-host-tx-note"></small></div>
+        <div class="chartcard"><h3>Available disk</h3><canvas id="graph-host-disk" aria-label="Available disk history" role="img"></canvas><small id="graph-host-disk-note"></small></div>
+      </div></section>
+      <section class="panel"><h2>Selected server over time</h2><div class="chartgrid">
+        <div class="chartcard"><h3>Process CPU</h3><canvas id="graph-instance-cpu" aria-label="Server process CPU history" role="img"></canvas><small id="graph-instance-cpu-note"></small></div>
+        <div class="chartcard"><h3>Process RAM</h3><canvas id="graph-instance-ram" aria-label="Server process RAM history" role="img"></canvas><small id="graph-instance-ram-note"></small></div>
+        <div class="chartcard"><h3>Players</h3><canvas id="graph-instance-players" aria-label="Reported player count history" role="img"></canvas><small id="graph-instance-players-note"></small></div>
+        <div class="chartcard"><h3>Tick rate</h3><canvas id="graph-instance-tick" aria-label="Reported tick rate history" role="img"></canvas><small id="graph-instance-tick-note"></small></div>
+        <div class="chartcard"><h3>Uptime</h3><canvas id="graph-instance-uptime" aria-label="Reported server uptime history" role="img"></canvas><small id="graph-instance-uptime-note"></small></div>
+      </div><p class="hint">Player count and tick rate are available only if the selected engine supplies actual telemetry. No rate or count is assumed when the server is unavailable.</p></section>
+    </section>
+    <section id="view-commands" hidden>
+      <section class="panel">
+        <div class="banner"><div><h2>Common server commands</h2><small>Typed operations advertised by the selected engine and its available native adapter.</small></div><span id="command-status" class="pill">Choose a profile</span></div>
+        <label>Server profile<select id="command-profile"></select></label>
+        <label>Filter command names and descriptions<input id="command-filter" autocomplete="off" placeholder="Example: restart, whitelist, status"></label>
+        <button id="command-refresh" class="minor">Refresh command catalogue</button>
+        <p class="hint">Unsupported functions are shown as unavailable. Only listed, supported operations can be submitted; this is not a raw shell or unrestricted server console.</p>
+      </section>
+      <section class="panel"><h2>Command groups</h2><div id="command-groups"><div class="empty">No command records loaded.</div></div></section>
+      <section class="panel"><h2>Most recent command result</h2><pre id="command-result">No command submitted.</pre></section>
+    </section>
     <section id="view-operations" hidden>
       <section class="panel"><h2>Background jobs</h2><div class="hint">Acquisition, build and cleanup status is polled here without blocking the rest of the console.</div><div id="jobs"><div class="empty">No recorded jobs.</div></div></section>
-      <section class="panel"><h2>Local services</h2><div id="services"></div></section>
+      <section class="panel"><h2>Game and network services</h2><div id="services"></div></section>
       <section class="panel"><h2>Listening ports</h2><pre id="listeners">No data received.</pre></section>
       <section class="panel"><h2>Detected game processes</h2><pre id="processes">No data received.</pre></section>
       <section class="panel"><h2>Storage housekeeping</h2><p id="cleanup-policy" class="hint">Cleanup applies only the console's defined cleanup policy. It is a separate action and never runs automatically from this page.</p><button id="cleanup" class="danger">Run cleanup policy</button></section>
@@ -242,11 +378,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;m
 <script>
 "use strict";
 const E=id=>document.getElementById(id);
-const state={profiles:{},instances:{},snapshot:{},runtimes:[],projects:[],choices:[],selected:"",selectedProject:"",choiceId:"",draft:false,dirty:false,formBase:{},profileBusy:false,acquireBusy:false,polling:false,activeView:"servers",engineBusy:false,catalogBusy:false,choiceRequest:0};
+const state={profiles:{},instances:{},snapshot:{},runtimes:[],projects:[],choices:[],selected:"",selectedProject:"",choiceId:"",draft:false,dirty:false,formBase:{},profileBusy:false,acquireBusy:false,polling:false,activeView:"servers",engineBusy:false,catalogBusy:false,choiceRequest:0,logsByProfile:{},logPending:new Set(),diagnosticsPending:new Set()};
 const strFields=["name","runtime","data","entry","executable","bind","map","preset","connect"];
 const numberFields=["port","status_port","cpus","memory","auth"];
-const boolFields=["whitelist","advertise","persistence","autosave","pause","rotation"];
-const defaultProfile={name:"",engine:"ss14",runtime:"",data:"",entry:"",executable:"",args:[],port:12143,status_port:12143,bind:"127.0.0.1",map:"",preset:"",auth:1,whitelist:true,advertise:false,persistence:false,autosave:false,pause:false,rotation:false,connect:"",cpus:0,memory:0};
+const boolFields=["whitelist","advertise","persistence","autosave","pause","rotation","admin_control","operator_control"];
+const defaultProfile={name:"",engine:"ss14",runtime:"",data:"",entry:"",executable:"",args:[],port:12143,status_port:12143,bind:"127.0.0.1",map:"",preset:"",auth:1,whitelist:true,advertise:false,persistence:false,autosave:false,pause:false,rotation:false,connect:"",cpus:0,memory:0,admin_control:false,operator_control:false};
 function el(tag,text,cls){const node=document.createElement(tag);if(text!==null&&text!==undefined)node.textContent=String(text);if(cls)node.className=cls;return node}
 function own(o,k){return Object.prototype.hasOwnProperty.call(o||{},k)}
 function filled(v){return v!==null&&v!==undefined&&v!==""}
@@ -290,10 +426,14 @@ function metrics(target,rows){
 function normalize(p){return Object.assign({},defaultProfile,p||{},{engine:engineKey(p&&p.engine)})}
 function showView(view){
  state.activeView=view;
- for(const name of ["servers","projects","maps","operations"]){E("view-"+name).hidden=name!==view;E("nav-"+name).classList.toggle("active",view===name)}
+ for(const name of ["servers","projects","maps","backups","access","stats","commands","operations"]){E("view-"+name).hidden=name!==view;E("nav-"+name).classList.toggle("active",view===name)}
  if(view==="projects"&&!state.projects.length&&!state.catalogBusy)refreshCatalog();
  if(view==="operations")refresh();
  if(view==="maps"){mapProfiles();activateMapMode(false)}
+ if(view==="backups"){backupProfiles();readBackups(true);readRetentionInventory(true)}
+ if(view==="access"){accessProfiles();readAccess(true)}
+ if(view==="stats"){statsProfiles();readMetrics(true)}
+ if(view==="commands"){commandProfiles();readCommands(true)}
 }
 function fillForm(p){
  const value=normalize(p);state.formBase=Object.assign({},value);
@@ -326,7 +466,7 @@ function updateEngineFields(){
 function selectProfile(key){
  if(!own(state.profiles,key))return;
  state.selected=key;state.draft=false;fillForm(state.profiles[key]);
- E("log").textContent="Refresh the selected server's log.";
+ showProfileLog(key);E("diagnostics-result").hidden=true;
  renderProfiles();renderSelected();showView("servers");
  if(engineKey(state.profiles[key].engine)==="ss14")readMaps(false);
 }
@@ -334,7 +474,7 @@ function newProfile(){
  state.selected="instance-"+Date.now().toString(36);state.draft=true;
  const p=Object.assign({},defaultProfile);
  p.name="New server";fillForm(p);state.dirty=true;
- E("log").textContent="Save this profile before reading logs.";
+ showProfileLog("");E("diagnostics-result").hidden=true;
  renderProfiles();renderSelected();showView("servers");notice("Choose a game engine, installed runtime and a separate save/data directory, then save the profile.")
  E("name").focus();
 }
@@ -379,7 +519,8 @@ function renderSelected(){
  E("restart").disabled=state.profileBusy||!available||!running||state.dirty;
  E("build").disabled=state.profileBusy||!available||running||state.dirty;
  E("save").disabled=state.profileBusy||!editing;
- E("logs").disabled=!available;
+ E("diagnostics").disabled=!available||state.diagnosticsPending.has(state.selected);
+ E("logs").disabled=!available||state.logPending.has(state.selected);
  const s=i.status&&typeof i.status==="object"?i.status:{};
  if(available){
   let listenUdp=own(i,"udp")?(i.udp?"Listening":"Not listening"):"—";
@@ -402,7 +543,7 @@ function renderHost(){
  const rows=[["Host CPU",fmt(h.cpu,"%")],["RAM",filled(h.ram_used)&&filled(h.ram_total)?h.ram_used+" / "+h.ram_total+" MiB":"—"],["Swap used",fmt(h.swap_used," MiB")],["Storage free",fmt(h.disk_free," GiB")],["Download",fmt(h.rx," KiB/s")],["Upload",fmt(h.tx," KiB/s")],["Local addresses",Array.isArray(h.ips)?h.ips.join(", "):fmt(h.ips)]];
  stats("host",rows);
  const service=state.snapshot.services||{},services=Array.isArray(service)?service.map(s=>[displayName(s,s.id||"Service"),fmt(s.status??s.state??s.value)]):Object.entries(service).map(([k,v])=>[k,typeof v==="object"?fmt(v.status??v.state):fmt(v)]);
- const gameServices=services.filter(([name])=>!/(^|[-_. ])lci(?:[-_. ]|$)/i.test(String(name)));
+ const gameServices=services.filter(([name])=>/^(?:user service manager|network-online\.target|NetworkManager\.service|systemd-resolved\.service)$/i.test(String(name))||/(^|[-_. ])(?:station|ss14|byond|dreamdaemon|opendream)(?:[-_. ]|$)/i.test(String(name)));
  stats("services",gameServices.length?gameServices:[["Services","No observations"]]);
  const listeners=state.snapshot.listeners;
  E("listeners").textContent=Array.isArray(listeners)?listeners.map(l=>typeof l==="string"?l:JSON.stringify(l)).join("\n")||"No listening ports reported.":typeof listeners==="string"?listeners:"No data received.";
@@ -412,8 +553,8 @@ function renderHost(){
 }
 function jobStatus(j){return String(j.status||j.state||"unknown")}
 function jobClass(s){s=s.toLowerCase();return ["completed","complete","success","succeeded","done"].includes(s)?"ok":["failed","error","cancelled","held"].includes(s)?"bad":["active","running","queued","pending","in_progress","downloading","building"].includes(s)?"warn":""}
-function jobNodes(){
- const jobs=array(state.snapshot.jobs);
+function jobNodes(predicate=null){
+ const jobs=array(state.snapshot.jobs).filter(j=>!predicate||predicate(j));
  if(!jobs.length)return [el("div","No recorded jobs.","empty")];
  return jobs.map((j,index)=>{
   const block=el("div",null,"job"),top=el("div",null,"row"),status=jobStatus(j);
@@ -431,7 +572,7 @@ function jobNodes(){
   return block;
  });
 }
-function renderJobs(){E("jobs").replaceChildren(...jobNodes());E("project-jobs").replaceChildren(...jobNodes())}
+function renderJobs(){E("jobs").replaceChildren(...jobNodes());E("project-jobs").replaceChildren(...jobNodes());renderBackupJobs()}
 async function refresh(){
  if(state.polling)return;state.polling=true;
  try{
@@ -439,7 +580,7 @@ async function refresh(){
   state.snapshot=snapshot;state.profiles=object(snapshot.profiles);state.instances=object(snapshot.instances);
   const status=E("dashboard-status");status.textContent="Local console connected";status.className="pill ok";
   if(!state.selected&&!state.draft&&Object.keys(state.profiles).length){selectProfile(Object.keys(state.profiles).find(k=>isRunning(state.instances[k]||{}))||Object.keys(state.profiles)[0])}
-  renderProfiles();renderSelected();renderHost();renderJobs();if(state.activeView==="maps")mapActive();
+  renderProfiles();renderSelected();renderHost();renderJobs();if(state.activeView==="maps")mapActive();if(state.activeView==="backups"){backupProfiles(false);renderBackupStatus();readBackups(false);renderRetentionStatus()}if(state.activeView==="access"){accessProfiles(false);renderAccessActions();readAccess(false)}if(state.activeView==="stats"){statsProfiles(false);readMetrics(false)}if(state.activeView==="commands"){commandProfiles(false);readCommands(false)}
  }catch(error){
   const status=E("dashboard-status");status.textContent="Connection interrupted";status.className="pill bad";
   if(state.snapshot.host===undefined)notice(error.message,"error");
@@ -609,6 +750,943 @@ async function copy(value){
  try{await navigator.clipboard.writeText(value);notice("Copied to clipboard.","success")}
  catch(_){notice("Clipboard unavailable. Copy this value manually:\n"+value)}
 }
+
+// A log's raw text and filters belong to its saved profile, not the selected tab.
+function logRecord(key){
+ if(!key)return null;
+ if(!own(state.logsByProfile,key))state.logsByProfile[key]={raw:null,filter:"",severity:"all"};
+ return state.logsByProfile[key];
+}
+function logSeverity(line){
+ const str=String(line),patterns=[
+  /\[\s*(trace|trc|debug|dbg|information|info|inf|notice|warning|warn|wrn|error|err|critical|crit|crt|fatal|ftl)\s*\]/i,
+  /(?:^|\s)(?:level|severity)\s*=\s*["']?(trace|trc|debug|dbg|information|info|inf|notice|warning|warn|wrn|error|err|critical|crit|crt|fatal|ftl)\b/i,
+  /(?:^|\s)(trace|trc|debug|dbg|information|info|inf|notice|warning|warn|wrn|error|err|critical|crit|crt|fatal|ftl)\s*[:|]/i
+ ];
+ let token="";
+ for(const pattern of patterns){const match=str.match(pattern);if(match){token=match[1].toLowerCase();break}}
+ if(["trace","trc","debug","dbg"].includes(token))return "trace";
+ if(["information","info","inf","notice"].includes(token))return "info";
+ if(["warning","warn","wrn"].includes(token))return "warn";
+ if(["error","err","critical","crit","crt","fatal","ftl"].includes(token)||/^\s*runtime error\s*:/i.test(str))return "error";
+ return "unknown";
+}
+function filterLog(record){
+ if(!record||record.raw===null)return {text:"",shown:0,total:0};
+ const raw=record.raw,lines=raw===""?[]:raw.split(/\r?\n/);
+ if(lines.length&&lines[lines.length-1]==="")lines.pop();
+ const query=String(record.filter||"").toLowerCase(),severity=record.severity||"all";
+ const display=lines.filter(line=>(!query||line.toLowerCase().includes(query))&&(severity==="all"||logSeverity(line)===severity));
+ return {text:!query&&severity==="all"?raw:display.join("\n"),shown:display.length,total:lines.length};
+}
+function displayedLog(){return filterLog(logRecord(state.selected)).text}
+function showProfileLog(key){
+ const record=logRecord(key);
+ E("log-filter").value=record?.filter||"";
+ E("log-severity").value=record?.severity||"all";
+ E("log-filter").disabled=!key;E("log-severity").disabled=!key;E("log-clear-filter").disabled=!key;
+ renderProfileLog(key);
+}
+function renderProfileLog(key=state.selected){
+ const record=logRecord(key),result=filterLog(record);
+ E("log").textContent=record?.raw!==null&&record?.raw!==undefined?(result.text||"(No matching log lines.)"):key?"Refresh this profile's log.":"Save or select a profile before reading its log.";
+ E("log-count").textContent=record?.raw!==null&&record?.raw!==undefined?result.shown+" of "+result.total+" lines shown":"No log loaded.";
+ E("copy-log").disabled=!record||record.raw===null||!result.text;
+ E("download-log").disabled=!record||record.raw===null||!result.text;
+ E("logs").disabled=!own(state.profiles,key)||state.logPending.has(key);
+}
+function updateLogFilter(){
+ const record=logRecord(state.selected);if(!record)return;
+ record.filter=E("log-filter").value;record.severity=E("log-severity").value;
+ renderProfileLog(state.selected);
+}
+async function fetchProfileLog(){
+ const key=state.selected;if(!own(state.profiles,key)||state.logPending.has(key))return;
+ state.logPending.add(key);renderProfileLog(key);
+ try{
+  const result=await api("logs",{key}),value=result.log??result.text??result.output??"";
+  const record=logRecord(key);record.raw=Array.isArray(value)?value.join("\n"):String(value);
+  if(state.selected===key)renderProfileLog(key);
+ }catch(error){
+  if(state.selected===key)notice(error.message,"error");
+ }finally{
+  state.logPending.delete(key);if(state.selected===key)renderProfileLog(key);
+ }
+}
+async function runDiagnostics(){
+ const key=state.selected;if(!own(state.profiles,key)||state.diagnosticsPending.has(key))return;
+ state.diagnosticsPending.add(key);renderSelected();
+ E("diagnostics-result").hidden=false;E("diagnostics-result").textContent="Reading observed server configuration and connectivity…";
+ try{
+  const result=await api("diagnostics",{key});
+  if(state.selected===key){E("diagnostics-result").textContent=typeof result==="string"?result:JSON.stringify(result,null,2)}
+ }catch(error){
+  if(state.selected===key){E("diagnostics-result").textContent=error.message}
+ }finally{state.diagnosticsPending.delete(key);if(state.selected===key)renderSelected()}
+}
+function downloadLog(){
+ const raw=displayedLog();if(!raw)return;
+ const profile=state.profiles[state.selected]||{},name=String(profile.name||state.selected||"server").replace(/[^A-Za-z0-9._-]+/g,"-").slice(0,60)||"server";
+ const filtered=Boolean(E("log-filter").value)||E("log-severity").value!=="all";
+ const stamp=new Date().toISOString().replace(/[:.]/g,"-");
+ const url=URL.createObjectURL(new Blob([raw],{type:"text/plain;charset=utf-8"}));
+ const link=el("a");link.href=url;link.download=name+(filtered?"-filtered":"")+"-"+stamp+".log";document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ notice("Downloaded displayed log lines.","success");
+}
+
+// Checkpoints are asynchronous jobs. This page neither stops a live server
+// nor mutates the source save, and it never reuses a restored directory silently.
+const backupState={key:"",rows:[],selected:"",request:0,reading:false,submitting:false,lastRead:0,restoreJobs:{},loaded:false};
+function backupId(row){return String(row?.id??row?.backup_id??"")}
+function backupLabel(row){return String(row?.label||row?.name||backupId(row)||"Unnamed checkpoint")}
+function isBackupJob(job){return /\b(backup|backups|checkpoint|restore|recovery|retention)\b/i.test(String(job?.action||job?.kind||job?.type||job?.name||"").replace(/[-_]/g," "))}
+function jobKey(job){return String(job?.key||job?.profile_key||job?.profile_id||backupState.restoreJobs[job?.id]?.key||"")}
+function activeBackupJob(key){
+ return array(state.snapshot.jobs).some(j=>isBackupJob(j)&&(!jobKey(j)||jobKey(j)===key)&&["running","active","queued","pending","in_progress"].includes(jobStatus(j).toLowerCase()));
+}
+function stoppedForRecovery(key){
+ if(!own(state.profiles,key)||!own(state.instances,key))return false;
+ const i=state.instances[key];
+ return i&&i.ambiguous!==true&&!isRunning(i);
+}
+function backupProfiles(reset=true){
+ const selector=E("backup-profile"),prior=selector.value||backupState.key||state.selected;
+ const items=Object.entries(state.profiles).map(([k,p])=>[k,displayName(p,k)]);
+ const existing=Array.from(selector.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(existing)!==JSON.stringify(items))selector.replaceChildren(...items.map(([k,name])=>new Option(name,k)));
+ if(prior&&own(state.profiles,prior))selector.value=prior;
+ const key=selector.value;
+ selector.disabled=!items.length;
+ if(key!==backupState.key){
+  backupState.key=key;backupState.rows=[];backupState.selected="";backupState.request++;backupState.reading=false;backupState.loaded=false;backupState.lastRead=0;
+  E("backup-label").value="";E("restore-destination").value="";resetRetention(key);
+  E("backup-list").replaceChildren();E("backup-list-status").textContent=key?"Reading retained backups…":"Choose a profile to list its checkpoints.";
+  renderBackupDetails();if(reset&&key){readBackups(true);readRetentionInventory(true)}
+ }
+ renderBackupStatus();
+}
+function backupSelection(){return backupState.rows.find(row=>backupId(row)===backupState.selected)}
+function byteLabel(bytes){
+ if(!Number.isFinite(bytes)||bytes<0)return "—";
+ if(bytes<1024)return bytes+" B";
+ const units=["KiB","MiB","GiB","TiB"];let value=bytes/1024,index=0;
+ while(value>=1024&&index<units.length-1){value/=1024;index++}return value.toFixed(value>=100?0:1)+" "+units[index];
+}
+function backupPath(v){
+ const s=String(v||"").trim();
+ if(!s.startsWith("/")||s.split("/").some(part=>part===".."||part.includes("\0")))return "";
+ const parts=s.split("/").filter(part=>part&&part!==".");
+ return "/"+parts.join("/");
+}
+function validRestorePath(){
+ const p=state.profiles[backupState.key],raw=E("restore-destination").value.trim(),dest=backupPath(raw),source=backupPath(p?.data);
+ if(!dest||dest==="/"||dest===source)return "";
+ // A restored save must not be inside the source tree or its parent itself.
+ if(source&&(dest.startsWith(source+"/")||source.startsWith(dest+"/")))return "";
+ return raw;
+}
+function renderBackupStatus(){
+ const key=backupState.key,p=state.profiles[key],known=own(state.instances,key),stopped=stoppedForRecovery(key),active=activeBackupJob(key);
+ const tag=E("backup-status");
+ tag.textContent=!p?"Select a profile":!known?"Waiting for process status":stopped?"Stopped":"Running / ambiguous";
+ tag.className="pill "+(!p||!known?"":stopped?"ok":"warn");
+ E("backup-source").textContent=p?"Selected save: "+(p.data||"No data directory configured")+(active?" · A checkpoint or recovery job is active.":""):"Select an existing server profile.";
+ const ready=Boolean(p?.data)&&stopped&&!backupState.submitting&&!active;
+ const selected=backupSelection();
+ E("backup-create").disabled=!ready;
+ E("backup-refresh").disabled=!p||backupState.reading;
+ E("backup-list").disabled=!backupState.rows.length;
+ E("restore-suggest").disabled=!p?.data;
+ E("restore-submit").disabled=!ready||!selected||!validRestorePath();
+}
+function renderBackupDetails(){
+ const row=backupSelection();
+ if(!row){E("backup-details").replaceChildren(el("div","No checkpoint selected.","empty"));renderBackupStatus();return}
+ const rows=[["Label",backupLabel(row)],["Checkpoint ID",backupId(row)],["Created",fmt(row.created_at_utc||row.created)],["Size",Number.isFinite(row.size_bytes)?byteLabel(row.size_bytes):fmt(row.size)],["Files",fmt(row.file_count)],["Directories",fmt(row.directory_count)],["Status",fmt(row.status)]];
+ E("backup-details").replaceChildren(...rows.map(([n,v])=>{const div=el("div",null,"stat");div.append(el("span",n),el("span",v));return div}));
+ renderBackupStatus();
+}
+function renderBackupList(){
+ const items=backupState.rows.map(row=>[backupId(row),backupLabel(row)+" · "+fmt(row.created_at_utc||row.created)]);
+ const previous=backupState.selected,selector=E("backup-list");
+ const current=Array.from(selector.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(current)!==JSON.stringify(items))selector.replaceChildren(...items.map(([id,label])=>new Option(label,id)));
+ selector.value=items.some(([id])=>id===previous)?previous:items[0]?.[0]||"";
+ backupState.selected=selector.value;
+ E("backup-list-status").textContent=items.length?items.length+" retained checkpoint(s).":"No retained checkpoints reported.";
+ renderBackupDetails();
+}
+async function readBackups(force=false){
+ if(state.activeView!=="backups"||backupState.reading||(!force&&Date.now()-backupState.lastRead<4000))return;
+ const key=backupState.key;if(!key||!state.profiles[key])return;
+ const n=++backupState.request;backupState.reading=true;backupState.lastRead=Date.now();renderBackupStatus();
+ try{
+  const result=await api("backups",{key});
+  if(n!==backupState.request||backupState.key!==key)return;
+  const rows=array(Array.isArray(result)?result:result.backups??result.rows??[]);
+  backupState.rows=rows.filter(row=>backupId(row));
+  backupState.loaded=true;renderBackupList();
+ }catch(error){
+  if(n===backupState.request&&backupState.key===key){
+   // A failed reread must not be silently treated as verified current backup custody.
+   backupState.rows=[];backupState.selected="";backupState.loaded=false;
+   E("backup-list").replaceChildren();E("backup-list-status").textContent=error.message;renderBackupDetails();
+  }
+ }finally{if(n===backupState.request){backupState.reading=false;renderBackupStatus()}}
+}
+function destinationSuggestion(){
+ const p=state.profiles[backupState.key],source=backupPath(p?.data);if(!source||source==="/")return;
+ const parts=source.split("/"),basename=parts.pop()||"save",stamp=new Date().toISOString().replace(/[:.]/g,"-");
+ E("restore-destination").value=(parts.join("/")||"")+"/"+basename+"-restored-"+stamp;
+ renderBackupStatus();
+}
+async function submitBackupAction(action){
+ const key=backupState.key;
+ if(backupState.submitting||!stoppedForRecovery(key)||activeBackupJob(key))return;
+ const row=backupSelection(),destination=validRestorePath();
+ if(action==="restore"&&(!row||!destination)){notice("Choose a retained checkpoint and a distinct absolute new-save directory.","error");return}
+ backupState.submitting=true;renderBackupStatus();
+ try{
+  const payload=action==="backup"?{key,label:E("backup-label").value.trim()}:{key,backup_id:backupId(row),destination};
+  const result=await api(action,payload);
+  if(action==="restore"){
+   const id=result.job_id||result.id||result.job?.id;
+   if(id)backupState.restoreJobs[id]={key,destination};
+  }
+  notice(responseMessage(result,action==="backup"?"Checkpoint job submitted.":"Restore job submitted to the new destination."),"success");
+  await refresh();
+ }catch(error){notice(error.message,"error")}
+ finally{backupState.submitting=false;renderBackupStatus()}
+}
+function restoreResult(job){
+ const r=job?.result;
+ if(!r||typeof r!=="object"||r.status!=="restored")return null;
+ const destination=r.destination||r.data_dir;
+ return backupPath(destination)?{destination,backupId:r.backup_id||r.id,profileId:r.profile_id||""}:null;
+}
+async function openRestoredProfile(job){
+ const result=restoreResult(job);if(!result)return;
+ if(!result.profileId){copy(result.destination);return}
+ if(!own(state.profiles,result.profileId))await refresh();
+ if(own(state.profiles,result.profileId)){
+  selectProfile(result.profileId);
+  notice("Opened the separate restored server profile. Verify its save path and ports before hosting.");
+ }else notice("The restored profile is not yet visible in the profile list. Refresh and try again.","error");
+}
+function renderBackupJobs(){
+ const jobs=array(state.snapshot.jobs).filter(isBackupJob),nodes=jobNodes(isBackupJob);
+ if(jobs.length){
+  for(let index=0;index<jobs.length;index++){
+   const job=jobs[index],result=restoreResult(job);
+   if(!result)continue;
+   const button=el("button",result.profileId?"Open restored profile":"Copy restored save path","primary");
+   button.addEventListener("click",()=>openRestoredProfile(job));nodes[index]?.append(button);
+  }
+ }
+ E("backup-jobs").replaceChildren(...nodes);observeRetentionJobs();
+}
+E("backup-profile").addEventListener("change",()=>{backupProfiles();readBackups(true);readRetentionInventory(true);renderBackupJobs()});
+E("backup-refresh").addEventListener("click",()=>readBackups(true));
+E("backup-list").addEventListener("change",()=>{backupState.selected=E("backup-list").value;renderBackupDetails()});
+E("restore-destination").addEventListener("input",renderBackupStatus);
+E("restore-suggest").addEventListener("click",destinationSuggestion);
+E("backup-create").addEventListener("click",()=>submitBackupAction("backup"));
+E("restore-submit").addEventListener("click",()=>submitBackupAction("restore"));
+
+// Retention operates on the exact independently inventoried checkpoint IDs.
+// A preview never selects items automatically. Changes to identity/pins invalidate it.
+const retentionState={key:"",inventory:null,selection:"",plan:null,checked:new Set(),request:0,pending:false,lastRead:0,jobStates:{},verified:{}};
+function resetRetention(key){
+ retentionState.key=key;retentionState.inventory=null;retentionState.selection="";retentionState.plan=null;retentionState.checked.clear();retentionState.request++;retentionState.pending=false;
+ E("retention-inventory").replaceChildren();E("retention-capacity").replaceChildren();
+ E("retention-inventory-status").textContent=key?"Reading backup inventory…":"Choose a server profile.";
+ E("retention-unknown").textContent="";renderRetentionDetails();renderRetentionPlan();
+}
+function retainedRows(){return array(retentionState.inventory?.backups).filter(row=>backupId(row))}
+function retentionRow(){return retainedRows().find(row=>backupId(row)===retentionState.selection)}
+function retentionFingerprint(data){
+ return JSON.stringify([data?.profile_token??null,array(data?.backups).map(r=>[backupId(r),r.manifest_sha256,r.pinned,r.created_at_utc,r.size_bytes]),array(data?.unknown).map(r=>r.id),data?.stale_pins??[]]);
+}
+function resetRetentionPlan(message="No retention preview yet."){
+ retentionState.plan=null;retentionState.checked.clear();
+ E("retention-plan").replaceChildren(el("div",message,"empty"));renderRetentionStatus();
+}
+function retentionKeep(){const value=Number(E("retention-keep").value);return Number.isInteger(value)&&value>=1&&value<=1000?value:null}
+function exactRetentionPlan(data){
+ if(!data||typeof data.plan_id!=="string"||!/^[0-9a-f]{64}$/.test(data.plan_id)||data.keep_newest!==retentionKeep()||data.profile_token!==retentionState.inventory?.profile_token||!Array.isArray(data.candidates)||!Array.isArray(data.protected))return false;
+ const all=[...data.candidates,...data.protected],ids=all.map(r=>backupId(r)),known=new Map(retainedRows().map(r=>[backupId(r),r]));
+ return ids.length===known.size&&new Set(ids).size===ids.length&&all.every(r=>{
+  const actual=known.get(backupId(r));return actual&&r.manifest_sha256===actual.manifest_sha256&&r.pinned===actual.pinned&&r.size_bytes===actual.size_bytes;
+ })&&data.candidates.every(r=>r.pinned===false)&&retainedRows().slice(0,data.keep_newest).every(r=>data.protected.some(p=>backupId(p)===backupId(r)));
+}
+function renderRetentionStatus(){
+ const row=retentionRow(),p=state.profiles[retentionState.key],busy=retentionState.pending||activeBackupJob(retentionState.key);
+ const ready=Boolean(p&&retentionState.inventory&&!busy);
+ E("retention-refresh").disabled=!p||retentionState.pending;
+ E("retention-inventory").disabled=!retainedRows().length||retentionState.pending;
+ E("retention-verify").disabled=!ready||!row;
+ E("retention-pin").disabled=!ready||!row||typeof row.pinned!=="boolean";
+ E("retention-pin").textContent=row?.pinned===true?"Unpin selected checkpoint":"Pin selected checkpoint";
+ E("retention-preview").disabled=!ready||retentionKeep()===null;
+ E("retention-keep").disabled=retentionState.pending;
+ const selected=array(retentionState.plan?.candidates).filter(r=>retentionState.checked.has(backupId(r)));
+ E("retention-apply").disabled=!ready||!exactRetentionPlan(retentionState.plan)||!selected.length;
+ E("retention-selected").textContent=selected.length?selected.length+" selected · "+byteLabel(selected.reduce((sum,r)=>sum+(Number.isFinite(r.size_bytes)?r.size_bytes:0),0))+" logical backup size. Actual free space may differ.":"No backups selected.";
+}
+function renderRetentionDetails(){
+ const row=retentionRow(),details=E("retention-detail");details.replaceChildren();
+ if(!row){details.append(el("div","No checkpoint selected.","empty"));renderRetentionStatus();return}
+ const id=backupId(row),proof=retentionState.verified[retentionState.key]?.[id];
+ const verified=proof&&proof.manifest_sha256===row.manifest_sha256&&proof.verified===true;
+ for(const [name,value] of [["Label",backupLabel(row)],["Checkpoint ID",id],["Created",fmt(row.created_at_utc)],["Size",byteLabel(row.size_bytes)],["Retention",row.pinned===true?"Manually pinned":row.pinned===false?"Not pinned":"Unknown"],["Full readback",verified?"Verified at "+fmt(proof.verified_at_utc):"No exact full-content verification recorded"],["Manifest SHA-256",fmt(row.manifest_sha256)]]){
+  const div=el("div",null,"stat");div.append(el("span",name),el("span",value));details.append(div);
+ }
+ renderRetentionStatus();
+}
+function renderRetentionInventory(){
+ const data=retentionState.inventory,rows=retainedRows(),selector=E("retention-inventory");
+ E("retention-capacity").replaceChildren(...[["Logical backup bytes",data?.logical_backup_bytes],["Filesystem total",data?.filesystem_total_bytes],["Filesystem used",data?.filesystem_used_bytes],["Filesystem free",data?.filesystem_free_bytes]].map(([name,val])=>{const div=el("div",null,"metric");div.append(el("small",name),el("strong",byteLabel(val)));return div}));
+ E("retention-inventory-status").textContent=data?fmt(data.backup_count)+" retained · "+fmt(data.pinned_count)+" pinned · "+fmt(data.filesystem_path):"Backup inventory unavailable.";
+ selector.replaceChildren(...rows.map(r=>new Option(backupLabel(r)+" · "+fmt(r.created_at_utc)+(r.pinned===true?" · Pinned":""),backupId(r))));
+ selector.value=rows.some(r=>backupId(r)===retentionState.selection)?retentionState.selection:rows[0]?backupId(rows[0]):"";
+ retentionState.selection=selector.value;
+ const unknown=E("retention-unknown");unknown.replaceChildren();
+ if(data){
+  const missing=array(data.unknown),stale=Array.isArray(data.stale_pins)?data.stale_pins:[];
+  if(missing.length)unknown.append(el("p",missing.length+" unknown or invalid checkpoint(s); retained, not eligible for removal."),...missing.map(r=>el("p",fmt(r.id)+": "+fmt(r.reason))));
+  if(stale.length)unknown.append(el("p","Stale pin records (retained, not treated as existing backups): "+stale.join(", ")));
+ }
+ renderRetentionDetails();
+}
+function renderRetentionPlan(){
+ const data=retentionState.plan,wrap=E("retention-plan");wrap.replaceChildren();
+ if(!data){wrap.append(el("div","No retention preview yet.","empty"));renderRetentionStatus();return}
+ wrap.append(el("h3","Protected checkpoints"),el("p","Keep "+data.keep_newest+" newest plus manual pins."));
+ for(const r of data.protected){const div=el("div",null,"stat");div.append(el("span",backupLabel(r)+" · "+fmt(r.created_at_utc)),el("span",array(r.reasons).join(", ")));wrap.append(div)}
+ if(!data.protected.length)wrap.append(el("p","No protected rows reported."));
+ wrap.append(el("h3","Eligible for optional removal"),el("p",data.candidates.length+" eligible · "+byteLabel(data.candidate_bytes)+" logical backup size."));
+ for(const r of data.candidates){
+  const id=backupId(r),label=el("label",null,"row"),box=el("input");box.type="checkbox";box.checked=retentionState.checked.has(id);
+  box.setAttribute("aria-label","Select "+backupLabel(r)+" for removal");
+  box.addEventListener("change",()=>{if(box.checked)retentionState.checked.add(id);else retentionState.checked.delete(id);renderRetentionStatus()});
+  label.append(box,el("span",backupLabel(r)+" · "+fmt(r.created_at_utc)+" · "+byteLabel(r.size_bytes)));wrap.append(label);
+ }
+ if(!data.candidates.length)wrap.append(el("div","No eligible backups.","empty"));
+ if(array(data.unknown).length)wrap.append(el("p",data.unknown.length+" unknown or invalid checkpoint(s) are held."));
+ renderRetentionStatus();
+}
+async function readRetentionInventory(force=false){
+ if(state.activeView!=="backups"||retentionState.pending||!retentionState.key)return;
+ if(!force&&Date.now()-retentionState.lastRead<5000)return;
+ const key=retentionState.key,n=++retentionState.request;
+ retentionState.pending=true;retentionState.lastRead=Date.now();renderRetentionStatus();
+ try{
+  const data=await api("backup_inventory",{key});
+  if(n!==retentionState.request||key!==retentionState.key)return;
+  if(!data||!Array.isArray(data.backups)||typeof data.profile_token!=="string")throw Error("Backup inventory response unavailable.");
+  if(retentionFingerprint(retentionState.inventory)!==retentionFingerprint(data))resetRetentionPlan("Inventory or pins changed. Request a new preview.");
+  retentionState.inventory=data;renderRetentionInventory();
+ }catch(error){
+  if(n===retentionState.request&&key===retentionState.key){retentionState.inventory=null;resetRetentionPlan("Inventory unavailable; removal disabled.");renderRetentionInventory();E("retention-inventory-status").textContent=error.message}
+ }finally{if(n===retentionState.request){retentionState.pending=false;renderRetentionStatus()}}
+}
+async function retentionPreview(){
+ const key=retentionState.key,keep=retentionKeep();
+ if(!key||!retentionState.inventory||keep===null||retentionState.pending||activeBackupJob(key))return;
+ const n=++retentionState.request;retentionState.pending=true;resetRetentionPlan("Reading exact retention preview…");
+ try{
+  const data=await api("retention_preview",{key,keep_newest:keep});
+  if(n!==retentionState.request||key!==retentionState.key)return;
+  if(!exactRetentionPlan(data))throw Error("Retention preview no longer matches this inventory. Refresh inventory before previewing again.");
+  retentionState.plan=data;renderRetentionPlan();
+ }catch(error){if(n===retentionState.request){resetRetentionPlan(error.message);notice(error.message,"error")}}
+ finally{if(n===retentionState.request){retentionState.pending=false;renderRetentionStatus()}}
+}
+async function retentionAction(action){
+ const key=retentionState.key,row=retentionRow(),plan=retentionState.plan;
+ if(!key||!retentionState.inventory||retentionState.pending||activeBackupJob(key))return;
+ let payload;
+ if(action==="verify_backup"&&row)payload={key,backup_id:backupId(row)};
+ if(action==="pin_backup"&&row&&typeof row.pinned==="boolean")payload={key,backup_id:backupId(row),pinned:!row.pinned};
+ if(action==="retention_apply"&&exactRetentionPlan(plan)){
+  const ids=plan.candidates.filter(r=>retentionState.checked.has(backupId(r))).map(backupId);
+  if(ids.length)payload={key,plan_id:plan.plan_id,backup_ids:ids,keep_newest:plan.keep_newest,confirm:true};
+ }
+ if(!payload)return;
+ const n=++retentionState.request;retentionState.pending=true;renderRetentionStatus();
+ // Any change can invalidate previously acknowledged item membership.
+ if(action!=="verify_backup")resetRetentionPlan("Request a fresh preview after this operation.");
+ try{
+  const result=await api(action,payload);
+  if(n!==retentionState.request||key!==retentionState.key)return;
+  notice(responseMessage(result,action==="pin_backup"?"Pin updated.":"Backup job submitted."),"success");
+  await refresh();
+ }catch(error){if(n===retentionState.request)notice(error.message,"error")}
+ finally{if(n===retentionState.request){retentionState.pending=false;renderRetentionStatus();if(action!=="verify_backup")readRetentionInventory(true)}}
+}
+function observeRetentionJobs(){
+ let changed=false;
+ for(const job of array(state.snapshot.jobs).filter(isBackupJob)){
+  const result=job?.result,k=jobKey(job),id=String(job.id||"");
+  if(!id||!k)continue;
+  const fingerprint=jobStatus(job)+"|"+String(result?.status||"");
+  if(retentionState.jobStates[id]===fingerprint)continue;
+  retentionState.jobStates[id]=fingerprint;
+  if(result?.status==="verified"&&result.verified===true&&backupId(result)&&result.manifest_sha256){
+   retentionState.verified[k]??={};retentionState.verified[k][backupId(result)]=result;
+  }
+  if(k===retentionState.key&&["succeeded","failed","complete","held","verified","error"].includes(jobStatus(job).toLowerCase()))changed=true;
+ }
+ if(changed&&state.activeView==="backups"){
+  renderRetentionDetails();
+  if(!retentionState.pending)readRetentionInventory(true);
+ }
+}
+E("retention-refresh").addEventListener("click",()=>readRetentionInventory(true));
+E("retention-inventory").addEventListener("change",()=>{retentionState.selection=E("retention-inventory").value;renderRetentionDetails()});
+E("retention-keep").addEventListener("input",()=>resetRetentionPlan("Keep-newest policy changed. Request a new preview."));
+E("retention-preview").addEventListener("click",retentionPreview);
+E("retention-verify").addEventListener("click",()=>retentionAction("verify_backup"));
+E("retention-pin").addEventListener("click",()=>retentionAction("pin_backup"));
+E("retention-apply").addEventListener("click",()=>retentionAction("retention_apply"));
+
+// Native access records are never inferred from profile preferences, player
+// counts, database guesses or cached lists. The adapter must be positively available.
+const accessState={key:"",snapshot:null,request:0,reading:false,submitting:false,lastRead:0,whitelistSelection:"",blacklistSelection:"",banSelection:"",lookup:"",paged:false};
+function accessProfiles(reset=true){
+ const selector=E("access-profile"),current=selector.value||accessState.key||state.selected;
+ const items=Object.entries(state.profiles).map(([key,p])=>[key,displayName(p,key)]);
+ const existing=Array.from(selector.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(existing)!==JSON.stringify(items))selector.replaceChildren(...items.map(([key,name])=>new Option(name,key)));
+ if(current&&own(state.profiles,current))selector.value=current;
+ const key=selector.value;
+ selector.disabled=!items.length;
+ if(key!==accessState.key){
+  accessState.key=key;accessState.snapshot=null;accessState.request++;accessState.reading=false;accessState.lastRead=0;
+  accessState.whitelistSelection="";accessState.blacklistSelection="";accessState.banSelection="";accessState.lookup="";E("access-lookup").value="";
+  for(const id of ["whitelist-target","blacklist-target","ban-target","ban-reason","ban-duration"])E(id).value="";
+  clearAccess("Reading actual native access-control state…");
+  if(reset&&key)readAccess(true)
+ }
+ renderAccessActions();
+}
+function accessId(entry){return entry?.id===undefined||entry?.id===null?"":String(entry.id)}
+function accessRows(name){
+ if(accessState.snapshot?.available!==true||!Array.isArray(accessState.snapshot[name]))return [];
+ return accessState.snapshot[name].filter(row=>accessId(row));
+}
+function accessSelection(name){
+ const selected=name==="whitelist"?accessState.whitelistSelection:name==="blacklist"?accessState.blacklistSelection:accessState.banSelection;
+ return accessRows(name).find(row=>accessId(row)===selected)
+}
+function clearAccess(reason){
+ accessState.snapshot=null;accessState.whitelistSelection="";accessState.blacklistSelection="";accessState.banSelection="";accessState.paged=false;
+ E("access-status").textContent="Native adapter unavailable";E("access-status").className="pill warn";
+ E("access-note").textContent=String(reason||"This runtime has no available native access-control adapter.");
+ E("whitelist-state").textContent="Native whitelist state unavailable.";
+ E("blacklist-state").textContent="Native blacklist state unavailable.";
+ E("ban-count").textContent="Native ban list unavailable.";
+ E("whitelist-list").replaceChildren();E("blacklist-list").replaceChildren();E("ban-list").replaceChildren();
+ E("whitelist-detail").textContent="No native entry available.";
+ E("blacklist-detail").textContent="No native blacklist entry available.";
+ E("ban-detail").replaceChildren(el("div","No native ban records available.","empty"));
+ renderAccessActions();
+}
+function accessOptions(select,rows,previous,label){
+ const items=rows.map(row=>[accessId(row),label(row)]);
+ const old=Array.from(select.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(old)!==JSON.stringify(items))select.replaceChildren(...items.map(([id,text])=>new Option(text,id)));
+ select.value=items.some(([id])=>id===previous)?previous:items[0]?.[0]||"";
+ return select.value;
+}
+function renderAccessDetails(){
+ const whitelisted=accessSelection("whitelist"),blacklisted=accessSelection("blacklist"),banned=accessSelection("bans");
+ E("whitelist-detail").textContent=whitelisted?displayName(whitelisted,accessId(whitelisted))+" · Native ID: "+accessId(whitelisted):"No whitelist entry selected.";
+ E("blacklist-detail").textContent=blacklisted?displayName(blacklisted,accessId(blacklisted))+" · Native ID: "+accessId(blacklisted)+" · Manual blacklist; no expiry or reason":"No blacklist entry selected.";
+ if(banned){
+  const items=[["Player",displayName(banned,accessId(banned))],["Native ID",accessId(banned)],["Reason",fmt(banned.reason)],["Expires",fmt(banned.expires)],["State",banned.active===true?"Active":banned.active===false?"Inactive":"Unknown"]];
+  E("ban-detail").replaceChildren(...items.map(([key,value])=>{const node=el("div",null,"stat");node.append(el("span",key),el("span",value));return node}));
+ }else E("ban-detail").replaceChildren(el("div","No ban selected.","empty"));
+ renderAccessActions();
+}
+function renderAccessLists(){
+ const d=accessState.snapshot;
+ if(d?.available!==true){clearAccess(d?.reason);return}
+ E("access-status").textContent="Native adapter ready";E("access-status").className="pill ok";
+ E("access-note").textContent="Native access state reported by this server. "+(d.whitelist_complete===true&&d.blacklist_complete===true&&d.bans_complete===true?"All three lists are reported complete.":"At least one list is incomplete or does not report completeness; displayed records are only those returned by the native adapter.")+(accessState.lookup?" Current lookup: "+accessState.lookup+".":"")+" Changes are reread after submission."+(accessState.paged?" Paged snapshot: automatic refresh is paused until you Refresh native state or submit an action.":"");
+ const whitelist=accessRows("whitelist"),blacklist=accessRows("blacklist"),bans=accessRows("bans");
+ E("whitelist-state").textContent=(d.whitelist_enabled===true?"Enabled":d.whitelist_enabled===false?"Disabled":"State not reported")+" · "+(Array.isArray(d.whitelist)?whitelist.length+" reported entries"+(d.whitelist_complete===true?" · complete":" · partial"):"List not reported");
+ E("blacklist-state").textContent=Array.isArray(d.blacklist)?blacklist.length+" reported manual blacklist entries"+(d.blacklist_complete===true?" · complete":" · partial"):"List not reported";
+ E("ban-count").textContent=Array.isArray(d.bans)?bans.length+" reported records · "+bans.filter(x=>x.active===true).length+" active"+(d.bans_complete===true?" · complete":" · partial"):"List not reported";
+ accessState.whitelistSelection=accessOptions(E("whitelist-list"),whitelist,accessState.whitelistSelection,row=>displayName(row,accessId(row))+" · "+accessId(row));
+ accessState.blacklistSelection=accessOptions(E("blacklist-list"),blacklist,accessState.blacklistSelection,row=>displayName(row,accessId(row))+" · "+accessId(row));
+ accessState.banSelection=accessOptions(E("ban-list"),bans,accessState.banSelection,row=>(row.active===true?"Active · ":row.active===false?"Inactive · ":"Unknown · ")+displayName(row,accessId(row))+" · "+accessId(row));
+ renderAccessDetails();
+}
+function validBanDuration(){
+ const v=E("ban-duration").value.trim();if(v==="")return null;
+ if(!/^\d+$/.test(v))return undefined;
+ const n=Number(v);return Number.isSafeInteger(n)&&n>=1?n:undefined;
+}
+function nextAccessOffset(kind){
+ const value=kind==="whitelist"?accessState.snapshot?.next_whitelist_offset:kind==="blacklist"?accessState.snapshot?.next_blacklist_offset:accessState.snapshot?.next_ban_offset;
+ return Number.isSafeInteger(value)&&value>0?value:null;
+}
+function mergeAccessRows(oldRows,newRows){
+ const merged=new Map();
+ for(const row of [...(Array.isArray(oldRows)?oldRows:[]),...(Array.isArray(newRows)?newRows:[])]){
+  const id=accessId(row);if(id)merged.set(id,row);
+ }
+ return [...merged.values()];
+}
+function renderAccessActions(){
+ const key=accessState.key,p=state.profiles[key],d=accessState.snapshot,ready=Boolean(p)&&d?.available===true&&!accessState.submitting;
+ E("access-refresh").disabled=!p||accessState.reading;
+ E("access-settings").disabled=!p;
+ E("whitelist-enable").disabled=!ready||d?.whitelist_enabled!==false;
+ E("whitelist-disable").disabled=!ready||d?.whitelist_enabled!==true;
+ E("whitelist-add").disabled=!ready||!E("whitelist-target").value.trim();
+ E("whitelist-remove").disabled=!ready||!accessSelection("whitelist");
+ E("blacklist-add").disabled=!ready||!E("blacklist-target").value.trim();
+ E("blacklist-remove").disabled=!ready||!accessSelection("blacklist");
+ E("whitelist-list").disabled=!ready||!accessRows("whitelist").length;
+ E("blacklist-list").disabled=!ready||!accessRows("blacklist").length;
+ E("ban-list").disabled=!ready||!accessRows("bans").length;
+ E("ban-submit").disabled=!ready||!E("ban-target").value.trim()||!E("ban-reason").value.trim()||validBanDuration()===undefined;
+ E("ban-remove").disabled=!ready||accessSelection("bans")?.active!==true||!/^\d+$/.test(accessId(accessSelection("bans")));
+ E("access-lookup-go").disabled=!p||accessState.reading||!E("access-lookup").value.trim();E("access-lookup-clear").disabled=!p||accessState.reading||!accessState.lookup;
+ E("whitelist-more").disabled=!ready||accessState.reading||nextAccessOffset("whitelist")===null;
+ E("blacklist-more").disabled=!ready||accessState.reading||nextAccessOffset("blacklist")===null;
+ E("bans-more").disabled=!ready||accessState.reading||nextAccessOffset("bans")===null;
+ for(const id of ["whitelist-target","blacklist-target","ban-target","ban-reason","ban-duration"])E(id).disabled=!ready;
+}
+async function readAccess(force=false,pageKind=null){
+ if(state.activeView!=="access"||accessState.reading||(!force&&(accessState.paged||Date.now()-accessState.lastRead<4000)))return;
+ const key=accessState.key,p=state.profiles[key];
+ if(!p){clearAccess("Choose a saved server profile.");return}
+ const offset=pageKind?nextAccessOffset(pageKind):null;if(pageKind&&offset===null)return;
+ const n=++accessState.request,prior=accessState.snapshot;accessState.reading=true;accessState.lastRead=Date.now();renderAccessActions();
+ try{
+  const payload={key,limit:128};if(accessState.lookup)payload.target=accessState.lookup;
+  if(pageKind==="whitelist")payload.whitelist_offset=offset;else if(pageKind==="blacklist")payload.blacklist_offset=offset;else if(pageKind==="bans")payload.ban_offset=offset;
+  const result=await api("access_status",payload);
+  if(n!==accessState.request||key!==accessState.key)return;
+  if(result.available!==true){
+   const reason=result.reason||"Native access-control adapter unavailable.";
+   clearAccess(reason+(!p.admin_control?" Enable private local native administrator control in the profile settings and start a supported runtime to make this feature available.":""));
+   return;
+  }
+  if(pageKind&&prior?.available===true){
+   accessState.paged=true;
+   const combined=Object.assign({},result);
+   for(const group of ["whitelist","blacklist","bans"]){
+    const nextField=group==="bans"?"next_ban_offset":"next_"+group+"_offset";
+    const completeField=group+"_complete";
+    if(group===pageKind)combined[group]=mergeAccessRows(prior[group],result[group]);
+    else{combined[group]=prior[group];combined[completeField]=prior[completeField];combined[nextField]=prior[nextField]}
+   }
+   accessState.snapshot=combined;
+  }else{accessState.snapshot=result;accessState.paged=false}
+  renderAccessLists()
+ }catch(error){if(n===accessState.request&&key===accessState.key)clearAccess(error.message)}
+ finally{if(n===accessState.request){accessState.reading=false;renderAccessActions()}}
+}
+async function submitAccess(operation){
+ if(accessState.submitting||accessState.snapshot?.available!==true)return;
+ const key=accessState.key;
+ let target="",reason="",duration_minutes=null;
+ switch(operation){
+  case "whitelist_add":target=E("whitelist-target").value.trim();if(!target)return;break;
+  case "whitelist_remove":target=accessId(accessSelection("whitelist"));if(!target)return;break;
+  case "blacklist_add":target=E("blacklist-target").value.trim();if(!target)return;break;
+  case "blacklist_remove":target=accessId(accessSelection("blacklist"));if(!target)return;break;
+  case "ban":
+   target=E("ban-target").value.trim();reason=E("ban-reason").value.trim();duration_minutes=validBanDuration();
+   if(!target||!reason||duration_minutes===undefined)return;break;
+  case "unban":
+   const row=accessSelection("bans");target=accessId(row);if(!/^\d+$/.test(target)||row.active!==true)return;break;
+  case "whitelist_enable":if(accessState.snapshot.whitelist_enabled!==false)return;break;
+  case "whitelist_disable":if(accessState.snapshot.whitelist_enabled!==true)return;break;
+  default:return;
+ }
+ accessState.submitting=true;renderAccessActions();
+ try{
+  // The backend maps only the fixed operations above to the native adapter.
+  const result=await api("access_action",{key,operation,target,reason,duration_minutes});
+  notice(responseMessage(result,"Native access action submitted. Refreshing actual state."),"success");
+  if(key===accessState.key){
+   if(operation==="whitelist_add"||operation==="whitelist_remove"||operation==="blacklist_add"||operation==="blacklist_remove"||operation==="ban"){accessState.lookup=target;E("access-lookup").value=target}
+   if(operation==="whitelist_add")E("whitelist-target").value="";
+   if(operation==="blacklist_add")E("blacklist-target").value="";
+   if(operation==="ban"){E("ban-target").value="";E("ban-reason").value="";E("ban-duration").value=""}
+   accessState.request++;accessState.reading=false;await readAccess(true);
+  }
+ }catch(error){notice(error.message,"error")}
+ finally{accessState.submitting=false;renderAccessActions()}
+}
+E("access-profile").addEventListener("change",()=>{accessProfiles();readAccess(true)});
+E("access-refresh").addEventListener("click",()=>readAccess(true));
+E("access-settings").addEventListener("click",()=>{if(accessState.key)selectProfile(accessState.key)});
+E("access-lookup").addEventListener("input",renderAccessActions);
+E("access-lookup-go").addEventListener("click",()=>{accessState.lookup=E("access-lookup").value.trim();accessState.request++;accessState.reading=false;readAccess(true)});
+E("access-lookup-clear").addEventListener("click",()=>{accessState.lookup="";E("access-lookup").value="";accessState.request++;accessState.reading=false;readAccess(true)});
+E("whitelist-list").addEventListener("change",()=>{accessState.whitelistSelection=E("whitelist-list").value;renderAccessDetails()});
+E("blacklist-list").addEventListener("change",()=>{accessState.blacklistSelection=E("blacklist-list").value;renderAccessDetails()});
+E("ban-list").addEventListener("change",()=>{accessState.banSelection=E("ban-list").value;renderAccessDetails()});
+for(const id of ["whitelist-target","blacklist-target","ban-target","ban-reason","ban-duration"])E(id).addEventListener("input",renderAccessActions);
+E("whitelist-add").addEventListener("click",()=>submitAccess("whitelist_add"));
+E("whitelist-remove").addEventListener("click",()=>submitAccess("whitelist_remove"));
+E("blacklist-add").addEventListener("click",()=>submitAccess("blacklist_add"));
+E("blacklist-remove").addEventListener("click",()=>submitAccess("blacklist_remove"));
+E("whitelist-enable").addEventListener("click",()=>submitAccess("whitelist_enable"));
+E("whitelist-disable").addEventListener("click",()=>submitAccess("whitelist_disable"));
+E("ban-submit").addEventListener("click",()=>submitAccess("ban"));
+E("ban-remove").addEventListener("click",()=>submitAccess("unban"));
+E("whitelist-more").addEventListener("click",()=>readAccess(true,"whitelist"));
+E("blacklist-more").addEventListener("click",()=>readAccess(true,"blacklist"));
+E("bans-more").addEventListener("click",()=>readAccess(true,"bans"));
+
+// Statistics consume only actual sampled history. Every null remains a gap.
+const statisticsState={key:null,range:900,request:0,reading:false,lastRead:0,history:null};
+const seriesSpecs=[
+ {id:"graph-host-cpu",unit:"%",color:"#63d6b6",keys:["host.cpu","host.cpu_percent","host_cpu","host_cpu_percent","host_cpu_pct"]},
+ {id:"graph-host-ram",unit:" MiB",color:"#8ac6ff",keys:["host.ram_used","host.ram_used_mib","host.memory_used_mib","host_ram_used","host_ram_used_mib","host_ram_mib","host.ram_used_mb","host_ram_used_mb","host_ram"]},
+ {id:"graph-host-rx",unit:" KiB/s",color:"#75d8df",keys:["host.rx","host.rx_kib_s","host.download_kib_s","host_rx","host_rx_kib_s","host_download_kib_s"]},
+ {id:"graph-host-tx",unit:" KiB/s",color:"#f5c16c",keys:["host.tx","host.tx_kib_s","host.upload_kib_s","host_tx","host_tx_kib_s","host_upload_kib_s"]},
+ {id:"graph-host-disk",unit:" GiB",color:"#c0aeff",keys:["host.disk_free","host.disk_free_gib","host.free_disk_gib","host_disk_free","host_disk_free_gib","disk_free_gib"]},
+ {id:"graph-instance-cpu",unit:"%",color:"#63d6b6",keys:["instance.cpu","instance.cpu_percent","instance_cpu","instance_cpu_percent","instance.cpu_pct","instance_cpu_pct","process_cpu"]},
+ {id:"graph-instance-ram",unit:" MiB",color:"#8ac6ff",keys:["instance.ram","instance.ram_mib","instance.rss_mib","instance_ram","instance_ram_mib","instance.rss","instance_rss_mib","process_ram_mib"]},
+ {id:"graph-instance-players",unit:" players",color:"#f5c16c",keys:["instance.players","instance.player_count","instance.status.players","instance_players","player_count","players"]},
+ {id:"graph-instance-tick",unit:" Hz",color:"#75d8df",keys:["instance.tickrate","instance.tick_rate","instance.tick_rate_hz","instance.tickrate_hz","instance.status.tickrate","instance_tickrate","instance_tick_rate","instance_tick_rate_hz","tick_rate_hz","tickrate"]},
+ {id:"graph-instance-uptime",unit:" s",color:"#c0aeff",keys:["instance.uptime","instance.uptime_seconds","instance.uptime_s","instance_uptime","instance_uptime_seconds","uptime_seconds","uptime_s"]}
+];
+function sampleTimestamp(value){
+ if(typeof value==="number"&&Number.isFinite(value)){const ms=Math.abs(value)<1e12?value*1000:value;return Math.abs(ms)<=8640000000000000?ms:null}
+ if(typeof value==="string"&&value.trim()){const n=Number(value);if(Number.isFinite(n)&&/^\d+(\.\d+)?$/.test(value.trim()))return sampleTimestamp(n);const ms=Date.parse(value);return Number.isFinite(ms)?ms:null}
+ return null;
+}
+function metricValue(value){return typeof value==="number"&&Number.isFinite(value)&&value>=0?value:null}
+function nestedValue(row,key){
+ if(!row||typeof row!=="object")return undefined;
+ if(own(row,key))return row[key];
+ return key.split(".").reduce((value,part)=>value&&typeof value==="object"?value[part]:undefined,row);
+}
+function seriesKeys(spec,profileKey){
+ const keys=spec.keys.slice();
+ if(profileKey&&spec.id.startsWith("graph-instance-")){
+  for(const alias of spec.keys){
+   const suffix=alias.replace(/^instance[._]/,"").replace(/^process_/,"");
+   keys.unshift("profile."+profileKey+"."+suffix);
+  }
+ }
+ return [...new Set(keys)];
+}
+function arraySeries(series,spec,profileKey){
+ const keys=seriesKeys(spec,profileKey);
+ if(Array.isArray(series)){
+  for(const key of keys){const found=series.find(row=>row&&(row.id===key||row.key===key||row.name===key));if(found&&Array.isArray(found.values||found.data||found.samples))return found.values||found.data||found.samples}
+ }else if(series&&typeof series==="object"){
+  for(const key of keys){const raw=nestedValue(series,key);if(Array.isArray(raw))return raw;if(raw&&Array.isArray(raw.values||raw.data||raw.samples))return raw.values||raw.data||raw.samples}
+ }
+ return null;
+}
+function normalizeHistory(response,profileKey=statisticsState.key){
+ const history=response?.history&&typeof response.history==="object"?response.history:response;
+ const series={};for(const spec of seriesSpecs)series[spec.id]=[];
+ const points=Array.isArray(history?.points)&&!(history?.series&&typeof history.series==="object")?history.points:null;
+ if(points){
+  for(const row of points){
+   const time=sampleTimestamp(row?.timestamp_utc??row?.timestamp??row?.time??row?.ts??row?.utc);
+   if(time===null)continue;
+   for(const spec of seriesSpecs){
+    let value=null;
+    for(const key of seriesKeys(spec,profileKey)){const raw=nestedValue(row,key);if(raw!==undefined){value=metricValue(raw);break}}
+    series[spec.id].push({time,value});
+   }
+  }
+ }else{
+  const timestamps=Array.isArray(history?.timestamps)?history.timestamps:[],raw=history?.series;
+  for(const spec of seriesSpecs){
+   const values=arraySeries(raw,spec,profileKey)||[];
+   // Native metrics history returns per-series point records with their own timestamp.
+   if(values.some(point=>point&&typeof point==="object"&&!Array.isArray(point)&&(point.timestamp_utc!==undefined||point.timestamp!==undefined||point.time!==undefined))){
+    for(const point of values){const time=sampleTimestamp(point?.timestamp_utc??point?.timestamp??point?.time);if(time!==null)series[spec.id].push({time,value:metricValue(point?.value)})}
+    continue;
+   }
+   for(let i=0;i<timestamps.length;i++){
+    const time=sampleTimestamp(timestamps[i]);if(time===null)continue;
+    const entry=values[i],value=entry&&typeof entry==="object"&&!Array.isArray(entry)?entry.value:entry;
+    series[spec.id].push({time,value:metricValue(value)});
+   }
+  }
+ }
+ for(const spec of seriesSpecs){
+  // Timestamps remain the real sample times; repeated timestamps keep the last
+  // observed sample at that instant. No interpolation or synthetic sample is added.
+  const unique=new Map(series[spec.id].map(row=>[row.time,row]));
+  series[spec.id]=[...unique.values()].sort((a,b)=>a.time-b.time);
+ }
+ return series;
+}
+function statsProfiles(reset=true){
+ const select=E("stats-profile"),prior=statisticsState.key===null?(state.selected||""):select.value;
+ const items=[["","Host only"],...Object.entries(state.profiles).map(([key,p])=>[key,displayName(p,key)])];
+ const old=Array.from(select.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(old)!==JSON.stringify(items))select.replaceChildren(...items.map(([key,label])=>new Option(label,key)));
+ if(items.some(([key])=>key===prior))select.value=prior;
+ if(select.value!==statisticsState.key){statisticsState.key=select.value;statisticsState.history=null;statisticsState.request++;statisticsState.reading=false;statisticsState.lastRead=0;if(reset)readMetrics(true)}
+}
+function graphValue(value,unit){
+ if(value===null)return "—";
+ if(unit===" s"&&value>=3600)return (value/3600).toFixed(1)+" h";
+ if(unit===" players")return String(value)+" players";
+ return (Number.isInteger(value)?String(value):value.toFixed(value<10?2:1))+unit;
+}
+function niceMaximum(value){
+ if(!(value>0))return 1;
+ const power=10**Math.floor(Math.log10(value));
+ const n=value/power;
+ return power*(n<=1?1:n<=2?2:n<=5?5:10);
+}
+function graphTime(ms){return new Date(ms).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+function drawStatChart(spec,points){
+ const cv=E(spec.id),note=E(spec.id+"-note"),rect=cv.getBoundingClientRect(),width=Math.max(250,Math.floor(rect.width||330)),height=165;
+ const ratio=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+ cv.width=Math.round(width*ratio);cv.height=Math.round(height*ratio);
+ const ctx=cv.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+ const values=points.filter(p=>p.value!==null),missing=points.length-values.length;
+ if(!values.length){
+  ctx.fillStyle="#a1b1c1";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText("No measured samples",width/2,height/2,width-16);
+  note.textContent=points.length?points.length+" sample(s), all missing.":"No samples reported for this range.";return;
+ }
+ const left=48,right=12,top=10,bottom=24,plotW=Math.max(20,width-left-right),plotH=height-top-bottom;
+ const first=points[0].time,last=points[points.length-1].time,span=Math.max(1,last-first);
+ let max=niceMaximum(values.reduce((max,row)=>Math.max(max,row.value),0));
+ if(spec.unit==="%"&&spec.id==="graph-host-cpu")max=Math.max(100,max);
+ const x=p=>left+(last===first?plotW/2:(p.time-first)/span*plotW),y=p=>top+plotH-(p.value/max)*plotH;
+ ctx.font="10px system-ui";ctx.textAlign="right";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){
+  const py=top+plotH*i/4,value=max*(4-i)/4;
+  ctx.strokeStyle="#2b3c4d";ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(width-right,py);ctx.stroke();
+  ctx.fillStyle="#a1b1c1";ctx.fillText(value>=100?Math.round(value):Math.round(value*10)/10,left-5,py+3);
+ }
+ const stepIntervals=[];
+ for(let i=1;i<points.length;i++)if(points[i].time>points[i-1].time)stepIntervals.push(points[i].time-points[i-1].time);
+ stepIntervals.sort((a,b)=>a-b);const median=stepIntervals.length?stepIntervals[Math.floor(stepIntervals.length/2)]:Infinity;
+ // A missing field or a large unsampled interval breaks the line, rather than
+ // falsely reporting continuity across absent observations.
+ ctx.strokeStyle=spec.color;ctx.fillStyle=spec.color;ctx.lineWidth=2;ctx.beginPath();let previous=null;
+ for(const p of points){
+  if(p.value===null){previous=null;continue}
+  if(!previous||p.time-previous.time>median*3)ctx.moveTo(x(p),y(p));else ctx.lineTo(x(p),y(p));
+  previous=p;
+ }
+ ctx.stroke();
+ if(values.length<=500)for(const p of values){ctx.beginPath();ctx.arc(x(p),y(p),2,0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle="#a1b1c1";ctx.font="10px system-ui";ctx.textAlign="left";ctx.fillText(graphTime(first),left,height-7);
+ if(last!==first){ctx.textAlign="right";ctx.fillText(graphTime(last),width-right,height-7)}
+ const current=points[points.length-1];
+ const lastMeasured=values[values.length-1];
+ note.textContent=(current.value===null?"Latest sample missing; last measured "+graphValue(lastMeasured.value,spec.unit)+" at "+graphTime(lastMeasured.time):"Latest "+graphValue(current.value,spec.unit))+" · "+values.length+"/"+points.length+" measured"+(missing?" · "+missing+" missing":"");
+}
+function renderStatistics(){
+ const history=statisticsState.history,series=history?normalizeHistory(history):{};
+ for(const spec of seriesSpecs)drawStatChart(spec,series[spec.id]||[]);
+}
+async function readMetrics(force=false){
+ if(state.activeView!=="stats"||statisticsState.reading||(!force&&Date.now()-statisticsState.lastRead<4000))return;
+ const key=statisticsState.key,range_seconds=Number(E("stats-range").value);
+ if(!Number.isSafeInteger(range_seconds)||range_seconds<60||range_seconds>86400)return;
+ statisticsState.range=range_seconds;const n=++statisticsState.request;statisticsState.reading=true;statisticsState.lastRead=Date.now();E("stats-refresh").disabled=true;
+ try{
+  const result=await api("metrics",{key,range_seconds});
+  if(n!==statisticsState.request||key!==statisticsState.key||range_seconds!==Number(E("stats-range").value))return;
+  statisticsState.history=result;const points=normalizeHistory(result),total=Math.max(0,...seriesSpecs.map(s=>points[s.id].length));
+  E("stats-status").textContent=total?"Sample history loaded":"No samples in range";E("stats-status").className="pill "+(total?"ok":"warn");
+  E("stats-note").textContent=total?total+" recorded time points in selected range. Host and process measurements may have individual gaps.":"No samples have been recorded for this selection.";
+  renderStatistics();
+ }catch(error){
+  if(n===statisticsState.request){statisticsState.history=null;E("stats-status").textContent="History unavailable";E("stats-status").className="pill warn";E("stats-note").textContent=error.message;renderStatistics()}
+ }finally{if(n===statisticsState.request){statisticsState.reading=false;E("stats-refresh").disabled=false}}
+}
+E("stats-profile").addEventListener("change",()=>{statisticsState.key=E("stats-profile").value;statisticsState.request++;statisticsState.reading=false;statisticsState.history=null;statisticsState.lastRead=0;renderStatistics();readMetrics(true)});
+E("stats-range").addEventListener("change",()=>{statisticsState.request++;statisticsState.reading=false;statisticsState.history=null;statisticsState.lastRead=0;renderStatistics();readMetrics(true)});
+E("stats-refresh").addEventListener("click",()=>readMetrics(true));
+window.addEventListener("resize",()=>{if(state.activeView==="stats")renderStatistics()});
+
+// Common commands are catalogue-defined typed operations. Unknown descriptor
+// types or unsupported native operations remain disabled; there is no raw input
+// that can become a shell or unrestricted console command.
+const commandState={key:"",commands:[],values:Object.create(null),reading:false,submitting:false,request:0,lastRead:0,signature:"",openGroups:new Set()};
+function commandProfiles(reset=true){
+ const select=E("command-profile"),prior=select.value||commandState.key||state.selected;
+ const items=Object.entries(state.profiles).map(([key,p])=>[key,displayName(p,key)]);
+ const existing=Array.from(select.options).map(o=>[o.value,o.textContent]);
+ if(JSON.stringify(existing)!==JSON.stringify(items))select.replaceChildren(...items.map(([key,label])=>new Option(label,key)));
+ if(items.some(([key])=>key===prior))select.value=prior;
+ select.disabled=!items.length;
+ if(select.value!==commandState.key){commandState.key=select.value;commandState.commands=[];commandState.signature="";commandState.request++;commandState.reading=false;commandState.lastRead=0;commandState.values=Object.create(null);E("command-result").textContent="No command submitted for this profile.";renderCommands();if(reset)readCommands(true)}
+ E("command-refresh").disabled=!commandState.key||commandState.reading;
+}
+function commandId(command){return command?.id===undefined||command?.id===null?"":String(command.id)}
+function commandCategory(command){
+ const explicit=command.category||command.group;
+ const kind=String(command.kind||"");
+ let category=explicit||(!["","native","typed","command","operation"].includes(kind.toLowerCase())?kind:"");
+ if(!category){
+  const op=String(command.operation||command.id||"").toLowerCase().replace(/[-_.]/g," ");
+  category=/\b(whitelist|blacklist|ban|unban|kick|access)\b/.test(op)?"Access control":/\b(backup|restore|checkpoint|recovery)\b/.test(op)?"Save and recovery":/\b(start|stop|restart|build|shutdown)\b/.test(op)?"Server lifecycle":/\b(status|diagnostics|info|players|metrics|announce|announcement)\b/.test(op)?"Server operations":"Other commands";
+ }
+ return String(category).replace(/[_-]+/g," ").replace(/\b\w/g,s=>s.toUpperCase());
+}
+function commandParams(command){
+ const raw=command.parameters;
+ if(raw===undefined||raw===null)return [];
+ let params=[];
+ if(Array.isArray(raw))params=raw.map(p=>typeof p==="object"&&p!==null?p:{name:"",type:""});
+ else if(raw.type==="object"&&raw.properties&&typeof raw.properties==="object")params=Object.entries(raw.properties).map(([name,p])=>Object.assign({},p,{name,required:Array.isArray(raw.required)&&raw.required.includes(name),nullable:Array.isArray(p.type)&&p.type.includes("null"),type:Array.isArray(p.type)?p.type.find(t=>t!=="null"):p.type}));
+ else if(typeof raw==="object")params=Object.entries(raw).map(([name,p])=>typeof p==="object"&&p!==null?Object.assign({name},p):{name,type:p});
+ else return [{name:"",type:""}];
+ return params.map(p=>{
+  const name=String(p.name||p.id||p.key||""),type=String(p.type||p.kind||"").toLowerCase();
+  return Object.assign({},p,{name,type});
+ });
+}
+function parameterType(p){
+ const allowed=["string","text","integer","int","number","float","boolean","bool","enum","select","choice"];
+ if(!p.name||!allowed.includes(p.type)||!/^[-_A-Za-z0-9]{1,80}$/.test(p.name))return "";
+ return p.type;
+}
+function parameterChoices(p){
+ const choices=p.options||p.choices||p.values||p.enum;
+ return Array.isArray(choices)?choices.map(x=>typeof x==="object"&&x!==null?{value:x.value??x.id,label:x.label??x.name??x.value??x.id}:{value:x,label:x}).filter(x=>x.value!==undefined&&x.value!==null):[];
+}
+function commandParameterValue(command,p){
+ const values=commandState.values[commandId(command)]||{};
+ return own(values,p.name)?values[p.name]:p.default??p.default_value??(p.type==="boolean"||p.type==="bool"?false:"");
+}
+function setCommandParameter(command,p,value){
+ const id=commandId(command);if(!own(commandState.values,id))commandState.values[id]=Object.create(null);
+ commandState.values[id][p.name]=value;
+}
+function commandPayload(command){
+ const params=commandParams(command),result=Object.create(null),seen=new Set();
+ for(const p of params){
+  const type=parameterType(p);if(!type||seen.has(p.name))throw Error("Unsupported or duplicate parameter definition.");
+  seen.add(p.name);const value=commandParameterValue(command,p),blank=value===undefined||value===null||value==="";
+  if(type==="boolean"||type==="bool"){result[p.name]=value===true;continue}
+  if(blank){if(p.required===true)throw Error("Enter "+(p.label||p.name)+".");if(p.nullable===true)result[p.name]=null;continue}
+  if(["integer","int","number","float"].includes(type)){
+   const n=typeof value==="number"?value:Number(String(value).trim());
+   if(!Number.isFinite(n)||(["integer","int"].includes(type)&&!Number.isSafeInteger(n)))throw Error("Invalid number for "+(p.label||p.name)+".");
+   const min=p.min??p.minimum,max=p.max??p.maximum;
+   if(Number.isFinite(min)&&n<min||Number.isFinite(max)&&n>max)throw Error("Number outside the reported bounds for "+(p.label||p.name)+".");
+   result[p.name]=n;continue;
+  }
+  if(["enum","select","choice"].includes(type)){
+   const chosen=parameterChoices(p).find(x=>String(x.value)===String(value));
+   if(!chosen)throw Error("Select a supported choice for "+(p.label||p.name)+".");
+   result[p.name]=chosen.value;continue;
+  }
+  let text=String(value);const maxLength=p.max_length??p.maxLength;
+  if(Number.isSafeInteger(maxLength)&&text.length>maxLength)throw Error("Text is too long: "+(p.label||p.name)+".");
+  if(p.required===true&&!text.trim())throw Error("Enter "+(p.label||p.name)+".");
+  result[p.name]=text;
+ }
+ return result;
+}
+function validCommand(command){
+ const operation=String(command.operation||"").toLowerCase();
+ if(command.supported!==true||!commandId(command)||!operation||/^(?:raw|shell|exec|console|raw_console|raw_command|run_command|shell_command|execute_command)$/.test(operation)||commandState.submitting||!commandState.key)return false;
+ try{commandPayload(command);return true}catch(_){return false}
+}
+function makeParameter(command,p,button){
+ const type=parameterType(p),label=el("label",p.label||p.name||"Unknown parameter");
+ if(!type){label.append(el("div","Unsupported parameter definition.","warn"));return label}
+ let input;
+ if(["enum","select","choice"].includes(type)){
+  input=el("select");if(p.required!==true)input.append(new Option("Not specified",""));
+  for(const option of parameterChoices(p))input.append(new Option(String(option.label),String(option.value)));
+ }else if(type==="text"&&p.multiline===true){input=el("textarea")}
+ else{input=el("input");input.type=["boolean","bool"].includes(type)?"checkbox":["integer","int","number","float"].includes(type)?"number":"text";
+  if(input.type==="number"){input.step=["integer","int"].includes(type)?"1":"any";if(Number.isFinite(p.min??p.minimum))input.min=p.min??p.minimum;if(Number.isFinite(p.max??p.maximum))input.max=p.max??p.maximum}
+  if(input.type==="text"){input.autocomplete="off";if(Number.isSafeInteger(p.max_length??p.maxLength))input.maxLength=p.max_length??p.maxLength}
+ }
+ const value=commandParameterValue(command,p);
+ if(input.type==="checkbox")input.checked=value===true;
+ else input.value=value===null||value===undefined?"":String(value);
+ input.disabled=command.supported!==true||commandState.submitting;
+ input.required=p.required===true;
+ input.addEventListener("input",()=>{setCommandParameter(command,p,input.type==="checkbox"?input.checked:input.value);button.disabled=!validCommand(command)});
+ input.addEventListener("change",()=>{setCommandParameter(command,p,input.type==="checkbox"?input.checked:input.value);button.disabled=!validCommand(command)});
+ label.append(input);if(p.description||p.help)label.append(el("small",p.description||p.help));
+ return label;
+}
+function renderCommands(){
+ const query=E("command-filter").value.trim().toLowerCase(),groups=new Map();
+ for(const command of commandState.commands){
+  const category=commandCategory(command);
+  const searchable=[displayName(command),command.description,category,command.engine,command.operation,command.id].filter(Boolean).join(" ").toLowerCase();
+  if(query&&!searchable.includes(query))continue;
+  if(!groups.has(category))groups.set(category,[]);groups.get(category).push(command);
+ }
+ const output=[];
+ for(const [category,commands] of groups){
+  const section=el("details",null,"commandgroup");section.open=commandState.openGroups.has(category)||commandState.openGroups.size===0;
+  const summary=el("summary",category+" · "+commands.length+" command(s)");section.append(summary);
+  section.addEventListener("toggle",()=>{if(section.open)commandState.openGroups.add(category);else commandState.openGroups.delete(category)});
+  for(const command of commands){
+   const card=el("div",null,"commandcard"),bar=el("div",null,"banner");
+   bar.append(el("h3",displayName(command,commandId(command)||"Command")),el("span",command.supported===true?"Supported":"Unavailable","pill "+(command.supported===true?"ok":"warn")));card.append(bar);
+   if(command.description)card.append(el("p",command.description));
+   const detail=[command.engine?labelEngine(command.engine):"",command.operation?"Operation: "+command.operation:""].filter(Boolean).join(" · ");
+   if(detail)card.append(el("small",detail));
+   if(command.evidence||command.reason)card.append(el("small",typeof (command.evidence||command.reason)==="object"?JSON.stringify(command.evidence||command.reason):command.evidence||command.reason));
+   const button=el("button",command.action_label||"Run typed command",command.supported===true?"primary":"minor");
+   const params=commandParams(command),form=el("div",null,"grid");
+   for(const parameter of params)form.append(makeParameter(command,parameter,button));
+   if(params.length)card.append(form);
+   button.disabled=!validCommand(command);button.addEventListener("click",()=>runCommand(command));
+   card.append(button);section.append(card);
+  }
+  output.push(section);
+ }
+ E("command-groups").replaceChildren(...(output.length?output:[el("div",query?"No matching commands.":"No typed command records reported.","empty")]));
+ E("command-refresh").disabled=!commandState.key||commandState.reading;
+}
+async function readCommands(force=false){
+ if(state.activeView!=="commands"||commandState.reading||(!force&&Date.now()-commandState.lastRead<10000))return;
+ const key=commandState.key;if(!key||!own(state.profiles,key)){commandState.commands=[];E("command-status").textContent="Choose a profile";renderCommands();return}
+ const n=++commandState.request;commandState.reading=true;commandState.lastRead=Date.now();E("command-refresh").disabled=true;
+ try{
+  const result=await api("commands",{key});
+  if(n!==commandState.request||key!==commandState.key)return;
+  const list=array(result.commands).filter(command=>commandId(command));
+  const signature=JSON.stringify(list);
+  commandState.commands=list;E("command-status").textContent=list.length+" reported · "+list.filter(x=>x.supported===true).length+" supported";E("command-status").className="pill "+(list.some(x=>x.supported===true)?"ok":"warn");
+  if(signature!==commandState.signature||force){commandState.signature=signature;renderCommands()}
+ }catch(error){
+  if(n===commandState.request){commandState.commands=[];commandState.signature="";E("command-status").textContent="Catalogue unavailable";E("command-status").className="pill warn";E("command-result").textContent=error.message;renderCommands()}
+ }finally{if(n===commandState.request){commandState.reading=false;E("command-refresh").disabled=false}}
+}
+async function runCommand(command){
+ if(!validCommand(command))return;
+ const key=commandState.key,id=commandId(command),parameters=commandPayload(command);
+ // Verify the current catalogue still advertises this exact supported ID.
+ if(!commandState.commands.some(row=>commandId(row)===id&&row.supported===true))return;
+ commandState.submitting=true;renderCommands();E("command-result").textContent="Submitting "+displayName(command,id)+"…";
+ try{
+  const result=await api("command_action",{key,id,parameters});
+  if(key===commandState.key)E("command-result").textContent=typeof result==="string"?result:JSON.stringify(result,null,2);
+  notice(responseMessage(result,"Typed command submitted. See the reported result."),"success");
+  refresh();if(key===commandState.key){commandState.lastRead=0;readCommands(true)}
+ }catch(error){if(key===commandState.key)E("command-result").textContent=error.message;notice(error.message,"error")}
+ finally{commandState.submitting=false;renderCommands()}
+}
+E("command-profile").addEventListener("change",()=>{commandProfiles();readCommands(true)});
+E("command-filter").addEventListener("input",renderCommands);
+E("command-refresh").addEventListener("click",()=>readCommands(true));
 
 const mapState={catalog:[],preview:null,zoom:1,request:0,profile:"",mode:"live",
  live:null,liveKey:"",liveRequest:0,liveBusy:false,liveMap:"",liveGrid:"",player:"",following:false,liveZoom:1};
@@ -1040,10 +2118,16 @@ E("acquire").addEventListener("click",acquire);
 E("to-operations").addEventListener("click",()=>showView("operations"));
 E("cleanup").addEventListener("click",cleanup);
 E("copy-address").addEventListener("click",()=>copy(E("copy-address").dataset.address));
-E("copy-log").addEventListener("click",()=>copy(E("log").textContent));
-for(const action of ["save","start","stop","restart","build","logs"])E(action).addEventListener("click",()=>profileAction(action));
+E("copy-log").addEventListener("click",()=>copy(displayedLog()));
+E("download-log").addEventListener("click",downloadLog);
+E("diagnostics").addEventListener("click",runDiagnostics);
+E("logs").addEventListener("click",fetchProfileLog);
+E("log-filter").addEventListener("input",updateLogFilter);
+E("log-severity").addEventListener("change",updateLogFilter);
+E("log-clear-filter").addEventListener("click",()=>{E("log-filter").value="";E("log-severity").value="all";updateLogFilter()});
+for(const action of ["save","start","stop","restart","build"])E(action).addEventListener("click",()=>profileAction(action));
 (async()=>{
- renderSelected();notice("Loading the local console…");
+ renderSelected();showProfileLog("");notice("Loading the local console…");
  await Promise.allSettled([refresh(),discover(),engineStatus()]);
  if(E("notice").textContent==="Loading the local console…")notice("Select an existing profile, or acquire a project and create a profile.");
  if(!state.selected&&state.runtimes.length&&!Object.keys(state.profiles).length){

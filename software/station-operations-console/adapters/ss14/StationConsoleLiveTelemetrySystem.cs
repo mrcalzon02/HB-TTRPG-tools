@@ -85,7 +85,7 @@ public sealed partial class StationConsoleLiveTelemetrySystem : EntitySystem
         var clean = new StringBuilder(Math.Min(name.Length, 128));
         foreach (var rune in name.EnumerateRunes())
         {
-            if (Rune.IsControl(rune))
+            if (Rune.IsControl(rune) || rune == Rune.ReplacementChar)
                 continue;
             if (clean.Length + rune.Utf16SequenceLength > 128)
                 break;
@@ -154,7 +154,7 @@ public sealed partial class StationConsoleLiveTelemetrySystem : EntitySystem
             if (!gridUid.IsValid() || !Exists(gridUid) || TerminatingOrDeleted(gridUid) ||
                 EntityManager.IsQueuedForDeletion(gridUid) ||
                 !TryComp(gridUid, out TransformComponent? gridXform) || gridXform.MapID != xform.MapID ||
-                !TryComp<MapGridComponent>(gridUid, out var grid) || grid.TileSize <= 0)
+                !TryComp<MapGridComponent>(gridUid, out var grid) || grid.TileSize is < 1 or > 64)
             {
                 result.Add(Unplaced(id, name));
                 unplaced++;
@@ -180,6 +180,30 @@ public sealed partial class StationConsoleLiveTelemetrySystem : EntitySystem
         return result;
     }
 
+    // Exact wire object shared by publisher and native integration fixture.
+    // Internal means no public command, endpoint, or permission bypass. Capturing
+    // it does not publish, change game state or require a physical data root.
+    internal object CaptureNativeSnapshot()
+    {
+        var maps = CaptureMaps();
+        var legend = CaptureTileLegend();
+        var players = CapturePlayers(out var connected, out var unplaced);
+
+        return new
+        {
+            schema = "station-console-live.v1",
+            generated_at_utc = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture),
+            pid = Environment.ProcessId,
+            coordinate_space = "grid-local-units-or-map-world",
+            maps,
+            maps_truncated = _telemetryMapsTruncated,
+            legend,
+            players,
+            connected_sessions = connected,
+            unplaced_players = unplaced,
+        };
+    }
+
     private void PublishNativeSnapshot()
     {
         if (!OperatingSystem.IsLinux())
@@ -196,23 +220,7 @@ public sealed partial class StationConsoleLiveTelemetrySystem : EntitySystem
         if (!Directory.Exists(root) || root == Path.GetPathRoot(root))
             throw new InvalidOperationException("Physical server user-data root unavailable.");
 
-        var maps = CaptureMaps();
-        var legend = CaptureTileLegend();
-        var players = CapturePlayers(out var connected, out var unplaced);
-
-        var snapshot = new
-        {
-            schema = "station-console-live.v1",
-            generated_at_utc = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture),
-            pid = Environment.ProcessId,
-            coordinate_space = "grid-local-units-or-map-world",
-            maps,
-            maps_truncated = _telemetryMapsTruncated,
-            legend,
-            players,
-            connected_sessions = connected,
-            unplaced_players = unplaced,
-        };
+        var snapshot = CaptureNativeSnapshot();
 
         // Exclusive private temp in the same directory as destination.
         // Linux rename replaces the complete snapshot atomically; unsupported

@@ -18,3 +18,7 @@ The optional [DM exporter](dm/station_console_live.dm) is a source include for a
 ## Qualification
 
 The console's map decoder and input validation have offline checks. Both game-native publishers are **source-only**; compilation, actual live process startup, file creation, player movement and map transitions require native engine/owner verification before functional live support is claimed. Never point the console at a synthetic record to present it as gameplay telemetry.
+
+## Native access and operator adapters (0.1.3 preview)
+
+The SS14 access and operator bridges are source-only. The access bridge is built against compatible native database, whitelist and ban-manager extensions; its records are included as integration reference, not a drop-in patch for arbitrary upstream builds. Build the game with matching native API implementations. Explicitly enable private administrator or operator controls in the saved profile before start. Native list, whitelist membership and manual blacklist membership are separate from server bans. Operator support includes native round status, observed tick rate, announcement dispatch and pre-round lobby pause/resume; no arbitrary console or forced persistent round restart. Existing server releases lacking these adapters report unavailable.

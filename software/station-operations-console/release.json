@@ -1,30 +1,50 @@
 {
   "schema": "station-operations-console-release.v1",
-  "version": "0.1.2-preview",
+  "version": "0.1.3-preview",
   "application": "station_operations_console.pyz",
-  "bytes": 84620,
-  "sha256": "b6f1bb4f06b4009331974aff0fe33ee2190bc201cc20ed53daaef7be9ba3e7d9",
-  "git_blob": "98aa9a855895fda738b9e8bef4900c22b46493fa",
+  "bytes": 156358,
+  "sha256": "31b26757bafb895b21ae53b0257173558222ec177bdd6d6fdf1f21251b0905b2",
+  "git_blob": "f0ec3823357c7fa76d0c0c06f9c44a91bb0be36f",
   "source": [
     {
-      "path": "software/station-operations-console/src/__main__.py",
-      "git_blob": "1d7e727107e5055c7502ed59ca1b00188c00704c"
-    },
-    {
-      "path": "software/station-operations-console/src/station_catalog.py",
-      "git_blob": "5dbda04bc43782eee2924837187c98122a6f0af0"
+      "path": "software/station-operations-console/src/station_commands.py",
+      "git_blob": "74ff2695bb11e39c7f72e11a628e9c722f5e0621"
     },
     {
       "path": "software/station-operations-console/src/station_acquisition.py",
-      "git_blob": "305bedd19800f9a2fa4da7fcedc03a8c0c2048be"
+      "git_blob": "a809537c435b881fd609ffaf35006f892a4137dc"
+    },
+    {
+      "path": "software/station-operations-console/src/__main__.py",
+      "git_blob": "13e151d1e0cc51830890384dd2c2a5c0a10e6cb8"
+    },
+    {
+      "path": "software/station-operations-console/src/station_backups.py",
+      "git_blob": "d477a5079984e6e2451a879a88017407f9cc55c5"
     },
     {
       "path": "software/station-operations-console/src/station_byond.py",
       "git_blob": "66354589b01fa17fc3684524df8bc9bd1e067c06"
     },
     {
+      "path": "software/station-operations-console/src/station_capabilities.py",
+      "git_blob": "60c65ba8399268ea39e8c91e2d0151bde678066d"
+    },
+    {
+      "path": "software/station-operations-console/src/station_access.py",
+      "git_blob": "678d4468ae942baf4c44470549cb5d6e42da130a"
+    },
+    {
+      "path": "software/station-operations-console/src/station_catalog.py",
+      "git_blob": "5dbda04bc43782eee2924837187c98122a6f0af0"
+    },
+    {
+      "path": "software/station-operations-console/src/station_live.py",
+      "git_blob": "b693fa37ed87315ff7d31b03fa2571dcb4730761"
+    },
+    {
       "path": "software/station-operations-console/src/station_opendream.py",
-      "git_blob": "9ad999db128010b50599e49df1d00f118d506ce8"
+      "git_blob": "0e097a67b249be53efb2060d0d999858369569dd"
     },
     {
       "path": "software/station-operations-console/src/station_runtime_ops.py",
@@ -32,46 +52,86 @@
     },
     {
       "path": "software/station-operations-console/src/station_ui.py",
-      "git_blob": "0df1a71f13fd97b05f871bbbf856ca342eaa18dd"
+      "git_blob": "498e4895322e13fa041d9e370b92b74ef98d169f"
     },
     {
-      "path": "software/station-operations-console/tests/test_station_acquisition.py",
-      "git_blob": "00193b9c4cf6b70cb9c58679459a588b031f9fea"
+      "path": "software/station-operations-console/src/station_operator.py",
+      "git_blob": "6e45ec4c55f00fbe6f99454c9a01443d8f1fbc59"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_access.py",
+      "git_blob": "2697276d72de2bbd13c78ef4871d8f41a4b74244"
+    },
+    {
+      "path": "software/station-operations-console/src/station_metrics.py",
+      "git_blob": "71297be2d3daa4736f8ed122237b823fa8362caf"
     },
     {
       "path": "software/station-operations-console/src/station_maps.py",
-      "git_blob": "2c7f1eb568a9b614720e4b432edf25cce58a3bd1"
+      "git_blob": "695711acefb0127ebaef6a15a0d47720086d3cd5"
     },
     {
-      "path": "software/station-operations-console/src/station_live.py",
-      "git_blob": "b693fa37ed87315ff7d31b03fa2571dcb4730761"
+      "path": "software/station-operations-console/tests/test_station_maps_catalog.py",
+      "git_blob": "7c4aee35c2ddb467fa9f68138274aac4d6b05502"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_acquisition_resume.py",
+      "git_blob": "9106a437dd238e92a974d8a528cae58a92565a26"
     },
     {
       "path": "software/station-operations-console/tests/test_station_live.py",
       "git_blob": "909ff8bb9cf3505884bab6ac687f34f208e027f8"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_capabilities.py",
+      "git_blob": "f4229612a4a31a71c60ab8fc3f42928cb2dea131"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_backups.py",
+      "git_blob": "5904d7667cff62287bbfbeed23addbad1df53ecb"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_metrics.py",
+      "git_blob": "6d63b4871f00d489fab74fff1700c83ce67e7530"
+    },
+    {
+      "path": "software/station-operations-console/tests/test_station_acquisition.py",
+      "git_blob": "00193b9c4cf6b70cb9c58679459a588b031f9fea"
     }
   ],
   "qualification": {
-    "python_modules": 9,
-    "offline_acquisition_checks_passed": 5,
-    "offline_live_reader_checks_passed": 11,
-    "external_process_discovery_fixture": true,
-    "actual_authored_map_decode": true,
+    "python_modules": 14,
+    "offline_regression_tests_passed": 76,
+    "javascript_syntax": true,
+    "zipapp_help": true,
     "native_engine_hosting_verified": false,
-    "native_live_publisher_compiled": false
+    "native_live_publisher_compiled": false,
+    "native_access_operator_compiled": false
   },
   "native_adapter_sources": [
     {
       "path": "software/station-operations-console/adapters/ss14/StationConsoleLiveTelemetrySystem.cs",
-      "git_blob": "4139bd863756808d6fded00df3651c52ad384f58"
+      "git_blob": "5d6aafb8eea17144a3c830e4d4478b3719204600"
     },
     {
       "path": "software/station-operations-console/adapters/ss14/StationConsoleLiveTelemetrySystem.Grids.cs",
       "git_blob": "cbc036688950b695b60277d15e762a911d40e91e"
     },
     {
+      "path": "software/station-operations-console/adapters/ss14/StationConsoleAccessControlSystem.cs",
+      "git_blob": "c203f8104fb206888ab4a582a0b202d14d6f2df2"
+    },
+    {
+      "path": "software/station-operations-console/adapters/ss14/StationConsoleAccessRecords.cs",
+      "git_blob": "cbf66aa97f7460781a7889d5f6ce012eee9a2ac3"
+    },
+    {
+      "path": "software/station-operations-console/adapters/ss14/StationConsoleOperatorSystem.cs",
+      "git_blob": "fc73b7db224f2a639d43e6bf86ae48af575cc942"
+    },
+    {
       "path": "software/station-operations-console/adapters/dm/station_console_live.dm",
-      "git_blob": "addb2b4f89d7db2131bcb47f8b263fcacf92cc45"
+      "git_blob": "d38fe1fb6fd50db174b9616614c89d9f745325ff"
     }
   ]
 }

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import bz2
 import ctypes
+from contextlib import contextmanager
 import errno
 import gzip
 import hashlib
@@ -106,10 +107,12 @@ class _OfficialRedirect(HTTPRedirectHandler):
 _OPENER = build_opener(_OfficialRedirect())
 
 
-def _open(url, accept=None):
+def _open(url, accept=None, extra_headers=None):
     headers = {"User-Agent": "AsterStation-LocalAcquisition/1", "Accept-Encoding": "identity"}
     if accept:
         headers["Accept"] = accept
+    if extra_headers:
+        headers.update(extra_headers)
     return _OPENER.open(Request(_safe_url(url), headers=headers), timeout=TIMEOUT)
 
 
@@ -416,6 +419,383 @@ def _download(url, path, expected_size, expected_sha, emit):
     return total, actual
 
 
+
+_CACHE_SCHEMA = "station-acquisition-partial.v1"
+_CACHE_META_MAX = 4096
+
+
+def _cache_identity(url, digest, size):
+    _safe_url(url)
+    if not isinstance(digest, str) or not _SHA256.fullmatch(digest) or not _positive_int(size) or size > MAX_DOWNLOAD:
+        raise AcquisitionError("Resume requires an official SHA256 and exact size.")
+    identity = {"schema": _CACHE_SCHEMA, "official_url": url, "sha256": digest, "size": size}
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return key, identity
+
+
+def _owner_controlled(st, directory=False):
+    if directory:
+        regular = stat.S_ISDIR(st.st_mode)
+    else:
+        regular = stat.S_ISREG(st.st_mode) and st.st_nlink == 1
+    if not regular:
+        raise AcquisitionError("Unsafe partial-cache filesystem object.")
+    if os.name != "nt" and (st.st_uid != os.getuid() or st.st_mode & 0o022):
+        raise AcquisitionError("Partial cache is not controlled by the local owner.")
+
+
+def _cache_directory(base):
+    path = base / ".station-acquisition-cache"
+    try:
+        path.mkdir(mode=0o700)
+    except FileExistsError:
+        pass
+    _owner_controlled(path.lstat(), directory=True)
+    if path.resolve(strict=True) != path:
+        raise AcquisitionError("Redirected partial-cache directory.")
+    return path
+
+
+def _cache_open(path, flags, create=False):
+    fd = os.open(path, flags | getattr(os, "O_NOFOLLOW", 0), 0o600) if create else os.open(
+        path, flags | getattr(os, "O_NOFOLLOW", 0))
+    try:
+        st = os.fstat(fd)
+        _owner_controlled(st)
+        actual = path.lstat()
+        _owner_controlled(actual)
+        if (st.st_dev, st.st_ino) != (actual.st_dev, actual.st_ino):
+            raise AcquisitionError("Partial-cache file identity changed.")
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+@contextmanager
+def _cache_lock(directory, key):
+    # Advisory lock is released by the OS after cancellation/crash. Lock
+    # filename remains but a stale file cannot block later resumption.
+    path = directory / (key + ".lock")
+    fd = _cache_open(path, os.O_RDWR | os.O_CREAT, create=True)
+    locked = False
+    try:
+        if os.name == "nt":
+            import msvcrt
+            if os.fstat(fd).st_size == 0:
+                os.write(fd, b"\0")
+            os.lseek(fd, 0, os.SEEK_SET)
+            try:
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+            except OSError as exc:
+                raise AcquisitionError("This artifact is already being acquired.") from exc
+        else:
+            import fcntl
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise AcquisitionError("This artifact is already being acquired.") from exc
+        locked = True
+        yield
+    finally:
+        try:
+            if locked:
+                if os.name == "nt":
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+                else:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+
+
+def _strong_etag(value):
+    return (isinstance(value, str) and 2 <= len(value) <= 512 and value[0] == '"' and value[-1] == '"' and
+            not any(ord(c) < 33 or ord(c) == 127 or ord(c) > 255 or c == '"' for c in value[1:-1]))
+
+
+def _read_meta(path, identity):
+    if not os.path.lexists(path):
+        return None
+    fd = _cache_open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
+    try:
+        if os.fstat(fd).st_size > _CACHE_META_MAX:
+            return None
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            raw = stream.read(_CACHE_META_MAX + 1)
+        try:
+            meta = json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeError):
+            return None
+        if not isinstance(meta, dict) or set(meta) != set(identity) | {"etag"}:
+            return None
+        if any(meta[k] != v for k, v in identity.items()) or not _strong_etag(meta["etag"]):
+            return None
+        return meta["etag"]
+    finally:
+        os.close(fd)
+
+
+def _save_meta(path, identity, etag):
+    if not _strong_etag(etag):
+        raise AcquisitionError("Resume validator is not a strong ETag.")
+    if os.path.lexists(path):
+        _owner_controlled(path.lstat())
+    fd, temp = tempfile.mkstemp(prefix=".metadata-", dir=path.parent)
+    temporary = Path(temp)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as out:
+            json.dump({**identity, "etag": etag}, out, sort_keys=True)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+
+
+def _safe_remove(path):
+    if os.path.lexists(path):
+        _owner_controlled(path.lstat())
+        path.unlink()
+
+
+def _discard_partial(part, metadata):
+    _safe_remove(part)
+    _safe_remove(metadata)
+
+
+def _response_status(response):
+    status = getattr(response, "status", None)
+    return status if status is not None else response.getcode()
+
+
+def _single_header(response, key):
+    get_all = getattr(response.headers, "get_all", None)
+    if get_all is not None:
+        values = get_all(key, [])
+        if len(values) > 1:
+            raise AcquisitionError("Ambiguous HTTP response header.")
+        return values[0] if values else None
+    return response.headers.get(key)
+
+
+def _content_length(response):
+    header = _single_header(response, "Content-Length")
+    if header is None:
+        return None
+    try:
+        result = int(header)
+    except (ValueError, OverflowError) as exc:
+        raise AcquisitionError("Invalid partial download length.") from exc
+    if not 0 <= result <= MAX_DOWNLOAD:
+        raise AcquisitionError("Partial download length exceeds bounds.")
+    return result
+
+
+def _resume_range(response, offset, size, etag):
+    if _response_status(response) != 206 or _single_header(response, "ETag") != etag:
+        return False
+    value = _single_header(response, "Content-Range")
+    if not isinstance(value, str) or len(value) > 128:
+        return False
+    match = re.fullmatch(r"bytes ([0-9]{1,12})-([0-9]{1,12})/([0-9]{1,12})", value)
+    if match is None:
+        return False
+    start, end, total = (int(x) for x in match.groups())
+    if start != offset or end != size - 1 or total != size or _single_header(response, "Content-Encoding") not in (None, "identity"):
+        return False
+    length = _content_length(response)
+    return length is None or length == size - offset
+
+
+def _stream_partial(response, part, offset, size, emit):
+    fd = _cache_open(part, os.O_RDWR | os.O_CREAT, create=True)
+    try:
+        if os.fstat(fd).st_size != offset:
+            raise AcquisitionError("Partial-cache length changed while acquiring.")
+        os.lseek(fd, offset, os.SEEK_SET)
+        total = offset
+        next_report = (offset // (64 * BLOCK) + 1) * (64 * BLOCK)
+        with os.fdopen(fd, "r+b", closefd=False) as out:
+            try:
+                while True:
+                    block = response.read(BLOCK)
+                    if not block:
+                        break
+                    if total + len(block) > size:
+                        raise AcquisitionError("Partial response exceeded exact expected size.")
+                    out.write(block)
+                    total += len(block)
+                    if total >= next_report:
+                        _emit(emit, "Downloaded {:.1f}/{:.1f} MiB".format(total / BLOCK, size / BLOCK))
+                        next_report = (total // (64 * BLOCK) + 1) * (64 * BLOCK)
+                out.flush()
+                os.fsync(out.fileno())
+            finally:
+                # Preserve bytes already received on cancellation or failure.
+                # The next acquisition hashes the complete staged artifact.
+                out.flush()
+                os.fsync(out.fileno())
+        if total != size:
+            raise AcquisitionError("Download incomplete; verified-validator partial retained for resume.")
+    finally:
+        os.close(fd)
+
+
+def _copy_verified_cache(part, destination, size, digest):
+    fd = _cache_open(part, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
+    try:
+        if os.fstat(fd).st_size != size:
+            raise AcquisitionError("Partial is not a complete artifact.")
+        total = 0
+        h = hashlib.sha256()
+        with os.fdopen(fd, "rb", closefd=False) as source, destination.open("xb") as out:
+            while True:
+                block = source.read(BLOCK)
+                if not block:
+                    break
+                total += len(block)
+                if total > size:
+                    raise AcquisitionError("Cached artifact exceeds expected size.")
+                h.update(block)
+                out.write(block)
+            if total != size or h.hexdigest() != digest:
+                raise AcquisitionError("Cached artifact does not match the publisher SHA256.")
+            out.flush()
+            os.fsync(out.fileno())
+        return total, h.hexdigest()
+    finally:
+        os.close(fd)
+
+
+def _verified_full_response(response, destination, size, digest, emit):
+    h = hashlib.sha256()
+    total = 0
+    next_report = 64 * BLOCK
+    with destination.open("xb") as out:
+        for block in iter(lambda: response.read(BLOCK), b""):
+            total += len(block)
+            if total > size:
+                raise AcquisitionError("Full response exceeded exact expected size.")
+            h.update(block)
+            out.write(block)
+            if total >= next_report:
+                _emit(emit, "Downloaded {:.1f}/{:.1f} MiB".format(total / BLOCK, size / BLOCK))
+                next_report += 64 * BLOCK
+        if total != size or h.hexdigest() != digest:
+            raise AcquisitionError("Full download does not match publisher size/SHA256.")
+        out.flush()
+        os.fsync(out.fileno())
+    return total, h.hexdigest()
+
+
+def _download_resumable(url, destination, size, digest, emit, directory):
+    """Keep a bounded validator-backed partial until complete SHA verification.
+
+    An absent/weak validator does not qualify for partial reuse. The ordinary
+    verified full-download path remains available without keeping its bytes.
+    """
+    key, identity = _cache_identity(url, digest, size)
+    part, meta = directory / (key + ".part"), directory / (key + ".json")
+    with _cache_lock(directory, key):
+        validator = _read_meta(meta, identity)
+        offset = 0
+        if os.path.lexists(part):
+            st = part.lstat()
+            _owner_controlled(st)
+            offset = st.st_size
+        if offset > size or offset and validator is None:
+            _discard_partial(part, meta)
+            offset = 0
+            validator = None
+        if offset == size:
+            try:
+                return _copy_verified_cache(part, destination, size, digest)
+            except AcquisitionError:
+                # A corrupt complete cache cannot become the next prefix.
+                _discard_partial(part, meta)
+                if destination.exists():
+                    destination.unlink()
+                offset = 0
+                validator = None
+        if offset:
+            _emit(emit, "Resuming {:.1f} MiB of prior download".format(offset / BLOCK))
+            restart = False
+            try:
+                with _open(url, "application/octet-stream",
+                           {"Range": "bytes={}-".format(offset), "If-Range": validator}) as response:
+                    _safe_url(response.geturl())
+                    status = _response_status(response)
+                    if _resume_range(response, offset, size, validator):
+                        _stream_partial(response, part, offset, size, emit)
+                    elif status in (200, 206):
+                        # Ignored range, changed ETag or malformed Content-Range.
+                        # Never append. Try a fresh full response, keeping the old
+                        # prefix until replacement metadata is valid.
+                        restart = True
+                    else:
+                        raise AcquisitionError("Invalid range response; prior partial retained, no append.")
+            except HTTPError as exc:
+                if exc.code == 416:
+                    exc.close()
+                    restart = True
+                else:
+                    raise
+            if not restart:
+                try:
+                    return _copy_verified_cache(part, destination, size, digest)
+                except AcquisitionError:
+                    _discard_partial(part, meta)
+                    if destination.exists():
+                        destination.unlink()
+                    raise
+            _emit(emit, "Server cannot resume that validator; restarting from byte zero")
+            # Keep old prior bytes until a valid new response can replace them.
+            offset = 0
+            validator = None
+
+        # Begin a new full response. Only keep partial bytes when the official
+        # response provides a strong validator and matching known total size.
+        with _open(url, "application/octet-stream") as response:
+            _safe_url(response.geturl())
+            if _response_status(response) != 200 or _single_header(response, "Content-Encoding") not in (None, "identity"):
+                raise AcquisitionError("Expected a complete unencoded 200 download response.")
+            length = _content_length(response)
+            if length is not None and length != size:
+                raise AcquisitionError("Official response size changed.")
+            etag = _single_header(response, "ETag")
+            if not _strong_etag(etag):
+                _emit(emit, "No strong remote validator; downloading without resume cache")
+                result = _verified_full_response(response, destination, size, digest, emit)
+                _discard_partial(part, meta)
+                return result
+            _discard_partial(part, meta)
+            _save_meta(meta, identity, etag)
+            _stream_partial(response, part, 0, size, emit)
+        try:
+            return _copy_verified_cache(part, destination, size, digest)
+        except AcquisitionError:
+            _discard_partial(part, meta)
+            if destination.exists():
+                destination.unlink()
+            raise
+
+
+def _remove_completed_cache(directory, url, digest, size):
+    # Keep validated partials across failed extraction/cancellation; once an
+    # installation has atomically published its own archive, avoid a duplicate.
+    key, identity = _cache_identity(url, digest, size)
+    part, meta = directory / (key + ".part"), directory / (key + ".json")
+    try:
+        with _cache_lock(directory, key):
+            if _read_meta(meta, identity) is not None and os.path.lexists(part) and part.lstat().st_size == size:
+                _discard_partial(part, meta)
+    except (OSError, AcquisitionError):
+        pass
+
+
 class _ArchiveTree:
     def __init__(self, root):
         self.root = root
@@ -696,12 +1076,18 @@ def acquire(project, choice_id, root, emit=None):
         raise AcquisitionError("Insufficient local disk space for download.")
     stage = Path(tempfile.mkdtemp(prefix=".station-acquire-", dir=base))
     published = False
+    cache_directory = None
     try:
         payload = stage / "payload"
         payload.mkdir()
         archive_path = stage / ("download" + suffix)
         _emit(emit, "Downloading " + repo + " " + version)
-        count, actual_sha = _download(url, archive_path, expected_size, expected_sha, emit)
+        if expected_sha is not None and expected_size is not None:
+            cache_directory = _cache_directory(base)
+            count, actual_sha = _download_resumable(url, archive_path, expected_size, expected_sha, emit, cache_directory)
+        else:
+            _emit(emit, "No publisher SHA256 and exact size together; resume cache disabled")
+            count, actual_sha = _download(url, archive_path, expected_size, expected_sha, emit)
         if suffix in _ARCHIVES:
             _emit(emit, "Inspecting and extracting verified archive bytes")
             entries, expanded = _extract(archive_path, payload, suffix)
@@ -731,6 +1117,7 @@ def acquire(project, choice_id, root, emit=None):
             "download_bytes": count, "archive_sha256": actual_sha,
             "publisher_sha256": expected_sha,
             "publisher_digest_verified": expected_sha is not None,
+            "resume_eligible": expected_sha is not None and expected_size is not None,
             "extracted_members": entries, "extracted_bytes": expanded,
             "entry_hint": hint, "runtime_relative": "payload",
             "archive_relative": archive_path.name if suffix in _ARCHIVES else None,
@@ -743,6 +1130,8 @@ def acquire(project, choice_id, root, emit=None):
             os.fsync(output.fileno())
         _publish_noreplace(stage, target)
         published = True
+        if cache_directory is not None:
+            _remove_completed_cache(cache_directory, url, expected_sha, expected_size)
         _emit(emit, "Acquired " + repo + " " + version)
         return {
             "runtime": str(target / "payload"), "version": version, "engine": engine,

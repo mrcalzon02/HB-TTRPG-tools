@@ -11,6 +11,12 @@ import station_opendream as opendream
 import station_runtime_ops as ops
 import station_maps as mapops
 import station_live as liveops
+import station_backups as backupsops
+import station_capabilities as capops
+import station_access as accessops
+import station_operator as operatorops
+import station_metrics as metricsops
+import station_commands as commandops
 from station_ui import PAGE
 
 HOME=Path.home()
@@ -67,7 +73,7 @@ def normalize(p):
         if q[k] and not re.fullmatch(r"[A-Za-z0-9_.-]{1,150}",q[k]):raise ValueError("Invalid "+k)
     q["auth"]=int(p.get("auth",1));q["connect"]=str(p.get("connect","") or "")
     if q["auth"] not in (0,1,2):raise ValueError("Invalid SS14 auth mode.")
-    for k in ("whitelist","advertise","persistence","autosave","pause","rotation"):q[k]=bool(p.get(k,False))
+    for k in ("whitelist","advertise","persistence","autosave","pause","rotation","admin_control","operator_control"):q[k]=bool(p.get(k,False))
     for k in ("cpus","memory"):
         q[k]=int(p.get(k,0) or 0)
         if q[k]<0:raise ValueError("Resource limits must be nonnegative.")
@@ -142,7 +148,11 @@ def ss14_command(key,p):
     (directory/"logs").mkdir(parents=True,exist_ok=True);config=directory/"server_config.toml";put(config,patch_toml(raw,update))
     argv=([exe,str(entry)] if entry.suffix==".dll" else [str(entry)])+["--config-file",str(config),"--data-dir",p["data"]]
     extras=shlex.split(p["args"])
-    if any(x in ("--config-file","--data-dir") for x in extras):raise ValueError("Extra arguments cannot override managed config/data paths.")
+    if any(x in ("--config-file","--data-dir") or x.startswith(("--config-file=","--data-dir=")) for x in extras):raise ValueError("Extra arguments cannot override managed config/data paths.")
+    for i,word in enumerate(extras):
+        cv=extras[i+1] if word=="--cvar" and i+1<len(extras) else word.removeprefix("--cvar=") if word.startswith("--cvar=") else None
+        if cv and cv.split("=",1)[0] in ("net.port","net.bindto","status.bind","status.connectaddress","auth.mode","whitelist.enabled","hub.advertise","net.upnp","game.map","game.defaultpreset"):raise ValueError("Use managed form controls for "+cv.split("=",1)[0])
+    argv+=extras
     env={}
     if (d/"sdk").is_dir():env["DOTNET_ROOT"]=str(d/"sdk")
     return argv,str(src),env
@@ -437,7 +447,14 @@ def launch_locked(key,p):
     if p["cpus"]:service+=["--property=CPUQuota="+str(p["cpus"]*100)+"%"]
     if p["memory"]:service+=["--property=MemoryMax="+str(p["memory"])+"M"]
     # Native adapters are opt-in and write only to this server\'s private user-data directory.
-    if p["engine"]=="ss14":env={**env,"ASTER_REACH_STATION_CONSOLE_LIVE":"1"}
+    if p["engine"]=="ss14":
+        env={**env,"ASTER_REACH_STATION_CONSOLE_LIVE":"1"}
+        if p.get("operator_control"):
+            env["ASTER_REACH_STATION_CONSOLE_OPERATOR"]="1"
+        if p.get("admin_control"):
+            adm=path(p["data"])/".station-console-admin";adm.mkdir(mode=0o700,exist_ok=True)
+            if adm.resolve()!=adm or adm.stat().st_uid!=os.getuid() or adm.stat().st_mode&0o077:raise ValueError("Private native admin directory must be owned by the desktop user with mode 0700.")
+            env.update({"ASTER_REACH_STATION_CONSOLE_ADMIN":"1","ASTER_REACH_STATION_CONSOLE_ADMIN_DIR":str(adm)})
     service+=["--setenv="+str(k)+"="+str(v) for k,v in env.items()]
     r=run(*service,"--",*[str(x) for x in argv],timeout=20)
     if r.returncode:raise RuntimeError(r.stderr.strip() or "Could not launch server.")
@@ -469,11 +486,11 @@ def emit_job(jid,msg):
     with MUTEX:
         j=JOBS[jid];j["message"]=str(msg)[:2000];j["log"]=(j.get("log","")+str(msg)+"\n")[-16000:]
 
-def job(action,label,fn):
+def job(action,label,fn,profile_key=None):
     jid=secrets.token_hex(8)
     with MUTEX:
-        if any(j["state"]=="running" and j["label"]==label for j in JOBS.values()):raise ValueError("An operation is already running for "+label)
-        JOBS[jid]={"state":"running","action":action,"label":label,"message":"Working…","log":"","started":time.time()}
+        if any(j["state"]=="running" and ((profile_key and j.get("profile_id")==profile_key) or (not profile_key and j["label"]==label)) for j in JOBS.values()):raise ValueError("An operation is already running for "+label)
+        JOBS[jid]={"state":"running","action":action,"profile_id":profile_key,"label":label,"message":"Working…","log":"","started":time.time()}
         # Only terminal jobs are evicted.
         for k,j in list(JOBS.items())[:-40]:
             if j["state"]!="running":JOBS.pop(k,None)
@@ -486,19 +503,137 @@ def job(action,label,fn):
     POOL.submit(worker)
     return {"job_id":jid,"message":action+" started: "+label}
 
+def owned_sockets():
+    result={}
+    try:lines=run("ss","-H","-lntup",timeout=3).stdout.splitlines()
+    except (OSError,subprocess.SubprocessError):return result
+    for line in lines:
+        f=line.split()
+        if len(f)<5:continue
+        try:host,port=f[4].rsplit(":",1);port=int(port)
+        except (ValueError,IndexError):continue
+        for raw in re.findall(r"\bpid=(\d+)",line):
+            result.setdefault(int(raw),[]).append({"protocol":f[0].lower(),"port":port,"bind":host})
+    return result
+
+def observed_process(pid,key=None,p=None,meta=None):
+    if not pid:return None,None
+    ident=ops.process_identity(pid)
+    if not ident or ident.get("uid")!=os.getuid():return None,None
+    if key is not None:
+        if (meta or {}).get("ambiguous"):return None,None
+        if (meta or {}).get("external"):
+            record=(meta or {}).get("observed") or {}
+            if not record.get("data") or record.get("start_ticks")!=ident["start_ticks"] or path(record["runtime"])!=path(p["runtime"]) or path(record["data"])!=path(p["data"]):return None,None
+        else:
+            try:
+                groups=(Path("/proc")/str(pid)/"cgroup").read_text()
+                if not any(unit(key) in line.rsplit(":",1)[-1].split("/") for line in groups.splitlines()):return None,None
+            except OSError:return None,None
+    try:
+        uptime=float(Path("/proc/uptime").read_text().split()[0])-ident["start_ticks"]/os.sysconf("SC_CLK_TCK")
+        uptime=max(0,round(uptime,1))
+    except (OSError,ValueError,IndexError):uptime=None
+    return ident,uptime
+
+SNAPSHOT_LOCK=threading.Lock()
+
 def snapshot():
+    with SNAPSHOT_LOCK:return _snapshot()
+
+def _snapshot():
     records=observed_ss14(True)
     with MUTEX:pp=adopt_observed(load(),records);jobs={k:dict(v) for k,v in JOBS.items()}
-    ls=ops.listeners();rows={}
+    ls=ops.listeners();rows={};sockets=owned_sockets()
     for key,p in pp.items():
         pid,meta=info(key,p);actual=next((r for r in records if r["pid"]==pid),None);effective={**p,**{k:actual[k] for k in ("port","status_port","bind") if actual.get(k)}} if actual else p
-        st=status(effective) if pid and effective.get("status_port") else None;ps=ops.process_stats(pid) if pid else {}
-        rows[key]={"pid":pid,"running":bool(pid),"status":st,"cpu":ps.get("cpu"),"ram":ps.get("ram"),
+        ident,uptime=observed_process(pid,key,p,meta);bound=sockets.get(pid,[]) if ident else []
+        gameproto="tcp" if p["engine"]=="byond" else "udp";status_port=effective["port"] if p["engine"]=="byond" else effective["status_port"]
+        game_owned=next((v for v in bound if v["protocol"].startswith(gameproto) and v["port"]==effective["port"]),None)
+        status_owned=next((v for v in bound if v["protocol"].startswith("tcp") and v["port"]==status_port),None)
+        st=status(effective) if ident and status_owned else None
+        if isinstance(st,dict):st={**st,"verified":True}
+        ps=ops.process_stats(pid) if ident else {}
+        live_summary=None
+        if ident:
+            native_live=liveops.read(p,pid)
+            if native_live.get("available"):
+                live_summary={"available":True,"pid":pid,"schema":"station-console-live.v1","age_seconds":native_live.get("age_seconds"),"connected_sessions":native_live.get("connected_sessions"),"maps_truncated":native_live.get("maps_truncated"),"map_count":len(native_live.get("maps",[])) if native_live.get("maps_truncated") is False else None}
+        operator=operatorops.status(p,pid) if ident and p.get("operator_control") else {"available":False}
+        if ident and (ops.process_identity(pid) or {}).get("start_ticks")!=ident["start_ticks"]:
+            ident=None;uptime=None;st=None;ps={};live_summary=None;operator={"available":False};game_owned=status_owned=None
+        rows[key]={"operator":operator,"pid":pid,"running":bool(pid),"status":st,"cpu":ps.get("cpu"),"ram":ps.get("ram"),
                    "udp":port_busy(effective["port"],"udp",ls),"tcp":port_busy(effective["port"] if p["engine"]=="byond" else effective["status_port"],"tcp",ls),
                    "actual_port":effective["port"],"actual_status_port":effective["status_port"],
+                   "process_identity_verified":bool(ident),"uptime":uptime,"status_pid":pid if st is not None and status_owned else None,
+                   "owned_listeners":{"pid":pid,"game_port":game_owned["port"] if game_owned else None,"status_port":status_owned["port"] if status_owned else None,"bind":game_owned["bind"] if game_owned else None} if ident else None,"live":live_summary,
                    "service":meta,"ambiguous":bool(meta.get("ambiguous"))}
-    return {"profiles":pp,"instances":rows,"host":ops.host_stats(),"services":ops.services(),"listeners":ls,
+    host=ops.host_stats()
+    metric_rows={}
+    for key,row in rows.items():
+        live=row.get("live") or {}; native=row.get("operator") or {}; st=row.get("status") or {}; pid=row.get("pid")
+        count=live.get("connected_sessions") if live.get("available") else st.get("players") if st.get("verified") else None
+        metric_rows[key]={"pid":pid,"process":{"pid":pid,"available":row["process_identity_verified"],"cpu":row.get("cpu"),"ram":row.get("ram"),"uptime":row.get("uptime")},"native":{"available":bool(live.get("available") or native.get("available") or st.get("verified")),"pid":pid,"connected_sessions":count,"map_count":live.get("map_count"),"tick_rate":native.get("observed_ticks_per_second")}}
+    metricsops.record({"host":host,"profiles":metric_rows})
+    return {"profiles":pp,"instances":rows,"host":host,"services":ops.services(),"listeners":ls,
         "processes":records+[{"pid":v["pid"],"profile":k,"engine":pp[k]["engine"],"name":pp[k]["name"],"data":pp[k]["data"]} for k,v in rows.items() if v["pid"] and not any(r["pid"]==v["pid"] for r in records)],"jobs":jobs}
+
+def commands_for(key,p):
+    rows=commandops.command_catalog(engine=p["engine"])
+    pid,meta=info(key,p)
+    if not observed_process(pid,key,p,meta)[0]:pid=None
+    access_ready=False
+    try:
+        if p.get("admin_control") and pid:
+            access_ready=accessops.ready(p,pid)
+    except (OSError,ValueError,TypeError,AttributeError):pass
+    opstatus=operatorops.status(p,pid)
+    for row in rows:
+        operation=row.get("operation") or ""
+        if operation.startswith("access:") and not access_ready:
+            row.update(supported=False,availability="native-adapter-required")
+        if operation=="save":
+            row.update(supported=False,availability="Use profile settings")
+        schema=row["parameters"]
+        for reserved in ("key","profile"):
+            schema["properties"].pop(reserved,None)
+            if reserved in schema["required"]:schema["required"].remove(reserved)
+    if p["engine"]=="ss14":
+        for action,label in (("status","Native round status"),("announce","Announce to server"),("pause-lobby","Pause lobby countdown"),("resume-lobby","Resume lobby countdown")):
+            props={"message":{"type":"string","maxLength":512}} if action=="announce" else {}
+            ok=opstatus.get("available") and (action=="status" or action in opstatus.get("capabilities",[]) and not opstatus.get("request_held"))
+            if action in ("pause-lobby","resume-lobby"):ok=ok and opstatus.get("run_level")=="PreRoundLobby" and not opstatus.get("founder_admission_held")
+            rows.append({"id":"operator_"+action,"label":label,"description":"Private native operator bridge; compatible server build and opt-in required.","engine":"ss14","category":"round","kind":"read-only" if action=="status" else "mutation","parameters":{"type":"object","properties":props,"required":list(props),"additionalProperties":False},"supported":bool(ok),"operation":"operator:"+action,"availability":"native-ready" if ok else "native-adapter-required"})
+    return rows
+
+def typed_command(key,p,data):
+    row=next((r for r in commands_for(key,p) if r["id"]==data.get("id")),None)
+    if not row or not row["supported"]:raise ValueError("This operation is not currently supported.")
+    parameters=data.get("parameters",{})
+    if not isinstance(parameters,dict):raise ValueError("Expected typed parameters.")
+    schema=row["parameters"];props=schema["properties"]
+    if set(parameters)-set(props):raise ValueError("Unexpected command parameters.")
+    params=dict(parameters)
+    for name in schema["required"]:
+        if name not in params:raise ValueError("Missing required parameter "+name)
+    for name,v in params.items():
+        rule=props[name];types=rule.get("type");types=types if isinstance(types,list) else [types]
+        valid=any(t=="null" and v is None or t=="string" and isinstance(v,str) or t=="integer" and type(v) is int or t=="number" and type(v) in (int,float) or t=="boolean" and type(v) is bool or t=="object" and isinstance(v,dict) for t in types)
+        if not valid:raise ValueError("Invalid parameter "+name)
+        if isinstance(v,str) and len(v)>rule.get("maxLength",4096):raise ValueError("Parameter too long: "+name)
+        if type(v) in (int,float) and not rule.get("minimum",-10**12)<=v<=rule.get("maximum",10**12):raise ValueError("Parameter out of range: "+name)
+    op=row["operation"];params["key"]=key
+    if op in ("map_catalog","map_preview"):params["profile"]=p
+    if op.startswith("access:"):
+        params["operation"]=op.split(":",1)[1]
+        return api("access_status" if params["operation"]=="list" else "access_action",params)
+    if op.startswith("operator:"):
+        action=op.split(":",1)[1];pid,meta=info(key,p)
+        if not observed_process(pid,key,p,meta)[0]:pid=None
+        if action=="status":return operatorops.status(p,pid)
+        return operatorops.request(p,pid,action,params.get("message"),confirm=True)
+    if op not in {"snapshot","start","stop","restart","logs","engine_status","map_catalog","map_preview","live_map","build","cleanup","discover","acquire"}:raise ValueError("No typed handler.")
+    return api(op,params)
 
 def api(action,data):
     if action=="snapshot":return snapshot()
@@ -512,17 +647,18 @@ def api(action,data):
             key=profile_from_acquired(project,result)
             return {**result,"profile_id":key,"message":"Acquired "+project["name"]+"; profile created. Build source if needed, then Start."}
         return job("Acquire",project["name"],acquire_now)
+    if action=="diagnose_profile":return {"diagnostics":capops.diagnostics(data["profile"])}
     if action=="engine_status":
         e={"ss14":available_ss14(),**{k:eng.detect() for k,eng in ENGINES.items()}}
         tools=acquired_od_tools()
         if tools:e["opendream"].update({"available":bool(tools.get("executable")),**tools})
         return {"engines":e}
     if action=="maps":return {"maps":maps(data["profile"])}
-    if action=="map_catalog":return {"maps":mapops.catalog(data["profile"])}
+    if action=="map_catalog":return mapops.catalog_summary(data["profile"],query=str(data.get("query","")),selectable=data.get("selectable"),fmt=data.get("fmt"))
     if action=="map_preview":return mapops.preview(data["profile"],data["map_id"])
     if action=="live_map":
         key=valid_key(data["key"]);p=load()[key];pid,meta=info(key,p)
-        if not pid:return {"available":False,"reason":"Server is not running.","maps":[],"players":[],"legend":{}}
+        if not observed_process(pid,key,p,meta)[0]:return {"available":False,"reason":"No verified matching server process.","maps":[],"players":[],"legend":{}}
         result=liveops.read(p,pid)
         if not result.get("available") and p["engine"]=="ss14":
             result["reason"]=str(result.get("reason","No fresh telemetry."))+" The native private map/player feed must be included in the server build."
@@ -539,20 +675,76 @@ def api(action,data):
         p=normalize(data["profile"])
         with MUTEX:
             pp=load()
+            if p["engine"]=="ss14" and p["map"] and (key not in pp or pp[key].get("map")!=p["map"]):mapops.selectable_map(p,p["map"])
             if key in pp and info(key,pp[key])[0] and p!=pp[key]:raise ValueError("Stop the instance before changing startup options.")
             pp[key]=p;save_all(pp)
         return {"profile":p}
     with MUTEX:p=load()[key]
-    if action=="start":return {"message":launch(key,p)}
+    if action=="commands":return {"commands":commands_for(key,p)}
+    if action=="command_action":return typed_command(key,p,data)
+    if action=="metrics":
+        result=metricsops.history(None,data.get("range_seconds",3600),720)
+        series={k:v for k,v in result["series"].items() if k.startswith("host.") or k.startswith("profile."+key+".")}
+        return {**result,"series":series,"keys":list(series)}
+    if action=="backup_inventory":return backupsops.backup_inventory(STATE/"backups",{**p,"key":key})
+    if action=="verify_backup":return job("Verify backup",p["name"],lambda emit:backupsops.verify_backup({**p,"key":key},STATE/"backups",data["backup_id"],emit),profile_key=key)
+    if action=="pin_backup":
+        if type(data.get("pinned")) is not bool:raise ValueError("Explicit pin state required.")
+        return backupsops.pin_backup(STATE/"backups",{**p,"key":key},data["backup_id"],data["pinned"])
+    if action=="retention_preview":return backupsops.retention_preview(STATE/"backups",{**p,"key":key},data.get("keep_newest",3))
+    if action=="retention_apply":
+        if data.get("confirm") is not True:raise ValueError("Explicit selected backup deletion required.")
+        return job("Backup retention",p["name"],lambda emit:backupsops.retention_apply(STATE/"backups",{**p,"key":key},data["plan_id"],data["backup_ids"],data.get("keep_newest",3),emit),profile_key=key)
+    if action=="start":
+        with MUTEX:
+            if any(j["state"]=="running" and j.get("profile_id")==key for j in JOBS.values()):raise ValueError("Finish the active profile operation before starting.")
+            return {"message":launch(key,p)}
     if action=="stop":return {"message":stop(key,p)}
     if action=="logs":return {"log":logs(key,p)}
+    if action=="diagnostics":
+        try:return {"diagnostics":capops.diagnostics(p,snapshot()["instances"].get(key))}
+        except TypeError:return {"diagnostics":capops.diagnostics(p)}
+    if action in ("access_status","access_action"):
+        pid,meta=info(key,p)
+        if not observed_process(pid,key,p,meta)[0]:pid=None
+        op="list" if action=="access_status" else str(data["operation"])
+        result=accessops.request(p,pid,op,str(data.get("target") or ""),str(data.get("reason") or ""),data.get("duration_minutes"),whitelist_offset=data.get("whitelist_offset",0),blacklist_offset=data.get("blacklist_offset",0),ban_offset=data.get("ban_offset",0),limit=data.get("limit",128))
+        if op in ("whitelist_enable","whitelist_disable") and result.get("ok") and result.get("available"):
+            with MUTEX:
+                pp=load();pp[key]["whitelist"]=bool(result["whitelist_enabled"]);save_all(pp)
+        return result
+    if action=="backups":return {"backups":backupsops.list_backups(STATE/"backups",{**p,"key":key})}
+    if action in ("backup","restore"):
+        if info(key,p)[0] or any(r["data"] and path(r["data"])==path(p["data"]) for r in observed_ss14(True)):
+            raise ValueError("Stop all servers using this save before backup or restore.")
+        scoped={**p,"key":key};backup_root=STATE/"backups"
+        if action=="backup":
+            def checkpoint(emit):
+                if info(key,p)[0]:raise ValueError("Server started before backup; stop it first.")
+                return backupsops.backup(scoped,backup_root,str(data.get("label","")),emit)
+            return job("Backup",p["name"],checkpoint,profile_key=key)
+        def restore_new(emit):
+            if info(key,p)[0]:raise ValueError("Source instance started; stop it first.")
+            result=backupsops.restore(scoped,backup_root,str(data["backup_id"]),data["destination"],emit)
+            if not isinstance(result,dict):raise RuntimeError("Restore did not report a result.")
+            if result.get("ok") is False:raise RuntimeError(str(result.get("error","Restore failed.")))
+            destination=result.get("destination") or result.get("data") or data["destination"]
+            if p["engine"]=="byond":
+                return {**result,"message":"Restored to separate directory. BYOND requires a separate world/runtime and its documented data path before hosting this copy."}
+            with MUTEX:
+                pp=load();used={int(x["port"]) for x in pp.values()};port=int(p["port"])+1
+                while port in used and port<65535:port+=1
+                if port>65535 or port in used:raise ValueError("No available profile port; restored data is retained.")
+                newkey="restored-"+secrets.token_hex(6);pp[newkey]=normalize({**p,"name":p["name"]+" (restored)","data":str(path(destination)),"port":port,"status_port":port,"advertise":False});save_all(pp)
+            return {**result,"profile_id":newkey,"message":"Restored to a new save and created a separate stopped profile. Original save unchanged."}
+        return job("Restore",p["name"],restore_new,profile_key=key)
     if action=="restart":
         def restart(emit):
             emit(stop(key,p));deadline=time.monotonic()+90
             while info(key,p)[0] and time.monotonic()<deadline:time.sleep(.5)
             if info(key,p)[0]:raise RuntimeError("Server still stopping; retry when fully stopped.")
             return {"message":launch(key,p)}
-        return job("Restart",p["name"],restart)
+        return job("Restart",p["name"],restart,profile_key=key)
     if action=="build":
         if info(key,p)[0]:raise ValueError("Stop this instance before compiling.")
         def build(emit):
@@ -567,7 +759,7 @@ def api(action,data):
                 with MUTEX:
                     pp=load();pp[key]["entry"]=str(entry);save_all(pp)
             return r if isinstance(r,dict) else {"message":"Build completed."}
-        return job("Build",p["name"],build)
+        return job("Build",p["name"],build,profile_key=key)
     raise ValueError("Unknown operation")
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -665,6 +857,12 @@ def main():
                 if p.get("engine")=="ss14":
                     pp["aster-reach"]=normalize(p);break
         save_all(pp)
+    def sample_metrics():
+        while True:
+            try:snapshot()
+            except Exception:pass
+            time.sleep(4)
+    threading.Thread(target=sample_metrics,daemon=True,name="station-metrics").start()
     with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         url=f"http://127.0.0.1:{server.server_port}/?token="+TOKEN
         put(STATE/"session",url);print("Station console ready.",flush=True);webbrowser.open(url)

@@ -152,7 +152,7 @@
 			return station_ops_console_hold(filename, "native_client_limit_exceeded", pid, station_ops_console_native_utc())
 		var/mob/M = C.mob
 		var/player_name = "Connected client"
-		if(M && istext(M.name))
+		if(M && istext(M.name) && length(M.name))
 			player_name = copytext(M.name, 1, 129)
 		else if(istext(C.key) && length(C.key))
 			player_name = copytext(C.key, 1, 129)
@@ -160,7 +160,8 @@
 		// account identifier. No coordinate is inferred from client.eye.
 		var/player_id = "dm-client-\ref[C]"
 		var/list/player = list("id" = player_id, "name" = player_name,
-			"map_id" = null, "grid_id" = null, "x" = null, "y" = null)
+			"map_id" = null, "grid_id" = null, "x" = null, "y" = null,
+			"coordinate_space" = "unplaced", "status" = "unplaced")
 		if(M && M.x > 0 && M.x <= x_count && M.y > 0 && M.y <= y_count && M.z > 0 && M.z <= z_count)
 			var/map_id = known_levels["[M.z]"]
 			var/turf/actual = locate(M.x,M.y,M.z)
@@ -169,6 +170,8 @@
 				player["grid_id"] = "dm-grid-[M.z]"
 				player["x"] = M.x
 				player["y"] = M.y
+				player["coordinate_space"] = "grid"
+				player["status"] = "placed"
 		players += list(player)
 	if(world.maxx != x_count || world.maxy != y_count || world.maxz != z_count)
 		return station_ops_console_hold(filename, "native_world_bounds_changed", pid, station_ops_console_native_utc())
